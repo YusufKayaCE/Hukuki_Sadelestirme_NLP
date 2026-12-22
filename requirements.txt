@@ -4,7 +4,7 @@
 
 # Model ve arayüz
 torch>=2.2,<3
-transformers>=5.0,<6       # hukuki_model_e3 transformers 5.x ile kaydedildi
+transformers>=5.0,<6       # etkin model transformers 5.x ile denendi
 tokenizers>=0.22
 sentencepiece>=0.2.0
 protobuf>=4.25

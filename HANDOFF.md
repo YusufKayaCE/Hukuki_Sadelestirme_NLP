@@ -88,7 +88,7 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 3. **Pilot ve tam eğitim.** `python -X utf8 scripts/e5_paketle.py --denetle` ve ayrı eğitim ortamında `python -X utf8 scripts/e5_paket_kuru.py` çalıştır. `deney_v10/BASLA.txt` tam eğitim paketine aittir. 7. kod hücresinde varsayılan 8 tur var. Kısa pilot için ayrı deney dizini ve defter kopyası kullan. Önce 300 modern çiftte ilk üretim ve korumalı sonuçları ayrı karşılaştır. 136 eski-yeni çifti yalnız izle. Yeni insan testi yapılmadan etkin modeli değiştirme.
 4. (İsteğe bağlı) Hakem zincirinin ayrılmış sette tek seferlik ölçümü. Önce hangi çerçeve hakeminin ölçüleceğine kullanıcıyla karar ver; sonucu spec S38'e yaz.
 5. Kullanıcı arayüzde hatalı çıktı bildirirse önce `tests/` içine örneği ekle, sonra `src/` kurallarını düzelt. Kural değişince `python scripts/e5_paketle.py --denetle` çalıştır.
-6. Proje lisansı seçimi ve ilgisiz büyük dosyaların taşınması (README "Lisanslar"; `INCELEME_BULGULARI.txt` 49. madde).
+6. Proje lisansı seçimi ve ilgisiz büyük dosyaların taşınması (`docs/AYRINTILAR.md` "Lisanslar"; `INCELEME_BULGULARI.txt` 49. madde).
 
 ## 6. Komutlar ve ortam
 

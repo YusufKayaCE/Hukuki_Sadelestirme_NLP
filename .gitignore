@@ -10,6 +10,9 @@ __pycache__/
 # Yeniden indirilebilen ya da çok büyük veriler
 /data/external/kanunlar/*.jsonl
 /data/external/yargitay_ozet.jsonl
+
+# Lisansı belirtilmemiş Yargıtay özetleri; erişim yolu README'de
+/data/processed/real_training_pairs.csv
 /data/raw/backups/
 /data/processed/asama2/hakem_ayar_gelistirme.csv
 
