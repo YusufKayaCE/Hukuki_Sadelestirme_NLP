@@ -1,4 +1,4 @@
 # Mühürlü (SHA-256) veri dosyaları bayt bayt aynı kalmalı: satır sonu dönüştürme kapalı.
 * -text
-*.csv diff
+*.csv diff whitespace=cr-at-eol
 *.py diff=python

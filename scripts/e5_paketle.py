@@ -1,9 +1,9 @@
-"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. Veri değişmez, eğitim başlatmaz, ağa bağlanmaz.
+"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. 39. aşamadaki satır değişikliklerini uygular, eğitim başlatmaz, ağa bağlanmaz.
 
-  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v7 klasörünü oluşturur
+  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v8 klasörünü oluşturur
   python -X utf8 scripts/e5_paketle.py --denetle   var olan paketteki kurallar güncel src/ ile aynı mı?
 
-Eğitim, doğrulama verisi ve defter deney_v5 paketinden aynen alınır. Yalnız kural dosyaları, dosya özetleri ve Drive
+deney_v5 temel alınır. Eğitim hedefleri kararlar.csv ile güncellenir. Kural dosyaları, dosya özetleri ve Drive
 klasör adı yenilenir; böylece eski Drive klasöründeki kontrol noktalarıyla karışmaz.
 """
 import argparse
@@ -15,10 +15,15 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+if __package__:
+    from . import e5_inceleme_39 as inceleme
+else:
+    import e5_inceleme_39 as inceleme
+
 KOK = Path(__file__).resolve().parents[1]
 E5 = KOK / "data/processed/e5_aday"
-TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v7"
-ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v10"
+TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v8"
+ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v11"
 # Colab'daki adı -> güncel kaynak dosya
 KURALLAR = {"sade_filtreler.py": "sade_filtreler.py", "anlam_koruma.py": "anlam_koruma.py",
             "uretim_koruma.py": "uretim_koruma.py", "e5_secim.py": "nli.py",
@@ -67,10 +72,17 @@ def veri_denetle(dosyalar):
             raise ValueError(f"{ad} arasında {sayi} satırda metin veya madde çakışması.")
 
 
+def taban_verileri():
+    d = oku(TABAN / "E5_deney.zip")
+    ad = "e5_veri/egitim.csv"
+    d[ad] = inceleme.uygula(d[ad], inceleme.oku(inceleme.KARARLAR.read_bytes()))
+    return d
+
+
 def uret(hedef):
     if hedef.exists():
         raise FileExistsError(f"{hedef} zaten var. Üzerine yazılmaz; önce kendiniz taşıyın.")
-    dosyalar = oku(TABAN / "E5_deney.zip") | guncel_kurallar()
+    dosyalar = taban_verileri() | guncel_kurallar()
     veri_denetle(dosyalar)
     defter = json.loads(dosyalar["E5_deney.ipynb"])
     hucreler = ["".join(c["source"]) for c in defter["cells"]]
@@ -104,6 +116,7 @@ def uret(hedef):
             z.writestr(ZipInfo(ad), b, compress_type=ZIP_DEFLATED)
             if "/" not in ad:
                 (hedef / ad).write_bytes(b)
+    (hedef / "egitim.csv").write_bytes(dosyalar["e5_veri/egitim.csv"])
     return anahtar
 
 
@@ -116,7 +129,9 @@ def eskimis(hedef):
     for ad in ("E5_deney.ipynb", "BASLA.txt", "manifest.json"):
         if not (hedef / ad).is_file() or (hedef / ad).read_bytes() != paket.get(ad):
             fark.append(ad)
-    taban = oku(TABAN / "E5_deney.zip")
+    if not (hedef / "egitim.csv").is_file() or (hedef / "egitim.csv").read_bytes() != paket["e5_veri/egitim.csv"]:
+        fark.append("egitim.csv")
+    taban = taban_verileri()
     fark.extend(sorted(set(paket) - set(taban) - set(kurallar)))
     for ad, b in taban.items():
         if ad.startswith("e5_veri/") and ad not in kurallar and paket.get(ad) != b:
