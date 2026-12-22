@@ -1,7 +1,7 @@
 ﻿GÜNCEL DURUM | 22 Aralık 2026
 - Etkin model hukuki_model_e3. İnsan değerlendirmesinde üç hedeften yalnız dil hedefini geçti.
-- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v8, Drive klasör adı e5_deney_v11. Drive'a yüklenmedi.
-- Son yapılanlar bu dosyanın sonunda, 39. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
+- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v9, Drive klasör adı e5_deney_v12. Drive'a yüklenmedi.
+- Son yapılanlar bu dosyanın sonunda, 40. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
 - 35. ve 36. aşamanın başındaki işaretsiz listeler iş planıdır. Yapılanlar aynı aşamaların ikinci bölümünde
   işaretlidir.
 - Aşağıdaki metin tarihsel kayıttır, değiştirilmedi. Betik yolları o günkü yerlerdir. E5 betiklerinin çoğu artık
@@ -2002,3 +2002,71 @@ Sıradaki işler
 [ ] Son kritik uyarısı olan 51 çift için inceleme_39/inceleme_51.csv hazırlandı. Gerekçeler gizli, kararlar boş.
     İnsan incelemesinde UYGUN, DÜZELT veya ÇIKAR kararı verilebilir. Ardından ayrı kısa pilot,
     ilk üretim ve korumalı çıktı karşılaştırması, tam eğitim kararı ve yeni kör test.
+
+
+======================================================================
+40. AŞAMA | 22 Aralık 2026 | 41 öncelikli kayıt + 100 G5 örneği
+Kod, veri, test ve paket Git kaydı 961bf22. Yerel paket kimliği 8062fa311865.
+
+Yapılanlar
+[x] İki özgün listedeki 141 kaynağı hedefleriyle tek tek karşılaştırdım. Soru ve insan yanıtlarını
+    değiştirmedim. data/processed/e5_aday/inceleme_40/kararlar.csv içinde her kaydın eski ve yeni
+    metni, gerekçesi, karar sınıfı, mevcut madde etiketi, ölçümleri ve ilgili kanun bağlantısı var.
+    RAPOR.txt kapsamı, ölçüm sınırlarını, ikinci okuma yönergesini ve uyarıların dökümünü içeriyor.
+[x] Öncelikli 41 içinde 31 değişiklik yaptım. Beş eğitim hedefi, doğrulama 297, 17 altın referans
+    adayı, insan testi v2 dosyasındaki 35. satırın adayı ve yedi sözlük maddesi. On hedefi korudum.
+    Geçici işçi çalıştıran işverenin kapsamını, işçi ücret alacağına ayrılan kısmı, şirketlerin
+    tescil kayıtlarını ve rücu davasındaki yetki kuralını yeniden açıkça belirttim.
+[x] G5 içinde 34 yeni düzeltme yaptım. 24 içerik veya terim değişikliği ve 10 dil düzenlemesi var.
+    64 hedefi aynen korudum. M1793 ve M1900'de V8 düzeltmeleri geçerli. M1875'te isteme hakkı,
+    M2056'da özel yetki koşulunun ikinci cümleye de uygulanması ve M1310'da sürenin başlangıcı
+    korundu. M1783'ün özgün 333 etiketinin CMK geçici 6/3 ile uyuşmadığını gerekçeye yazdım.
+    https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5271.pdf
+    https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf
+[x] data/legal_dictionary.json içinde rehin, hapis hakkı, kast, kamulaştırma, edinilmiş mallara
+    katılma, tereke ve bililtizam karşılıklarıyla açıklamalarını düzelttim. İlk iki formun
+    değişmeden üretilebilmesi için scripts/inceleme_listeleri.py ilk sözlük metinlerini kullanıyor.
+    İlk formları yeniden ürettim ve Git'te fark oluşmadığını kontrol ettim. Yeni metinler için
+    ikinci_okuma_oncelik.csv ve ikinci_okuma_tek_hakem.csv ayrı, puansız ve gerekçesiz hazırlandı.
+[x] Mühürlü testlere dokunmadım. 18 yeni öneriyi referans_adaylari.csv içinde ayırdım. altin_10
+    kaynak metninde ikinci aralık bozuktu. Sadece aday metindeki aralığı TCK 29 ile karşılaştırıp
+    düzelttim. 18–24 ve 12–18 yıl karşılıkları korunuyor. Otomatik süre uyarısını kayıtta bıraktım.
+    https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5237.pdf
+[x] scripts/korunan_testler.py yedi kümeye ek olarak referans adaylarını da koruyor. Madde bilgileri
+    eklenince dokuz eğitim satırı aynı kanun ve maddeyle eşleşti. ayrilan_egitim.csv bunları
+    referans kimliği ve gerekçeyle saklıyor. Hiçbiri 141 inceleme satırından değil. Eski iki tarihsel
+    eğitim dosyasında sayı 35 ve 50'den 36 ve 51'e çıktı. Bu dosyalar değiştirilmedi.
+[x] scripts/e5_inceleme_40.py form kimliği, kaynak, eski hedef, V8 dosya özetleri, ayırma listesi,
+    sözlük ve ölçümleri doğruluyor. scripts/e5_paketle.py ile deney_v9 üretildi. 3.081 eğitim çifti
+    ve 1.887 farklı kayıtlı kanun-madde var. 436 doğrulama satırından yalnız 297'nin hedefi değişti.
+    Dış doğrulama CSV'si de paketle karşılaştırılıyor. Colab ve scripts/e5_paket_kuru.py boyutları
+    yenilendi. scripts/e5_inceleme_39.py ve ilgili testler V8'i kendi veri sürümüyle doğruluyor.
+    Otomatik koruma eşiklerini, model ağırlıklarını ve önceki paketleri değiştirmedim.
+[x] tests/test_e5_inceleme_40.py eklendi. Paket, 39. aşama ve korunan testlerin sınamaları
+    güncellendi. İlk çalıştırmada eski paket dokuz çakışmayı önce bildirdi. Eğitim ve doğrulamanın
+    aynı olmasını reddeden test temiz V9'a taşındı. Eski dokuz çakışma ayrıca sınandı.
+    README.md, notebooks/README.md, HANDOFF.md ve INCELEME_BULGULARI.txt güncellendi.
+
+Son ölçüm
+[x] python -X utf8 -B scripts/e5_inceleme_40.py --nli geçti. 134 metin çiftinde NLI uyarısı
+    12'den 0'a indi. Yedi sözlük maddesi ayrı. 39 eğitim düzeltmesinin eski hedeflerinde de NLI
+    uyarısı sıfırdı. Ortalama Ateşman kazancı +24,11'den +20,72'ye indi, kopya oranı 0,661'den
+    0,714'e çıktı. 39 yeni eğitim ve bir doğrulama düzeltmesinde kritik kural veya inceleme
+    uyarısı kalmadı. V9 eğitiminin tümünde önceki 51 kritik uyarı sürüyor.
+[x] python -X utf8 -B scripts/e5_paketle.py --denetle ve scripts/e5_paket_kuru.py geçti.
+    Eğitim, doğrulama ve korunan veriler arasındaki üç karşılaştırmada bilinen kimlik veya tam
+    metin çakışması yok. Kopya denemesi uygun bulunmadı, sıra düzeltmesi sıfır. datasets geçici
+    önbellek anahtarı uyarısı verdi. Model performansı ölçülmedi.
+[x] python -X utf8 -B -m pytest -q -p no:cacheprovider --tb=short ile 673 test geçti.
+    python -X utf8 -B -m pytest arsiv/e5/tests -q -p no:cacheprovider --tb=short ile 256 test geçti.
+    Her iki koşuda da anyio eklentisinin pytest 10 uyumluluk uyarısı var. Toplam 929 test geçti.
+
+Açık işler ve önerilen sıra
+[ ] Özgün 41 ve 100 satırı bağımsız insanlara puanlat. G5 hata oranını yalnız özgün insan
+    yanıtlarıyla hesapla. İkinci okuma kararlarını ayrı sakla. 18 aday referansı onaydan önce
+    ölçüme sokma. 51 kritik uyarının bağımsız incelemesini tamamla.
+[ ] Geçici maddeleri 333 etiketi altında toplayan kaynak ayrıştırmasını ayrıca denetle.
+    Kanun-madde eşleşmelerini ve yakın kopyaları yeniden kontrol et.
+[ ] Kısa pilot öncesi eski çıktıları güncel doğrulama hedefleriyle karşılaştırılabilir hâle getir.
+    Sonra ayrı kısa pilot, ilk üretim ve korumalı çıktı karşılaştırması, tam eğitim kararı ve
+    yeni kör insan testi. Bu aşamada Drive'a yükleme, eğitim veya etkin model değişikliği yapılmadı.

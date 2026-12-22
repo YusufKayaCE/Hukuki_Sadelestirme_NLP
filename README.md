@@ -83,16 +83,16 @@ Eğitim hedeflerinin çoğu **yapay zekâ üretimidir**, insan yazımı değildi
 |---|---|---|
 | `sentetik_modern_sade.csv` | 2.695 günümüz kanunu → sade çift | Hedefler: yapay zekâ. Kurallar ve yapay zekâ hakemleri süzdü |
 | `egitim_gercek.csv` | 758 eski kanun → yeni kanun çifti | İki metin de kanun koyucunun |
-| `e5_aday/deney_v8/egitim.csv` | E5 için 3.090 çift | Hedefler: yapay zekâ. Kural, NLI ve metin incelemesi; hukukçu onayı yok |
+| `e5_aday/deney_v9/egitim.csv` | E5 için 3.081 çift | Hedefler: yapay zekâ. Kural, NLI ve metin incelemesi; hukukçu onayı yok |
 | `test_modern_insan.csv`, `test_modern_insan_v2.csv` | 128 ve 124 test çifti | Yapay zekâ taslağını proje sahibi düzeltip onayladı |
 | `test_eski_yeni_v2.csv`, `test_gercek.csv` | Eski → yeni kanun testleri | Kanun koyucu; `test_gercek` 17 "altın" çift de içerir |
 
 - E3 eğitiminde 2.395 yapay zekâ çifti ve 611 eski → yeni çift kullanıldı.
-- Eski `egitim_gercek.csv` ve `egitim_gercek_v2.csv` dosyalarında bugünkü yedi korunan kümeyle metin veya
-  madde çakışması olan 35 ve 50 satır var. Bunlar tarihsel dosya sayılarıdır. Modellerin eğitime gerçekten aldığı
+- Eski `egitim_gercek.csv` ve `egitim_gercek_v2.csv` dosyalarında referans adayları da hesaba katıldığında metin veya
+  madde çakışması olan 36 ve 51 satır var. Bunlar tarihsel dosya sayılarıdır. Modellerin eğitime gerçekten aldığı
   satırlar ilave filtrelere bağlıdır. V1 sonuçlarını bağımsız genelleme kanıtı olarak kullanmayın.
 - Test dosyaları mühürlüdür (`.sha256`) ve değiştirilmez. Test cümleleri `scripts/korunan_testler.py` ile eğitimden ayrılır.
-- `src/altin_ciftler.py` içindeki 17 "altın" çiftin bazıları anlamı değiştiriyor; hukukçu düzeltmesi bekliyor.
+- `src/altin_ciftler.py` içindeki 17 "altın" çiftin bazıları anlamı değiştiriyor. Ayrı düzeltme önerileri hukukçu onayı bekliyor.
 - `data/raw/` ve `hukuki_model/` ilk dönemden kalmadır (sözlük kurallarıyla üretilmiş hedefler), yeni eğitimde kullanılmaz.
 
 ## Klasörler
@@ -123,16 +123,20 @@ Veri üreten betikler var olan farklı bir çıktının üzerine yazmaz, durur. 
 
 ### E5 eğitimi (henüz yapılmadı)
 
-Güncel paket `data/processed/e5_aday/deney_v8` ve deney kimliği `2e8b8becaf6a`. V7'ye göre 69 eğitim
-hedefi değişti. Kaynaklar, satır sırası ve doğrulama verisi aynı. Kararlar ve iki yönlü NLI puanları
-`data/processed/e5_aday/inceleme_39/kararlar.csv` içinde. `python -X utf8 scripts/e5_inceleme_39.py`
-satır eşleşmelerini ve riskleri doğrular. Yerel NLI ile yeniden ölçmek için `--nli` ekleyin.
+Güncel paket `data/processed/e5_aday/deney_v9` ve deney kimliği `8062fa311865`.
+V8'e göre 39 eğitim hedefi ve 297. doğrulama hedefi düzeltildi. Düzeltilmiş referans adaylarıyla aynı
+kanun ve maddeye ait dokuz eğitim satırı ayrıldı. Kalanların sırası değişmedi. Doğrulama puanlarını
+sürümler arasında karşılaştırırken aynı referans dosyasını kullanın.
 
-Kritik kural uyarısı 156'dan 51'e düştü. Kalanlar metin karşılaştırmasında eşdeğer kabul edildi.
-Bu kararlar hukukçu onayı bekliyor. 69 düzeltmede ortalama Ateşman kazanımı +20,19'dan +14,78'e indi.
-Eğitim çiftlerindeki uyarı azalmasıyla modelin hata oranı arasında doğrudan bir ilişki kurulamaz.
+41 öncelikli kayıt ve 100 G5 örneğinin kararları `data/processed/e5_aday/inceleme_40/kararlar.csv`
+içinde. [Rapor](data/processed/e5_aday/inceleme_40/RAPOR.txt) ikinci okuma formlarını ve ölçüm
+sınırlarını açıklar. `python -X utf8 scripts/e5_inceleme_40.py --nli` puanları yerelde tekrar hesaplar.
+V8 denetimi için `scripts/e5_inceleme_39.py` kullanılabilir. V9'da 51 kritik kural uyarısı sürüyor.
+Yeni 39 eğitim hedefinde ortalama Ateşman kazanımı +24,11'den +20,72'ye indi. Bu karşılaştırma
+eğitim metinlerine aittir. E5'in performansı henüz ölçülmedi.
 
-Paket içindeki 3.090 eğitim ve 436 doğrulama satırı birbirlerine ve yedi korunan kümeye karşı denetlenir.
+Paket içindeki 3.081 eğitim ve 436 doğrulama satırı birbirlerine, yedi korunan kümeye ve yeni
+referans adaylarına karşı denetlenir.
 Denetim, kayıtlı madde kimliğini ve boşlukları düzenlenmiş kaynak ve hedef metin eşitliğini kullanır.
 Yeniden ifade edilmiş yakın kopyalar ayrıca incelenmelidir.
 
@@ -142,7 +146,7 @@ Yeniden ifade edilmiş yakın kopyalar ayrıca incelenmelidir.
    `python -X utf8 scripts/e5_paket_kuru.py` defterin 4–6. kod hücrelerini sınar. Kopya çıktısının elendiğini
    kontrol eder. GPU eğitimi başlatmaz.
 3. Öncelikli insan incelemeleri ve kısa pilot sonrasında tam eğitim kararı verin. `BASLA.txt` içindeki Drive
-   hedefi `e5_deney_v11`. **7. kod hücresi varsayılan olarak 8 tur eğitim başlatır.** Kısa pilotta ayrı bir
+   hedefi `e5_deney_v12`. **7. kod hücresi varsayılan olarak 8 tur eğitim başlatır.** Kısa pilotta ayrı bir
    defter kopyası, farklı deney dizini ve daha az tur kullanın. Pilot kontrol noktalarını tam eğitime taşımayın.
 4. E5'i etkinleştirmeden önce E3 ile aynı yeni kaynaklarda kör insan değerlendirmesi yapın.
 

@@ -1,16 +1,16 @@
 # HANDOFF — Hukuki Dil Sadeleştirme (2026-12-22)
 
-Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 39. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
+Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 40. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
 
 ## 1. Proje amacı ve mevcut durum
 
 - Amaç: Türkçe hukuki metni (özellikle günümüz kanun dili) mT5-base ile sade Türkçeye çevirmek; Streamlit arayüzü `app.py`.
 - Eğitim verisi: sentetik modern→sade çiftleri (hakem zinciriyle süzülmüş, `data/processed/sentetik_modern_sade.csv`, 2.695 çift) + gerçek eski→yeni kanun çiftleri.
 - **Durum:** Etkin model `hukuki_model_e3` (proje kökünde; `src/model.py` içinde `AKTIF_MODEL`). İnsan değerlendirmesi v3'te üç hedeften yalnız dil geçti: anlamı bozulan çıktı %20 (hedef en çok %10), sadelik 2,50/5 (en az 3), dil 2,58/3 (en az 2,5). Bu ölçümden sonra koruma kuralları sıkılaştırıldı; yeni hâli insanlarla ölçülmedi.
-- **E5 paketi yerelde doğrulandı. Tam eğitim başlamadı.** 3.090 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v8` (kimlik `2e8b8becaf6a`, 69 eğitim hedefi düzeltildi), Drive klasörü `e5_deney_v11`. Drive'a yüklenmedi.
-- Gece çalışması Git kaydı `0d38c49`, ikinci incelemenin kod ve paket kaydı `85fb031`, 39. aşama eğitim verisi ve kurallar `8ca1f68`. 53 bulgunun uygulanan ve açık kısımları değişiklik defterinin 37, 38 ve 39. aşamalarında.
+- **E5 paketi yerelde doğrulandı. Tam eğitim başlamadı.** 3.081 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v9` (kimlik `8062fa311865`, V8 sonrasında 39 eğitim ve bir doğrulama hedefi düzeltildi, dokuz eğitim satırı ayrıldı), Drive klasörü `e5_deney_v12`. Drive'a yüklenmedi.
+- Gece çalışması Git kaydı `0d38c49`, ikinci incelemenin kod ve paket kaydı `85fb031`, 39. aşama eğitim verisi ve kurallar `8ca1f68`, 40. aşama veri ve paket kaydı `961bf22`. 53 bulgunun uygulanan ve açık kısımları değişiklik defterinin 37, 38, 39 ve 40. aşamalarında.
 - E1/E3 v3 adaylarının geriye dönük incelemesinde 41 ağır hatadan 7'sini ret veya NLI, 8'ini tüm sinyaller yakaladı. 97 tam puanlı adayın 8'inde de sinyal vardı. Bu veriyi tekrar bağımsız test olarak kullanma.
-- Eski iki eğitim dosyasının 35 ve 50 satırı bugün korunan metin veya maddelerle örtüşüyor. Bu dosyaları olduğu gibi yeni eğitime katma. Güncel E5 paketinin üç karşılaştırmasında da çakışma sıfır.
+- Eski iki eğitim dosyasının 36 ve 51 satırı bugün korunan metin veya maddelerle örtüşüyor. Bu dosyaları olduğu gibi yeni eğitime katma. Güncel E5 paketinin üç karşılaştırmasında da çakışma sıfır.
 
 ## 2. Tamamlanan işler ve değiştirilen dosyalar
 
@@ -78,10 +78,12 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 
 ## 5. Sıradaki adımlar
 
+40. aşama yapay zekâ incelemesi tamamlandı. 141 satırdaki kararlar, gerekçeler, puanlar ve kapsam sınırları `data/processed/e5_aday/inceleme_40` içinde. 65 yeni düzeltme, 74 koruma ve iki V8 düzeltmesi var. `python -X utf8 scripts/e5_inceleme_40.py --nli` son denetimi tekrarlar. CMK geçici hükümlerin 333 etiketi altında birleşmesini ayrıca incele. Güncel 436 hedefte yalnız doğrulama 297 değişti. Eski çıktıları da aynı hedefle yeniden puanla.
+
 1. **Önce insan denetimi.** `data/processed/inceleme_listeleri/hukukcu_listesi.csv` içinde 201 satır var. Öncelikli 41 satırın 17'si altın çift, 15'i eğitim çifti, 7'si sözlük, biri doğrulama 297, biri insan testi v2. İnsan kararlarını özgün veriden ayrı sakla.
-2. **Tek hakem örneği.** Aynı klasörde `tek_hakem_ornek.csv` içindeki 100 satırı elle değerlendir. Sonra `python scripts/inceleme_listeleri.py --rapor` ile örneğin bütünlüğünü, gözlenen hata oranını ve güven aralığını kontrol et. Bu form özgün G5 çiftlerini ölçer. V8'de değişen M1793 ve M1900 için `data/processed/e5_aday/inceleme_39/ikinci_kontrol.csv` dosyasını ayrıca değerlendir. Bu iki puanı özgün 100 satırın oranına ekleme.
+2. **Tek hakem örneği.** Aynı klasörde `tek_hakem_ornek.csv` içindeki 100 satırı elle değerlendir. Sonra `python scripts/inceleme_listeleri.py --rapor` ile örneğin bütünlüğünü, gözlenen hata oranını ve güven aralığını kontrol et. Bu form özgün G5 çiftlerini ölçer. Son metinleri ayrıca `inceleme_40/ikinci_okuma_oncelik.csv` ve `inceleme_40/ikinci_okuma_tek_hakem.csv` üzerinden puanlat. Bu puanları özgün oranla birleştirme. M1793 ve M1900 V8'de düzeltildi. G5'te 24 yeni içerik veya terim düzeltmesi, 10 dil düzeltmesi var. İnsan puanlarından önce tüm G5 grubu hakkında karar verme.
    İlk 156 ve ek 7 çift incelendi. `inceleme_39/kararlar.csv` içinde 51 satırın `son_kritik` alanı dolu. Bunlar gerekçeyle korundu. Bağımsız okumada gerekçesiz ve boş karar sütunlu `inceleme_39/inceleme_51.csv` formunu kullan. `python -X utf8 scripts/e5_inceleme_39.py --nli` ölçümü tekrarlar.
-3. **Pilot ve tam eğitim.** `python -X utf8 scripts/e5_paketle.py --denetle` ve ayrı eğitim ortamında `python -X utf8 scripts/e5_paket_kuru.py` çalıştır. `deney_v8/BASLA.txt` tam eğitim paketine aittir. 7. kod hücresinde varsayılan 8 tur var. Kısa pilot için ayrı deney dizini ve defter kopyası kullan. Önce 300 modern çiftte ilk üretim ve korumalı sonuçları ayrı karşılaştır. 136 eski-yeni çifti yalnız izle. Yeni insan testi yapılmadan etkin modeli değiştirme.
+3. **Pilot ve tam eğitim.** `python -X utf8 scripts/e5_paketle.py --denetle` ve ayrı eğitim ortamında `python -X utf8 scripts/e5_paket_kuru.py` çalıştır. `deney_v9/BASLA.txt` tam eğitim paketine aittir. 7. kod hücresinde varsayılan 8 tur var. Kısa pilot için ayrı deney dizini ve defter kopyası kullan. Önce 300 modern çiftte ilk üretim ve korumalı sonuçları ayrı karşılaştır. 136 eski-yeni çifti yalnız izle. Yeni insan testi yapılmadan etkin modeli değiştirme.
 4. (İsteğe bağlı) Hakem zincirinin ayrılmış sette tek seferlik ölçümü. Önce hangi çerçeve hakeminin ölçüleceğine kullanıcıyla karar ver; sonucu spec S38'e yaz.
 5. Kullanıcı arayüzde hatalı çıktı bildirirse önce `tests/` içine örneği ekle, sonra `src/` kurallarını düzelt. Kural değişince `python scripts/e5_paketle.py --denetle` çalıştır.
 6. Proje lisansı seçimi ve ilgisiz büyük dosyaların taşınması (README "Lisanslar"; `INCELEME_BULGULARI.txt` 49. madde).
