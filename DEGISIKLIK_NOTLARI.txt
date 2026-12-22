@@ -2253,3 +2253,25 @@ Açık işler
 
 Açık işler
 [ ] Son E5 için bağımsız insan değerlendirmesi yap.
+
+======================================================================
+44. AŞAMA | 22 Aralık 2026 | Deponun dönem projesi kurallarına uyarlanması
+
+[x] README kısaltıldı: problem, girdi, çıktı, sınırlar, kurulum, sonuçlar, kaynaklar, yapay zekâ kullanımı. Eski
+    içerik docs/AYRINTILAR.md dosyasına taşındı.
+[x] Lisansı belirtilmemiş Yargıtay özetleri (data/processed/real_training_pairs.csv) depodan ve Git geçmişinden çıkarıldı.
+    Dosya bu bilgisayarda duruyor. Erişim yolu README'de.
+[x] Bu yüzden commit numaraları değişti. Önceki aşamalardaki eski numaraların karşılığı (eski -> yeni):
+    db4cbc5 -> a1b7c3b
+    0d38c49 -> d5eaed6
+    85fb031 -> 451df07
+    0c25e65 -> e480d90
+    8ca1f68 -> 6cde104
+    0f6214a -> f2fb2c7
+    961bf22 -> 9d86f3c
+    476782b -> 4d0cdb2
+    1f4a72d -> 2178361
+    2fc3d6e -> 3c38823
+    bb4ae36 -> 534dae7
+    9838b10 -> bafb1e8
+    Eski geçmişin yedeği yalnız bu bilgisayarda: refs/yedek/main-2026-12-22.
