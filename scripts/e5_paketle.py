@@ -1,6 +1,6 @@
-"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. 39. aşamadaki satır değişikliklerini uygular, eğitim başlatmaz, ağa bağlanmaz.
+"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. 39 ve 40. aşamalardaki satır değişikliklerini uygular, eğitim başlatmaz, ağa bağlanmaz.
 
-  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v8 klasörünü oluşturur
+  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v9 klasörünü oluşturur
   python -X utf8 scripts/e5_paketle.py --denetle   var olan paketteki kurallar güncel src/ ile aynı mı?
 
 deney_v5 temel alınır. Eğitim hedefleri kararlar.csv ile güncellenir. Kural dosyaları, dosya özetleri ve Drive
@@ -16,14 +16,14 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 if __package__:
-    from . import e5_inceleme_39 as inceleme
+    from . import e5_inceleme_39 as inceleme, e5_inceleme_40 as son
 else:
-    import e5_inceleme_39 as inceleme
+    import e5_inceleme_39 as inceleme, e5_inceleme_40 as son
 
 KOK = Path(__file__).resolve().parents[1]
 E5 = KOK / "data/processed/e5_aday"
-TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v8"
-ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v11"
+TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v9"
+ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v12"
 # Colab'daki adı -> güncel kaynak dosya
 KURALLAR = {"sade_filtreler.py": "sade_filtreler.py", "anlam_koruma.py": "anlam_koruma.py",
             "uretim_koruma.py": "uretim_koruma.py", "e5_secim.py": "nli.py",
@@ -54,7 +54,7 @@ def guncel_kurallar():
 
 
 def veri_denetle(dosyalar):
-    """Paketin kendi CSV baytlarını güncel yedi korunan kümeye karşı denetle."""
+    """Paketin kendi CSV baytlarını korunan kümelere ve referans adaylarına karşı denetle."""
     import pandas as pd
     if __package__:
         from .korunan_testler import cakisma, korunan
@@ -76,6 +76,7 @@ def taban_verileri():
     d = oku(TABAN / "E5_deney.zip")
     ad = "e5_veri/egitim.csv"
     d[ad] = inceleme.uygula(d[ad], inceleme.oku(inceleme.KARARLAR.read_bytes()))
+    d.update(son.uygula(d, inceleme.oku(son.KARARLAR.read_bytes())))
     return d
 
 
@@ -86,6 +87,10 @@ def uret(hedef):
     veri_denetle(dosyalar)
     defter = json.loads(dosyalar["E5_deney.ipynb"])
     hucreler = ["".join(c["source"]) for c in defter["cells"]]
+    hucreler[0] = hucreler[0].replace("3090 eğitim", "3081 eğitim")
+    hucreler[4] = hucreler[4].replace("(3090,300,136)", "(3081,300,136)")
+    if "3081 eğitim" not in hucreler[0] or "(3081,300,136)" not in hucreler[4]:
+        raise ValueError("Defterdeki küme boyutları güncellenemedi.")
     eski_anahtar = re.search(r"Deney adayı ([0-9a-f]{12})", hucreler[0])[1]
     ozetler = {ad.split("/")[1]: ozet(b) for ad, b in dosyalar.items() if ad.startswith("e5_veri/")}
     anahtar = ozet((eski_anahtar + json.dumps(ozetler, sort_keys=True)).encode())[:12]
@@ -116,7 +121,8 @@ def uret(hedef):
             z.writestr(ZipInfo(ad), b, compress_type=ZIP_DEFLATED)
             if "/" not in ad:
                 (hedef / ad).write_bytes(b)
-    (hedef / "egitim.csv").write_bytes(dosyalar["e5_veri/egitim.csv"])
+    for ad in ("egitim.csv", "dogrulama.csv"):
+        (hedef / ad).write_bytes(dosyalar[f"e5_veri/{ad}"])
     return anahtar
 
 
@@ -129,8 +135,9 @@ def eskimis(hedef):
     for ad in ("E5_deney.ipynb", "BASLA.txt", "manifest.json"):
         if not (hedef / ad).is_file() or (hedef / ad).read_bytes() != paket.get(ad):
             fark.append(ad)
-    if not (hedef / "egitim.csv").is_file() or (hedef / "egitim.csv").read_bytes() != paket["e5_veri/egitim.csv"]:
-        fark.append("egitim.csv")
+    for ad in ("egitim.csv", "dogrulama.csv"):
+        if not (hedef / ad).is_file() or (hedef / ad).read_bytes() != paket[f"e5_veri/{ad}"]:
+            fark.append(ad)
     taban = taban_verileri()
     fark.extend(sorted(set(paket) - set(taban) - set(kurallar)))
     for ad, b in taban.items():

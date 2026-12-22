@@ -400,8 +400,8 @@
     },
     {
       "term": "rehin",
-      "plain": "taşınır teminatı",
-      "definition": "Bir alacağı güvence altına almak için taşınır mal veya hak üzerinde alacaklıya tanınan teminat hakkı.",
+      "plain": "alacağı güvenceye alan ayni hak",
+      "definition": "Bir alacağı güvenceye almak için taşınır, taşınmaz veya rehnedilebilen bir hak ya da alacak üzerinde kurulan ayni hak.",
       "category": "sözleşme"
     },
     {
@@ -463,8 +463,8 @@
     },
     {
       "term": "hapis hakkı",
-      "plain": "borç ödenene kadar eşyayı elinde tutma hakkı",
-      "definition": "Alacaklının, borçluya ait olup elinde bulunan taşınır eşyayı veya kıymetli evrakı borç ödenene kadar geri vermeme hakkı (TMK 950).",
+      "plain": "borç ödenene kadar geri vermeme hakkı",
+      "definition": "Kural olarak alacaklı, borçlunun rızasıyla elinde tuttuğu ve borçluya ait olan taşınırı veya kıymetli evrakı, alacağın vadesi gelmişse ve eşya alacakla bağlantılıysa ödeme yapılana kadar geri vermeyebilir. Özel durumlar ve istisnalar için TMK 950–952'ye bakılır.",
       "category": "genel"
     },
     {
@@ -553,8 +553,8 @@
     },
     {
       "term": "kast",
-      "plain": "bilerek ve isteyerek yapma",
-      "definition": "Suçun kanuni tanımındaki fiilin ve sonucunun fail tarafından bilerek ve istenerek gerçekleştirilmesi hali.",
+      "plain": "suçun unsurlarını bilerek ve isteyerek gerçekleştirme",
+      "definition": "Kast, suçun kanuni tanımındaki unsurları bilerek ve isteyerek gerçekleştirmektir. Olası kastta kişi bu unsurların gerçekleşebileceğini öngörmesine rağmen fiili işler (TCK 21).",
       "category": "ceza"
     },
     {
@@ -614,8 +614,8 @@
     },
     {
       "term": "kamulaştırma",
-      "plain": "devletleştirme / mülkü bedeliyle alma",
-      "definition": "Kamu yararı amacıyla özel mülkiyete ait taşınmazın bedeli peşin ödenerek idarenin mülkiyetine geçirilmesi.",
+      "plain": "özel taşınmazın kamu yararı için bedeli karşılığında alınması",
+      "definition": "Devletin veya kamu tüzel kişilerinin kamu yararı gerektirdiğinde özel mülkiyetteki taşınmazın tamamını ya da bir kısmını kanuni usulle gerçek karşılığı üzerinden almasıdır. Bedel kural olarak peşin ödenir (Anayasa 46).",
       "category": "idare"
     },
     {
@@ -677,8 +677,8 @@
     },
     {
       "term": "edinilmiş mallara katılma",
-      "plain": "evlilikte kazanılanları eşit paylaşma",
-      "definition": "Eşlerin evlilik süresince karşılığını vererek edindikleri mal varlığı değerlerini boşanma durumunda yarı yarıya paylaştıkları rejim.",
+      "plain": "edinilmiş malların artık değerine katılma rejimi",
+      "definition": "Tasfiyede her eşin edinilmiş malları için ekleme ve denkleştirmeler hesaba katılır, ilgili borçlar düşülür. Kural olarak her eş veya mirasçıları, diğer eşin kalan pozitif değerinin yarısı üzerinde hak sahibidir. Karşılıklı alacaklar takas edilir (TMK 231, 236–237).",
       "category": "aile"
     },
     {
@@ -828,8 +828,8 @@
     },
     {
       "term": "tereke",
-      "plain": "miras kalan mallar",
-      "definition": "Ölen kişinin geride bıraktığı mal, hak ve borçların bütünü.",
+      "plain": "miras kalan mal, hak ve borçlar",
+      "definition": "Ölen kişinin miras yoluyla geçebilen mal, hak ve borçlarının bütünü.",
       "category": "miras"
     },
     {
@@ -876,8 +876,8 @@
     },
     {
       "term": "bililtizam",
-      "plain": "bilerek ve isteyerek",
-      "definition": "Kasten, bilerek.",
+      "plain": "kasten, bile bile",
+      "definition": "Bir işin bilerek ve isteyerek yapıldığını anlatan eski bir ifade.",
       "category": "genel"
     },
     {

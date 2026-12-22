@@ -14,7 +14,7 @@ def test_paket(tmp_path):
     yeni, eski = p.oku(hedef / "E5_deney.zip"), p.oku(p.TABAN / "E5_deney.zip")
     degisen = {ad for ad in yeni if yeni[ad] != eski.get(ad)}
     assert yeni.keys() == eski.keys() | {"e5_veri/metrics.py", "e5_veri/preprocessor.py"}
-    assert degisen <= {*p.guncel_kurallar(), "e5_veri/egitim.csv", "E5_deney.ipynb", "BASLA.txt", "manifest.json"}
+    assert degisen <= {*p.guncel_kurallar(), "e5_veri/egitim.csv", "e5_veri/dogrulama.csv", "E5_deney.ipynb", "BASLA.txt", "manifest.json"}
     assert not p.eskimis(hedef)
     defter = "".join("".join(c["source"]) for c in json.loads(yeni["E5_deney.ipynb"])["cells"])
     assert f"hukuki_model_e5_{anahtar}" in defter and p.ESKI_KLASOR not in defter
@@ -41,7 +41,7 @@ def test_dis_defterin_degismesi_yakalanir(tmp_path):
 
 
 def test_egitim_ve_dogrulama_ayni_olamaz():
-    d = p.oku(p.TABAN / "E5_deney.zip")
+    d = p.oku(p.HEDEF / "E5_deney.zip")
     d["e5_veri/dogrulama.csv"] = d["e5_veri/egitim.csv"]
     with pytest.raises(ValueError, match="eğitim/doğrulama"):
         p.veri_denetle(d)

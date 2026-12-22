@@ -1,0 +1,83 @@
+E5 • 40. aşama • 22 Aralık 2026
+41 öncelikli kayıt ve 100 tek hakem örneği
+
+Her kayıt için önce kaynak ve ilk hedef, ardından V8'deki metin ve önerilen son
+metin karşılaştırıldı. Bu çalışma bir yapay zekâ incelemesidir. Bağımsız insan
+puanı, hukukçu onayı veya model performans ölçümü olarak kullanılmamalıdır.
+
+Kararların dökümü
+                          Yeni düzeltme    Koru    V8'de düzelmiş    Toplam
+Öncelikli eğitim                    5        10            0           15
+Doğrulama                           1         0            0            1
+Altın test adayı                   17         0            0           17
+İnsan testi v2 adayı                1         0            0            1
+Sözlük                              7         0            0            7
+Tek hakem                          34        64            2          100
+Toplam                             65        74            2          141
+
+kararlar.csv içindeki grup ve no, ilk formdaki sırayı gösterir. ozgun ile
+form_hedef ilk örnektir. v8_hedef eğitimde önceki hedefi, diğerlerinde ilk
+metni gösterir. kaynak ve hedef son öneridir. Her satırda gerekçe vardır.
+İşlem ve sınıf değerlendirme sonucudur. Birden fazla sorun varsa baskın
+sınıf yazıldı. 100 G5 örneğindeki 34 yeni düzeltmenin 10'u dil, 8'i kapsam,
+7'si terim, 4'ü eksiltme, 4'ü sonuç ve 1'i ekleme sınıfında. M1793 ve M1900
+zaten V8'de düzeltildi. Hiçbir G5 kaydı bu sınıflardan hareketle otomatik
+olarak insan hatası sayılmadı. Toplu silme veya insan puanı atama yapılmadı.
+
+İkinci okuma
+Özgün iki form data/processed/inceleme_listeleri içinde korunuyor. Özgün G5
+örneğinin hata oranı yalnız o formun bağımsız insan yanıtlarıyla hesaplanır.
+ikinci_okuma_oncelik.csv ve ikinci_okuma_tek_hakem.csv son metinleri içerir.
+İlk turdaki yanıtları veya bu raporu görmeyen kişi ayrı kopyalarda çalışmalı.
+Her satırda önce taraf, koşul, istisna, seçenek, olumsuzluk, süre, sayı, atıf
+ve hukuki sonucu karşılaştırın. Ardından Türkçenin açıklığını inceleyin.
+Sözlükte terimin kapsamı ve ayırıcı unsurlarını kontrol edin. Karar alanına
+UYGUN, DÜZELT veya ÇIKAR yazın. DÜZELT için tam hedefi duzeltme sütununa,
+tereddüt veya gerekçeyi aciklama sütununa ekleyin. Bu iki formu ilk 100
+örneğin hata oranına katmayın.
+
+Test ve kaynak ayrımı
+referans_adaylari.csv içindeki 18 çift insan onayı bekliyor. Mühürlü testler
+yerinde kaldı. Sadece altin_10'un aday kaynağı düzeltildi. TCK 29'da ilk
+cümledeki iki aralık ağırlaştırılmış müebbet için 18–24, müebbet için 12–18
+yıl. Kaynakta bitişik, hedefte ayrı yazılan sayıların süre uyarısı sürüyor.
+Uyarı gizlenmedi. Kaynağın ve iki aralığın hukukçu tarafından teyidi önerilir.
+https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5237.pdf
+
+Kanun ve madde sütunları eğitimde dondurulmuş veri etiketleridir. Bunlar
+resmî bir atıf dizini değildir. Örneğin M1783'ün kaynak etiketi 333, doğru
+konumu CMK geçici madde 6/3. 5271/333 grubunun tamamı için madde ayrıştırma
+ayrıca incelenmeli. Eski hükümlerde bulunan tutar ve süreler sadeleştirme
+sırasında güncel değerlerle değiştirilmedi. Her metin kendi kaynağına göre
+okundu. Kanun bağlantıları ilgili metinlere erişim içindir.
+https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5271.pdf
+
+ayrilan_egitim.csv aynı kanun ve maddeye ait dokuz eğitim örneğini ve
+eşleşen referans kimliğini içerir. Tam metin eşitliği yoktu. Aynı maddenin
+başka fıkraları da dâhil olmak üzere dokuz örnek V9 dışında tutuldu.
+V9'da 3.081 eğitim çifti, 1.887 farklı kayıtlı kanun-madde çifti ve 436
+doğrulama örneği var. Bu koruma bütün anlamsal benzerlikleri yakalayamaz.
+
+Ölçüm ve sınırlar
+Sözlükteki yedi öğe cümle çifti olmadığı için NLI dışında kaldı. Kalan 134
+çiftte form_nli ve son_nli, src/nli.py sırasıyla iki yöndeki gerektirme ve
+çelişki puanlarıdır. Riskli örnek sayısı 12'den 0'a indi. 39 yeni eğitim
+düzeltmesinde önceki puanların da hiçbiri riskli değildi. NLI'nın gözden
+kaçırdığı sorunlara örnek olarak M1875'te kişisel ilişki kurulmasını isteme
+hakkının doğrudan ilişki kurma hakkına dönüşmesi verilebilir (TMK 325).
+https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf
+
+39 eğitim düzeltmesinde ortalama Ateşman artışı +24,11'den +20,72'ye indi.
+Ortalama kopya oranı 0,661'den 0,714'e çıktı. Terimler ve kapsam için bazı
+hedefler kaynağa yaklaştı. 39 eğitim ve bir doğrulama düzeltmesinde kritik
+kural, inceleme veya NLI uyarısı yok. G5'te korunan M1874 ve M1375'te koşul
+uyarısı, M1998 ve M1766'da taraf, M1572'de yazım uyarısı var. M1659, M2210,
+M2118 ve M2152'de sözcük örtüşmesi en az 0,85. Bu dokuz örnek eğitimden
+ayrılan dokuz maddeyle karıştırılmamalı. Ayrıntılar satır gerekçelerinde.
+V9 eğitiminin bütününde 51 kritik kural uyarısı var. İnsan incelemesi açık.
+
+Yerel denetim komutları
+python -X utf8 -B scripts/e5_inceleme_40.py --nli
+python -X utf8 -B scripts/e5_paketle.py --denetle
+python -X utf8 -B scripts/e5_paket_kuru.py
+Son komut ayrı eğitim ortamında çalışır ve model eğitmez.

@@ -12,7 +12,7 @@ def test_guncel_pakette_incelenmemis_yeni_risk_yok():
 
 def test_yalniz_kararli_hedefler_degisti():
     once = paket.oku(paket.E5 / "deney_v7/E5_deney.zip")
-    sonra = paket.oku(paket.HEDEF / "E5_deney.zip")
+    sonra = paket.oku(paket.E5 / "deney_v8" / "E5_deney.zip")
     assert once["e5_veri/dogrulama.csv"] == sonra["e5_veri/dogrulama.csv"]
     karar = inceleme.oku(inceleme.KARARLAR.read_bytes())
     hedefler = {r["id"]: r["son_hedef"] for r in karar if r["karar"] == "düzelt"}
@@ -31,7 +31,7 @@ def test_yalniz_kararli_hedefler_degisti():
 def test_ikinci_kontrol_ozgun_formu_degistirmez():
     form = inceleme.oku((paket.E5.parent / "inceleme_listeleri/tek_hakem_ornek.csv").read_bytes())
     takip = inceleme.oku((inceleme.KARARLAR.parent / "ikinci_kontrol.csv").read_bytes())
-    veri = {r["id"]:r for r in inceleme.oku((paket.HEDEF / "egitim.csv").read_bytes())}
+    veri = {r["id"]:r for r in inceleme.oku((paket.E5 / "deney_v8" / "egitim.csv").read_bytes())}
     fark = {r["id"] for r in form if r["simplified"] != veri[r["id"]]["simplified"]}
     assert fark == {"M1900","M1793"} == {r["id"] for r in takip}
     for r in takip:

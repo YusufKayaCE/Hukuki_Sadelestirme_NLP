@@ -12,6 +12,7 @@ P = Path(__file__).resolve().parents[1] / "data" / "processed"
 TESTLER = ("test_gercek.csv", "test_modern_insan.csv", "test_modern_insan_v2.csv", "test_eski_yeni_v2.csv")
 # Bu testler için ayrılmış kaynak cümleler (v3: insan değerlendirmesi)
 KAYNAKLAR = ("test_modern_kaynak.csv", "test_modern_kaynak_v2.csv", "test_modern_kaynak_v3.csv")
+REFERANS = "e5_aday/inceleme_40/referans_adaylari.csv"
 _YENI_MADDE = re.compile(r"Kanun \d+-(\d+) \(md\. .+? -> (\d+)")
 
 
@@ -59,6 +60,7 @@ def cakisma(df, ayrilanlar):
 def korunan(klasor=P, *, gercek=None) -> list:
     """Korunan dosyaların tabloları. Biri eksikse durur: eksik test, fark edilmeyen sızıntı demektir."""
     dosyalar = [f for f in TESTLER + KAYNAKLAR if gercek is None or f != "test_gercek.csv"]
+    dosyalar.append(REFERANS)
     eksik = [f for f in dosyalar if not (Path(klasor) / f).is_file()]
     if eksik:
         raise SystemExit(f"Korunan test dosyası bulunamadı: {', '.join(eksik)}")

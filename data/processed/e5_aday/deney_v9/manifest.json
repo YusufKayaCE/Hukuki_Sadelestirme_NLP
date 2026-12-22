@@ -1,0 +1,14 @@
+{
+  "e5_veri/egitim.csv": "6a1f1ec7d7de7de6104f58b775f5feeaf367bc0e71e3afc408db17b555337acf",
+  "e5_veri/dogrulama.csv": "53188fe8d4bcc7a5c5a48a3cd77cff732d448c3445f1197061d86d35a140a69f",
+  "e5_veri/sade_filtreler.py": "21f830d4e81187a686a0bd23691bd96e757fc38c9a38a6085faecede3d558067",
+  "e5_veri/tokenizer_config.json": "593adc68372de4b7b48ee74432e303dfb6e12f142358427431472bf714b422d1",
+  "e5_veri/tokenizer.json": "8cf2a14a94ce0311130a99a8664ee11c6d8c1d313d53f29c6b06f8fddfa5638a",
+  "e5_veri/anlam_koruma.py": "6af0f3b38ff41e7198d82c1ac6aeb713d901d22aa13010ec0072b3d34e8c1ab8",
+  "e5_veri/e5_secim.py": "66e151b3492f9fd9a8ec80742814b4ae41d5f8629a12b6a0dc734ed206b66793",
+  "e5_veri/uretim_koruma.py": "60cb618e0a03338c1be2bf1877698d72f79a2ff357228e117329c4ebab1a1e99",
+  "E5_deney.ipynb": "db1b34a2fd863fa700e467dfb70d09c47a56c0c24c8246bbcfc605f718c52670",
+  "BASLA.txt": "16cf967419cc94eb5754c3c60699d5ef9408a706d7b0a35c1552820153d0157b",
+  "e5_veri/metrics.py": "e45271b9777d27c99aa5b00d798ce19a2a39d6e7d05d616e179d4e5448b39d9d",
+  "e5_veri/preprocessor.py": "d7972e140ce3b1f42cc52c14e6e662821a933eb601a51c608e91115dde0877f5"
+}

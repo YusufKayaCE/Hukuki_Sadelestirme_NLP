@@ -61,7 +61,7 @@ def denetle(nli=False):
 
     kararlar = oku(KARARLAR.read_bytes())
     veri = uygula((E5 / "deney_v5" / "egitim.csv").read_bytes(), kararlar)
-    if paket.oku(paket.HEDEF / "E5_deney.zip")["e5_veri/egitim.csv"] != veri:
+    if paket.oku(paket.E5 / "deney_v8" / "E5_deney.zip")["e5_veri/egitim.csv"] != veri:
         raise ValueError("Paketin eğitim verisi kararlardan farklı.")
     beklenen = {r["id"]: r for r in kararlar}
     model = yerel_nli() if nli else None

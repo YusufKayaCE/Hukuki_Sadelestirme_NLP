@@ -52,7 +52,7 @@ def main():
                     raise ValueError("Yerel NLI çağrısı için defter değişikliği gerekiyor.")
                 exec(compile(kod.replace("nli = NLI()", "nli = yerel"), f"hücre {i}", "exec"), ns)
             val = ns["val_ds"]
-            if (len(ns["train_ds"]), len(val), len(ns["VAL_MODERN"])) != (3090, 436, 300):
+            if (len(ns["train_ds"]), len(val), len(ns["VAL_MODERN"])) != (3081, 436, 300):
                 raise ValueError("E5 küme boyutları beklenenden farklı.")
             ids = ns["tokenizer"](ns["VAL_SRC"], padding=True, return_tensors="np")["input_ids"]
             r = ns["compute_metrics"](SimpleNamespace(predictions=ids, inputs=val["input_ids"], label_ids=val["labels"]))

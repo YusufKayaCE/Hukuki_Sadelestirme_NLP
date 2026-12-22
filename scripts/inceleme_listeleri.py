@@ -80,9 +80,12 @@ def hukukcu_listesi() -> pd.DataFrame:
                     "“Geçici işçi çalıştıran işveren” yalnız “işveren” olmuş, kapsam genişlemiş."))
     d = pd.read_csv(P / "test_modern_insan_v2.csv", keep_default_na=False).iloc[33]
     r.append(_satir(1, "İnsan testi v2", "satır 35", d.original, d.simplified, "“iki durumda” ifadesi eklenmiş."))
+    # İlk insan formunu V9 sözlüğüyle geriye dönük değiştirme.
+    kararlar = pd.read_csv(E5 / "inceleme_40/kararlar.csv", keep_default_na=False, dtype=str)
+    ilk = kararlar[kararlar.tur == "Sözlük"].set_index("kimlik").form_hedef.to_dict()
     for t in json.loads((KOK / "data" / "legal_dictionary.json").read_text(encoding="utf-8"))["terms"]:
         soru = SOZLUK_NOT.get(t["term"])
-        r.append(_satir(1 if soru else 2, "Sözlük", t["term"], t["term"], f"{t['plain']} — {t['definition']}",
+        r.append(_satir(1 if soru else 2, "Sözlük", t["term"], t["term"], ilk.get(t["term"], f"{t['plain']} — {t['definition']}"),
                         soru or "Açıklama doğru ve yeterli mi?"))
     return pd.DataFrame(r).sort_values("oncelik", kind="stable")
 

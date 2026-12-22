@@ -33,7 +33,10 @@ def test_egitim_verisinde_sizinti_yok(ad):
     df["original"] = df["original"].str.strip()
     for s in ("kanun", "madde"):
         df[s] = df.get(s, "")
-    assert sb.test_disi(df, kt.korunan())[1] == 0
+    # İlk yedi küme ile geçmiş ölçüm, sonrasında madde numarası eklenen altın adaylar.
+    testler = kt.korunan()
+    assert sb.test_disi(df, testler[:-1])[1] == 0
+    assert sb.test_disi(df, testler)[1] == (9 if ad.endswith("/egitim.csv") else 0)
 
 
 def test_iki_yonde_hedef_ve_madde_taranir():
@@ -50,6 +53,7 @@ def test_iki_yonde_hedef_ve_madde_taranir():
 def test_tarihsel_eski_yeni_verisinde_bilinen_cakismalar_ayrilir(ad, adet):
     # Bu iki eski dosya testlerden önce oluşturuldu. Çakışmalar örtük olarak sıfır sayılamaz.
     df = pd.read_csv(kt.P / ad, keep_default_na=False, dtype=str)
+    assert sb.test_disi(df, kt.korunan()[:-1])[1] == adet
     temiz, atilan = sb.test_disi(df, kt.korunan())
-    assert atilan == adet
+    assert atilan == adet + 1
     assert not kt.cakisma(temiz, kt.korunan()).any()
