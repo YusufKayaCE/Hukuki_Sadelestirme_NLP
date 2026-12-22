@@ -1,7 +1,7 @@
 ﻿GÜNCEL DURUM | 22 Aralık 2026
 - Etkin model hukuki_model_e3. İnsan değerlendirmesinde üç hedeften yalnız dil hedefini geçti.
-- E5 eğitilmedi. Güncel paket data/processed/e5_aday/deney_v6, Drive klasör adı e5_deney_v9. Drive'a yüklenmedi.
-- Son yapılanlar bu dosyanın sonunda, 37. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
+- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v7, Drive klasör adı e5_deney_v10. Drive'a yüklenmedi.
+- Son yapılanlar bu dosyanın sonunda, 38. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
 - 35. ve 36. aşamanın başındaki işaretsiz listeler iş planıdır. Yapılanlar aynı aşamaların ikinci bölümünde
   işaretlidir.
 - Aşağıdaki metin tarihsel kayıttır, değiştirilmedi. Betik yolları o günkü yerlerdir. E5 betiklerinin çoğu artık
@@ -1840,3 +1840,92 @@ Bilinen sınırlar
 - sade_veri_hazirla.py varsayılan ayarla var olan dosyalardan 12 farklı eğitim çifti ve 137 yerine 138 doğrulama çifti
   üretiyor. Eski kod da aynısını yapıyordu, nedeni bulunmadı. Betik artık dosyayı ezmeden duruyor.
 - Yeni kurallarla insan değerlendirmesi yapılmadı.
+
+38. AŞAMA — 22.12.2026 — Gece değişikliklerinin bağımsız teknik incelemesi
+
+Karar
+- Etkin model E3 kaldı. E5 v7 paketi teknik olarak yerel denemeden geçti. İnsan onayı veya yeni bir başarı
+  ölçümü yapılmadı. Eğitim kalitesi ve ağır hata yakalama düzeyi nedeniyle doğrudan tam eğitimi önermiyorum.
+- Gece çalışması yerel main dalında 0d38c49 ile, düzeltmeler ve yeni paket 85fb031 ile saklandı.
+  Karşılaştırma için git diff 0d38c49 85fb031 kullanılır. Başlangıç db4cbc5, eski paket deney_v6 korunuyor.
+- INCELEME_BULGULARI.txt durum bilgisi, README.md, notebooks/README.md, HANDOFF.md ve bu defter güncellendi.
+  Aşağıdaki açık işler 37. aşama sonunda listelenen insan kararlarını tamamlar.
+
+Üretim, anlam ve ölçüm
+[x] src/anlam_koruma.py — Çift olumsuzluğun açılmasında koşul ve sonuç fiilleri ve ilgili sözcükler artık
+    karşılaştırılıyor. “Yazılı yapılmadıkça geçerli olmaz” → “Ancak sözlü yapılırsa geçerli olur” engellendi.
+    “Uygulanmayacaktır” ile “açıklanacaktır” arasında olumsuzluğun aktarımı için regresyon testi eklendi.
+    Bu sınırlı bir örüntü kuralıdır. Eş anlamlı dönüşümlerde fazla ret hâlâ mümkündür.
+[x] src/alternatif.py ve src/model.py — İlk ve son birim için parti dışındaki komşu özgün cümle bağlama alındı.
+    Son koruma her alternatifte çalışıyor. Geçersiz karşılaştırma puanı reddediliyor. Karşılaştırma sırasında
+    hata olursa uyarı gösteriliyor. Geçersiz parti boyutu için açık hata veriliyor.
+[x] src/model.py ve scripts/modeli_degerlendir.py — İlk model yanıtı düzeltme ve ikinci üretimden ayrı saklanıyor.
+    Üretim boşsa ham ölçüme kaynak eklenmiyor. Dışarıda tutulan başlıklar dolu yanıta geri ekleniyor.
+    Kaynakta kalan birimler hem kopyaları hem son kararı ret olanları içeriyor. Ret, alternatif ve boş ilk çıktı
+    ayrı oranlar. Eski kaynakta_kalan_% yalnız retleri sayıyordu. Önceki oranlarla doğrudan karşılaştırılmamalı.
+[x] src/metrics.py, app.py, requirements.txt — BERTScore eksikse başka bir benzerlik puanı F1 olarak sunulmuyor.
+    Arayüz yüksek benzerliğin hukuki eşdeğerlik sağlamadığını belirtiyor.
+
+Ölçümün tekrarı ve sınırları
+[x] scripts/insan_degerlendirme_v3.py — Çıktı kümeleri, sıra numaraları, kaynak ve aday eşleşmesi denetleniyor.
+    Tarihli yedekler yeni model veya yeni hakem olarak sayılmıyor. Eski formlar yeniden yazılmadı.
+[x] scripts/inceleme_listeleri.py — Komut satırında 100 satırlık örneğin kimliği ve metinleri denetleniyor.
+    Wilson aralığı %5 eşiğini içeriyorsa belirsizlik ayrıca belirtiliyor.
+[x] python -X utf8 scripts/koruma_olc.py — Önceden puanlanmış E1 ve E3 adayları yerel NLI ile yeniden tarandı.
+    İki formun 185'er satırı anahtarla eşleşti. Ortak aday tek sayıldı, 16 tam kopya dışarıda bırakıldı.
+    Her aday için düşük anlam puanı alındı. Rakamlar aday sayısıdır, sütunlar örtüşür.
+
+    Puan      Aday    Ret    Kural uyarısı    NLI    Ret veya NLI    Düşen ifade    Herhangi biri
+       0        41      2           0          6          7               3               8
+       1        31      0           4          3          3               0               6
+       2        97      2           1          4          6               1               8
+
+    Ret veya NLI, 41 ağır hatanın %17,1'ini işaretledi. Toplam 33 ağır hata hiçbir sinyal üretmedi.
+    İki hakemin tam puan verdiği 97 adayın 8'inde sinyal vardı. NLI tek başına ret vermiyor.
+    10. bulgunun 7/41 ve 6/97 sayıları tekrarlandı. Bu, önceden süzülmüş eski çıktılardaki geriye dönük
+    tanı çalışmasıdır. Yeni model başarısı, bağımsız test ya da tüm üretimler için duyarlılık tahmini değildir.
+
+Veri ayrımı
+[x] scripts/korunan_testler.py, scripts/sentetik_birlestir.py, scripts/sade_veri_hazirla.py — Yedi korunan
+    kümedeki kaynak ve hedef metinler, açık kanun-madde sütunları ve source içindeki yeni kanun maddesi
+    birlikte taranıyor. Boş hücre yüzünden 6098.0 okunan kimlikler kaybolmuyor. Hedef madde doğrulama ile
+    eğitim arasında da korunuyor. Sabit testin sayı bayrakları yeniden hesaplanıp yazılmıyor.
+    Eski sürümde yeni sayı kurallarıyla 7 test bayrağı değişebiliyordu. Eski 12 eğitim çifti farkında sayı
+    filtresi ve kanun kotası etkisi görüldü. Tarihsel veri üretimi birebir yeniden kurulmuş sayılmıyor.
+[x] Korunan kümelerle madde veya metin çakışması, tarihsel egitim_gercek.csv için 35 satır (28 madde),
+    egitim_gercek_v2.csv için 50 satır (34 madde), dogrulama_gercek.csv için 1 satır (yalnız metin).
+    Bunlar ham dosya sayılarıdır. Her satırın bir modelin eğitiminde kullanıldığı sonucu çıkarılamaz.
+    Eski dosyalar değişmedi. Güncel betiğin bellekteki varsayılan denemesinde 730 eğitim, 137 doğrulama,
+    eğitim/doğrulama ve korunan kümelerle 0 çakışma. Aynı anlamın farklı yazımları bu testle dışlanamaz.
+[x] E5 paketindeki 3.090 eğitim ve 436 doğrulama satırı için üç karşılaştırmada da 0 çakışma.
+    NLI puanları yeniden üretilmeden salt kural taraması yapıldı. Eğitimde 156 kritik sinyal, bunların
+    14'ünde olumsuzluk sinyali görüldü. 136 eski-yeni referansta 30 kritik, 300 modern referansta 10 kritik
+    sinyal var. Ayrı son koruma modern doğrulama 297'yi işaretledi. İkinci inceleme öncesi ve sonrası sayılar
+    aynı. Bu sayılar doğrulanmış hukuki hata sayısı değildir. Hiçbir satır otomatik silinmedi.
+
+Paket ve doğrulama
+[x] scripts/e5_paketle.py — Yeni hedef deney_v7, kimlik 58d1bfbfce60, Drive hedefi e5_deney_v10.
+    Paket ve dış defter, manifest kapsamı, yinelenen üye, kural sürümü, temel veri ve ayrım denetleniyor.
+    E5_deney.zip SHA-256 3787B9C09D6181F10843907EAD76D235BA665B78D8A8B2999115485D013161BF
+[x] python -X utf8 scripts/e5_paketle.py --denetle geçti.
+[x] python -X utf8 scripts/e5_paket_kuru.py ayrı eğitim ortamında geçti. Yeniden üretilen içerik aynı.
+    4–6. kod hücrelerinde en uzun girdi/hedef eğitimde 168/162, doğrulamada 152/165 belirteç.
+    436 satırda sıra düzeltmesi 0. Kopya denemesinde modern SARI 14,09, eski-yeni 14,92,
+    seçim puanı -32,4775 ve uygunluk 0. Bunlar kopya denemesi değerleri. Eğitim yapılmadı.
+    datasets yerel dönüşüm önbelleği için rastgele anahtar kullandığını bildirdi.
+[x] Gerçek E3 ile CPU'da üç kısa örnek, dört birim çalıştı. Başlık ve paragraf korundu. Transformers 5,
+    farklı giriş ve çıkış ağırlıklarını ayrı tuttuğunu bildirdi. Yapılandırma ve ağırlıklar değiştirilmedi.
+[x] python -X utf8 -B -m pytest -q -p no:cacheprovider --tb=short → 641 geçti.
+[x] python -X utf8 -B -m pytest arsiv/e5/tests -q -p no:cacheprovider --tb=short → 256 geçti.
+    İki koşuda da anyio eklentisinin pytest 10 uyumluluk uyarısı var.
+    Eklenen veya genişletilen test dosyaları tests/ içinde test_alternatif, test_anlam_kurallari,
+    test_e5_paketle, test_inceleme_listeleri, test_insan_degerlendirme_v3, test_korunan_testler,
+    test_modeli_degerlendir, test_sade_veri_hazirla, test_uretim_koruma.
+
+Önerilen sıra
+[ ] Öncelikli 41 insan incelemesi, 100 tek hakem örneği ve eğitimdeki kritik sinyallerin satır bazında
+    sınıflandırılması. İnsan kararı ve kural uyarısı ayrı tutulmalı.
+[ ] Ardından ayrı bir kısa pilot ve ilk üretim ile korumalı çıktının karşılaştırılması. 7. kod hücresinin
+    varsayılanı 8 turdur. Tam eğitimden önce pilotun veri ve çıktı klasörleri ayrılmalı.
+[ ] E5'in etkinleştirilmesi öncesinde daha önce kullanılmamış kaynaklarla E3 karşılaştırmalı kör değerlendirme.
+    Ayrılmış 199 çiftlik tek kullanımlık hakem ölçümü yapılmadı. Drive'a yükleme veya Git gönderimi yapılmadı.

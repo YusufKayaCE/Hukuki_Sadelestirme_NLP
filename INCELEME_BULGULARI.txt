@@ -1,10 +1,13 @@
 PROJE İNCELEMESİ: DEĞİŞMESİ GEREKEN YERLER
 Tarih: 22.12.2026
 
-DURUM (22.12.2026): Maddeler uygulandı. Sonuçlar ve size kalan işler DEGISIKLIK_NOTLARI.txt sonunda, 37. aşamada.
+DURUM (22.12.2026) — İlk incelemenin 53 bulgusu aşağıda tarihsel biçimiyle korunmuştur.
+Uygulamalar ve açık işler DEGISIKLIK_NOTLARI.txt içinde 37 ve 38. aşamalarda kayıtlıdır.
+İkinci incelemede 10. maddedeki 7/41 ve 6/97 sonucu tekrarlandı. 40 ve 41. maddeler için ham üretim
+ölçümü ve hedef madde denetimi genişletildi. İnsan incelemeleri ve E5 tam eğitimi açıktır.
 
 Bu dosya yalnızca bulguları içerir. Yazıldığı sırada projede başka hiçbir dosya değiştirilmemişti.
-Yapılmasını istediğiniz maddeleri numarasıyla söylemeniz yeterli. Örnek: "1-9, 18 ve 28".
+Güncel iş sırası HANDOFF.md bölüm 5 içindedir.
 
 Her maddede bulgunun nasıl elde edildiği yazılı:
   [DENENDİ]   Kodu çalıştırıp sorunu gördüm ya da ölçtüm.

@@ -15,6 +15,12 @@ kurallar ve yerel bir web arayüzü.
 Ayrıntı: `data/processed/degerlendirme_v3/SONUC_OZETI.md`. Koruma kuralları bu ölçümden sonra sıkılaştırıldı; yeni hâlinin
 insan ölçümü yapılmadı.
 
+Eski E1/E3 çıktıları yeniden denetlendi. Kaynaktan farklı ve en az bir değerlendiricinin anlam puanı sıfır olan
+41 adayın 7'si ret kuralları veya NLI ile işaretlendi. Düşen ifadeler ve diğer uyarılar da sayıldığında 8 aday
+işaretlendi. İki değerlendiricinin tam puan verdiği 97 değişmiş adayın 8'i de işaretlendi. Bu sayılar daha önce
+seçilmiş çıktılara aittir. Yeni bir kör değerlendirme için yeni örnekler gerekir. `python -X utf8 scripts/koruma_olc.py`
+yerel NLI ile bu hesabı tekrarlar.
+
 ## Kurulum ve çalıştırma
 
 ```bash
@@ -82,6 +88,9 @@ Eğitim hedeflerinin çoğu **yapay zekâ üretimidir**, insan yazımı değildi
 | `test_eski_yeni_v2.csv`, `test_gercek.csv` | Eski → yeni kanun testleri | Kanun koyucu; `test_gercek` 17 "altın" çift de içerir |
 
 - E3 eğitiminde 2.395 yapay zekâ çifti ve 611 eski → yeni çift kullanıldı.
+- Eski `egitim_gercek.csv` ve `egitim_gercek_v2.csv` dosyalarında bugünkü yedi korunan kümeyle metin veya
+  madde çakışması olan 35 ve 50 satır var. Bunlar tarihsel dosya sayılarıdır. Modellerin eğitime gerçekten aldığı
+  satırlar ilave filtrelere bağlıdır. V1 sonuçlarını bağımsız genelleme kanıtı olarak kullanmayın.
 - Test dosyaları mühürlüdür (`.sha256`) ve değiştirilmez. Test cümleleri `scripts/korunan_testler.py` ile eğitimden ayrılır.
 - `src/altin_ciftler.py` içindeki 17 "altın" çiftin bazıları anlamı değiştiriyor; hukukçu düzeltmesi bekliyor.
 - `data/raw/` ve `hukuki_model/` ilk dönemden kalmadır (sözlük kurallarıyla üretilmiş hedefler), yeni eğitimde kullanılmaz.
@@ -114,11 +123,20 @@ Veri üreten betikler var olan farklı bir çıktının üzerine yazmaz, durur. 
 
 ### E5 eğitimi (henüz yapılmadı)
 
-1. `python -X utf8 scripts/e5_paketle.py` paketi `data/processed/e5_aday/deney_v6` içine yazar.
-2. `BASLA.txt` yönergesine göre `e5_veri` klasörü Drive'a, `E5_deney.ipynb` Colab'a konur. GPU gerekir.
-3. Önce kısa pilot, sonra tam eğitim. Yeni model, daha önce görülmemiş cümlelerle insanlara puanlatılmadan etkin yapılmaz.
+Güncel paket `data/processed/e5_aday/deney_v7` ve deney kimliği `58d1bfbfce60`. Veriler v5 ile aynı.
+Paket içindeki 3.090 eğitim ve 436 doğrulama satırı birbirlerine ve yedi korunan kümeye karşı denetlenir.
+Denetim, kayıtlı madde kimliğini ve boşlukları düzenlenmiş kaynak ve hedef metin eşitliğini kullanır.
+Yeniden ifade edilmiş yakın kopyalar ayrıca incelenmelidir.
 
-Yerel kuru deneme için ayrı ortam: `requirements-egitim.txt`.
+1. `python -X utf8 scripts/e5_paketle.py --denetle` ile mevcut paketi doğrulayın. Parametresiz komut yalnız
+   hedef klasör yoksa paket üretir. Eski paketler sürüm geçmişi için saklanır.
+2. `requirements-egitim.txt` ile oluşturulmuş ayrı ortamda ve yerel NLI dosyalarıyla
+   `python -X utf8 scripts/e5_paket_kuru.py` defterin 4–6. kod hücrelerini sınar. Kopya çıktısının elendiğini
+   kontrol eder. GPU eğitimi başlatmaz.
+3. Öncelikli insan incelemeleri ve kısa pilot sonrasında tam eğitim kararı verin. `BASLA.txt` içindeki Drive
+   hedefi `e5_deney_v10`. **7. kod hücresi varsayılan olarak 8 tur eğitim başlatır.** Kısa pilotta ayrı bir
+   defter kopyası, farklı deney dizini ve daha az tur kullanın. Pilot kontrol noktalarını tam eğitime taşımayın.
+4. E5'i etkinleştirmeden önce E3 ile aynı yeni kaynaklarda kör insan değerlendirmesi yapın.
 
 ## Lisanslar
 
