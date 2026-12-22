@@ -1,0 +1,8 @@
+{
+  "transformers": "4.57.3",
+  "torch": "2.14.1+cpu",
+  "uyum": 436,
+  "degisen": 432,
+  "tekil_etiket": 436,
+  "bozuk_girdi_reddi": 4
+}

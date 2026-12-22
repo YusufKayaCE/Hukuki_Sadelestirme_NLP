@@ -1,0 +1,25 @@
+33. AŞAMA — 22.12.2026 — Kaynaktan alternatif üretimi ve seçim
+
+Aynı 436 V5 kaydı üzerinde eşleştirilmiş uygulama deneyi
+                         Önce       Sonra        Fark
+Kaynakla aynı            106        90           −16 (%15,09 göreli azalma)
+Oran                     %24,31     %20,64       −3,67 yüzde puanı
+Modern 300               78         71           −7
+Eski-yeni 136            28         19           −9
+Ret sonrası aynı         64         55           −9
+Modelin aynen üretimi    42         35           −7
+Kritik kayıt             4          4            111, 292, 325, 355
+Modern NLI uyarısı       53         53           219 uyarısı da sürüyor
+
+Önceki 32. aşamanın kavram_v6/izler.json kararları kullanıldı. Alternatif kapalıyken 436 çıktının tamamı aynı kaldı. Kaynaktan farklı olan 330 sonuç korundu. Kaynakla aynı 106 kaydın 46'sında 65 aday oluşturuldu. 60 kayıtta uygun kalıp yoktu. 30 kayıtta adaylar seçim koşullarını geçemedi. 16 kayıtta yeni ifade seçildi. Bunların dokuzunda Ateşman yükseldi, yedisinde değişmedi. Değişenlerde ortalama +1,62 puan. Kazanımın çoğu sözcük veya kısa ifade düzeyinde.
+
+Yeni 16 metin kaynaklarıyla tek tek karşılaştırıldı. Örneğin 130'da “acele hallerde” yerine “acil durumlarda” seçilirken yazılı ve sözlü ayrımı kaldı. 170'te “ödemekle yükümlüdür” yerine “ödemek zorundadır” seçildi. 225'te görevin bitiş koşulu korundu. Önceki beş kavram hatasına ait 159, 160, 219, 223, 291 değişmedi. Geliştirme sırasında 99 ve 112'de tamlama ve fiil ekleri bozulduğundan bu dönüşümler kaldırıldı. Dil bilgisi hatalarını NLI tek başına eleyemedi.
+
+Uygulama
+src/alternatif.py tam ifade eşleşmeleri üzerinden en fazla üç tekli ve bir birleşik aday oluşturuyor. Alıntılar, tekrar eden eşlemeler, aşırı uzun birimler ve boş model çıktıları atlanıyor. Mevcut anlam ve uyarı kontrolleri, Ateşman alt sınırı, E5 kritik kontrolü ve iki yönlü NLI kullanılıyor. Her iki yönde gerektirme en az 0,60, çelişki 0,10 altında olmalı. Sıralamada anlam puanına değişiklik adedi ve sınırlı hece kazancı ekleniyor. Çok cümleli sonuç birleşik olarak da denetleniyor. Seçilenlerde en düşük gerektirme 0,601481 ve en yüksek çelişki 0,079393.
+src/model.py içinde HybridSimplifier.simplify aşamasında varsayılan açık. alternatif=False eski akışı seçer. Alt düzey model üretimi değiştirilmedi. app.py seçilen değişiklikleri gösterir. requirements.txt yerel ONNX çalıştırıcısını içerir. Doğrulama için mevcut ~/.cache/hukuk_e5_nli/<REV> dosyaları gerekir. İndirme yapılmaz. Model yoksa veya doğrulama hata verirse kaynak korunur. scripts/e5_kavram_denetle.py ve scripts/e5_v5_uygulama.py önceki deneyler için seçeneği kapatır.
+
+Ölçüm
+python -X utf8 -B -m scripts.e5_alternatif
+denetim_436.csv tüm karşılaştırmaları, degisen.csv seçilen 16 metni ve puanlarını, izler.json cümle kararlarını içerir. Değişmeyenlerin ölçümleri arşivden alındı. Yeni adaylar her iki grupta NLI ile doğrulandı. Eski-yeni grubu genel NLI toplamına katılmadı. NLI seçimde de kullanıldığından aynı ölçütün sonucu bağımsız doğrulama değildir. Kural geliştirmede aynı örnekler görüldü. Hukukçu değerlendirmesi yapılmadı.
+tests/test_alternatif.py ile 23 yeni test. python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short sonucunda 611 test geçti, anyio kaynaklı bir uyarı kaldı. Yedi Python dosyası sözdizimi denetiminden geçti. Arayüz görsel olarak denenmedi. Yeni model eğitimi veya V5 üretimi yapılmadı. Eğitim verileri, Drive, ağırlıklar ve Colab paketleri değişmedi.

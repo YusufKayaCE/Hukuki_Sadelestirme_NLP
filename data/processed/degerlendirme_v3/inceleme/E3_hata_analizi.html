@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3 · 20 kritik anlam hatası</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#172d36;font:16px/1.62 "Segoe UI",Arial,sans-serif}
+main{max-width:1090px;margin:auto;padding:38px 26px 70px}
+header{background:#153440;color:white;padding:34px;border-radius:15px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.025em;margin:12px 0 18px}h1{font-size:clamp(29px,4.4vw,48px)}h2{font-size:27px;margin-top:30px}h3{font-size:24px}
+h4,.tags{font-size:13px;color:#17645e;letter-spacing:.04em;margin:0 0 6px}header .tags{color:#9de4cf}header p{max-width:820px;margin:0;color:#e1eff2}
+article,section{background:white;border:1px solid #dbe2e2;padding:26px;border-radius:14px;margin-top:18px}section h2{margin-top:0}a,summary{color:#006865;text-underline-offset:3px}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #dde4e4;padding-top:10px;margin-top:13px}
+.meta,small,.top{font-size:14px;color:#506370}.top{display:inline-block;margin-top:10px}.tags strong{font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.pair div,.good,.qa,.note{padding:14px 18px;border-radius:8px;background:#f0f3f6}
+.pair .bad{background:#fff0e9}.bad h4{color:#924229}.good{background:#e5f6ee;border-left:4px solid #15705f}.note{background:#fff6d8}.qa b{display:block}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{padding:8px;text-align:left;border-bottom:1px solid #dfe6e8}th{background:#edf2f3}
+td a,nav a{display:inline-block;padding:3px 9px;margin:3px;background:#ebf3f2;text-decoration:none;border-radius:6px;font-weight:600}
+nav a:hover,td a:hover{background:#cdeae5}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0}
+select,button{font:inherit;font-size:15px;color:#193e46;padding:8px;border-radius:6px;border:1px solid #a7bdc5;background:white;max-width:100%}button{cursor:pointer}
+li{margin-bottom:10px}article:target{border-color:#117363}small{display:block}section p:last-child{margin-bottom:0}section{overflow:auto}
+@media(max-width:700px){main{padding:10px}header,section,article{padding:16px}.pair{display:block}.bad{margin-top:10px}th,td{padding:5px;font-size:14px}}
+@media print{body{background:white;font:10pt/1.36 Arial}main{padding:0}header{background:white;padding:0;color:#111}header p,header .tags{color:#222}article{break-before:page}article,section{border:0;padding:0;overflow:visible}article[hidden]{display:block!important}nav,.controls,.top,details{display:none}a{color:inherit;text-decoration:none}}
+</style>
+<main>
+<header><div class="tags">TÜRKÇE HUKUKİ METİN SADELEŞTİRME &nbsp; / &nbsp; V3 &nbsp; / &nbsp; 18 ARALIK 2026</div>
+<h1>E3’te 20 kritik anlam hatası</h1>
+<p>100 metnin 20’sinde en az bir değerlendirici anlam için 0 verdi. İki değerlendirici 12 metinde aynı karara vardı. Kalan 8 metinde proje sahibi 1, hukukçu 0 verdi. Her örneğin kaynağını, önerilen düzeltmeyi ve anlamı sınayan bir soruyu aşağıda bulabilirsiniz.</p></header>
+<section>
+<h2>Önce hangi sorunlar çözülmeli?</h2>
+<p>20 hatanın tamamı modelin ham önerisinde vardı ve kullanıcıya aynen ulaştı. Aynı sürümdeki denetimleri tekrar çalıştırdığımda 19’unda uyarı çıkmadı. <a href="#v80">80 numarada</a> uyarı, yanlış fiil yerine başka bir ifadeyi gösterdi. Sayılar, olumsuzluk ve kip korunurken kimin ne yaptığı değişebiliyor.</p>
+<table><thead><tr><th>Birincil hata</th><th>Adet</th><th>Formdaki no</th></tr></thead><tbody>
+<tr><td>Terim ve sözcük anlamı</td><td>5</td><td><a href="#v3">3</a><a href="#v33">33</a><a href="#v69">69</a><a href="#v102">102</a><a href="#v148">148</a></td></tr>
+<tr><td>Eylem ve yükümlülük</td><td>5</td><td><a href="#v31">31</a><a href="#v56">56</a><a href="#v80">80</a><a href="#v112">112</a><a href="#v139">139</a></td></tr>
+<tr><td>Koşul, kapsam ve zaman</td><td>5</td><td><a href="#v28">28</a><a href="#v36">36</a><a href="#v92">92</a><a href="#v120">120</a><a href="#v138">138</a></td></tr>
+<tr><td>Kişi ve rol</td><td>3</td><td><a href="#v57">57</a><a href="#v159">159</a><a href="#v182">182</a></td></tr>
+<tr><td>Liste ve atıf</td><td>2</td><td><a href="#v73">73</a><a href="#v77">77</a></td></tr>
+</tbody></table>
+<small>Her metin, anlamı en çok değiştiren hataya göre bir kez sayıldı. Ek dil sorunları da ilgili vaka içinde belirtildi. Sınıfları bu inceleme için ben atadım. Değerlendiricilerin puanları ve notları aynen korundu.</small>
+<ol>
+<li><b>Terimleri ve eylemleri bağlamıyla koruyun.</b> Önce 33, 56, 69, 80, 102, 112, 139 ve 148’i inceleyin. “Hüküm vermek” ve “yargılamanın iadesi” gibi kalıplar birlikte işlenmeli. “Kanun hükümleri” için uygun olabilen “kurallar” karşılığı, “hüküm verildi” bağlamında hatalı. Sözlükte her “hüküm” dönüşümünü yasaklamak gereksiz ret üretir.</li>
+<li><b>Kısa koşulları ve sürenin başladığı olayı ayrı denetleyin.</b> 120’de “şikâyet üzerine” iki sözcükten oluşuyor. 36’da on gün korunuyor ama sayımın başladığı olay değişiyor. 138’de yalnızca “sebebi” sözcüğü eksik. Silme eşiğini genel olarak düşürmek yerine koşulu, eylemi ve sonucu eşleştirin.</li>
+<li><b>Özneleri, gönderimleri ve liste öğelerini kontrol edin.</b> 57, 73, 77, 159 ve 182’de kelime sayısı, bir rolün ya da öğenin korunup korunmadığını göstermiyor. İlk aşamada belirsiz örnekleri karşılaştırma ekranında gösterin. Özellikle birden çok kişinin olduğu metinlerde, özne açık kalmıyorsa cümleyi bölmeyin.</li>
+</ol>
+</section><section><h2>Deneme kuralları ne yakaladı?</h2>
+<p>Uygulamadan ayrı çalışan <code>scripts/v3_risk_deneyi.py</code> ile 11 ifade kontrolü denedim. Bunlar uyarı üretir. Öneriyi düzeltmez veya reddetmez. “Kritik” en az bir 0 puanı, “diğer” iki puanın da 1 veya 2 olması demektir.</p>
+<table><tr><th>Sistem</th><th>İşaretlenen kritik</th><th>Kaçan kritik</th><th>Diğer adaylarda uyarı</th></tr>
+<tr><td>E3</td><td>12 / 20</td><td>8</td><td>0 / 80</td></tr>
+<tr><td>E1</td><td>5 / 22</td><td>17</td><td>1 / 78</td></tr></table>
+<p class="note"><b>Bu bir geliştirme denemesi.</b> Kurallar 20 hata görüldükten sonra yazıldı. E1 aynı kaynakları kullandı. Buradan E3’ün hata oranının %8’e düştüğü sonucu çıkarılamaz. Kayıtlı sonuç %20 olarak kalıyor.</p>
+<p>İki model 9 ortak kaynakta kritik puan aldı. 11 kaynakta yalnız E3, 13 kaynakta yalnız E1 kritik puan aldı. Üç örnekte (33, 36, 77) E1, özgün metni koruduğu için kritik hata yapmadı. E1’e otomatik geçiş de yeni riskler taşır.</p>
+<p>Deneme v2’deki 124 insan onaylı referansta uyarı vermedi. Sentetik eğitimdeki 2.395 çiftin altısını incelemeye ayırdı. Beşi süre başlangıcı, biri dava açma ifadesiyle ilgili. Bu altı işaretin doğruluğu ayrıca incelenmeli. Örneğin “tebliğ tarihinden itibaren” yerine “tebliğden” yazmak aynı başlangıç olayını ifade edebilir.</p>
+<details><summary>Uygulama ve araştırma planı</summary>
+<ol>
+<li><b>Önce mevcut eğitimi denetleyin.</b> Örneğin “bildirimden itibaren bir hafta” → “bir hafta” dönüşümünde sürenin başlangıcını gözden geçirin. Doğru bir kısaltma ile gerçek bilgi kaybını hukukçuya ayrı etiketletin. Aday uyarılarını otomatik veri silme ölçütü olarak kullanmayın.</li>
+<li><b>Yeni örnekleri ayrı hazırlayın.</b> Her hata sınıfı için geliştirme verisinden, yalnız tek anlam öğesi değişen biri doğru biri bozuk adaylar üretin. Doğru örnekte kabul edilecek alternatif sözcükler de yer alsın. Örneğin “beyanda bulunmak” → “açıklama yapmak” ve “söz vermek”. Bu rapordaki v3 cümlelerini, puanlarını veya taslaklarını eğitime eklemeyin.</li>
+<li><b>Kuralları yeni metinlerde ölçün.</b> Ayrı maddelerden kör bir küme oluşturun. Aynı modelin kuralsız, uyarılı ve gerektiğinde kaynağa dönen çıktılarını ayrı izleyin. Anlam hataları, yakalanan kritik hata oranı, gereksiz uyarı ve ret oranları, özgün metne dönüş, sadelik ve dil birlikte raporlansın. Kaynağı kopyalamak anlam puanını yükseltse de sadeleştirmeyi azaltabilir.</li>
+<li><b>Karar eşiğini önceden belirleyin.</b> S39 hedeflerini koruyacaksanız kritik anlam hatası ≤ %10, sadelik ≥ 3/5, dil ≥ 2,5/3. Anlam kappa değeri 0,40’ın altında kalırsa sonuç kesin sayılmamalı. V3’ü artık yalnız geriye dönük hata kontrolünde kullanın.</li></ol>
+<p>Yeniden çalıştırma komutu <code>python -X utf8 scripts/v3_risk_deneyi.py</code>. Dosya yazmaz. Aday kontrollerinin kurmaca olumlu ve olumsuz örnekleri <code>tests/test_v3_risk_deneyi.py</code> içinde.</p>
+</details>
+</section>
+<section id="vakalar"><h2>Vaka incelemeleri</h2>
+<p>Numaralar, formlardaki <b>no</b> alanıdır. Puan sırası proje sahibi / hukukçu. Öneriler, veri kümesindeki cümlelerle sınırlı yeniden yazım taslaklarıdır. Hukukçu onayı ve güncel mevzuat doğrulaması yapılmadı.</p>
+<div class="controls">
+<select id="g" aria-label="Hata türü"><option value="">Tüm hata türleri</option><option value="0">Terim ve sözcük anlamı</option><option value="1">Eylem ve yükümlülük</option><option value="2">Koşul, kapsam ve zaman</option><option value="3">Kişi ve rol</option><option value="4">Liste ve atıf</option></select>
+<select id="m" aria-label="Puanlar"><option value="">Tüm puanlar</option><option value="0">İkisi de 0</option><option value="1">Yalnız hukukçu 0</option></select>
+<select id="f" aria-label="Deney sonucu"><option value="">Tüm deney sonuçları</option><option value="1">İşaretlenenler</option><option value="0">Kaçanlar</option></select><button id="reset">Sıfırla</button>
+<b id="count" aria-live="polite">20 vaka</b></div>
+<nav aria-label="Form numarası"><a href="#v3">3</a><a href="#v28">28</a><a href="#v31">31</a><a href="#v33">33</a><a href="#v36">36</a><a href="#v56">56</a><a href="#v57">57</a><a href="#v69">69</a><a href="#v73">73</a><a href="#v77">77</a><a href="#v80">80</a><a href="#v92">92</a><a href="#v102">102</a><a href="#v112">112</a><a href="#v120">120</a><a href="#v138">138</a><a href="#v139">139</a><a href="#v148">148</a><a href="#v159">159</a><a href="#v182">182</a></nav></section><article id="v3" data-group="0" data-match="1" data-found="1">
+<div class="tags"><strong>No 3</strong> · 5271 m. 1 · Terim ve sözcük anlamı · zor</div>
+<h3>Süreç ile süre karıştı</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · süreç ve süre</div>
+<div class="pair"><div><h4>Kaynak</h4>Bu Kanun, ceza muhakemesinin nasıl yapılacağı hususundaki kurallar ile bu sürece katılan kişilerin hak, yetki ve yükümlülüklerini düzenler.</div><div class="bad"><h4>E3 çıktısı</h4>Bu Kanun, ceza muhakemesinin nasıl yapılacağı kuralları ile bu sürede katılan kişilerin hak, yetki ve yükümlülüklerini düzenler.</div></div>
+<p><b>Ne değişti?</b> “Bu süreç” ceza muhakemesine gönderme yapıyor. “Bu sürede” bir zaman aralığı anlatıyor. Ayrıca “nasıl yapılacağı kuralları” tamlaması eksik.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bu Kanun ceza muhakemesinin nasıl yürütüleceğine ilişkin kuralları ve bu sürece katılan kişilerin hak, yetki ve yükümlülüklerini düzenler.</div>
+<p><b>Önerilen kontrol</b> · Süreç ve süre köklerini ekleriyle ayırt et. “Katılmak” fiilinin yöneldiği unsuru koru.</p>
+<div class="qa"><b>Kişiler neye katılıyor?</b> Ceza muhakemesi sürecine.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "bu sürece katılan" -&gt; "bu sürede katılan": anlam kayıyor</p><p><b>Hukukçu</b> · "sürece" (yargılama süreci) yerine "sürede" (zaman dilimi) yazılarak anlam bozulmuş; "yapılacağı kuralları" anlatımı aksak.</p><p><b>E1 anlam puanları</b> · 1 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v28" data-group="2" data-match="1" data-found="0">
+<div class="tags"><strong>No 28</strong> · 6100 m. 13 · Koşul, kapsam ve zaman · kolay</div>
+<h3>Genel koşul mahkemenin özelliğine dönüştü</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Kesin yetkinin söz konusu olmadığı hâllerde, asıl davaya bakan mahkeme, karşı davaya bakmaya da yetkilidir.</div><div class="bad"><h4>E3 çıktısı</h4>Kesin yetkisi olmadığı durumlarda, asıl davaya bakan mahkeme karşı davaya bakmaya da yetkilidir.</div></div>
+<p><b>Ne değişti?</b> “Kesin yetkinin söz konusu olmadığı” ifadesi davadaki durumu anlatıyor. İyelik eki eklenince belli bir mahkemenin yetkisinin bulunmadığı izlenimi doğuyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Kesin yetki kuralının uygulanmadığı durumlarda, asıl davaya bakan mahkeme karşı davaya da bakabilir.</div>
+<p><b>Önerilen kontrol</b> · “Kesin yetki” ile birlikte koşulu da koru. “X söz konusu değil” kalıbının “birinin X’i yok” biçimine dönüşmesini karşıt örneklerle sına.</p>
+<div class="qa"><b>Karşı davaya bakma yetkisi hangi koşula bağlı?</b> Kesin yetki kuralının uygulanmadığı bir durum bulunmasına.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "Kesin yetkisi olmadığı": kimin yetkisi belirsiz</p><p><b>Hukukçu</b> · "Kesin yetkinin söz konusu olmadığı" genel koşulu "Kesin yetkisi olmadığı"ya dönüşerek başka mahkemenin kesin yetkisi koşulunu kaydırmış.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v31" data-group="1" data-match="1" data-found="0">
+<div class="tags"><strong>No 31</strong> · 6098 m. 597 · Eylem ve yükümlülük · orta</div>
+<h3>İfa fiilinin içeriği silindi</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Kefil, bu bildirimde bulunmazsa ve ödemeyi bilmeyen veya bilmesi gerekmeyen borçlu da alacaklıya ifada bulunursa, rücu hakkını kaybeder.</div><div class="bad"><h4>E3 çıktısı</h4>Kefil bu bildirim yapmazsa ve ödemeyi bilmeyen veya bilmesi gerekmeyen borçlu da alacaklıya yaparsa rücu hakkını kaybeder.</div></div>
+<p><b>Ne değişti?</b> “Alacaklıya yaparsa” ne yapıldığını söylemiyor. Aynı zamanda “bu bildirim yapmazsa” ifadesinde belirtme eki eksik. Kefilin bildirimi ile borçlunun ifası iki farklı eylem.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Kefil bu bildirimi yapmazsa ve ödemeyi bilmeyen veya bilmesi gerekmeyen borçlu da alacaklıya karşı borcunu yerine getirirse kefil rücu hakkını kaybeder.</div>
+<p><b>Önerilen kontrol</b> · “İfada bulunmak” kalıbını bütün olarak ele al. Her koşulda özne, eylem ve muhatabı ayrı doğrula. Cümlenin başındaki “ödeme” tek başına yeterli kanıt sayılmasın.</p>
+<div class="qa"><b>Bildirimi kim yapmıyor, borcu kim yerine getiriyor?</b> Kefil bildirim yapmıyor. Ödemeyi bilmeyen veya bilmesi gerekmeyen borçlu da alacaklıya karşı borcunu yerine getiriyor.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "bu bildirim yapmazsa" (bildirimi); "alacaklıya yaparsa": ifa belirsiz</p><p><b>Hukukçu</b> · "alacaklıya ifada bulunursa" yerine "alacaklıya yaparsa" denerek ifa/ödeme unsuru düşmüş; "bu bildirimi" belirtme eki de eksik.</p><p><b>E1 anlam puanları</b> · 1 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v33" data-group="0" data-match="0" data-found="1">
+<div class="tags"><strong>No 33</strong> · 4721 m. 688 · Terim ve sözcük anlamı · kolay</div>
+<h3>Mülkiyet ilişkisi bozuldu</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · mülkiyet</div>
+<div class="pair"><div><h4>Kaynak</h4>Paylı mülkiyette birden çok kimse, maddî olarak bölünmüş olmayan bir şeyin tamamına belli paylarla maliktir.</div><div class="bad"><h4>E3 çıktısı</h4>Paylı mülkiyette birden çok kişi, maddi bölünmüş olmayan bir şeyin tamamına belli paylarla maldır.</div></div>
+<p><b>Ne değişti?</b> “Maliktir” sahip olmayı bildiriyor. “Maldır” kişileri mal olarak niteliyor. “Mülkiyet” kelimesi başta hâlâ geçtiği için yalnızca kök aramak yetmiyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Paylı mülkiyette birden çok kişi, fiziksel olarak bölünmemiş bir şeyin tamamına belirli paylarla sahiptir.</div>
+<p><b>Önerilen kontrol</b> · “Malik” ve “mal” sözcüklerini ayrı tut. Yüklemde sahiplik anlamını ara. Çekimli “maliktir” için “sahiptir” karşılığını kabul et.</p>
+<div class="qa"><b>Kişiler neye, nasıl sahip?</b> Fiziksel olarak bölünmemiş şeyin tamamına belirli paylarla.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "maliktir" -&gt; "maldır": kişiler mal olarak tanımlanmış</p><p><b>Hukukçu</b> · "maliktir" (sahiptir) yerine "maldır" yazılması anlamı tamamen bozmuş; "maddi olarak"taki "olarak" düşünce akış da bozulmuş.</p><p><b>E1 anlam puanları</b> · 2 / 2  · Kaynak korunmuş.</p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v36" data-group="2" data-match="1" data-found="1">
+<div class="tags"><strong>No 36</strong> · 6102 m. 198 · Koşul, kapsam ve zaman · zor</div>
+<h3>Sürenin başlangıcı kayboldu</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · süre başlangıcı</div>
+<div class="pair"><div><h4>Kaynak</h4>Bir teşebbüs, bir sermaye şirketinin sermayesinin, doğrudan veya dolaylı olarak, yüzde beşini, onunu, yirmisini, yirmibeşini, otuzüçünü, ellisini, altmışyedisini veya yüzde yüzünü temsil eden miktarda paylarına sahip olduğu veya payları bu yüzdelerin altına düştüğü takdirde; teşebbüs, durumu söz konusu işlemlerin tamamlanmasını izleyen on gün içinde, sermaye şirketine ve bu Kanun ile diğer kanunlarda gösterilen yetkili makamlara bildirir.</div><div class="bad"><h4>E3 çıktısı</h4>Bir teşebbüs, bir sermaye şirketinin sermayesinin doğrudan veya dolaylı olarak yüzde beşini, onunu, yirmisini, yirmibeşini, otuzüçünü, ellisini, altmışyedisini veya yüzde yüzünü temsil eden tutarda paylarına sahip olduğu veya payları bu yüzdelerin altına düşerse, teşebbüs durumu söz konusu işlemlerin bittiği on gün içinde sermaye şirketine ve bu Kanun ile diğer yasalardaki yetkili makamlara bildirir.</div></div>
+<p><b>Ne değişti?</b> “On gün” aynen duruyor. “İşlemlerin bittiği on gün” ifadesi, sürenin tamamlanmayı izlediği bilgisini vermiyor. İki alternatif koşul da uyumsuz bağlanmış.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bir teşebbüs, bir sermaye şirketinin sermayesinin doğrudan veya dolaylı olarak %5, %10, %20, %25, %33, %50, %67 veya %100’ünü temsil eden paylara sahip olursa ya da payları bu oranların altına düşerse durumu bildirir. Bildirimi, ilgili işlemlerin tamamlanmasını izleyen on gün içinde sermaye şirketine ve bu Kanun ile diğer kanunlarda gösterilen yetkili makamlara yapar.</div>
+<p><b>Önerilen kontrol</b> · Her süreyi başlatan olayla birlikte sakla. Yüzde dizisini ve iki alıcı grubunu da ayrı denetle. Rakamlı yüzde yazımını mevcut sayı filtresine vermeden önce yazıyla sayıları normalleştir.</p>
+<div class="qa"><b>Bildirim süresi hangi olayı izliyor ve kime bildirim yapılıyor?</b> İşlemlerin tamamlanmasını izleyen on gün içinde şirkete ve belirtilen yetkili makamlara.</div>
+<p class="note">Mevcut sayı filtresi yazıyla sıralanan yüzdelerden yalnızca ilk ve son değeri, ayrıca “on gün”ü buluyor. Rakamla yazılan bu taslağı “sayı değişti” diye reddediyor. Yüzdeleri kaynaktan tek tek kontrol edin.</p>
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "tamamlanmasını izleyen on gün" -&gt; "bittiği on gün": süre başlangıcı bozulmuş</p><p><b>Hukukçu</b> · "tamamlanmasını izleyen on gün içinde" yerine "bittiği on gün içinde" denerek süre başlangıcı bozulmuş; "sahip olduğu veya ... düşerse" dil bilgisi açısından uyumsuz.</p><p><b>E1 anlam puanları</b> · 2 / 2  · Kaynak korunmuş.</p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v56" data-group="1" data-match="0" data-found="1">
+<div class="tags"><strong>No 56</strong> · 4721 m. 44 · Eylem ve yükümlülük · kolay</div>
+<h3>Dava açma ile tespit etme karıştı</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · dava açma</div>
+<div class="pair"><div><h4>Kaynak</h4>Bununla birlikte her ilgili, bu kişinin ölü veya sağ olduğunun mahkemece tespitini dava edebilir.</div><div class="bad"><h4>E3 çıktısı</h4>Bununla birlikte her ilgili, bu kişinin ölü veya sağ olduğunu mahkemece saptayabilir.</div></div>
+<p><b>Ne değişti?</b> İlgili kişinin yapabileceği eylem dava açmak. Tespiti mahkeme yapacak. “Saptayabilir” izin kipini taşıyor ama eylemi ve yapanı değiştiriyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bununla birlikte her ilgili, mahkemenin bu kişinin ölü mü sağ mı olduğunu tespit etmesi için dava açabilir.</div>
+<p><b>Önerilen kontrol</b> · “Dava edebilir” için hem dava açma eylemini hem de yetki kipini zorunlu tut. Kararı verecek kişiyi başvuranla ayrı izle.</p>
+<div class="qa"><b>Kim hangi yola başvurabilir, tespiti kim yapar?</b> Her ilgili dava açabilir. Tespiti mahkeme yapar.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "tespitini dava edebilir" -&gt; "mahkemece saptayabilir": dava hakkı kaybolmuş, özne bozuk</p><p><b>Hukukçu</b> · "tespitini dava edebilir" yerine "saptayabilir" yazılarak dava açma hakkı düşmüş ve tespiti kimin yaptığı bozulmuş.</p><p><b>E1 anlam puanları</b> · 2 / 1 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v57" data-group="3" data-match="0" data-found="0">
+<div class="tags"><strong>No 57</strong> · 5271 m. 77 · Kişi ve rol · kolay</div>
+<h3>Muayene edilen kişi değişti</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Kadının muayenesi, istemi halinde ve olanaklar elverdiğinde bir kadın hekim tarafından yapılır.</div><div class="bad"><h4>E3 çıktısı</h4>Kanun muayenesi, isteği hâlinde ve olanaklar elverdiğinde bir kadın hekim yapar.</div></div>
+<p><b>Ne değişti?</b> “Kadının” yerine “Kanun” gelince muayene edilen kişi ve isteğin sahibi kayboluyor. “Kadın hekim” ifadesinin kalması ilk kaybı telafi etmiyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Kadın isterse ve olanaklar elverirse muayenesini bir kadın hekim yapar.</div>
+<p><b>Önerilen kontrol</b> · Edilgen cümleyi etkene çevirirken işlemi yapan ile işlemden etkilenen kişiyi ayrı karşılaştır. Kişi adının soyut bir kavrama dönüşmesini işaretle.</p>
+<div class="qa"><b>Kimin isteği aranıyor ve muayeneyi kim yapıyor?</b> Muayene edilecek kadın isterse ve olanaklar elverirse muayeneyi bir kadın hekim yapar.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "Kadının" -&gt; "Kanun": cümle anlamsız</p><p><b>Hukukçu</b> · "Kadının" sözcüğü "Kanun" olarak bozulmuş; ayrıca edilgen yapı etkene dönünce belirtme eki eksik kalmış.</p><p><b>E1 anlam puanları</b> · 1 / 1 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v69" data-group="0" data-match="0" data-found="1">
+<div class="tags"><strong>No 69</strong> · 6100 m. 374 · Terim ve sözcük anlamı · orta</div>
+<h3>Terim kelime kelime çevrildi</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · yargılamanın iadesi</div>
+<div class="pair"><div><h4>Kaynak</h4>Yargılamanın iadesi, kesin olarak verilen veya kesinleşmiş olan hükümlere karşı istenebilir.</div><div class="bad"><h4>E3 çıktısı</h4>Yargılamanın geri verilmesi, kesin verilen veya kesinleşmiş hükümlere karşı istenebilir.</div></div>
+<p><b>Ne değişti?</b> “Yargılamanın iadesi” birlikte anlam taşıyor. “Geri verilmesi” bir nesnenin iadesini çağrıştırıyor. Kesin olarak verilen hüküm ile sonradan kesinleşen hüküm ayrımı da korunmalı.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Kesin olarak verilen veya kesinleşen hükümlere karşı yargılamanın iadesi istenebilir.</div>
+<p><b>Önerilen kontrol</b> · En uzun terim eşleşmesini önce uygula. Terimi cümlede olduğu gibi koru. Açıklama gerekiyorsa ayrı sözlük alanında göster.</p>
+<div class="qa"><b>Hangi talep hangi hükümlere yöneliyor?</b> Kesin olarak verilen veya kesinleşen hükümlere karşı yargılamanın iadesi talebi.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "yargılamanın iadesi" -&gt; "geri verilmesi": teknik terim bozulmuş</p><p><b>Hukukçu</b> · "Yargılamanın iadesi" (yargılamanın yenilenmesi) yerine "yargılamanın geri verilmesi" yazılması hukuki terimi ve anlamı bozmuş.</p><p><b>E1 anlam puanları</b> · 0 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v73" data-group="4" data-match="0" data-found="0">
+<div class="tags"><strong>No 73</strong> · 5237 m. 170 · Liste ve atıf · orta</div>
+<h3>İşaretsiz listenin ilk öğesi kayboldu</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Yangın, bina çökmesi, toprak kayması, çığ düşmesi, sel veya taşkın tehlikesine neden olan kişi, üç aydan bir yıla kadar hapis veya adlî para cezası ile cezalandırılır.</div><div class="bad"><h4>E3 çıktısı</h4>Yasa, bina çökmesi, toprak kayması, çığ düşmesi, sel veya taşkın tehlikesine yol açan kişiye üç aydan bir yıla kadar hapis veya adlî para cezası verilir.</div></div>
+<p><b>Ne değişti?</b> “Yangın” yerine “Yasa” yazılmış. Listedeki öğe sayısı değişmese de ilk tehlike siliniyor. Her iki model aynı çıktıyı vermiş.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Yangın, bina çökmesi, toprak kayması, çığ düşmesi, sel veya taşkın tehlikesine yol açan kişiye üç aydan bir yıla kadar hapis veya adlî para cezası verilir.</div>
+<p><b>Önerilen kontrol</b> · Virgülle sıralanmış isim gruplarını çıkar. Liste uzunluğunun yanında her öğeye karşılık gelen kavramı ve son bağlacı kontrol et.</p>
+<div class="qa"><b>Listede hangi tehlikeler var?</b> Yangın, bina çökmesi, toprak kayması, çığ düşmesi, sel ve taşkın alternatifleri.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "Yangın" -&gt; "Yasa": unsur düşmüş, cümle bozuk</p><p><b>Hukukçu</b> · "Yangın" sözcüğü "Yasa" olarak bozulmuş; suçun temel unsurlarından biri kaybolmuş.</p><p><b>E1 anlam puanları</b> · 0 / 0  · İki modelin aynı metni için tek puanlama yapıldı.</p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v77" data-group="4" data-match="0" data-found="0">
+<div class="tags"><strong>No 77</strong> · 6100 m. 136 · Liste ve atıf · zor</div>
+<h3>Uygulanacak kuralların kaynağı silindi</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Davacının cevaba cevap, davalının da ikinci cevap dilekçesi hakkında, dava ve cevap dilekçelerine ilişkin hükümler, niteliğine aykırı düşmediği sürece kıyasen uygulanır.</div><div class="bad"><h4>E3 çıktısı</h4>Davacının yanıta yanıt, davalının da ikinci yanıt dilekçesi hakkında kurallar, niteliğine aykırı düşmediği sürece kıyasla uygulanır.</div></div>
+<p><b>Ne değişti?</b> “Dava ve cevap dilekçelerine ilişkin” bölümü kaybolmuş. “Kıyasla” ifadesi de “kıyasen uygulanır” kalıbının işlevini belirsizleştiriyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Dava ve cevap dilekçelerine ilişkin hükümler, davacının cevaba cevap dilekçesine ve davalının ikinci cevap dilekçesine de niteliklerine aykırı düşmediği sürece kıyasen uygulanır.</div>
+<p><b>Önerilen kontrol</b> · “Neye ilişkin hükümler, neye uygulanır?” ilişkisini iki ayrı liste olarak çıkar. Yerine başka kelimeler yazılmış bölümlerde de kayıp ara.</p>
+<div class="qa"><b>Hangi hükümler hangi dilekçelere uygulanıyor?</b> Dava ve cevap dilekçelerine ilişkin hükümler, niteliğe uygunluk koşuluyla cevaba cevap ve ikinci cevap dilekçelerine kıyasen uygulanıyor.</div>
+<p class="note">Öneride cümle sırası değiştiği için mevcut silme kuralı “Davacının cevaba cevap…” bölümünü işaretliyor. İki dilekçenin de yeni cümlede bulunduğunu karşılaştırın.</p>
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · Uygulanacak "dava ve cevap dilekçelerine ilişkin" hükümler düşmüş; "kıyasen" -&gt; "kıyasla" hatalı</p><p><b>Hukukçu</b> · "dava ve cevap dilekçelerine ilişkin" bölümü tamamen düşerek hangi kuralların uygulanacağı kaybolmuş; "kıyasen" yerine "kıyasla" yanlış kullanılmış.</p><p><b>E1 anlam puanları</b> · 2 / 2  · Kaynak korunmuş.</p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v80" data-group="1" data-match="0" data-found="1">
+<div class="tags"><strong>No 80</strong> · 5237 m. 288 · Eylem ve yükümlülük · zor</div>
+<h3>Beyan iki yerde vaade dönüştü</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · beyan ve vaat</div>
+<div class="pair"><div><h4>Kaynak</h4>Görülmekte olan bir davada veya yapılmakta olan bir soruşturmada, hukuka aykırı bir karar vermesi veya bir işlem tesis etmesi ya da gerçeğe aykırı beyanda bulunması için, yargı görevi yapanı, bilirkişiyi veya tanığı hukuka aykırı olarak etkilemek amacıyla alenen sözlü veya yazılı beyanda bulunan kişi, elli günden az olmamak üzere adli para cezası ile cezalandırılır.</div><div class="bad"><h4>E3 çıktısı</h4>Görülmekte olan bir dava veya soruşturmada hukuka aykırı bir karar vermesi veya bir işlem yapması ya da gerçeğe aykırı söz vermesi için yargı görevi yapanı, bilirkişiyi veya tanığı hukuka aykırı etkilemek için alenen sözlü veya yazılı söz veren kişiye elli günden az olmamak üzere adli para cezası verilir.</div></div>
+<p><b>Ne değişti?</b> “Gerçeğe aykırı beyanda bulunma” ve “alenen sözlü veya yazılı beyanda bulunma” farklı kişilere ait iki eylem. Model ikisinde de “söz verme” üretiyor. Silme uyarısı yalnızca “yapılmakta olan bir” bölümünü buldu.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bir kişi, süren bir dava veya soruşturmada yargı görevi yapan kişiyi, bilirkişiyi veya tanığı hukuka aykırı biçimde etkilemek amacıyla alenen sözlü ya da yazılı açıklama yaparsa ve bu yolla o kişinin hukuka aykırı bir karar vermesini, bir işlem yapmasını ya da gerçeğe aykırı beyanda bulunmasını amaçlarsa kendisine elli günden az olmamak üzere adli para cezası verilir.</div>
+<p><b>Önerilen kontrol</b> · “Beyanda bulunma” kalıbının her kullanımını öznesiyle eşleştir. “Açıklama yapma” olası karşılık, “söz verme” riskli karşılık. İki eylemin tekine bakmakla yetinme.</p>
+<div class="qa"><b>Hangi açıklamayı kim yapıyor, diğer kişiden hangi eylem bekleniyor?</b> Etkilemek isteyen kişi alenen açıklama yapıyor. Amaç muhatabın belirtilen kararı vermesi, işlemi yapması veya gerçeğe aykırı beyanda bulunması.</div>
+<p class="note">Mevcut silme uyarısı “yapılmakta olan bir” bölümünü işaretliyor. Beyan ile vaat arasındaki değişikliği açıklamıyor.</p>
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "beyanda bulunma" -&gt; "söz verme" (vaat): fiil değişmiş</p><p><b>Hukukçu</b> · "beyanda bulunmak" (açıklama/ifade) yerine iki kez "söz vermek" (vaat) yazılarak suçun maddi unsuru bozulmuş.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v92" data-group="2" data-match="1" data-found="0">
+<div class="tags"><strong>No 92</strong> · 5237 m. 187 · Koşul, kapsam ve zaman · orta</div>
+<h3>Niteleme eylemden nesneye kaydı</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Kişilerin hayatını ve sağlığını tehlikeye sokacak biçimde ilaç üreten veya satan kimseye bir yıldan beş yıla kadar hapis ve adlî para cezası verilir.</div><div class="bad"><h4>E3 çıktısı</h4>Kişilerin yaşamını ve sağlığını tehlikeye sokacak ilaç üreten veya satan kişiye bir yıldan beş yıla kadar hapis ve adlî para cezası verilir.</div></div>
+<p><b>Ne değişti?</b> “Biçimde” çıkarıldığında tehlike, üretme veya satma tarzından ilacın kendi niteliğine kayıyor. Silinen tek sözcük anlamı değiştiriyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>İlacı, insanların hayatını ve sağlığını tehlikeye sokacak şekilde üreten veya satan kişiye bir yıldan beş yıla kadar hapis ve adlî para cezası verilir.</div>
+<p><b>Önerilen kontrol</b> · “Biçimde, şekilde, surette” sözcüklerinin hangi eylemi nitelediğini izle. Adayda aynı niteleme doğrudan nesneye bağlanmışsa uyar.</p>
+<div class="qa"><b>Tehlikeye yol açan unsur cümlede neyi niteliyor?</b> İlacın üretilme veya satılma biçimini.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "tehlikeye sokacak biçimde" -&gt; "tehlikeye sokacak ilaç": eylem tarzı ilacın niteliğine kaymış</p><p><b>Hukukçu</b> · "biçimde" sözcüğü düşmüş; suçun kapsamı "tehlikeli biçimde üretme/satma" yerine "tehlikeli ilaç üretme/satma" olarak kaymış.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v102" data-group="0" data-match="1" data-found="1">
+<div class="tags"><strong>No 102</strong> · 5271 m. 284 · Terim ve sözcük anlamı · kolay</div>
+<h3>Mahkeme hükmü genel kurala dönüştü</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · yargı hükmü</div>
+<div class="pair"><div><h4>Kaynak</h4>Bölge adliye mahkemesi karar ve hükümlerine karşı direnilemez; bunlara karşı herhangi bir kanun yoluna gidilemez.</div><div class="bad"><h4>E3 çıktısı</h4>Bölge adliye mahkemesi karar ve kurallarına karşı direnilemez. Bunlara karşı herhangi bir kanun yoluna gidilemez.</div></div>
+<p><b>Ne değişti?</b> “Karar ve hükümler” yargısal bağlamda birlikte kullanılıyor. “Karar ve kurallar” ifadesi yasa ya da düzenleme çağrışımı yapıyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bölge adliye mahkemesinin karar ve hükümlerine karşı direnilemez. Bunlara karşı herhangi bir kanun yoluna başvurulamaz.</div>
+<p><b>Önerilen kontrol</b> · “Karar ve hüküm” ile “kanun hükümleri” için ayrı bağlam örnekleri oluştur. İlki için “kural” dönüşümünü engelle, ikincisini otomatik reddetme.</p>
+<div class="qa"><b>Kaynak cümle hangi işlemlerden söz ediyor?</b> Bölge adliye mahkemesinin karar ve hükümlerinden.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "hükümlerine" -&gt; "kurallarına": hüküm (karar) yanlış çevrilmiş</p><p><b>Hukukçu</b> · Yargı kararı anlamındaki "hükümlerine" yerine "kurallarına" yazılması anlamı bozmuş.</p><p><b>E1 anlam puanları</b> · 1 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v112" data-group="1" data-match="0" data-found="1">
+<div class="tags"><strong>No 112</strong> · 4721 m. 70 · Eylem ve yükümlülük · orta</div>
+<h3>Ödeme yükümlülüğü talebe dönüştü</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · ödenti</div>
+<div class="pair"><div><h4>Kaynak</h4>Dernekten çıkan veya çıkarılan üye, üyelikte bulunduğu sürenin ödentisini vermek zorundadır.</div><div class="bad"><h4>E3 çıktısı</h4>Dernekten çıkan veya çıkarılan üye, üyelikte bulunduğu sürenin ödenmesini istemek zorundadır.</div></div>
+<p><b>Ne değişti?</b> “Vermek zorundadır” ile “ödenmesini istemek zorundadır” aynı zorunluluk kipini taşıyor. Üye ödeme yapacak kişiyken ödeme talep eden kişiye dönüşüyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Dernekten ayrılan veya çıkarılan üye, üye olduğu döneme ait aidatı ödemek zorundadır.</div>
+<p><b>Önerilen kontrol</b> · Ödenti ile aidatı eşleştir. Zorunluluk bildiren fiilin altında “ödemek” ile “ödenmesini istemek” ayrımını kontrol et.</p>
+<div class="qa"><b>Üyenin yapması gereken eylem nedir?</b> Üye olduğu döneme ait aidatı ödemek.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · Ödenti borcu "ödenmesini istemek zorunluluğuna" dönmüş: yükümlülük tersine</p><p><b>Hukukçu</b> · "ödentisini vermek" (aidat ödemek) yerine "ödenmesini istemek" yazılarak hukuki yükümlülük tamamen tersine çevrilmiş/bozulmuş.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v120" data-group="2" data-match="0" data-found="1">
+<div class="tags"><strong>No 120</strong> · 5237 m. 209 · Koşul, kapsam ve zaman · zor</div>
+<h3>Şikâyet koşulu tamamen düştü</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · şikâyet koşulu</div>
+<div class="pair"><div><h4>Kaynak</h4>Belirli bir tarzda doldurulup kullanılmak üzere kendisine teslim olunan imzalı ve kısmen veya tamamen boş bir kağıdı, verilme nedeninden farklı bir şekilde dolduran kişi, şikayet üzerine, üç aydan bir yıla kadar hapis cezası ile cezalandırılır.</div><div class="bad"><h4>E3 çıktısı</h4>Belirli bir biçimde doldurulup kullanılmak için kendisine verilen imzalı ve kısmen veya tamamen boş bir kağıdı, verilme nedeninden farklı bir biçimde dolduran kişiye üç aydan bir yıla kadar hapis cezası verilir.</div></div>
+<p><b>Ne değişti?</b> Ceza aralığı aynı kaldığı hâlde cezanın hangi koşula bağlandığı kayboluyor. İki kelimelik bu ifade, mevcut üç kelimelik silme eşiğinin altında kalıyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Kendisine belirli bir biçimde doldurulup kullanılmak üzere teslim edilen imzalı ve kısmen veya tamamen boş bir kâğıdı, verilme amacından farklı biçimde dolduran kişiye, şikâyet üzerine, üç aydan bir yıla kadar hapis cezası verilir.</div>
+<p><b>Önerilen kontrol</b> · “Şikâyet üzerine” ile “şikâyet edilirse” kalıplarını eşleştir. Koşulun sonuçla bağını doğrula. Yalnızca “şikâyet” sözcüğünün geçmesi yeterli olmasın.</p>
+<div class="qa"><b>Cümlede ceza verilmesi hangi başvuruya bağlı?</b> Şikâyete.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "şikayet üzerine" düşmüş: şikayete bağlılık kalkmış</p><p><b>Hukukçu</b> · "şikayet üzerine" koşulu (suçun şikayete bağlı olması) tamamen düşmüş; hukuki anlam değişmiş.</p><p><b>E1 anlam puanları</b> · 0 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v138" data-group="2" data-match="1" data-found="1">
+<div class="tags"><strong>No 138</strong> · 4721 m. 200 · Koşul, kapsam ve zaman · zor</div>
+<h3>Koşulun öznesi silindi</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · sebebin sona ermesi</div>
+<div class="pair"><div><h4>Kaynak</h4>Koşullar değiştiğinde hâkim, eşlerden birinin istemi üzerine kararında gerekli değişikliği yapar veya sebebi sona ermişse alınan önlemi kaldırır.</div><div class="bad"><h4>E3 çıktısı</h4>Koşullar değiştiğinde hâkim, eşlerden birinin isteğiyle kararında gereken değişikliği yapar veya sona ermişse alınan önlemi kaldırır.</div></div>
+<p><b>Ne değişti?</b> “Sona ermişse” ifadesi kalmış ama neyin sona erdiği belli değil. Cümle, önlemin kendisi sona ermiş gibi okunabilir.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Koşullar değiştiğinde hâkim, eşlerden birinin isteği üzerine kararında gerekli değişikliği yapar veya önlemin alınma nedeni ortadan kalkmışsa o önlemi kaldırır.</div>
+<p><b>Önerilen kontrol</b> · Koşulu bir bütün olarak işle. “Sebebi sona ermek” ile “nedeni ortadan kalkmak” eşleşsin. “Sona ermek” fiilinin öznesiz kalmasını işaretle.</p>
+<div class="qa"><b>Önlemin kaldırılması için ne sona ermiş olmalı?</b> Önlemin alınmasına yol açan sebep.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "sebebi" düşmüş: neyin sona erdiği belirsiz</p><p><b>Hukukçu</b> · "sebebi" sözcüğü düşmüş; neyin sona erdiği ("sebebi sona ermişse" koşulu) belirsizleşmiş ve anlam bozulmuş.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v139" data-group="1" data-match="1" data-found="1">
+<div class="tags"><strong>No 139</strong> · 6098 m. 419 · Eylem ve yükümlülük · zor</div>
+<h3>İfa ile sözleşmenin kurulması karıştı</h3>
+<div class="meta">Anlam puanları &nbsp; 1 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · sözleşmenin ifası</div>
+<div class="pair"><div><h4>Kaynak</h4>İşveren, işçiye ait kişisel verileri, ancak işçinin işe yatkınlığıyla ilgili veya hizmet sözleşmesinin ifası için zorunlu olduğu ölçüde kullanabilir.</div><div class="bad"><h4>E3 çıktısı</h4>İşveren, işçiye ait kişisel verileri ancak işçinin işe yatkınlığıyla ilgili veya sözleşmenin yapılması için zorunlu olduğu ölçüde kullanabilir.</div></div>
+<p><b>Ne değişti?</b> “Hizmet” nitelemesi kayboluyor. Tarafların sözleşmeyi yerine getirmesi ile sözleşme yapması farklı aşamaları anlatıyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>İşveren, işçiye ait kişisel verileri ancak işçinin işe yatkınlığıyla ilgili olduğu veya hizmet sözleşmesinin yerine getirilmesi için zorunlu olduğu ölçüde kullanabilir.</div>
+<p><b>Önerilen kontrol</b> · Sözleşme türü ile aşamasını ayrı tut. İfa, kurulma ve sona erme örneklerini aynı bağlamda karşılaştırarak eğit.</p>
+<div class="qa"><b>İkinci seçenekte veri kullanımı hangi iş için zorunlu olmalı?</b> Hizmet sözleşmesinin yerine getirilmesi için.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "hizmet sözleşmesinin ifası" -&gt; "sözleşmenin yapılması"</p><p><b>Hukukçu</b> · "hizmet sözleşmesinin ifası" (yerine getirilmesi) yerine "sözleşmenin yapılması" (kurulması) yazılması hukuki kapsamı değiştirmiş.</p><p><b>E1 anlam puanları</b> · 1 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v148" data-group="0" data-match="0" data-found="1">
+<div class="tags"><strong>No 148</strong> · 5237 m. 11 · Terim ve sözcük anlamı · zor</div>
+<h3>Hüküm verilmesi kural verilmesine dönüştü</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde işaretlendi · yargı hükmü</div>
+<div class="pair"><div><h4>Kaynak</h4>Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.</div><div class="bad"><h4>E3 çıktısı</h4>Bir Türk vatandaşı 13 üncü maddedeki suçlar dışında Türk yasalarına göre aşağı sınırı bir yıldan az olmayan hapis gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan yabancı ülkede kural verilmemiş olması ve Türkiye'de kovuşturulabilirliği varsa Türk yasalarına göre cezalandırılır.</div></div>
+<p><b>Ne değişti?</b> Olumsuzluk ve ceza alt sınırı korunuyor. Ancak “hüküm verilmemiş” yerine “kural verilmemiş” denince yabancı ülkedeki yargısal koşul kayboluyor. İki şartın bağlanışı da bozuk.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bir Türk vatandaşı, 13. maddede sayılan suçların dışında, Türk kanunlarına göre alt sınırı en az bir yıl hapis cezası olan bir suçu yabancı ülkede işler ve Türkiye’de bulunursa aşağıdaki koşullar birlikte sağlandığında Türk kanunlarına göre cezalandırılır. Bu suçtan dolayı yabancı ülkede hüküm verilmemiş olmalı ve suç Türkiye’de kovuşturulabilir olmalıdır.</div>
+<p><b>Önerilen kontrol</b> · “Hüküm vermek” kalıbını olumsuz çekimleriyle birlikte koru. Bölünen metinde yabancı ülkede hüküm verilmemiş olması ile Türkiye’de kovuşturulabilirlik şartlarının ikisini de denetle.</p>
+<div class="qa"><b>Yabancı ülkedeki hükme ve Türkiye’deki kovuşturmaya ilişkin iki şart nedir?</b> Bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması.</div>
+<p class="note">Mevcut süre denetimi “bir yıldan az olmayan” ile “en az bir yıl” kalıplarını eşdeğer tanımıyor. Bu nedenle taslağı reddediyor. İki kalıbı aynı alt sınıra dönüştürmeden önce güvenli seçenek, “alt sınırı bir yıldan az olmayan” ifadesini korumak.</p>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "hüküm verilmemiş" -&gt; "kural verilmemiş": koşul bozulmuş</p><p><b>Hukukçu</b> · Yargı kararı anlamındaki "hüküm" yerine "kural" yazılarak anlam bozulmuş; "verilmemiş olması ve ... varsa" yapısı da dil bilgisi açısından bozuk.</p><p><b>E1 anlam puanları</b> · 0 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v159" data-group="3" data-match="0" data-found="0">
+<div class="tags"><strong>No 159</strong> · 4721 m. 771 · Kişi ve rol · kolay</div>
+<h3>Zamir, mülkiyeti kazananı belirsizleştirdi</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Bulunan şeyin maliki, ilân veya kolluk kuvvetlerine ya da muhtara bildirme tarihinden başlayarak beş yıl içinde ortaya çıkmazsa; bulan kimse, yükümlülüklerini yerine getirmiş olmak koşuluyla o şeyin mülkiyetini kazanır.</div><div class="bad"><h4>E3 çıktısı</h4>Bulunan şeyin sahibi, ilân veya kolluk güclerine ya da muhtara bildirim gününden başlayarak beş yıl içinde ortaya çıkmazsa. Bu kişi yükümlülüklerini yapmış olmak şartıyla o şeyin mülkiyetini kazanır.</div></div>
+<p><b>Ne değişti?</b> Koşul “çıkmazsa” ile biten bağımsız bir cümleye dönüşmüş. Ardından gelen “Bu kişi” ifadesi, bulan kişiyi açıkça belirtmediği için eski sahibi işaret edebilir. “Güclerine” yazımı da hatalı.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Bulunan şeyin sahibi, ilan veya kolluk kuvvetlerine ya da muhtara bildirim tarihinden başlayarak beş yıl içinde ortaya çıkmazsa, o şeyi bulan kişi yükümlülüklerini yerine getirmiş olmak koşuluyla şeyin mülkiyetini kazanır.</div>
+<p><b>Önerilen kontrol</b> · İki kişi içeren koşullu cümleleri bölerken yeni özneyi açıkça tekrarla. “-sa/-se” ile biten parçanın bağımsız cümle yapılmasını ve “bu kişi”nin birden çok adaya bağlanmasını işaretle.</p>
+<div class="qa"><b>Kim ortaya çıkmıyor, mülkiyeti kim kazanıyor?</b> Sahip belirtilen sürede ortaya çıkmıyor. Yükümlülüklerini yerine getiren bulan kişi mülkiyeti kazanıyor.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · Cümle bölünmüş; "bulan kimse" -&gt; "Bu kişi": mülkiyeti kazanan malik gibi okunuyor</p><p><b>Hukukçu</b> · "bulan kimse" yerine "Bu kişi" yazılarak mülkiyeti kazanan kişi kaybolmuş; koşul cümlesi noktayla bölünmüş ve "güclerine" yazım hatası var.</p><p><b>E1 anlam puanları</b> · 2 / 2 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article>
+<article id="v182" data-group="3" data-match="0" data-found="0">
+<div class="tags"><strong>No 182</strong> · 6098 m. 277 · Kişi ve rol · orta</div>
+<h3>Onaylayan ile onaylanan karıştı</h3>
+<div class="meta">Anlam puanları &nbsp; 0 / 0 &nbsp; · &nbsp; Deneyde kaçtı</div>
+<div class="pair"><div><h4>Kaynak</h4>Ancak, bu kural cebrî artırmalarda ve ihalenin bir kamu görevlisince onaylanması gerektiği durumlarda uygulanmaz.</div><div class="bad"><h4>E3 çıktısı</h4>Ancak bu kural cebrî artırmalarda ve ihalenin bir kamu görevlisinin onaylanması gerektiği durumlarda uygulanmaz.</div></div>
+<p><b>Ne değişti?</b> “Görevlisince” işlemi yapan kişiyi gösteriyor. “Görevlisinin onaylanması” görevliyi işlemin konusu gibi gösteriyor. Sözcük köklerinin çoğu korunduğu hâlde anlam bozuluyor.</p>
+<div class="good"><h4>Düzeltme taslağı</h4>Ancak bu kural, cebrî artırmalarda ve bir kamu görevlisinin ihaleyi onaylaması gereken durumlarda uygulanmaz.</div>
+<p><b>Önerilen kontrol</b> · Edilgen yapıdan etkene geçerken “-ce/-ca” veya “tarafından” ile belirtilen kişiyi ve onaylanan nesneyi eşleştir. Sadece genitif ekini değil yüklemin çatısını da karşılaştır.</p>
+<div class="qa"><b>Kim neyi onaylıyor?</b> Kamu görevlisi ihaleyi onaylıyor.</div>
+
+<details><summary>Değerlendirici notları ve E1 karşılaştırması</summary><p><b>Proje sahibi</b> · "kamu görevlisince" -&gt; "kamu görevlisinin onaylanması": onaylanan görevli olmuş</p><p><b>Hukukçu</b> · "kamu görevlisince" (tarafından) yerine "kamu görevlisinin" yazılması onaylayan kişiyi ve cümle yapısını bozmuş.</p><p><b>E1 anlam puanları</b> · 1 / 0 </p></details>
+<a class="top" href="#vakalar">Vaka listesine dön ↑</a></article><section><h2>Yöntem ve kaynaklar</h2>
+<p>V3 anahtarı ve iki form numaraya göre eşleştirildi. Kaynak, aday ve sistem alanları iki üretim dosyasıyla kontrol edildi. Kaynakta olmayan eklemeler, silmeler ve uygunsuz sözcük değişimleri için <a href="https://aclanthology.org/2022.acl-long.506/">Devaraj ve arkadaşlarının hata incelemesinden</a> yararlandım. Bu rapordaki beş sınıf, Türkçe proje örneklerine göre oluşturuldu.</p>
+<p>Her vaka için yazılan kontrol soruları, anlamı okurun doğru yanıt verebilmesi üzerinden sınayan <a href="https://aclanthology.org/2024.tacl-1.24/">okuduğunu anlama değerlendirmesi</a> ve <a href="https://aclanthology.org/2024.acl-long.234/">InfoLossQA</a> yaklaşımından esinleniyor. Bu sorular henüz okurlara uygulanmadı.</p></section>
+</main>
+<script>
+const ids=['g','m','f'].map(id=>document.getElementById(id));
+const vaka=Array.from(document.querySelectorAll('article'));
+const nav=Array.from(document.querySelectorAll('nav a'));
+function filtre(){
+ const [g,m,f]=ids.map(x=>x.value);
+ let n=0;
+ vaka.forEach((a,i)=>{
+   let d=a.dataset;
+   a.hidden=nav[i].hidden=!!((g && d.group!==g)||(m && d.match!==m)||(f && d.found!==f));
+   if(!a.hidden)n++;
+ });
+ document.getElementById('count').textContent=n+' vaka';
+}
+function reset(){ids.forEach(x=>x.value='');filtre()}
+ids.forEach(x=>x.addEventListener('change',filtre));
+document.getElementById('reset').onclick=reset;
+document.querySelectorAll('a[href^="#v"]').forEach(link=>link.addEventListener('click',()=>{
+ if(document.getElementById(link.hash.slice(1)).hidden)reset()
+}));
+filtre()
+</script></html>

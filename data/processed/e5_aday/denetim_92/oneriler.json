@@ -1,0 +1,370 @@
+{
+  "1": [
+    "Katkı oranı, tasfiye anı ve değer kaybının farklı hesabı ayrı cümlelerde korundu.",
+    "Bir eş, diğer eşin mal edinmesine, malını iyileştirmesine veya korumasına karşılıksız ya da uygun bir karşılık almadan katkı yapmışsa tasfiyede malın değer artışından katkısı oranında alacak hakkı kazanır. Bu alacak hesaplanırken malın tasfiye anındaki değeri kullanılır. Değer düşmüşse katkının ilk değeri esas alınır."
+  ],
+  "2": [
+    "Lehtar seçimi ve karşılıksız devir alternatifleri aynı tenkis sonucuna bağlandı.",
+    "Mirasbırakan kendi ölümünde ödenmek üzere üçüncü kişi lehine hayat sigortası yaparsa veya bu kişiyi sonradan lehtar seçerse sigorta alacağının ölüm anındaki satın alma değeri tenkise tabi olur. Sigortacıya karşı istem hakkını sağlararası veya ölüme bağlı bir tasarrufla üçüncü kişiye karşılıksız devrederse de aynı değer tenkise tabi olur."
+  ],
+  "4": [
+    "Kişi listesi ile vermek veya verdirmek seçenekleri ve ceza aralıkları korundu.",
+    "Şirket veya kooperatifin kurucusu, ortağı, idarecisi, müdürü, temsilcisi, yönetim veya denetim kurulu üyesi ya da tasfiye memuru, halka yaptığı açıklamalarda veya genel kurula sunduğu rapor ya da önerilerde ilgililere zarar verebilecek önemli ve gerçeğe aykırı bilgiler verir veya verdirirse cezalandırılır. Ceza altı aydan üç yıla kadar hapis veya bin güne kadar adlî para cezasıdır."
+  ],
+  "11": [
+    "Devrin hangi senetleri kapsadığı belirsiz. Listeyi yeniden yorumlamadan son incelemeye bırak.",
+    "Bono düzenlenmesi ile poliçe ve çek düzenlenmesinden, devrinden, poliçenin kabulünden, kefaletlerden, avalden, garanti sözleşmelerinden, akreditif teyitlerinden, üçüncü kişilerin borçları için verilen teminatlardan ve üçüncü kişiler lehine taahhütlerden doğan sorumluluklar ile Türkiye Muhasebe Standartlarındaki diğer sorumluluklar pasifte gösterilmemişlerse bilançonun altında veya ekte bu standartlara göre açıklanır."
+  ],
+  "31": [
+    "Üçüncü kişi nezdinde ödeme ile yer seçenekleri korundu.",
+    "Poliçe, ödemenin üçüncü bir kişi nezdinde, muhatabın yerleşim yerinde veya başka bir yerde yapılacağı şekilde düzenlenebilir."
+  ],
+  "37": [
+    "Ehliyet koşulunun bağlandığı kişi grubu ve üyelik hakkı korundu.",
+    "Fiil ehliyeti olan her gerçek kişi ile tüzel kişiler derneklere üye olabilir."
+  ],
+  "40": [
+    "Şekil şartı iki seçeneğe de bağlandı. Yalnız kaydı ikinci seçenekte.",
+    "Taraflar yazılı olarak veya mahkeme önünde tutanağa geçirilecek imzalı beyanlarıyla delil konusunda anlaşabilirler. Kanunun belirli delillerle ispatını öngördüğü olayların başka bir veya birkaç delille ispatını kararlaştırabilirler. Böyle bir şartın bulunmadığı olayların da yalnızca belirli bir veya birkaç delille ispatını kabul edebilirler."
+  ],
+  "41": [
+    "Kendi isteğiyle ifadesi suç işlemeye değil alıma bağlandı.",
+    "Kişi kendi isteğiyle aldığı alkol veya uyuşturucu madde etkisinde suç işlerse ona birinci fıkra uygulanmaz."
+  ],
+  "45": [
+    "Geçici aksama ve artışın alt ve üst sınırı korundu.",
+    "Hırsızlık suçu yüzünden haberleşme, enerji ya da demiryolu veya havayolu ulaşımı alanında kamu hizmeti kısa süreli de olsa aksarsa yukarıdaki fıkralara göre verilecek ceza yarısından iki katına kadar artırılır."
+  ],
+  "46": [
+    "Borçlanma ehliyeti iki araç için de korundu.",
+    "Sözleşme ile borçlanmaya ehil kişi, kambiyo senetleri ile de borç altına girebilir."
+  ],
+  "53": [
+    "İhtiyaç sahipleri, bir aylık yazılı bildirim ve altı ay sonra dava birlikte korundu.",
+    "Kiralananı sonradan edinen kişi, kendisi, eşi, altsoyu, üstsoyu veya kanunen bakmak zorunda olduğu diğer kişiler için konut ya da işyeri olarak kullanma zorunluluğu varsa altı ay sonra dava açarak kira sözleşmesini sona erdirebilir. Bunun için edinme tarihinden itibaren bir ay içinde kiracıya durumu yazılı olarak bildirmesi gerekir."
+  ],
+  "57": [
+    "Günlük ve haftalık sınır tek üst sınır ifadesine bağlandı.",
+    "Eğitim döneminde okul öncesi çocuklar ile okula giden çocuklar, eğitim saatleri dışında en fazla günde iki saat ve haftada on saat çalışabilir."
+  ],
+  "63": [
+    "Yaş tespiti sorununun çözümü hükümden önce tutuldu.",
+    "Kovuşturma sırasında mağdur veya sanığın yaşını ceza hükümleri açısından belirlemekte sorun çıkabilir. Bu durumda mahkeme ilgili kanundaki usule göre sorunu çözer ve hükmünü verir."
+  ],
+  "71": [
+    "Üç alternatif ve boş derecenin dışlanması korundu.",
+    "Sonraki sırada kurulan rehin hakkından önce bir rehin mevcut değilse veya borçlu önceki bir rehin senedi üzerinde tasarruf etmemişse ya da önceki sıradaki rehinli alacak o derece için tescilde yazan tutardan azsa taşınmaz satıldığında boş derece hesaba katılmaz. Bu hâllerde satış bedeli sonraki alacaklılara sıralarına göre dağıtılır."
+  ],
+  "72": [
+    "Her zaman yetkisi ve madde kapsamına girmeme koşulu korundu.",
+    "Müdür veya müdürlerin çoğunluğu her zaman 623 üncü madde kapsamına girmeyen ticari mümessili ya da ticari vekili görevden uzaklaştırabilir."
+  ],
+  "77": [
+    "Kıyas yoluyla uygulanma iki konu için de korundu.",
+    "Diğer hâllerde paylı mülkiyet ve miras paylaşımıyla ilgili kurallar kıyas yoluyla uygulanır."
+  ],
+  "78": [
+    "Para veya para ile ölçülebilen menfaat ayrımı ve ücretin dayanağı geri kondu.",
+    "Bu maddeye göre ödenecek tazminatlar ve bildirim süreleri için peşin ödenecek ücret hesaplanırken 32 nci maddenin birinci fıkrasındaki ücret esas alınır. Buna ek olarak işçiye sağlanan, sözleşme ve Kanundan doğan para veya parayla ölçülebilen menfaatler de hesaba katılır."
+  ],
+  "80": [
+    "Yabancı hükmün yokluğu ve şikâyet zorunluluğu birlikte belirtildi.",
+    "Yukarıdaki suç bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenir ve fail Türkiye'de bulunursa fail, zarar görenin şikâyeti üzerine Türk kanunlarına göre cezalandırılır. Bunun için yabancı ülkede bu suçtan dolayı hüküm verilmemiş olması gerekir."
+  ],
+  "84": [
+    "Kayyım yetkisi maddi gerçeğin ortaya çıkarılması için gereklilik şartına bağlı.",
+    "Bir şirketin faaliyetleri kapsamında suç işlenmekte olduğuna dair kuvvetli şüphe sebepleri varsa hâkim veya mahkeme soruşturma ve kovuşturma sürecinde şirket işlerini yürütmek üzere kayyım atayabilir. Kayyım atanması ancak maddi gerçeği ortaya çıkarmak için gerekliyse mümkündür."
+  ],
+  "99": [
+    "Sağlığını kanıtlama yükü sigortalıda kaldı.",
+    "Yaşama ihtimaline karşı sigorta yapılmışsa sigortalı, sigortacıdan ayrılma değerini istemek için sağlıklı olduğunu kanıtlamak zorundadır."
+  ],
+  "108": [
+    "Gönderenin ücret borcu açıkça ifade edildi.",
+    "Bu sözleşme ile gönderen, kararlaştırılan ücreti ödemek zorunda olur."
+  ],
+  "112": [
+    "Doksan günün iki alternatif başlangıcı korundu.",
+    "Ancak rücu davası açma hakkı doksan gün içinde kullanılmadıkça düşer. Bu süre hak sahibinin istenen tazminatı ödediği veya aleyhine açılan tazminat davasında dava dilekçesini tebellüğ ettiği tarihten itibaren işler."
+  ],
+  "118": [
+    "Kendiliğinden kalkma ve alternatif tedbirler korundu.",
+    "Aksi hâlde ihtiyati tedbir ya da ihtiyati haciz kendiliğinden kalkar."
+  ],
+  "122": [
+    "Dört ölçüt ve sözleşme koşulu korundu.",
+    "Ancak iklim, mevsim, yerel gelenekler ve işin niteliği dikkate alınarak bu süreler sözleşmelerle aralıklı olarak kullandırılabilir."
+  ],
+  "125": [
+    "Yayımlatanın yetkisi ve her zaman kaydı korundu.",
+    "Süreli bir yayında kısa bir yazı yayımlatan kişi, bu yazıyı her zaman başka bir yerde de yayımlatabilir."
+  ],
+  "141": [
+    "Ek yetki belirten de korundu.",
+    "Sözleşmeden doğan dava, sözleşmenin yerine getirileceği yerin mahkemesinde de açılabilir."
+  ],
+  "153": [
+    "İki istisnanın olumsuz yapısı ve veya bağlacı korundu.",
+    "Hayvan satan kişi bu sorumluluğu yazılı olarak üstlenmedikçe veya ağır kusuru olmadıkça ayıptan sorumlu değildir."
+  ],
+  "161": [
+    "Cayma süresince masraf yasağının kapsamı korundu.",
+    "Cayma hakkı süresi içinde konut finansmanı kuruluşu tüketiciden faiz, komisyon, yasal yükümlülük ve benzeri adlar altında hiçbir masraf isteyemez."
+  ],
+  "169": [
+    "İki hafta tüm yükümlülükler için geçerli. Başlangıç uygulama talebi.",
+    "İhtiyati tedbir kararı davadan önce verilmişse tedbiri isteyen kişi kararın uygulanmasını istediği tarihten itibaren iki hafta içinde esas hakkındaki davayı açmak, dava açtığını gösteren evrakı kararı uygulayan memura sunup dosyaya koydurtmak ve karşılığında bir belge almak zorundadır."
+  ],
+  "179": [
+    "Başlangıç ve seçimlik icra daireleri açıklandı.",
+    "Alacaklı, ihtiyati haciz kararının verildiği tarihten itibaren üç iş günü içinde kararın uygulanmasını istemek zorundadır. Bu isteği kararı veren mahkemenin yargı çevresindeki veya geminin bulunduğu yerdeki icra dairesine iletir."
+  ],
+  "188": [
+    "Serbest kalma ve arama ile yeniden tutma çabasının yokluğu birlikte korundu.",
+    "Tutulan av hayvanları tekrar serbest kalabilir. Sahipleri bu durumda onları gecikmeden ve ara vermeden aramaz ve yeniden tutmaya çalışmazsa hayvanlar sahipsiz hâle gelir."
+  ],
+  "191": [
+    "Tam kanun adı ve tarih korununca yalnızca fiil kısalıyor. Eğitim katkısı sınırlı.",
+    "17 Şubat 1926 tarihli ve 743 sayılı Türk Kanunu Medenîsi yürürlükten kaldırıldı."
+  ],
+  "193": [
+    "Bilgi verme sürekli, talimat isteme ise koşullar elverdikçe zorunlu. İki yükümlülük ayrı aktarıldı.",
+    "Kaptan geminin durumu, yolculukta yaşanan olaylar, yaptığı sözleşmeler ve açılan davalar hakkında donatana düzenli bilgi vermekle yükümlüdür. Şartlar elverdikçe tüm önemli işlerde, özellikle 1105 inci maddede yazılı hâllerde, yolculuğu değiştirmek veya kesmek gerektiğinde ve olağanüstü onarımlar ile alımlarda donatandan talimat istemek zorundadır."
+  ],
+  "222": [
+    "İspat yükü indirim öncesi fiyata göre satıcı veya sağlayıcıda kaldı.",
+    "İndirimli satışa sunulan mal veya hizmetlerin fiyatının indirimden önceki fiyattan düşük olduğunu kanıtlama yükü satıcı veya sağlayıcıya aittir."
+  ],
+  "224": [
+    "Zararın gerçekleşmesi aranmadı. Taksirle neden olma korundu.",
+    "İnsan veya hayvanlarda tedavisi zor hastalıklara, üreme yeteneğinin körelmesine, hayvanların veya bitkilerin doğal özelliklerinin değişmesine neden olabilecek atık veya artıkların toprağa, suya veya havaya taksirle verilmesine neden olan kişiye bir yıldan beş yıla kadar hapis cezası verilir."
+  ],
+  "225": [
+    "İsticvap ve mahkemenin takdir yetkisi korundu.",
+    "Mahkeme, kendiliğinden veya istek üzerine her bir tarafın isticvabına karar verebilir."
+  ],
+  "229": [
+    "Devir her iki alternatif için önkoşul. Yirmide bir sınırı eşitliği içermiyor.",
+    "Malik, rehinli taşınmazın bir parçasını başkasına devreder ve bu parçanın değeri taşınmazın güvence altına aldığı alacağın yirmide birinden az olursa şu kural geçerlidir. Alacaklıya bu parçayla orantılı ödeme yapılırsa veya kalan taşınmaz yeterli güvence sağlarsa alacaklı devredilen parça üzerindeki rehni kaldırmaktan kaçınamaz."
+  ],
+  "232": [
+    "Kaptanın bilgisi sayılma yalnız atıf yapılan hâllere bağlandı.",
+    "1146 ilâ 1148 inci maddelerdeki hâllerde taşıyanın veya acentesinin bildiğini kaptan da biliyor sayılır."
+  ],
+  "241": [
+    "Yetkili makam ve öğrenmeden itibaren bir yıllık süre korundu.",
+    "Bir ticaret şirketinin kamu düzenine veya işletme konusuna aykırı işlemler ya da bu yönde hazırlıklar yaptığı veya muvazaalı iş ve faaliyetlerde bulunduğu belirlenirse Gümrük ve Ticaret Bakanlığı şirket hakkında fesih davası açabilir. Bakanlık bu davayı söz konusu işlem, hazırlık veya faaliyetleri öğrendiği tarihten itibaren bir yıl içinde açabilir. Özel kanunlardaki hükümler saklıdır."
+  ],
+  "246": [
+    "Yazılı tanımaya güvenen devralan ve yasak savunması korundu.",
+    "Üçüncü kişi devir yasağı içermeyen yazılı bir borç tanımasına güvenerek alacağı devralmışsa borçlu bu kişiye karşı alacağın devredilemeyeceğinin kararlaştırıldığı savunmasını ileri süremez."
+  ],
+  "256": [
+    "Her fıkra kendi kalemine bağlı ve hesap tarihi dava tarihi.",
+    "Mahkeme veya özel hakem dava tarihindeki ücrete göre ikinci fıkrada yer alan tazminatın ve üçüncü fıkrada yer alan ücret ile diğer hakların parasal tutarını belirler."
+  ],
+  "279": [
+    "Alternatif eksiklikler ve faizsiz kullanımın sonu korundu.",
+    "Tüketici kredisi sözleşmesinde akdî faiz, efektif yıllık faiz veya kredinin toplam maliyeti yer almıyorsa kredi tutarı sözleşme bitene kadar faizsiz kullanılır."
+  ],
+  "303": [
+    "Hukuki yararın davanın hangi tarafça kazanılmasına bağlı olduğu açıklandı.",
+    "Dava kendisine ihbar edilen kişi, bir tarafın davayı kazanmasında hukuki yararı varsa o tarafın yanında davaya katılabilir."
+  ],
+  "305": [
+    "Yalnız kaydı hem karineye hem dava hakkına bağlı.",
+    "Tapuya kayıtlı bir taşınmazda yalnız adına tescil olan kişi hak karinesinden ve zilyetlikten doğan dava açma hakkından yararlanır."
+  ],
+  "307": [
+    "Önce ve hemen sonra alternatifleri ile tüketicinin talebi korundu.",
+    "Bu yükümlülük tüketicinin sözleşmeyi kuran iradesini yöneltmesinden önce veya tüketicinin isteği üzerine yazılı bilgi vermeye uygun olmayan bir uzaktan iletişim aracıyla sözleşme kurulursa sözleşmenin kurulmasından hemen sonra yerine getirilir."
+  ],
+  "321": [
+    "Devrin bildirilmemesi ile hamiline yazılı senet istisnası birlikte korundu.",
+    "Alacağın devri borçluya bildirilmedikçe borçlu kupona bağlı olmayan faiz ve yıllık edimleri eski alacaklıya ödeyebilir. Senet hamile yazılı olsa bile bu kural geçerlidir."
+  ],
+  "334": [
+    "Fazla ve başka bir şeye hükmetme yasağı korundu.",
+    "Hâkim tarafların talep sonuçlarıyla bağlıdır. İstenenden daha fazlasına veya farklı bir şeye karar veremez."
+  ],
+  "335": [
+    "Fonun tam adı, ihbar ve müdahale yolları ile onay aranmaması korundu.",
+    "1992 tarihli Fon Sözleşmesinin 7 nci maddesinin dördüncü ve altıncı paragraflarına göre “1992 Uluslararası Petrol Kirliliğinden Doğan Zararların Tazminat Fonu”nun Hukuk Usulü Muhakemeleri Kanununun 49 uncu maddesi uyarınca ihbar üzerine veya aynı Kanunun 53 üncü maddesi uyarınca müdahale yoluyla davaya katılması için mahkemeye bu isteğini içeren bir dilekçe vermesi yeterlidir. Mahkemenin veya tarafların ayrıca kabulü veya onayı aranmaz."
+  ],
+  "342": [
+    "Her iki fıkraya kıyas atfı korundu.",
+    "İtirazla ilgili 394 üncü maddenin üçüncü ve dördüncü fıkraları kıyas yoluyla uygulanır."
+  ],
+  "343": [
+    "Yazılı istek, derhâl uygulama ve zor kullanma yetkisinin koşulu ayrıldı.",
+    "135 inci maddeye göre verilen karar uyarınca Cumhuriyet savcısı veya görevlendireceği adlî kolluk görevlisi, telekomünikasyon hizmeti sunan kurum ve kuruluşların yetkililerinden yazılı olarak iletişimin tespitini, dinlenmesini veya kayda alınmasını ve bunun için cihazların yerleştirilmesini isterse istek hemen yerine getirilir. İstek yerine getirilmezse zor kullanılabilir."
+  ],
+  "345": [
+    "Süre geçmesi ve verileri yok etme yükümlülüğü birlikte korundu.",
+    "Sistemdeki verileri yok etmekle yükümlü olanlara, kanunlarda belirtilen süreler geçtiği hâlde görevlerini yerine getirmediklerinde bir yıldan iki yıla kadar hapis cezası verilir."
+  ],
+  "365": [
+    "On beş günlük alt sınır ve uzatılmış sayılma korundu.",
+    "Konut ve çatılı işyeri kiralarında kiracı, belirli süreli sözleşmenin bitiminden en az on beş gün önce bildirimde bulunmadıkça sözleşme aynı şartlarla bir yıl uzatılmış sayılır."
+  ],
+  "366": [
+    "Tüketicinin açık talimatı ve belirli süreli krediyle bağlantı korundu.",
+    "Tüketicinin açık talimatı olmadan belirli süreli bir kredi sözleşmesine bağlı kredili mevduat sözleşmesi yapılamaz."
+  ],
+  "376": [
+    "Dört kişi grubu ve takdir yetkisi birlikte korundu.",
+    "Çağrıya karşın gelmeyen tanık, bilirkişi, mağdur ve şikâyetçi için de zorla getirme kararı verilebilir."
+  ],
+  "377": [
+    "Yalnız tutanakla ispat edilebilirlik korundu.",
+    "Ön inceleme, tahkikat ve yargılama işlemleri ancak tutanakla kanıtlanabilir."
+  ],
+  "379": [
+    "Gözetim koşulu hem taraflara hem fer’î müdahile bağlandı.",
+    "Taraflar veya fer’î müdahil, zabıt kâtibi gözetiminde dava dosyasına bakabilir."
+  ],
+  "390": [
+    "Takas yönü, komanditere ilişkin iki seçenek ve saklı hüküm korundu.",
+    "Şirketten alacağı olan kişi bir komanditere borçluysa bu alacağını komanditere olan borcuyla takas edebilir. Bunun için komanditerin sermaye borcunu henüz yerine getirmemiş veya koyduğu sermayeyi geri almış olması gerekir. 242 nci madde hükmü saklıdır."
+  ],
+  "392": [
+    "Çalışmama sebebi ve üç yasak korundu.",
+    "Bu nedenle çalışmayan işçilerin iş sözleşmeleri çalışmadıkları gerekçesiyle feshedilemez. Bu işçilerin yerine yeni işçi alınamaz ve yaptıkları işler başka kişilere yaptırılamaz."
+  ],
+  "408": [
+    "Kredi emrinin üç tarafı ayrı tutuldu.",
+    "Kredi emrini veren, bu emirden yararlanan kişinin ehliyetsiz olduğunu öne sürerek emri alan kişiye karşı sorumluluktan kurtulamaz."
+  ],
+  "422": [
+    "Delil yokluğundan başka sebep şartı her iki sonuca bağlı.",
+    "Delil yokluğundan başka bir nedenle ceza kovuşturmasına başlanamamış veya mahkûmiyet kararı verilememişse ceza mahkemesi kararı aranmaz."
+  ],
+  "425": [
+    "Zilyetliğin kaldırılması ve kayyıma teslimin geçici niteliği birlikte korundu.",
+    "İntifa hakkı sahibi kendisine verilen uygun sürede güvence göstermez veya malikin itirazına rağmen malı hukuka aykırı kullanmayı sürdürürse sulh hâkimi yeni bir karara kadar bu kişinin zilyetliğini kaldırıp malı atayacağı bir kayyıma teslim eder."
+  ],
+  "454": [
+    "Sözleşme türleri açıkça sayıldı ve artırma zorunlu tutulmadı.",
+    "İş sözleşmeleri ve toplu iş sözleşmeleri ile yıllık izin süresi daha uzun tutulabilir."
+  ],
+  "456": [
+    "İki kişi hakkında karar veren merci hâkimin durumunu inceleyecek merci olarak korundu.",
+    "Zabıt kâtibinin aynı işte hâkimle birlikte reddi veya çekinmesi istenirse hâkim hakkındaki ret veya çekinme talebini inceleyecek merci her ikisi için de karar verir."
+  ],
+  "462": [
+    "Tutar sınırı her iki belge türünü de kapsıyor.",
+    "Hakkın gerçek tutarda ödendiğini göstermeyen ibra sözleşmeleri veya ibra beyanı içeren diğer ödeme belgeleri, içerdikleri tutarla sınırlı olarak makbuz sayılır."
+  ],
+  "481": [
+    "Israr, özel amaç, şikâyet ve ceza aralığı tüm fiillere bağlandı.",
+    "Sırf birinin huzur ve sükûnunu bozmak için ısrarla telefon eden, gürültü yapan ya da aynı amaçla hukuka aykırı başka bir davranışta bulunan kişi, mağdurun şikâyeti üzerine cezalandırılır. Bu durumda faile üç aydan bir yıla kadar hapis cezası verilir."
+  ],
+  "495": [
+    "Kişi grupları, şikâyet bildirimi ve hükümden önce katılma korundu.",
+    "Mağdur, suçtan zarar gören gerçek ve tüzel kişiler ile malen sorumlu olanlar şikâyetçi olduklarını bildirerek kamu davasına katılabilirler. İlk derece mahkemesinde hüküm verilene kadar kovuşturmanın her aşamasında bu mümkündür."
+  ],
+  "496": [
+    "Olumsuz iki koşul ve kurulmuş sayılma korundu.",
+    "Öneren kanun veya işin niteliği ya da durum gereği açık bir kabul beklemek zorunda değilse, öneri uygun sürede reddedilmediği takdirde sözleşme kurulmuş sayılır."
+  ],
+  "505": [
+    "Satış yerindeki ticari teamül ve yasaklamama koşulu korundu.",
+    "Ancak vekâlet veren yasaklamadıkça satış yerindeki ticari teamüle uygun olarak malı veresiye de satabilir."
+  ],
+  "512": [
+    "Bildirim süresi ve peşin ücret alternatif, ödeme ek nitelikte.",
+    "İşe başlatılmayan işçiye bildirim süresi verilmemiş veya bu sürenin ücreti peşin ödenmemişse işçiye bu sürelerin ücreti ayrıca ödenir."
+  ],
+  "535": [
+    "Soru borçluya, ihtar sigortacıya yöneltiliyor. Ödeme yeri ve geçici sınır korundu.",
+    "Mal haczedilirken icra memuru borçludan malın sigortalı olup olmadığını ve sigortalıysa hangi sigortacının sigorta ettiğini sorar. Malın sigortalı olduğunu öğrenince sigortacıya, yeni bir bildirime kadar ancak sigorta tazminatını icra müdürlüğüne ödeyerek borçtan kurtulacağını ihtar eder."
+  ],
+  "543": [
+    "Mevcut ve gelecekteki uyuşmazlıklar, tek veya birden fazla mahkeme korundu.",
+    "Tacirler veya kamu tüzel kişileri, aralarında çıkan ya da çıkabilecek bir uyuşmazlık için sözleşmeyle bir veya birden çok mahkemeyi yetkili kılabilir."
+  ],
+  "553": [
+    "Üyelik ve katılımın iki yönü ile ayrılma seçenekleri korundu.",
+    "Birini sendikaya üye olmaya ya da olmamaya, sendika faaliyetlerine katılmaya ya da katılmamaya, sendikadan veya sendika yönetimindeki görevinden ayrılmaya zorlamak amacıyla cebir veya tehdit kullanan kişiye altı aydan iki yıla kadar hapis cezası verilir."
+  ],
+  "557": [
+    "Öncelik, aynı taşınmaz ve alacaklının izninin yokluğu korundu.",
+    "Aynı taşınmazda alacaklının izni olmadan sonradan kurulan irtifak hakları veya taşınmaz yükleri karşısında daha eski tarihli rehin hakkı önceliklidir."
+  ],
+  "559": [
+    "Devam eden infaz, yetkili mahkeme ve bütün atıflar korundu.",
+    "Bu Kanun yürürlüğe girmeden önce kesinleşen ve infazı süren mahkûmiyet kararlarında lehe kanun hükümlerini hükmü veren mahkeme belirler. Mahkeme dosya üzerinden inceleme yapar ve 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 98 ilâ 101 inci maddelerini dikkate alır."
+  ],
+  "560": [
+    "İflas anında henüz muaccel olmama ve güvence istisnası korundu.",
+    "Yayımcı iflas ederse yayımlatan eseri başka bir yayımcıya verebilir. Ancak iflas anında henüz muaccel olmamış borcun yerine getirileceğine dair güvence verilmişse bunu yapamaz."
+  ],
+  "588": [
+    "Görevle edinilmiş araçlar ve suç tanımına bağlı artırım korundu.",
+    "Kamu görevlisi görevi gereği elinde tuttuğu araç ve gereçleri bir suç işlenirken kullanırsa ve suç tanımında kamu görevlisi sıfatı zaten dikkate alınmamışsa verilecek ceza üçte biri oranında artırılır."
+  ],
+  "590": [
+    "Başvuru yetkisi ile haciz ve bayrak alternatifleri korundu.",
+    "İhtiyaten veya kesin olarak haczedilen Türk veya yabancı bayraklı geminin değeri hızla düşer veya korunması çok masraflı olur, özellikle de yeni gemi alacakları doğmasına veya sayılarının artmasına yol açarsa icra müdürü veya alacaklı erken satış için icra mahkemesine başvurabilir."
+  ],
+  "598": [
+    "Kesilme ile durma ayrımı ve her işlem ya da karardan sonra yeniden başlama korundu.",
+    "Zamanaşımı dava veya def’i yoluyla kesilmişse dava boyunca tarafların yargılamayla ilgili her işleminden veya hâkimin her kararından sonra yeniden işlemeye başlar."
+  ],
+  "622": [
+    "Hakkın kullanılmış sayılması ile davanın ıslahsız devamı ayrı sonuçlar.",
+    "Aksi hâlde ıslah hakkı kullanılmış sayılır. Dava ise hiç ıslah yapılmamış gibi sürer."
+  ],
+  "626": [
+    "Toplum tehlikesi ve başka türlü korunamama şartları ile iki ayrı kip korundu.",
+    "Akıl hastalığı, akıl zayıflığı, alkol ya da uyuşturucu madde bağımlılığı, ağır tehlike taşıyan bulaşıcı hastalık veya serserilik yüzünden toplum için tehlike yaratan her ergin kişi, başka yolla korunamıyorsa tedavisi, eğitimi veya ıslahı için uygun bir kuruma yerleştirilir veya alıkonulabilir."
+  ],
+  "632": [
+    "Gaiplik kararı ve ölüme bağlı hakların kullanımı tek koşula bağlı.",
+    "İlandan sonuç alınamazsa mahkeme gaipliğe karar verir. Bu durumda ölüme bağlı haklar gaibin ölümü kanıtlanmış gibi kullanılır."
+  ],
+  "642": [
+    "Tüm hareketler, hapis alt sınırı ve ek adlî para cezasının iki sınırı korundu.",
+    "Uyuşturucu veya uyarıcı maddeleri ruhsatsız veya ruhsata aykırı biçimde ülke içinde satan, satışa sunan, başkalarına veren, sevk eden, taşıyan, depolayan, satın alan, kabul eden veya bulunduran kişiye on yıldan az olmamak üzere hapis ve bin günden yirmi bin güne kadar adlî para cezası verilir."
+  ],
+  "647": [
+    "Dört yükümlülük, olabildiğince kaydı ve ihmal sonucu korundu.",
+    "Satması için kendisine gönderilen eşya açıkça ayıplıysa komisyoncu, vekâlet verenin taşıyıcıya karşı haklarını korumak için gerekeni yapmak, zararı tespit ettirmek, eşyayı olabildiğince korumaya almak ve vekâlet verene hemen bilgi vermek zorundadır. Aksi hâlde her türlü ihmalinden doğan zarardan sorumlu olur."
+  ],
+  "653": [
+    "Altı aylık süre, iki başlangıç ve iki işlem korundu.",
+    "379 ilâ 381 inci maddelere aykırı olarak edinilen veya rehin alınan paylar elden çıkarılır ya da üzerlerindeki rehin kaldırılır. Bu işlem, payların edinildiği veya rehin olarak kabul edildiği tarihten itibaren en geç altı ay içinde yapılır."
+  ],
+  "656": [
+    "Dava öncesi ve sonrası geçici korumalar açıkça kapsama alındı.",
+    "Toplu mahkemenin görevine giren dava ve işlerde yargılamanın tüm aşamalarını heyet yürütür ve karara bağlar. Buna dava açılmadan önce veya açıldıktan sonra istenen delil tespiti, ihtiyati haciz ve ihtiyati tedbir gibi geçici hukuki koruma tedbirleri de dâhil edilir."
+  ],
+  "660": [
+    "Bildirim yokluğu ve iyiniyet şartı birden çok devirde de korundu.",
+    "Devreden veya devralan, alacağın devrini borçluya bildirmemişse borçlu önceki alacaklıya iyiniyetle ifada bulunarak borcundan kurtulur. Bu durumda alacak birkaç kez devredilmişse borçlu son devralan yerine önceki devralanlardan birine iyiniyetle ifada bulunarak borcundan kurtulur."
+  ],
+  "663": [
+    "Ödeme veya teminatla fesih, boşaltma ihtimali ve oybirliği ayrı tutuldu.",
+    "Yüklemeden sonra taşıtan tam navlunu ve 1201 inci maddeye göre teminat altına alınan diğer alacakları ödeyerek veya 1202 nci maddeye göre teminat vererek sözleşmeyi feshedebilir. Ancak gemideki eşyanın boşaltılması yolculuğu geciktirebilecek veya aktarmaya yol açabilecekse taşıtan diğer bütün taşıtanların onayını almış olmadıkça eşyanın boşaltılmasını isteyemez."
+  ],
+  "680": [
+    "Teslim yeri ve zamanı ile aksine sözleşmenin geçersizliği korundu.",
+    "Ödünç alana sözleşmedeki para yerine kıymetli evrak veya ticari mal verilirse borç bunların teslim yeri ve zamanındaki borsa ya da piyasa değerine göre hesaplanır. Aksine sözleşme geçersizdir."
+  ],
+  "681": [
+    "İki şart birlikte ve kiraya verenin yetkisine bağlı.",
+    "Kiraya veren kiralananda yenilik ve değişiklik yapabilir. Bunun için yenilik ve değişikliklerin kira sözleşmesinin feshini gerektirmemesi ve kiracının bunlara katlanmasının beklenebilmesi gerekir."
+  ],
+  "685": [
+    "Kiraya verenin rızası her iki işlem için gerekli.",
+    "Kiraya verenin rızası olmaksızın kiracı, kiralananı başkasına kiraya veremeyeceği gibi kullanım ve işletme hakkını da başka birine devredemez."
+  ],
+  "701": [
+    "Tacir, ticari işletme ihtiyacı ve mesleki amaç alternatifleri ile sınırlı atıflar korundu.",
+    "Alıcı tacir sıfatıyla hareket ederse veya mal bir ticari işletmenin ihtiyacı için ya da mesleki amaçla alınırsa taksitle satış hükümlerinden yalnızca 259 uncu maddenin ikinci fıkrası, 260 ıncı maddenin birinci fıkrası ve 261 inci maddesi uygulanır."
+  ],
+  "704": [
+    "Mazeret, gün ve saat, yemin, süresinde oy ve görüş ile iki sonuç birlikte korundu.",
+    "Geçerli mazereti olmadan mahkemenin çağrısına rağmen belirlenen gün ve saatte mahkemede bulunmayan veya mahkemeye gelip yemin etmekten ya da süresinde oy ve görüş bildirmekten kaçınan bilirkişilere tanıklığa ilişkin disiplin kuralları uygulanır. Durum bilirkişilik bölge kuruluna bildirilir."
+  ]
+}

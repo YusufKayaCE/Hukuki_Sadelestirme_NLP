@@ -1,0 +1,58 @@
+{
+  "pilot": {
+    "risk": 36,
+    "tekrar": 6,
+    "kesik": 3,
+    "eksik": 29,
+    "bent": 11,
+    "sabit4": 30,
+    "sabit6": 16,
+    "kaynak8": 7,
+    "kaynak10": 7,
+    "uzun_risk": 20,
+    "yeni_kritik": [
+      "141",
+      "171",
+      "187",
+      "242",
+      "262",
+      "351",
+      "352"
+    ]
+  },
+  "simplified": {
+    "risk": 2,
+    "tekrar": 0,
+    "kesik": 0,
+    "eksik": 0,
+    "bent": 2,
+    "sabit4": 27,
+    "sabit6": 8,
+    "kaynak8": 1,
+    "kaynak10": 0,
+    "uzun_risk": 2
+  },
+  "serbest": {
+    "risk": 1,
+    "eos": 5,
+    "fark": []
+  },
+  "sabit4": {
+    "risk": 1,
+    "eos": 5,
+    "fark": [
+      "428",
+      "187"
+    ]
+  },
+  "sabit6": {
+    "risk": 1,
+    "eos": 5,
+    "fark": []
+  },
+  "kaynak8": {
+    "risk": 1,
+    "eos": 5,
+    "fark": []
+  }
+}

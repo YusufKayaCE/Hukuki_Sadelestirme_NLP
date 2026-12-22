@@ -1,0 +1,29 @@
+{
+  "egitim.csv_original": {
+    "n": 2970,
+    "fark": 0,
+    "en_uzun": 153
+  },
+  "egitim.csv_simplified": {
+    "n": 2970,
+    "fark": 0,
+    "en_uzun": 148
+  },
+  "dogrulama.csv_original": {
+    "n": 436,
+    "fark": 0,
+    "en_uzun": 152
+  },
+  "dogrulama.csv_simplified": {
+    "n": 436,
+    "fark": 0,
+    "en_uzun": 165
+  },
+  "vocab": 250100,
+  "sha256": "4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047",
+  "degisen_hucre": [],
+  "sonuc": [
+    "E5_pilot_sonuc_20261220_213300_149626.zip"
+  ],
+  "sonuc_sha256": "b10c704f4f1bbd1fcb3c5f268df73cfdd2635ea69fa29b8e2dd90dd02f623577"
+}

@@ -1,0 +1,15 @@
+{
+  "data/processed/e5_aday/egitim_e5_aday.csv": "c3a4666bb4eb69eb97cc0274d7a212aff11a9a6e8a4145034ad4022bf0f19816",
+  "data/processed/e5_aday/inceleme.csv": "c2bcc8c96139ca54d79d2426d5ba1c538a219d3fb21041a1db4ba7f58371a8d1",
+  "scripts/e5_modern_380.py": "02cb4e72ba691e9d53ebbcf52f7c358e4690464c2499827b1a64d112c2faa26d",
+  "data/processed/e5_aday/modern_380/ayrilan.csv": "de7ca7961e4b42dff2c6434c2a46bc85601aecf50c880c653d950ed83169d308",
+  "data/processed/e5_aday/modern_380/DEGISIKLIKLER.txt": "658e278e45acc64ae7c99a7d9f199e3f14d80d40d7cc9188bc886adaf3de84ff",
+  "data/processed/e5_aday/modern_380/egitim_e5_aday_v2.csv": "9d196892f52bc5f8e9f26cf3fcda586e11cf9fd29557ef6a9bfabc654d8519fd",
+  "data/processed/e5_aday/modern_380/eklenen.csv": "13027b80e105527de8e6458d9e2c9d65d51426a21e71b8b84d042abb6676f1cc",
+  "data/processed/e5_aday/modern_380/karar_380.csv": "fe5d8ffb6381f2767335b406ce6fd13e901ac1e57fb698b83d330a175a0db731",
+  "data/processed/e5_aday/modern_380/kararlar.json": "19fa6d63a586291b8ad5247bea2c5dabbbe49790bec1350c3d49efb1d7316919",
+  "data/processed/e5_aday/modern_380/nli.csv": "e4e81c51215e070595d596f3c46e08fd40cbac529b8e6d4bc20307bcd204cd54",
+  "data/processed/e5_aday/modern_380/nli2.csv": "6429b6f56a506bcf3bc3737fcf9b4cec0b571949adcb49adc5126b987f01882c",
+  "data/processed/e5_aday/modern_380/nli3.csv": "d923a8e827708ce51c454d9a0798ef76fbb70479950890d373c02673c4069875",
+  "data/processed/e5_aday/modern_380/nli4.csv": "7935a5e70be07e23e18c3969da6ddf7ff351d5c2005c6192e1269f5ddf65ecc9"
+}

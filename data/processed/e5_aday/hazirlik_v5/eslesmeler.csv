@@ -1,0 +1,6 @@
+﻿id,tur,diger,ayrinti
+VAL4,metin,hariç,simplified
+VAL4,metin,test_gercek.csv,simplified
+M0181/original,yakın,val_modern,0.88889
+M0989/original,yakın,M0138/original,0.8
+M1658/original,yakın,M1118/original,0.8

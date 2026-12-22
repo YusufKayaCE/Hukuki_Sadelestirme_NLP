@@ -1,0 +1,5183 @@
+{
+ "24": {
+  "ilk": {
+   "metin": "Bu mukavele yazılı olmadıkça muteber olmaz.",
+   "token": 13,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.25775
+  }
+ },
+ "29": {
+  "ilk": {
+   "metin": "Tarazminat talebi için ihtar şarttır.",
+   "token": 13,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.25775
+  }
+ },
+ "93": {
+  "ilk": {
+   "metin": "Kayıt, salahiyetli memur imzalanır.",
+   "token": 12,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.25775
+  }
+ },
+ "109": {
+  "ilk": {
+   "metin": "Kaptan bağlama limanında dahi olsa tayfa tutabilir.",
+   "token": 15,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.25775
+  }
+ },
+ "49": {
+  "ilk": {
+   "metin": "Bu muvafaka bizzat senet üzerine yazılması gerekir.",
+   "token": 15,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.83975
+  }
+ },
+ "57": {
+  "ilk": {
+   "metin": "Bir Salahiyetini aşan temsilci için dahi hüküm böyledir.",
+   "token": 18,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.83975
+  }
+ },
+ "40": {
+  "ilk": {
+   "metin": "Hisse senetlerinin itibari kıymeti en az bir Yeni Kuruştur.",
+   "token": 19,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.83975
+  }
+ },
+ "41": {
+  "ilk": {
+   "metin": "Bu kıymet ancak en az birer Yeni Kuruş olarak yükseltilebilir.",
+   "token": 19,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.83975
+  }
+ },
+ "66": {
+  "ilk": {
+   "metin": "Protesto ayrı bir varada tanzim edilerek poliçeye bağlanır.",
+   "token": 17,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.88675
+  }
+ },
+ "95": {
+  "ilk": {
+   "metin": "Bir alacağı temin için gemi üzerinde ipotek tesis edebilir.",
+   "token": 18,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.88675
+  }
+ },
+ "107": {
+  "ilk": {
+   "metin": "Durumu bilerek böyle emir veren donatan da şahsan mesul olur.",
+   "token": 19,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.88675
+  }
+ },
+ "42": {
+  "ilk": {
+   "metin": "Bu fıkrada belirtilen miktar Bakanlar Kurulunca yüz katına kadar artırılabilir.",
+   "token": 20,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 0.88675
+  }
+ },
+ "103": {
+  "ilk": {
+   "metin": "Donatma iştirakinin işleri müşterek donatanların kararı ile görülür.",
+   "token": 20,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.0155
+  }
+ },
+ "104": {
+  "ilk": {
+   "metin": "İşterek donatanların gemideki paylarının miktarına göre hesaplanır.",
+   "token": 17,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.0155
+  }
+ },
+ "164": {
+  "ilk": {
+   "metin": "Bu talep işveren tarafından karşılanır ve geçerli fesih nedeni sayılmaz.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.0155
+  }
+ },
+ "328": {
+  "ilk": {
+   "metin": "Bu işlemlerin dayanağı olan belgeler özenle sıraya konulur ve saklanır.",
+   "token": 20,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.0155
+  }
+ },
+ "46": {
+  "ilk": {
+   "metin": "Mahkeme taraflardan birinin isteği üzerine gerekli ihtiyati tedbirleri alabilir.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.01975
+  }
+ },
+ "47": {
+  "ilk": {
+   "metin": "Bütün durumlarda ciro poliçenin cirosu hakkındaki kurallara göre yapılır.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.01975
+  }
+ },
+ "76": {
+  "ilk": {
+   "metin": "Müddetler önceki ihbarın alındığı günden başlayarak cereyana başlar.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.01975
+  }
+ },
+ "126": {
+  "ilk": {
+   "metin": "Müdafi soruşturmanın veya yargılamanın yapıldığı yer barosunca tayin edilir.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.01975
+  }
+ },
+ "134": {
+  "ilk": {
+   "metin": "Birhal beraat kararı verilebilecek durumlarda durma veya düşme kararı verilemez.",
+   "token": 22,
+   "eos": true,
+   "neden": "süre — derhâl işlem koşulu değişti",
+   "uyari": {},
+   "sn": 1.10925
+  },
+  "tekrar": {
+   "metin": "Birhal beraat kararı verilebilecek durumlarda durma veya düşme kararı verilemez.",
+   "token": 22,
+   "eos": true,
+   "neden": "süre — derhâl işlem koşulu değişti",
+   "uyari": {},
+   "sn": 1.168
+  }
+ },
+ "344": {
+  "ilk": {
+   "metin": "Dava konusunun dışında kalan hususlar da sulhun kapsamına dâhil edilebilir.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.10925
+  }
+ },
+ "135": {
+  "ilk": {
+   "metin": "İş kıdemsiz azadan başlayarak ayrı ayrı rey toplar ve en sonra kendi reyini verir.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.10925
+  }
+ },
+ "147": {
+  "ilk": {
+   "metin": "Bu eş çocuğun bakım ve eğitim giderlerine gücü oranında katılmak zorundadır.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.10925
+  }
+ },
+ "215": {
+  "ilk": {
+   "metin": "Konut finansmanı sözleşmesi yazılı veya mesafeli kurulmadıkça geçerli olmaz.",
+   "token": 20,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "263": {
+  "ilk": {
+   "metin": "Bu durumda mahkeme oturuma ara verebileceği gibi oturumun ertelenmesine de karar verebilir.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "282": {
+  "ilk": {
+   "metin": "Tüketici boşa harcanan tatil zamanı için de uygun bir tazminat isteyebilir.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "332": {
+  "ilk": {
+   "metin": "Müteşarlık en çok altı ay için daha geminin Türk Bayrağı çekmesine izin verebilir.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — müsteşarlık / müteşarlık"
+    ]
+   },
+   "sn": 1.13275
+  }
+ },
+ "388": {
+  "ilk": {
+   "metin": "İş sözleşmesi kanunda aksine bir kural olmadıkça özel bir biçime bağlı değildir.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "423": {
+  "ilk": {
+   "metin": "Bu suç kamu görevlisi tarafından işlenirse, verilecek ceza yarı oranında artırılır.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "198": {
+  "ilk": {
+   "metin": "Ana ve baba kusurları nedeniyle velâyetleri kaldırılmadıkça çocuğun mallarını kullanabilirler.",
+   "token": 21,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.13275
+  }
+ },
+ "239": {
+  "ilk": {
+   "metin": "Duruşma açılmamış sayılmasına karar verilen durumlarda yargılama giderleri davacıya yüklenir.",
+   "token": 22,
+   "eos": true,
+   "neden": "terim kaybı — dava yerine duruşma",
+   "uyari": {},
+   "sn": 1.13275
+  },
+  "tekrar": {
+   "metin": "Duruşma açılmamış sayılmasına karar verilen durumlarda yargılama giderleri davacıya yüklenir.",
+   "token": 22,
+   "eos": true,
+   "neden": "terim kaybı — dava yerine duruşma",
+   "uyari": {},
+   "sn": 1.168
+  }
+ },
+ "350": {
+  "ilk": {
+   "metin": "Suç karşılığında uygulanan yaptırım olarak cezalar hapis ve adlî para cezalarıdır.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1015
+  }
+ },
+ "387": {
+  "ilk": {
+   "metin": "Tüketici hakem heyetlerinin yetki alanı ile iş bölümü Bakanlıkça belirlenir.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1015
+  }
+ },
+ "1": {
+  "ilk": {
+   "metin": "Ticari işlere ait haksız rekabet hakkında Ticaret Kanunu kuralları mahfuzdur.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1015
+  }
+ },
+ "60": {
+  "ilk": {
+   "metin": "Hamil, kabule arz edilen poliçeyi muhatabın eline vermeye mecbur değildir.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1015
+  }
+ },
+ "62": {
+  "ilk": {
+   "metin": "Poliçedeki bedelin ödenmesi, aval suretiyle tamamen veya kısmen temin edilebilir.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.17175
+  }
+ },
+ "197": {
+  "ilk": {
+   "metin": "Eveynlerden birinin çalışmaması durumunda çalışan eş kısmi süreli çalışma talebinde bulunamaz.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.17175
+  }
+ },
+ "250": {
+  "ilk": {
+   "metin": "Bu durumda koşul gerçekleşinceye kadar ceza infaz kurumunda çektirilmesine devam eder.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.17175
+  }
+ },
+ "272": {
+  "ilk": {
+   "metin": "Tek pay sahipli anonim şirketlerde bu pay sahibi genel kurulun tüm yetkilerine sahiptir.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.17175
+  }
+ },
+ "293": {
+  "ilk": {
+   "metin": "İtiraz dilekçesinde kamu davasının açılmasını gerektirebilecek olaylar ve deliller belirtilir.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1055
+  }
+ },
+ "311": {
+  "ilk": {
+   "metin": "Bir yazılı bildirim yapılan kişi bunu imzalamazsa durum o yerde tutanakla tespit edilir.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1055
+  }
+ },
+ "323": {
+  "ilk": {
+   "metin": "İş sözleşmesinin feshi sonucu doğuracak bildirimler her hâlde yazılı yapılır.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1055
+  }
+ },
+ "354": {
+  "ilk": {
+   "metin": "Bu durumda fazla çalışma yapan işçilere uygun bir dinlenme süresi verilir.",
+   "token": 22,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.1055
+  }
+ },
+ "44": {
+  "ilk": {
+   "metin": "Bu kurallara göre anonim şirketlerin yedek akçeleri hakkındaki kurallar mahfuzdur.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.172
+  }
+ },
+ "99": {
+  "ilk": {
+   "metin": "Gemi ipoteğiyle mülkiyetinin aynı şahısta birleşmesi halinde ipotek düşer.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.172
+  }
+ },
+ "102": {
+  "ilk": {
+   "metin": "Müşterek donatanlar arasındaki hukuki münasbet, aralarındaki mukavele kurallarına göre yapılır.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — münasebet / münasbet"
+    ]
+   },
+   "sn": 1.172
+  }
+ },
+ "145": {
+  "ilk": {
+   "metin": "Adlî yargı içerisindeki mahkemeler için verilen görevsizlik kararlarına karşı itiraz yoluna gidilebilir.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.172
+  }
+ },
+ "192": {
+  "ilk": {
+   "metin": "353 üncü maddedeki hâller dışında inceleme duruşmalı olarak yapılır.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.21875
+  }
+ },
+ "384": {
+  "ilk": {
+   "metin": "Bir yıldan dört yıla kadar hapis cezası verilir.",
+   "token": 16,
+   "eos": true,
+   "neden": "yaptırım — fiil veya fail düşmüş olabilir",
+   "uyari": {},
+   "sn": 1.21875
+  },
+  "tekrar": {
+   "metin": "Bir yıldan dört yıla kadar hapis cezası verilir.",
+   "token": 16,
+   "eos": true,
+   "neden": "yaptırım — fiil veya fail düşmüş olabilir",
+   "uyari": {},
+   "sn": 1.168
+  }
+ },
+ "416": {
+  "ilk": {
+   "metin": "Emsal işçi, işyerinde aynı veya benzeri işi tam süreli çalıştırılan işçidir.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.21875
+  }
+ },
+ "80": {
+  "ilk": {
+   "metin": "Eğer müracaat hakkı vadenin hulülünden önce kullanılırsa poliçe bedelinden bir iskonto yapılır.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.21875
+  }
+ },
+ "116": {
+  "ilk": {
+   "metin": "Bir maldan elde edilen karın makul haddi aşan kısmı sigorta edilemez.",
+   "token": 24,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.207
+  }
+ },
+ "121": {
+  "ilk": {
+   "metin": "Kanunun muayyen bir delil ile ispatını emreylediği hususlar başka yolla ispat olmaz.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.207
+  }
+ },
+ "123": {
+  "ilk": {
+   "metin": "Müzahareti adliye talebine mütedair evrak damga vesair rüsumdan muaftır.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.207
+  }
+ },
+ "130": {
+  "ilk": {
+   "metin": "Cumhuriyet Savcıları emirleri yazılı olarak verir, acele durumlarda yazılı emir de verebilir.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.207
+  }
+ },
+ "234": {
+  "ilk": {
+   "metin": "Hakem veya hakem kuruluna verilen dilekçeler, bilgiler ve diğer belgeler taraflara bildirilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3865
+  }
+ },
+ "253": {
+  "ilk": {
+   "metin": "Başkanı ve üyelerin bu fıkrada yer alan niteliklere sahip yedekleri de ayrıca belirlenir.",
+   "token": 28,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3865
+  }
+ },
+ "343": {
+  "ilk": {
+   "metin": "Üzlenen suç hukuka uygun bir biçimde elde edilmiş her türlü delille ispat edilebilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3865
+  }
+ },
+ "421": {
+  "ilk": {
+   "metin": "Bir şerh verilmekle o taşınmaz üzerinde sonradan kazanılan hakların sahiplerine karşı ileri sürülebilir.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3865
+  }
+ },
+ "20": {
+  "ilk": {
+   "metin": "Eğer fiil düşmanla anlaşma neticesi işlenmişse cezası müebbet ağır hapistir.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.38675
+  }
+ },
+ "22": {
+  "ilk": {
+   "metin": "Şirketten ayrılan ortağın adı da yazılı muvafakati alınmak şartıyla şirket unvanında kalabilir.",
+   "token": 28,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.38675
+  }
+ },
+ "38": {
+  "ilk": {
+   "metin": "Bir anonim şirket, kanunen yasak olmayan her türlü iktisadi maksat ve konular için kurulabilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — olmıyan / olmayan"
+    ]
+   },
+   "sn": 1.38675
+  },
+  "tekrar": {
+   "metin": "Bir anonim şirket, kanunen yasak olmayan her türlü iktisadi maksat ve konular için kurulabilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — olmıyan / olmayan"
+    ]
+   },
+   "sn": 1.168
+  }
+ },
+ "119": {
+  "ilk": {
+   "metin": "Müdahale talebinin kabulü halinde müdahil ancak dâvayı bulunduğu noktadan itibaren takip edebilir.",
+   "token": 28,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.38675
+  }
+ },
+ "248": {
+  "ilk": {
+   "metin": "Tüketicinin Korunması Hakkında Kanun yürürlükten kaldırılmıştır.",
+   "token": 18,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 1.44925
+  },
+  "tekrar": {
+   "metin": "Tüketicinin Korunması Hakkında Kanun yürürlükten kaldırılmıştır.",
+   "token": 18,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 2.05475
+  }
+ },
+ "256": {
+  "ilk": {
+   "metin": "Temyiz talebinin kötüniyetle yapıldığı anlaşılırsa Yargıtayca 329 uncu madde kuralları uygulanır.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.44925
+  }
+ },
+ "278": {
+  "ilk": {
+   "metin": "Bir paket tur sözleşmesinin kurulmasından önce tüketiciye ön bilgilendirme amaçlı broşür verilmesi zorunludur.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.44925
+  }
+ },
+ "353": {
+  "ilk": {
+   "metin": "Sanayi ait işlerde onsekiz yaşını doldurmamış çocuk ve genç işçilerin gece çalıştırılması yasaktır.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.44925
+  }
+ },
+ "400": {
+  "ilk": {
+   "metin": "Bu Kanunun yürürlüğe girdiği tarihten önce açılmış davalar açıldıkları mahkemelerde görülmeye devam eder.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "402": {
+  "ilk": {
+   "metin": "Hakem veya hakem kurulunun yetkisizliğine dair itiraz en geç cevap dilekçesinde yapılır.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "409": {
+  "ilk": {
+   "metin": "Davacı, hüküm kesinleşinceye kadar ancak davalının açık rızası ile davasını geri alabilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "426": {
+  "ilk": {
+   "metin": "İşçisini geçici olarak devreden işverenin ücret ödeme zorundadır.",
+   "token": 23,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "427": {
+  "ilk": {
+   "metin": "Mahkeme bilirkişinin oy ve görüşünü yazılı veya özlü olarak bildirmesine karar verir.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4025
+  }
+ },
+ "37": {
+  "ilk": {
+   "metin": "Bir tasfiye memuru vazifesini diğer bir tasfiye memuruna veya üçüncü şahıslara devredemez.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4025
+  }
+ },
+ "54": {
+  "ilk": {
+   "metin": "Sürenin borçlunun rızası hilafına tedavüle çıkarıldığı yolunda bir defi dermeyan olur.",
+   "token": 28,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 1.4025
+  },
+  "tekrar": {
+   "metin": "Sürenin borçlunun rızası hilafına tedavüle çıkarıldığı yolunda bir defi dermeyan ollamaz.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.05475
+  }
+ },
+ "70": {
+  "ilk": {
+   "metin": "Müddetlere riayet edilmediğini ispat mükellefiyeti hamile karşı iddia eden kişiye düşer.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4025
+  }
+ },
+ "72": {
+  "ilk": {
+   "metin": "Keşideci tarafından yazılan şarta rağmen hamil yine protesto çekerse masraflar kendisine ait olur.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.2735
+  }
+ },
+ "81": {
+  "ilk": {
+   "metin": "Bu iskonto müracaat tarihinde hamilin ikametgahında cari olan resmi iskonto haddi üzerinden hesaplanır.",
+   "token": 28,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.2735
+  }
+ },
+ "214": {
+  "ilk": {
+   "metin": "Bu maddedeki elektronik bildirimler KEP sistemi ile ilgili mevzuat kuralları çerçevesinde yapılır.",
+   "token": 26,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.2735
+  }
+ },
+ "290": {
+  "ilk": {
+   "metin": "Birinci fıkra hükmü niteliğine uygun düştüğü ölçüde çekişmesiz yargı işlerinde de uygulanır.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.2735
+  }
+ },
+ "339": {
+  "ilk": {
+   "metin": "Taraflardan biri, hakem veya hakem kurulunun onayı ile delillerin toplanmasında mahkemeden yardım isteyebilir.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "50": {
+  "ilk": {
+   "metin": "Hamile yazılı senetlerin nama veya emre yazılı senet haline getirilmesi için de aynı esas caridir.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "96": {
+  "ilk": {
+   "metin": "İleride vücut bulacak ya da şarta bağlı bir alacak için dahi ipotek tesis edebilir.",
+   "token": 27,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "97": {
+  "ilk": {
+   "metin": "Hakkın ve alacağın muhtevasına ait diğer cihetler için tescil talepnamesine atıf yapılabilir.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "120": {
+  "ilk": {
+   "metin": "Hâkim tarafından verilen müddet içinde teminat verilmezse muhakemede hazır bulunulmamış.",
+   "token": 25,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.293
+  }
+ },
+ "330": {
+  "ilk": {
+   "metin": "Suh ancak tarafların üzerinde serbestçe tasarruf edebilecek uyuşmazlıkları konu alan davalarda yapılabilir.",
+   "token": 28,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 1.293
+  },
+  "tekrar": {
+   "metin": "Suh, ancak tarafların üzerinde serbestçe tasarruf edebilecek uyuşmazlıkları konu alan davalarda yapılabilir.",
+   "token": 29,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 2.05475
+  }
+ },
+ "43": {
+  "ilk": {
+   "metin": "Pay sahipleri sermaye olarak şirkete verdiklerini geri istiyemezler. Tasfiye payına mütaallik hakları mahfuzdur.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.293
+  }
+ },
+ "114": {
+  "ilk": {
+   "metin": "Temlike halinde ve yolculuk başladıktan sonra yapılacak aktarmalar hakkında birinci fıkra hükmü uygulanmaz.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — tehlike / temlike"
+    ]
+   },
+   "sn": 1.293
+  }
+ },
+ "240": {
+  "ilk": {
+   "metin": "Birden fazla kişiden hangisinin önce veya sonra öldüğü ispat edilemezse, hepsi aynı anda ölmüş sayılır.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.28125
+  }
+ },
+ "257": {
+  "ilk": {
+   "metin": "Dava ve diğer yargılama işlemlerinin elektronik ortamda yapıldığı durumlarda UYAP kullanılarak veriler kaydedilir ve saklanır.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.28125
+  }
+ },
+ "342": {
+  "ilk": {
+   "metin": "İamlar ile düzenleme şeklindeki noter senetleri sahteliği saptamadıkça kesin delil sayılırlar.",
+   "token": 28,
+   "eos": true,
+   "neden": "terim kaybı — ispat",
+   "uyari": {},
+   "sn": 1.28125
+  },
+  "tekrar": {
+   "metin": "İamlar ile düzenleme şeklindeki noter senetleri sahteliği saptamadıkça kesin delil sayılırlar.",
+   "token": 28,
+   "eos": true,
+   "neden": "terim kaybı — ispat",
+   "uyari": {},
+   "sn": 2.05475
+  }
+ },
+ "59": {
+  "ilk": {
+   "metin": "İgililer bu talebin yerine getirilmediğini, ancak bu talep protestoya dercedildiği zaman ileri sürebilir.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — ilgililer / igililer"
+    ]
+   },
+   "sn": 1.28125
+  }
+ },
+ "65": {
+  "ilk": {
+   "metin": "Karar açıklanmadığı takdirde aval, keşideci için verilmiş sayılır.",
+   "token": 20,
+   "eos": true,
+   "neden": "terim kaybı — şerh",
+   "uyari": {},
+   "sn": 1.42575
+  },
+  "tekrar": {
+   "metin": "Bir kişi için verdiği aval şerhinde açıklanmak zorundadır. açıklanmadığı takdirde aval, keşideci için verilmiş sayılır.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.59375
+  }
+ },
+ "79": {
+  "ilk": {
+   "metin": "İhbarı yapmakla mükellef olan kişi bunu muayyen sürede yaptığını ispat etmek zorundadır.",
+   "token": 28,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.42575
+  }
+ },
+ "151": {
+  "ilk": {
+   "metin": "Paket tur düzenleyicisinin Türkiye’de temsilcisinin bulunmadığı durumlarda paket tur aracısı paket tur düzenleyicisi gibi sorumlu olur.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.42575
+  }
+ },
+ "166": {
+  "ilk": {
+   "metin": "Bu konuda anlaşamamaları hâlinde, ortaklardan her biri tasfiye görevlisinin hâkim tarafından atanması isteyebilir.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.42575
+  }
+ },
+ "193": {
+  "ilk": {
+   "metin": "Koşulun yerine getirilirse, infaz hâkimi kararıyla hükümlü infaz kurumundan derhal salıverilir.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3125
+  }
+ },
+ "307": {
+  "ilk": {
+   "metin": "Mirasçılar arasında payların oluşturulması ve fiilen alınması veya aralarında yapacakları paylaşma sözleşmesi mirasçıları bağlar.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3125
+  }
+ },
+ "310": {
+  "ilk": {
+   "metin": "Yargılama gideri, tutarı, hangi taraf ve hangi oranda yükletildiği ve dökümü hüküm altında gösterilir.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3125
+  }
+ },
+ "45": {
+  "ilk": {
+   "metin": "Bir anonim şirketler idare meclisinin görevleriyle mesuliyetlerine dair kurallar, komandite ortaklar hakkında dahi caridir.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.3125
+  }
+ },
+ "78": {
+  "ilk": {
+   "metin": "İhbarı yapacak olan kişi bunu noter marifetiyle veya sadece poliçenin iadesiyle yapabilir.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.5275
+  }
+ },
+ "98": {
+  "ilk": {
+   "metin": "Gemi üzerindeki ipoteklerin dereceleri Medeni Kanunun gayrimenkul rehini hakkındaki kurallarına göre tayin olunur.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.5275
+  }
+ },
+ "101": {
+  "ilk": {
+   "metin": "Gemi üzerindeki intifa hakkı Medeni Kanunun gayrimenkuller üzerindeki intifa hakkı hükümlerine göre verilir.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.5275
+  }
+ },
+ "125": {
+  "ilk": {
+   "metin": "Bununla beraber tedavi eden hekim hastalığın seyri hakkında bilgi vermek üzere otopside hazır bulunmaya davet olunabilir.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.5275
+  }
+ },
+ "167": {
+  "ilk": {
+   "metin": "İşten ayrılan işçiye işveren tarafından işinin çeşidinin ne olduğunu ve süresini gösteren bir belge verilir.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "168": {
+  "ilk": {
+   "metin": "Kanunların görüş bildirmekle yükümlü kıldığı kişi ve kuruluşlara görevlendirildikleri konularda bilirkişi olarak öncelikle başvurulur.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "271": {
+  "ilk": {
+   "metin": "Bu ödemelerin sözleşmeden dönüldüğü günden başlayarak tüketiciye derhâl iade edilmesi zorunludur.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "324": {
+  "ilk": {
+   "metin": "Hâkim iki taraftan birinin isteği olmadan kendiliğinden bir davayı inceleyemez ve karara bağlayamaz.",
+   "token": 29,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.33975
+  }
+ },
+ "64": {
+  "ilk": {
+   "metin": "Muhatap veya keşdecinin imzaları müstesna olmak üzere poliçenin yüzüne konan her imza, aval şerhi sayılır.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4725
+  }
+ },
+ "136": {
+  "ilk": {
+   "metin": "Bu masrafların miktariyle iki taraftan birinin diğerine ödemesi gereken paranın miktarını hakim veya reis tayin eder.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4725
+  }
+ },
+ "217": {
+  "ilk": {
+   "metin": "Tahkikatın tamamlanmasından sonra mahkeme tarafların son beyanlarını alır ve yargılamanın bittiğini bildirerek kararını tefhim eder.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4725
+  }
+ },
+ "245": {
+  "ilk": {
+   "metin": "Bu duruşmada taraflar bilirkişilere soru sorabilir ve uyuşmazlık konusunda kendi seçtikleri özel bilirkişileri dinletebilir.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4725
+  }
+ },
+ "252": {
+  "ilk": {
+   "metin": "Birinci ve üçüncü fıkra kuralları ana şirketin paylarını taahhüt eden yavru şirketlere kıyas yoluyla uygulanır.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.26175
+  }
+ },
+ "365": {
+  "ilk": {
+   "metin": "Mahkeme hakem seçiminde tarafların sözleşmesini ve hakemlerin bağımsız ve tarafsız olması ilkelerini göz önünde bulundurur.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.26175
+  }
+ },
+ "414": {
+  "ilk": {
+   "metin": "Tarafların üzerinde serbestçe tasarruf edebilecekleri dava konusu hakkında dava açıldıktan sonra da tasarruf yetkisi devam eder.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.26175
+  }
+ },
+ "111": {
+  "ilk": {
+   "metin": "Taşıma mukaveleleri yapmak ve kendi vazifeleri çerçevesinde dava açmak da kaptanın sorumlulukları cümlesindendir.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "kapsam": [
+     "dahil"
+    ]
+   },
+   "sn": 2.26175
+  }
+ },
+ "117": {
+  "ilk": {
+   "metin": "Bir kişi hayatını, dilediği bir veya muhtelif bedellerle, veya mütaaddit sigortacılara sigorta ettirebilir.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "124": {
+  "ilk": {
+   "metin": "Adli muayenede ölünün tıbbi kimliği, ölüm zamanı ve ölüm nedenini tayin için harici bulgular tespit edilir.",
+   "token": 35,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "185": {
+  "ilk": {
+   "metin": "Bu suç, suç işlemek için teşkil edilmiş bir örgütün faaliyeti çerçevesinde işlenirse, verilecek ceza bir kat artırılır.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "212": {
+  "ilk": {
+   "metin": "Borçlunun iflası hâlinde alacaklılar muaccel olmasalar bile alacaklarını müflise olan borçları ile takas edebilirler.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4455
+  }
+ },
+ "259": {
+  "ilk": {
+   "metin": "Mağdurun herhangi bir vasıta ile kendisini bilmeyecek ve savunamayacak hale getirilmesi de yağma suçunda cebir sayılır.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.36325
+  }
+ },
+ "300": {
+  "ilk": {
+   "metin": "Duruşmada suç hukuki niteliği değiştiğinden bahisle görevsizlik kararı verilerek dosya alt dereceli mahkemeye gönderilemez.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.36325
+  }
+ },
+ "329": {
+  "ilk": {
+   "metin": "İş sözleşmesi ancak işçinin yazılı rızası alınarak sürekli olarak başka bir işverene devredilebilir.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.36325
+  }
+ },
+ "334": {
+  "ilk": {
+   "metin": "Fiil cebir veya tehdit kullanılarak işlenmiş ya da çocuk henüz oniki yaşını bitirmemişse ceza bir katı oranında artırılır.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.36325
+  }
+ },
+ "397": {
+  "ilk": {
+   "metin": "Delilin ortaya konulması isteği, bunun veya ispat edilmek istenen olayın geç bildirilmiş olması nedeniyle reddedilemez.",
+   "token": 35,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.51175
+  }
+ },
+ "32": {
+  "ilk": {
+   "metin": "Zarafın yerine getirilmesinde basiretsizlik, ağır ihmal veya idarede iktidarsızlık gibi durumlar, muhik neden sayılır.",
+   "token": 35,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.51175
+  }
+ },
+ "69": {
+  "ilk": {
+   "metin": "Bu şart hamili poliçeyi vaktinde ibraz etmek ve gereken ihbarları yapmak mükellefiyetlerinden vareste kılmaz.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.51175
+  }
+ },
+ "162": {
+  "ilk": {
+   "metin": "Kanunlarda önsözleşmenin geçerliliği, ileride kurulacak sözleşmenin şekline bağlıdır.",
+   "token": 26,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {},
+   "sn": 1.51175
+  },
+  "tekrar": {
+   "metin": "Kanunlarda önsözleşmenin geçerliliği, ileride kurulacak sözleşmenin şekline bağlıdır.",
+   "token": 26,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {},
+   "sn": 1.59375
+  }
+ },
+ "392": {
+  "ilk": {
+   "metin": "Bu Kanun kapsamında fizikî olarak hazırlanması öngörülen tutanak ve belgeler güvenli elektronik imzayla elektronik ortamda hazırlanabilir ve gönderilebilir.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4805
+  }
+ },
+ "401": {
+  "ilk": {
+   "metin": "Temsil yetkisinin kaldırılmasına veya sınırlanmasına dair karar koşullar değiştiğinde eşlerden birinin isteğiyle hâkim değiştirilebilir.",
+   "token": 31,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4805
+  }
+ },
+ "86": {
+  "ilk": {
+   "metin": "Kabul için gönderilen nüshayı elinde tutan kişi, bunu diğer nüshanın elinde tutan kişiye teslim etmekle mükelleftir.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4805
+  }
+ },
+ "105": {
+  "ilk": {
+   "metin": "Karar lehinde rey verenlerin, bütün payların yarısından fazlasına sahip olmaları halinde karar için aranılan ekseriyet mevcut sayılır.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.4805
+  }
+ },
+ "132": {
+  "ilk": {
+   "metin": "Aynı konuda aynı sanık için evvelce verilmiş bir kural veya açılmış bir dava varsa davanın reddine karar verilir.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.53525
+  }
+ },
+ "170": {
+  "ilk": {
+   "metin": "Eser, öngörülenden az emek ve masrafı gerektirmişse işsahibi, belirlenen bedelin tamamını ödemek zorundadır.",
+   "token": 33,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 1.53525
+  },
+  "tekrar": {
+   "metin": "Eser, öngörülenden az emek ve masrafı gerektirmişse işsahibi, belirlenen bedelin tamamını ödemek zorundadır.",
+   "token": 33,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 1.59375
+  }
+ },
+ "178": {
+  "ilk": {
+   "metin": "Kanunda gösterilen ayrık durumlar aklı kalmak üzere ayırt etme gücü bulunmayan kişinin fiilleri hukukî sonuç doğurmaz.",
+   "token": 35,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (saklı hüküm)",
+   "uyari": {},
+   "sn": 1.53525
+  },
+  "tekrar": {
+   "metin": "Kanunda gösterilen ayrık durumlar aklı kalmak üzere ayırt etme gücü bulunmayan kişinin fiilleri hukukî sonuç doğurmaz.",
+   "token": 35,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (saklı hüküm)",
+   "uyari": {},
+   "sn": 1.59375
+  }
+ },
+ "179": {
+  "ilk": {
+   "metin": "İşveren, belirtilen sürenin sonunda aynı iş için altı ay geçmedikçe yeniden geçici işçi çalıştıramaz.",
+   "token": 30,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.53525
+  }
+ },
+ "270": {
+  "ilk": {
+   "metin": "Satıcı, yükümlülüklerini hiç ya da gereği gibi yerine getirmezse tüketiciden herhangi bir bedel isteyemez.",
+   "token": 34,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.52725
+  }
+ },
+ "410": {
+  "ilk": {
+   "metin": "Tüketicinin sözleşmenin ifası sürecinde ortaya çıkan her türlü eksiklik nedeniyle bedelin indirilmesini isteyebilir.",
+   "token": 32,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.52725
+  }
+ },
+ "100": {
+  "ilk": {
+   "metin": "Şu kadar ki gemi maliki alacaklı sıfatıyla geminin paraya çevrilmesini istiyemez ve faiz alacakları için de gemi teminat teşkil etmez.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.52725
+  }
+ },
+ "128": {
+  "ilk": {
+   "metin": "Zaralanan veya tutuklu bulunan kişi vekaletname aranmaksızın müdafi ile her zaman ve konuşulanları başkalarının duyamayacağı bir ortamda görüşebilir.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.52725
+  }
+ },
+ "146": {
+  "ilk": {
+   "metin": "Yükümlülüklerin kısmen veya tamamen yerine getirilmemesi taksirden ileri gelmişse ceza dörtte üçüne kadar indirilebilir.",
+   "token": 35,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.582
+  }
+ },
+ "155": {
+  "ilk": {
+   "metin": "Bu haktan faydalanmak veya tam zamanlı çalışmaya geri dönmek isteyen işçi işverene bunu en az bir ay önce yazılı olarak bildirir.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.582
+  }
+ },
+ "268": {
+  "ilk": {
+   "metin": "Görevsizlik veya yetkisizlik kararından sonra davaya bir başka mahkemede devam ederse, yargılama giderlerine o mahkeme hükmeder.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.582
+  }
+ },
+ "286": {
+  "ilk": {
+   "metin": "Şirketin yönetimi kapsamındaki hususlar, şirketin amacını ve konusunu elde etmek için yapılması gereken olağan işlem ve işler ile sınırlıdır.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.582
+  }
+ },
+ "304": {
+  "ilk": {
+   "metin": "Açılış veya kapanış onayları bulunmayan ve içerdiği kayıtlar birbirini doğrulamayan ticari defter kayıtları sahibi aleyhine delil olur.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.81625
+  }
+ },
+ "386": {
+  "ilk": {
+   "metin": "İşçi sayısının tespitinde kısmi süreli iş sözleşmesine göre çalışanlar, çalışma süreleri dikkate alınarak tam süreli çalışmaya dönüştürülür.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.81625
+  }
+ },
+ "321": {
+  "ilk": {
+   "metin": "Bir orman üzerinde intifa hakkına sahip olan kişi, özel kanun kurallarına uygun bir işletme plânı çerçevesinde yararlanabilir.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.81625
+  }
+ },
+ "367": {
+  "ilk": {
+   "metin": "Bu fıkra kapsamında kısmi süreli çalışmaya başlayan işçi aynı çocuk için bir daha bu haktan faydalanmamak için tam zamanlı çalışmaya dönebilir.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.81625
+  }
+ },
+ "381": {
+  "ilk": {
+   "metin": "Taşınır ve taşınmazlarda intifa hakkının kazanılması ve tescilinde aksine düzenleme olmadıkça mülkiyete ilişkin kurallar uygulanır.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.957
+  }
+ },
+ "403": {
+  "ilk": {
+   "metin": "Mahkeme başkanı veya hâkim duruşmanın düzenini bozan kişinin savunma hakkının kullanılmasını engellememek şartıyla salondan çıkarılmasını emreder.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.957
+  }
+ },
+ "9": {
+  "ilk": {
+   "metin": "Şartılan ceza miktarından fazla zarara düçar olan alacaklı, borçlunun bir kusuru olduğunu ispat etmedikçe fazlasını isteyemez.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.957
+  }
+ },
+ "26": {
+  "ilk": {
+   "metin": "Bir ortak, usulüne göre tanzim ve imza edilmiş şirket mukavelesiyle koymayı taahhüt ettiği sermayeden dolayı şirkete karşı borçludur.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.957
+  }
+ },
+ "55": {
+  "ilk": {
+   "metin": "İptali istenen senet ibraz edilirse mahkeme dilekçe sahibine senedin iadesi için dava açması için bir mehil tayin eder.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.28125
+  }
+ },
+ "63": {
+  "ilk": {
+   "metin": "Aval \"aval içindir\" tabiri ile veya buna muadil diğer her hangi bir ibare ile ifade ve avalı veren kişi imzalanır.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.28125
+  }
+ },
+ "112": {
+  "ilk": {
+   "metin": "Gemi zayi olsa bile kaptan, deniz raporunu tesbit ettirmeye ve icabettiği müddetçe donatanın menfaatlerini korumaya mecburdur.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.28125
+  }
+ },
+ "180": {
+  "ilk": {
+   "metin": "İşyerine ve işe ilişkin kusuru ile neden olduğu zarardan geçici işçi çalıştıran işverene karşı sorumludur.",
+   "token": 29,
+   "eos": true,
+   "neden": "koşul — şart veya kayıt düşmüş olabilir",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü"
+    ]
+   },
+   "sn": 2.28125
+  },
+  "tekrar": {
+   "metin": "Görici işçi işyerine ve işe ilişkin kusuru ile neden olduğu zarardan geçici işçi çalıştıran işverene karşı sorumludur.",
+   "token": 33,
+   "eos": true,
+   "neden": "koşul — şart veya kayıt düşmüş olabilir",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü"
+    ]
+   },
+   "sn": 1.883
+  }
+ },
+ "190": {
+  "ilk": {
+   "metin": "Avansın yeterli olmadığının dava sırasında anlaşılırsa mahkeme bu eksikliğin tamamlanması için davacıya iki haftalık kesin süre verilir.",
+   "token": 35,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.06625
+  }
+ },
+ "231": {
+  "ilk": {
+   "metin": "Suh zamanında seferberlikle ilgili görevlerini ihmal eden veya geciktiren kamu görevlisine altı aydan üç yıla kadar hapis verilir.",
+   "token": 38,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 2.06625
+  },
+  "tekrar": {
+   "metin": "Suh zamanında seferberlikle ilgili görevlerini ihmal eden veya geciktiren kamu görevlisine altı aydan üç yıla kadar hapis verilir.",
+   "token": 38,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 1.883
+  }
+ },
+ "363": {
+  "ilk": {
+   "metin": "Kendisinin de hazır olduğu duruşmada vekili tarafından yapılan açıklamalara derhâl ve açıkça itiraz etmeyen taraf, bu açıklamalara rıza göstermiş sayılır.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.06625
+  }
+ },
+ "418": {
+  "ilk": {
+   "metin": "Kazandırıcı zamanaşımı süresinin hesaplanmasında, kesilmesinde ve durmasında Borçlar Kanununun zamanaşımın kuralları kıyas yoluyla uygulanır.",
+   "token": 36,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.06625
+  }
+ },
+ "84": {
+  "ilk": {
+   "metin": "Araya girerek kendi vakı ödemeyi reddeden hamil ödeme halinde borçtan kimler kurtulacaksa onlara karşı müracaat haklarını kaybeder.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.2735
+  }
+ },
+ "85": {
+  "ilk": {
+   "metin": "Nüshalardan birini kabul için gönderen kişi, bu nüshayı elinde tutan kişinin adını diğer nüshalar üzerine işaret etmeye mecburdur.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.2735
+  }
+ },
+ "157": {
+  "ilk": {
+   "metin": "Kanunda aksine hüküm bulunmadıkça çekişmesiz yargı işleri için talepte bulunan kişinin veya ilgililerden birinin oturduğu yer mahkemesi yetkilidir.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.2735
+  }
+ },
+ "173": {
+  "ilk": {
+   "metin": "Ödül sözü veren, giderlerinin ödenmesini isteyenlerin beklenen sonucu gerçekleştiremeyeceklerini ispat ederse, giderleri ödeme yükümlülüğünden kurtulur.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.2735
+  }
+ },
+ "359": {
+  "ilk": {
+   "metin": "Şu kadar ki zorunlu nedenlerle yapılan fazla çalışmalar için 41 inci maddenin birinci, ikinci ve üçüncü fıkraları uygulanır.",
+   "token": 37,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.461
+  }
+ },
+ "360": {
+  "ilk": {
+   "metin": "Bir Geçerli bir sözleşme yapmamış olan konut finansmanı kuruluşu, sonradan sözleşmenin geçersizliğini tüketicinin aleyhine olacak şekilde ileri süremez.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.461
+  }
+ },
+ "417": {
+  "ilk": {
+   "metin": "Müteselsil alacaklılık, borçlunun, alacaklılardan her birine borcun tamamını isteme hakkını tanıdığı veya kanunun belirlediği durumlarda doğar.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.461
+  }
+ },
+ "422": {
+  "ilk": {
+   "metin": "Basın ve yayın yoluyla işlenen iftira suçundan dolayı verilen mahkûmiyet kararı aynı veya eşdeğerde basın ve yayın organıyla ilan olunur.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.461
+  }
+ },
+ "425": {
+  "ilk": {
+   "metin": "Taraflar aksini kararlaştırmadıkça, hakem veya hakem kurulu, taraflardan birinin isteğiyle yargılamanın uygun aşamasında duruşma yapılmasına karar verir.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.00375
+  }
+ },
+ "18": {
+  "ilk": {
+   "metin": "Borç bir gayrimenkul rehin ile temin edilmişse alacaklı rehin hakkının kefile devri için ifası gereken merasimi icra ile mükelleftir.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.00375
+  }
+ },
+ "30": {
+  "ilk": {
+   "metin": "Tdbir üzerine açılacak davalar için Usul Kanununda derpiş edilen müddet ancak şirketin tescil ve ilanı tarihinden itibaren işlemeye başlar.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — tedbir / tdbir"
+    ]
+   },
+   "sn": 2.00375
+  }
+ },
+ "118": {
+  "ilk": {
+   "metin": "Terekeden bir mal hakkında istihkak dâvası, terekenin tahrir ve tesbiti zamanında mal nerede bulunur ise orada dahi ikame edilebilir.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.00375
+  }
+ },
+ "127": {
+  "ilk": {
+   "metin": "Karalanan kişi veya sanıklar birden fazla ise ve menfaatleri de birbirine uygun ise müdafi seçemeyenlerin savunması bir müdafie verilebilir.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.168
+  }
+ },
+ "165": {
+  "ilk": {
+   "metin": "İkinci fıkranın (f) bendi kapsamında geçici iş ilişkisi ile çalıştırılan işçi sayısı, işyerinde çalıştırılan işçi sayısının dörtte birini geçemez.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.168
+  }
+ },
+ "211": {
+  "ilk": {
+   "metin": "Ancak sanığın tebligata rağmen mazeretsiz gelmemesi yüzünden sorgusu yapılamamışsa, delillerin ortaya konulmasına engel olmaz.",
+   "token": 36,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (olumsuz koşul)",
+   "uyari": {},
+   "sn": 2.168
+  },
+  "tekrar": {
+   "metin": "Ancak sanığın tebligata rağmen mazeretsiz gelmemesi yüzünden sorgusu yapılamamışsa, delillerin ortaya konulmasına engel olmaz.",
+   "token": 36,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (olumsuz koşul)",
+   "uyari": {},
+   "sn": 1.883
+  }
+ },
+ "285": {
+  "ilk": {
+   "metin": "İşsahibi, eserin tamamlanmasından önce yapılmış olan kısmın karşılığını ödemek ve yüklenicinin bütün zararlarını gidermek şartıyla sözleşmeyi feshedebilir.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.168
+  }
+ },
+ "77": {
+  "ilk": {
+   "metin": "Bir ciranta adresini hiç yazmamış ya da okunması mümkün olmıyacak surette yazmışsa ihbarın ondan önceki cirantaya tebliği kafidir.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.043
+  }
+ },
+ "276": {
+  "ilk": {
+   "metin": "Davacı yargılama harçları ile her yıl Adalet Bakanlığınca çıkarılacak gider avansı tarifesinde belirlenen tutar dava açarken mahkeme veznesine yatırmak zorundadır.",
+   "token": 39,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.043
+  }
+ },
+ "296": {
+  "ilk": {
+   "metin": "Ön ödemeli konut satışında sözleşme tarihinden başlayarak yirmidört aya kadar tüketicinin herhangi bir gerekçe göstermeden sözleşmeden dönme hakkı vardır.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.043
+  }
+ },
+ "335": {
+  "ilk": {
+   "metin": "Mahkeme kararında kişisel ilişki düzenlemesinin gereklerinin yerine getirilmemesi hâlinde çocuğun menfaatine aykırı olmamak şartıyla velayetin değiştirilebileceğini ihtar eder.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.043
+  }
+ },
+ "406": {
+  "ilk": {
+   "metin": "Tarafların hakemleri bizzat seçmiş veya hakem seçimine katılmış olmaları, hakem veya hakem kurulunun yetkisine itiraz etme haklarını ortadan kaldırmaz.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.08975
+  }
+ },
+ "2": {
+  "ilk": {
+   "metin": "Borcun ifası için tayin edilen ecel uzatılmışsa yeni mehil, aksi şart edilmedikçe evvelki mehlin hitamını takip eden birinci günden başlayır.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.08975
+  }
+ },
+ "48": {
+  "ilk": {
+   "metin": "Bir nama ya da emre yazılı senet, ancak kendisine hak verdiği ve borç yüklediği bütün kimselerin muvafakatıyla hamile yazılı bir senet haline getirilebilir.",
+   "token": 45,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.08975
+  }
+ },
+ "226": {
+  "ilk": {
+   "metin": "Hâkim eksik olan noktaları tamamlamak veya açık olmayan hususları aydınlatmak için yeminin konusu ile bağlantılı olan soruları yemin eden kişiye sorabilir.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.08975
+  }
+ },
+ "255": {
+  "ilk": {
+   "metin": "Birden fazla baro kurulan illerde il ve ilçe tüketici hakem heyetlerine üye görevlendirilmesi, baroların eşit ve dönüşümlü temsili esas alınarak yapılır.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.039
+  }
+ },
+ "275": {
+  "ilk": {
+   "metin": "Hakem veya hakem kurulunun asıl sözleşmenin hükümsüzlüğüne karar vermesi tahkim sözleşmesinin kendiliğinden hükümsüzlüğü sonucu doğurmaz.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.039
+  }
+ },
+ "277": {
+  "ilk": {
+   "metin": "Mirasbırakan tasarruf özgürlüğünü sınırları içinde malvarlığının tamamında veya bir kısmında vasiyetname ya da miras sözleşmesiyle tasarrufta bulunabilir.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.039
+  }
+ },
+ "297": {
+  "ilk": {
+   "metin": "İş sözleşmesi feshedilen işçi fesih tarihinden itibaren altı ay geçmeden geçici iş ilişkisi kapsamında çalıştıramaz.",
+   "token": 33,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "işveren"
+    ]
+   },
+   "sn": 2.039
+  }
+ },
+ "306": {
+  "ilk": {
+   "metin": "Bir ve ikinci fıkralarda tanımlanan suçlar hükümlü veya tutukluların muhafazasıyla görevli kişiler tarafından işlenirse, verilecek ceza bir kat artırılır.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.996
+  }
+ },
+ "389": {
+  "ilk": {
+   "metin": "Üç yaşını doldurmamış bir çocuğu eşiyle birlikte veya münferiden evlat edinenler de çocuğun fiilen teslim edildiği tarihten itibaren bu haktan yararlanır.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.996
+  }
+ },
+ "390": {
+  "ilk": {
+   "metin": "Belenin vaktinde verilmemesinden veya belgede doğru olmayan bilgiler bulunmasından zarar gören işçi veyahut işçiyi işine alan yeni işveren eski işverenden tazminat isteyebilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — belgenin / belenin"
+    ]
+   },
+   "sn": 1.996
+  }
+ },
+ "393": {
+  "ilk": {
+   "metin": "Velâyetin kullanılması kendisine verilmeyen eşin çocuk ile kişisel ilişkisinin düzenlenmesinde çocuğun özellikle sağlık, eğitim ve ahlâk bakımından yararları esas tutulur.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 1.996
+  }
+ },
+ "395": {
+  "ilk": {
+   "metin": "Bilirkişiler bölge adliye mahkemelerinin yargı çevreleri esas alınarak bilirkişilik bölge kurulu tarafından hazırlanan listede yer alan kişiler arasından seçilir.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.13675
+  }
+ },
+ "4": {
+  "ilk": {
+   "metin": "Borçlu beyanatta bulunmadığı nedenle vukubulan tediye kendisi tarafından derhal itiraz edilmiş olmadıkça alacaklının makbuzda irae ettiği borca mahsup edilmiş olur.",
+   "token": 45,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.13675
+  }
+ },
+ "12": {
+  "ilk": {
+   "metin": "Müzayede ile mal alan kişi o mala tapu siciline ve beyi şartlarına ve kanuna göre muayyen olan hali ve hakları ve mükellefiyetleri ile malik olur.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.13675
+  }
+ },
+ "169": {
+  "ilk": {
+   "metin": "Bir Geçici işçi ile yapılacak iş sözleşmesinde işçinin ne kadar sürede iş çağrılmazsa haklı nedenle iş sözleşmesini feshedebileceği belirtilir.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.13675
+  }
+ },
+ "177": {
+  "ilk": {
+   "metin": "Bu Cumhuriyet savcısı katılan veya vekili, anık veya müdafii birinci fıkrada belirtilenlerin dışında kalan tutanakların okunmasına birlikte rıza gösterebilir.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "sanık"
+    ]
+   },
+   "sn": 2.12125
+  }
+ },
+ "364": {
+  "ilk": {
+   "metin": "Tüketici Konseyine kamu kurum ve kuruluşlarından gelen temsilcilerin sayısı hiçbir şekilde Konseyin toplam üye sayısının yüzde ellisinden fazla olamaz.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.12125
+  }
+ },
+ "385": {
+  "ilk": {
+   "metin": "Mahkeme duruşmanın devamı sırasında hemen dinlenilmesi gereken tanıkların belirteceği gün ve saatte hazır bulundurulmasını görevlilere yazılı olarak emredebilir.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.12125
+  }
+ },
+ "396": {
+  "ilk": {
+   "metin": "Taraflar veya hakem kurulunun diğer üyeleri yetki vermişlerse, hakem kurulu başkanı yargılama usulüyle ilgili belirli konularda tek başına karar verebilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.12125
+  }
+ },
+ "3": {
+  "ilk": {
+   "metin": "Birden fazla borçları olan borçlu borçları ödemek zamanında bu borçlardan hangisini tediye etmek istediğini alacaklıya beyan etmek hakkını haizdir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.41025
+  }
+ },
+ "6": {
+  "ilk": {
+   "metin": "Bir borç için kambiyo taahhüdünde bulunmak veya yeni bir alacak senedi veya yeni bir kefaletname imza etmek tecdidi tazammun etmez.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.41025
+  }
+ },
+ "31": {
+  "ilk": {
+   "metin": "İdare işleri mukavele ile bir ortağa verilmişse, onun idare, hak ve vazifesi başka ortaklar tarafından tahdit edilemeyeceği gibi kendisi azil dahi olmaz.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.41025
+  }
+ },
+ "133": {
+  "ilk": {
+   "metin": "Kovuşturmanın ve dolayısıyla muhakemenin yapılması şarta bağlı tutulmuş olup da şart gerçekleşmediği anlaşılırsa, gerçekleşmesini beklemek üzere muhakemenin durmasına karar verilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.41025
+  }
+ },
+ "221": {
+  "ilk": {
+   "metin": "Hâkim isterse, irat biçiminde ödenmesine karar verilen nafakanın gelecek yıllarda tarafların sosyal ve ekonomik durumlarına göre ne kadar ödeneceğini karara bağlayabilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "taraf — istemin sahibi değişmiş olabilir",
+   "uyari": {},
+   "sn": 2.285
+  },
+  "tekrar": {
+   "metin": "Hâkim isterse, irat biçiminde ödenmesine karar verilen nafakanın gelecek yıllarda tarafların sosyal ve ekonomik durumlarına göre ne kadar ödeneceğini karara bağlayabilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "taraf — istemin sahibi değişmiş olabilir",
+   "uyari": {},
+   "sn": 1.883
+  }
+ },
+ "254": {
+  "ilk": {
+   "metin": "Hakem veya hakem kurulu yukarıda belirtilen her iki durumda gecikmenin haklı sebebe dayandığı sonucuna varırsa, süresinde ileri sürülmeyen itirazı kabul edebilir.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.285
+  }
+ },
+ "260": {
+  "ilk": {
+   "metin": "Hâkim istemiyle irat biçiminde ödenmesine karar verilen bu giderlerin gelecek yıllarda tarafların sosyal ve ekonomik durumlarına göre ne kadar ödeneceğini karara bağlayabilir.",
+   "token": 43,
+   "eos": true,
+   "neden": "taraf — istemin sahibi değişmiş olabilir",
+   "uyari": {},
+   "sn": 2.285
+  },
+  "tekrar": {
+   "metin": "Hâkim istemiyle irat biçiminde ödenmesine karar verilen bu giderlerin gelecek yıllarda tarafların sosyal ve ekonomik durumlarına göre ne kadar ödeneceğini karara bağlayabilir.",
+   "token": 43,
+   "eos": true,
+   "neden": "taraf — istemin sahibi değişmiş olabilir",
+   "uyari": {},
+   "sn": 2.207
+  }
+ },
+ "370": {
+  "ilk": {
+   "metin": "Bu tazminattan dolayı görevinin gereklerine aykırı davranarak görevini kötüye kullanan hâkimler ve Cumhuriyet savcılarına bir yıl içinde rücu eder.",
+   "token": 38,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "Devletin rolü"
+    ]
+   },
+   "sn": 2.285
+  }
+ },
+ "8": {
+  "ilk": {
+   "metin": "Zarata bağlı hakkı tehlikeye düşen alacaklı, alacağı mutlak olan alacaklıların haklarını muhafaza için yapacağı tedbirleri ittihaz edebilir.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.40225
+  }
+ },
+ "13": {
+  "ilk": {
+   "metin": "Bir müddet mukavele edilmemişse, ariyet alanın ariyet şeyi akit mucibince kullanmayla ya da kullanabilecek kadar bir zaman geçmesiyle akit nihayet bulur.",
+   "token": 42,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.40225
+  }
+ },
+ "294": {
+  "ilk": {
+   "metin": "Tasfiye usulüne veya tasfiye sonucunda her bir ortağa dağıtılacak paya ilişkin uyuşmazlıklar, ilgililerin isteğiyle hâkim tarafından çözüme bağlanır.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.40225
+  }
+ },
+ "345": {
+  "ilk": {
+   "metin": "Hükümden sonraki yargılama giderlerini hangi tarafın ödeyeceği, miktarı ve dökümüyle bu giderlerin hangi tarafa yükletileceği, mahkemece ilamın altına yazılır.",
+   "token": 47,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.40225
+  }
+ },
+ "373": {
+  "ilk": {
+   "metin": "Alacaklı yukarıdaki fıkralarda öngörülen gereklerden birini yerine getirmezse, bundan dolayı kefilin uğradığı zarar miktarınca ona karşı haklarını kaybeder.",
+   "token": 46,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.43375
+  }
+ },
+ "420": {
+  "ilk": {
+   "metin": "Hakem veya hakem kurulu tahkim sözleşmesinin mevcut veya geçerli olup olmadığına dair itirazlar da dâhil olmak üzere kendi yetkisi hakkında karar verebilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.43375
+  }
+ },
+ "434": {
+  "ilk": {
+   "metin": "İhtiyati haciz, muhafaza tedbirleri ve geçici düzenleme kararları gibi geçici hukuki korumalara dair diğer kanunlarda yer alan özel kurallar saklıdır.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.43375
+  }
+ },
+ "10": {
+  "ilk": {
+   "metin": "Evvelki borçlunun yerine yenisinin kaim olması ve borçtan beraeti borcun naklı müteahhidi ile alacaklı arasında yapılacak akit ile vukubulur.",
+   "token": 48,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.43375
+  }
+ },
+ "28": {
+  "ilk": {
+   "metin": "Şirket her ortağın sermaye koyma taahhüdünü yerine getirmesine talep ve dava edebilir.",
+   "token": 25,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 2.22275
+  },
+  "tekrar": {
+   "metin": "Şirket her ortağın sermaye koyma taahhüdünü yerine getirmesine talep ve dava edebileceği gibi ifada gecikme nedeniyle uğradığı zararın tazminini de isteyebilir.",
+   "token": 46,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — istiyebilir / isteyebilir"
+    ]
+   },
+   "sn": 2.207
+  }
+ },
+ "222": {
+  "ilk": {
+   "metin": "Kişinin üzerinde mutlak surette tasarruf edebileceği bir hakkına dair olmak üzere açıkladığı rızası çerçevesinde işlenen fiilden dolayı kimseye ceza verilmez.",
+   "token": 46,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.22275
+  }
+ },
+ "355": {
+  "ilk": {
+   "metin": "Duruşma sonunda bölge adliye mahkemesi istinaf başvurusunu esastan reddetmek veya ilk derece mahkemesi hükmünü kaldırarak yeniden hüküm kurmak için gerekli kararları verir.",
+   "token": 47,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "kapsam": [
+     "dahil"
+    ]
+   },
+   "sn": 2.22275
+  }
+ },
+ "19": {
+  "ilk": {
+   "metin": "Türkiye'de suç işleyen kişi, Türk kanunlarına göre cezalandırılır ve bundan dolayı bir Türk hakkında yabancı memlekette hüküm verilir.",
+   "token": 37,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 2.22275
+  },
+  "tekrar": {
+   "metin": "Türkiye'de suç işleyen kişi, Türk kanunlarına göre cezalandırılır ve bundan dolayı bir Türk hakkında yabancı memlekette hüküm verilmişse Türkiye'de muhakeme olunur.",
+   "token": 45,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 2.207
+  }
+ },
+ "34": {
+  "ilk": {
+   "metin": "Şirketi temile doğru olan kişi, şirketin gayesine dahil olan her nevi iş ve hukuki muameleleri şirket namına yapmak ve şirketin unvanını kullanmak zorundadır.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — temsile / temile"
+    ]
+   },
+   "sn": 2.49225
+  }
+ },
+ "88": {
+  "ilk": {
+   "metin": "Taşıma senedi tanzim edilmemişse, gönderen talebettiği takdirde taşıyıcı taşıma senedine yazılacak hususları ihtiva eden bir ilmühaberi imzalayıp vermeye mecburdur.",
+   "token": 47,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — vermiye / vermeye"
+    ]
+   },
+   "sn": 2.49225
+  }
+ },
+ "210": {
+  "ilk": {
+   "metin": "İşgürlüğü bağlayıcı cezaya mahkûmiyet nedeniyle kısıtlı bulunan kişi üzerindeki vesayet hapis hâlinin hukuka uygun bir biçimde bitmesiyle kendiliğinden ortadan kalkar.",
+   "token": 45,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.49225
+  }
+ },
+ "220": {
+  "ilk": {
+   "metin": "Mirasbırakan terekenin tamamı üzerinde yetkili olmak üzere vasiyeti yerine getirme görevlisi atamışsa, önemli bir engel bulunmadıkça terekenin yönetimi ona verilir.",
+   "token": 49,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.49225
+  }
+ },
+ "313": {
+  "ilk": {
+   "metin": "İspatın konusunu tarafların üzerinde anlaşamadıkları ve uyuşmazlığın çözümünde etkili olabilecek çekişmeli vakıalar oluşturur ve bu vakıaların ispatı için delil gösterilir.",
+   "token": 49,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.38675
+  }
+ },
+ "327": {
+  "ilk": {
+   "metin": "Konulan ayni sermaye ile kuruluş sırasında devralınacak işletmelere ve ayınlara şirket merkezinin bulunacağı yerdeki asliye ticaret mahkemesince atanan bilirkişilerce değer biçilir.",
+   "token": 48,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.38675
+  }
+ },
+ "383": {
+  "ilk": {
+   "metin": "Bir kişi taşınmaz mülkiyetinden doğan yetkileri kullanırken ve özellikle işletme faaliyetini sürdürürken komşularını olumsuz etkileyecek taşkınlıktan kaçınmak zorundadır.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.38675
+  }
+ },
+ "398": {
+  "ilk": {
+   "metin": "Ödül sözü veren, sonucun gerçekleşmesinden önce sözünden cayarsa veya sonucun gerçekleşmesini engellerse, dürüstlük kurallarına göre yapılan giderleri ödemek zorundadır.",
+   "token": 43,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.38675
+  }
+ },
+ "181": {
+  "ilk": {
+   "metin": "Ana, baba ve çocuk ailenin huzur ve bütünlüğüne birbirlerine yardım etmek, saygı ve anlayış göstermek ve aile onurunu gözetmek zorundadır.",
+   "token": 41,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.21875
+  }
+ },
+ "244": {
+  "ilk": {
+   "metin": "Geici işçi sağlama sözleşmesi ile çalışan işçi 30 uncu maddenin uygulanmasında özel istihdam bürosu ve geçici işçi çalıştıran işverenin işçi sayısına dâhil edilmez.",
+   "token": 48,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü",
+     "yazım veya terim — geçici / geici"
+    ]
+   },
+   "sn": 2.21875
+  }
+ },
+ "247": {
+  "ilk": {
+   "metin": "Elektronik ortamdan fizikî örnek çıkartılması gereken durumlarda tutanak veya belgenin aslının aynı olduğu belirtilerek hâkim veya görevlendirdiği yazı işleri müdürü imzalanır ve mühürlenir.",
+   "token": 47,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.21875
+  }
+ },
+ "292": {
+  "ilk": {
+   "metin": "Haklı fiilin işlendiği veya zararın meydana geldiği ya da gelme ihtimalinin bulunduğu yer ya da zarar görenin yerleşim yeri mahkemesi de yetkilidir.",
+   "token": 40,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "terim": [
+     "haksız fiil"
+    ]
+   },
+   "sn": 2.21875
+  }
+ },
+ "432": {
+  "ilk": {
+   "metin": "Suh, görülmekte olan bir davada tarafların aralarındaki uyuşmazlığı kısmen veya tamamen bitirmek için mahkeme huzurunda yapmış oldukları bir sözleşmedir.",
+   "token": 44,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 2.46075
+  },
+  "tekrar": {
+   "metin": "Suh, görülmekte olan bir davada tarafların aralarındaki uyuşmazlığı kısmen veya tamamen bitirmek için mahkeme huzurunda yapmış oldukları bir sözleşmedir.",
+   "token": 44,
+   "eos": true,
+   "neden": "terim kaybı — sulh",
+   "uyari": {},
+   "sn": 2.207
+  }
+ },
+ "25": {
+  "ilk": {
+   "metin": "Bir müddet tayin edilip de taraflardan biri ölür veya hacir altına alınırsa her iki taraf ve halefleri on gün önce haber vermek şartıyla cari hesap mukavelesini feshedebilir.",
+   "token": 48,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.46075
+  }
+ },
+ "208": {
+  "ilk": {
+   "metin": "Yönetim yetkisi olmasa bile her ortağın, ortaklığın işleyişi hakkında bilgi alma, defter ve kayıtlarını inceleme, bunlardan örnek alma ve mali durumu hakkında özet çıkarma hakkı vardır.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.46075
+  }
+ },
+ "209": {
+  "ilk": {
+   "metin": "İşin ertelenmesi, mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle tamamen giderilmesi şartına bağlı tutulabilir.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.46075
+  }
+ },
+ "391": {
+  "ilk": {
+   "metin": "Mahkeme bilirkişinin oy ve görüşünü özlü olarak açıklamasına karar verirse bilirkişinin açıklamaları tutanağa geçirilir ve tutanağın altına bilirkişinin de imzası alınır.",
+   "token": 48,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.5665
+  }
+ },
+ "7": {
+  "ilk": {
+   "metin": "Müruru zaman alacağın muaccel olduğu günden başlayır. Alacağın muacceliyeti bir ihbar vukuuna tabi ise müruru zaman bu haberin verilebileceği günden başlayarak cereyan eder.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.5665
+  }
+ },
+ "87": {
+  "ilk": {
+   "metin": "Miras senedi ve varanttan mürekkep olan vesikanın dip koçanlı bir defterden koparılmışsa ve defterin umumi mağazaya ait vesikalar arasında saklanması şarttır.",
+   "token": 52,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.5665
+  }
+ },
+ "182": {
+  "ilk": {
+   "metin": "İşçinin normal haftalık çalışma süresinin tam süreli iş sözleşmesiyle çalışan emsal işçiye göre önemli ölçüde daha az belirlenmesi durumunda sözleşme kısmî süreli iş sözleşmesidir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.5665
+  }
+ },
+ "225": {
+  "ilk": {
+   "metin": "Bir başkası vasilikten kaçınmış veya atanmasına itiraz edilmişse, yerine bir başkası atanıncaya kadar vasiye ait görevleri yerine getirmek zorundadır.",
+   "token": 44,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 2.375
+  },
+  "tekrar": {
+   "metin": "Bir başkasına atanan kişi, vasilikten kaçınmış veya atanmasına itiraz edilmişse, yerine bir başkası atanıncaya kadar vasiye ait görevleri yerine getirmek zorundadır.",
+   "token": 48,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 2.75
+  }
+ },
+ "265": {
+  "ilk": {
+   "metin": "Bir kişi durumun gereklerine göre ancak ücret karşılığında yapılabilecek bir işi belli bir zaman için görür ve bu iş de işveren tarafından kabul edilirse, aralarında hizmet sözleşmesi kurulmuş sayılır.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.375
+  }
+ },
+ "315": {
+  "ilk": {
+   "metin": "Yetkili hakim ve savcı kararı olmadan kişiyi genital muayeneye gönderen veya bu muayeneyi yapan fail hakkında üç aydan bir yıla kadar hapis verilir.",
+   "token": 45,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.375
+  }
+ },
+ "424": {
+  "ilk": {
+   "metin": "Paylaşma sözleşmesiyle mirasçılar, tereke mallarının tamamı veya bir kısmı üzerindeki elbirliği mülkiyetini miras payları oranında paylı mülkiyete dönüştürülmesini de kabul edebilir.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.375
+  }
+ },
+ "17": {
+  "ilk": {
+   "metin": "Alacaklı mekfulünbihi tediye eden kefil borçluya rücu hakkını kullanmağa ve elinde bulunan rehinleri nakde tahvile medar olabilecek senetleri ona teslime mecburdur.",
+   "token": 52,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.535
+  }
+ },
+ "39": {
+  "ilk": {
+   "metin": "Senetleri nama yazılı olan pay sahipleriyle önceden şirkete bir hisse senedi tevdi ederek ikametgahını bildiren pay sahiplerine, taahhütlü mektup gönderilmesi suretiyle de toplantı günü bildirilir.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.535
+  }
+ },
+ "150": {
+  "ilk": {
+   "metin": "Kişi belli bir hakkı kullanmak için yetkili kamu makamlarına verdiği dilekçe hukuki bir neden olmadan kabul edilmemesi halinde fail hakkında altı aya kadar hapis verilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.535
+  }
+ },
+ "163": {
+  "ilk": {
+   "metin": "Bu önlemler özellikle kanunda belirtilen durumlarda terekede bulunan mal ve hakların yazımına, terekenin mühürlenmesine, terekenin resmen yönetilmesine ve vasiyetnamelerin açılmasına ilişkindir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.535
+  }
+ },
+ "281": {
+  "ilk": {
+   "metin": "Yetkili makamların kanun ve düzenleyici işlemlere göre açıklanmasını yasakladığı ve niteliği bakımından gizli kalması gereken bilgileri temin eden kişiye bir yıldan üç yıla kadar hapis verilir.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.67975
+  }
+ },
+ "287": {
+  "ilk": {
+   "metin": "Kredi emri verilen, kredi emrinden yararlanana kendiliğinden önel verir veya kendisine talimat verdiği hâlde kredi emrinden yararlanana başvurmayı ihmal ederse, kredi emri veren sorumluluktan kurtulur.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.67975
+  }
+ },
+ "309": {
+  "ilk": {
+   "metin": "Yönetim kurulu, işlerin gidişini izlemek, kendisine sunulacak konularda rapor hazırlamak, kararlarını uygulatmak veya iç denetim amacıyla içlerinde yönetim kurulu üyelerinin de bulunabileceği komiteler ve komisyonlar kurabilir.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.67975
+  }
+ },
+ "411": {
+  "ilk": {
+   "metin": "Defterlerin ve gerekli diğer kayıtların elektronik ortamda tutulması durumunda, bilgilerin saklanma süresince bunlara ulaşılmasının ve bu süre içinde bunların her zaman kolaylıkla okunmasının sağlanması şarttır.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.67975
+  }
+ },
+ "419": {
+  "ilk": {
+   "metin": "Zorunlu ve ivedi işlerin yapılmasına dair kanun kuralları saklı kalmak şartıyla paydaşların çoğunlukla alacağı kararla olağan yönetim işlerinde yetkiyle ilgili farklı düzenleme getirilebilir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.56625
+  }
+ },
+ "153": {
+  "ilk": {
+   "metin": "Düzenlenen belgenin kişiye haksız bir menfaat sağlaması ya da kamunun veya kişilerin zararına bir sonuç doğurucu nitelikte olması halinde resmi belgede sahtecilik kurallarına göre ceza verilir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.56625
+  }
+ },
+ "251": {
+  "ilk": {
+   "metin": "Bir çocuk eğitim ve öğrenimi için yapılan giderler nedeniyle geri verme yükümlülüğü, mirasbırakanın aksini arzuladığı ispat edilmedikçe ancak alışılmış ölçüleri aşan kısım için mevcuttur.",
+   "token": 50,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.56625
+  }
+ },
+ "303": {
+  "ilk": {
+   "metin": "Mirasbırakanın katılması veya izin olmadan bir mirasçının henüz açılmamış bir miras hakkında diğer mirasçılar veya üçüncü bir kişiyle yapacağı sözleşmeler geçerli değildir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.56625
+  }
+ },
+ "317": {
+  "ilk": {
+   "metin": "Mirasçılar, mirasbırakan ile aralarındaki ilişkiler hakkında paylaşmanın eşitliğe ve adalete uygun olması için göz önüne alınması gereken bütün bilgileri birbirlerine vermekle zorundadır.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.69925
+  }
+ },
+ "358": {
+  "ilk": {
+   "metin": "Ödeme süresi bir yıldan daha uzun veya belirsiz olan sözleşmelerde alıcı, satılanın devrine kadar 269 uncu madde uyarınca sözleşmeden cayarsa satıcı bu hesap üzerindeki bütün haklarını kaybeder.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.69925
+  }
+ },
+ "374": {
+  "ilk": {
+   "metin": "Avanın konusuz kalması yüzünden davanın esası hakkında bir karar verilmesine gerek bulunmayan durumlarda hâkim, davanın açıldığı tarihteki tarafların haklılık durumuna göre yargılama giderlerini takdir ve hükmeder.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "davanın konusuz kalması"
+    ]
+   },
+   "sn": 2.69925
+  }
+ },
+ "91": {
+  "ilk": {
+   "metin": "Gemi memleket içinde henüz resmen ölçülmemişse, mesaha şahadetnamesi yerine geçmek için Türkiye dışında yapılmış ölçmeye dair belgenin veya tasdikli başka bir vesikanın ibrazı gerekir.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.69925
+  }
+ },
+ "143": {
+  "ilk": {
+   "metin": "Bu kanunun 74 üncü maddesinde öngörülen izinlerin bittikten sonra mecburi ilköğretim çağının başladığı tarihi takip eden ay başına kadar bu maddeye göre ebeveynlerden biri kısmi süreli çalışma isteyebilir.",
+   "token": 54,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.7615
+  }
+ },
+ "291": {
+  "ilk": {
+   "metin": "İş, hava veya demiryolu ulaşımında kişilerin hayatı, sağlığı veya malvarlığı için bir tehlikeye taksirle neden olan kişiye üç aydan üç yıla kadar hapis verilir.",
+   "token": 49,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.7615
+  }
+ },
+ "322": {
+  "ilk": {
+   "metin": "İşyerinde böyle bir işçi yoksa, o işkolunda şartlara uygun işyerinde aynı veya benzer işi üstlenen tam süreli iş sözleşmesiyle çalıştırılan işçi esas alınır.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.7615
+  }
+ },
+ "361": {
+  "ilk": {
+   "metin": "Miras reddeden atanmış mirasçının payı mirasbırakanın ölüme bağlı tasarrufundan arzusunu başka türlü olduğu anlaşılmadıkça mirasbırakanın en yakın yasal mirasçılarına kalır.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.7615
+  }
+ },
+ "348": {
+  "ilk": {
+   "metin": "İkinci derece mahkemesinin bu kararlarına karşı istinaf yoluna, bölge adliye mahkemesi hukuk dairelerinin başkan ve üyeleri hakkındaki kararlarına karşı da temyiz yoluna ancak hükümle birlikte başvurulabilir.",
+   "token": 56,
+   "eos": true,
+   "neden": "sıra veya atıf değişti",
+   "uyari": {},
+   "sn": 2.73825
+  },
+  "tekrar": {
+   "metin": "İkinci derece mahkemesinin bu kararlarına karşı istinaf yoluna, bölge adliye mahkemesi hukuk dairelerinin başkan ve üyeleri hakkındaki kararlarına karşı da temyiz yoluna ancak hükümle birlikte başvurulabilir.",
+   "token": 56,
+   "eos": true,
+   "neden": "sıra veya atıf değişti",
+   "uyari": {},
+   "sn": 2.75
+  }
+ },
+ "61": {
+  "ilk": {
+   "metin": "Keşideci poliçede ödiyecek üçüncü bir şahsı göstermeksizin, muhatabın ikametgahından başka bir yeri ödeme yeri olarak göstermişse muhatap kabul şerhinde bir üçüncü şahsı gösterebilir.",
+   "token": 56,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.73825
+  }
+ },
+ "67": {
+  "ilk": {
+   "metin": "Eğer protesto,aynı bir poliçenin mütaaddit nüshaları veya poliçenin aslı ile bir sureti ibraz edilerek tanzim edilmişse protestoyu bu nüshalardan birine veya asıl senede bağlamak gerekir.",
+   "token": 56,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.73825
+  }
+ },
+ "75": {
+  "ilk": {
+   "metin": "Bir ciranta aldığı ihbarı bunları aldığı günü takibeden iki iş günü içinde önceki ihbarları yapan kişilerin ad soyadı ve adreslerini de göstermek için kendi cirantasına bildirmeye mecburdur.",
+   "token": 54,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.73825
+  }
+ },
+ "160": {
+  "ilk": {
+   "metin": "Aksi kararlaştırılmadıkça taraflardan birinin talebi veya hakem ya da hakem kurulunun gerekli görmesi için bilirkişiler yazılı veya özlü raporlarını vermelerinden sonra çağrılacakları duruşmaya katılırlar.",
+   "token": 53,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.66
+  }
+ },
+ "261": {
+  "ilk": {
+   "metin": "İnşaat veya yıkım faaliyeti sırasında insan hayatı veya beden bütünlüğü için gereken tedbirleri almayan kişiye üç aydan bir yıla kadar hapis veya adlî para cezası verilir.",
+   "token": 52,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.66
+  }
+ },
+ "273": {
+  "ilk": {
+   "metin": "Ancak kendi bölge listesinde ilgili uzmanlık alanında bilirkişi olmasına rağmen diğer bir bölgedeki bilirkişinin görevlendirme yapılan yer daha yakın bir mesafede bulunması durumunda bu listeden de görevlendirme yapılabilir.",
+   "token": 54,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.66
+  }
+ },
+ "312": {
+  "ilk": {
+   "metin": "Karalananın önemli ayıplarla teslimi hâlinde kiracı borçlunun temerrüdüne veya kiraya verenin kiralananın sonradan ayıplı duruma gelmesinden doğan sorumluluğuna dair kurallara başvurabilir.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — kiralananın / karalananın"
+    ]
+   },
+   "sn": 2.66
+  }
+ },
+ "338": {
+  "ilk": {
+   "metin": "Bu durumda özel istihdam bürosu işçinin geçici iş ilişkisinden kaynaklanan ücretinden, işçiyi gözetme borçundan ve sosyal sigorta primlerinden sözleşme süresiyle sınırlı olmak üzere sorumludur.",
+   "token": 57,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — borcundan / borçundan"
+    ]
+   },
+   "sn": 2.746
+  }
+ },
+ "368": {
+  "ilk": {
+   "metin": "Arazinin üzerinden geçecek mecralarda olağanüstü durumlar varsa malik, bu mecraların üzerinden geçileceği arazi parçasının uygun bir kısmının zararını tam olarak karşılayacak bir bedelle satın alınmasını isteyebilir.",
+   "token": 56,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.746
+  }
+ },
+ "142": {
+  "ilk": {
+   "metin": "Bakanlık, piramit atış sistemleri ile ilgili gerekli incelemeleri yapmaya ve varsa elektronik sistemin ülkemizde durdurulması dâhil ilgili kamu kurum veya kuruluşlarıyla iş birliği için gerekli önlemleri almaya yetkilidir.",
+   "token": 56,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.746
+  }
+ },
+ "298": {
+  "ilk": {
+   "metin": "Hukukkî bir işlem gereği veya paylı mal sürekli bir amaca özgülenmişse paylı mülkiyeti devam ettirme zorundadır.",
+   "token": 35,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kip": [
+     "izin"
+    ]
+   },
+   "sn": 2.746
+  },
+  "tekrar": {
+   "metin": "Hukukkî bir işlem gereği veya paylı mal sürekli bir amaca özgülenmişse paylı mülkiyeti devam ettirme yükümlülüğü bulunmadıkça paydaşlardan her biri malın paylaşılmasını isteyebilir.",
+   "token": 51,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.75
+  }
+ },
+ "51": {
+  "ilk": {
+   "metin": "Bu son halde hak veya borç sahibi kimselerden birinin muvafakati olmadan bu değişiklik, ancak değişikliği yapan alacaklı ile onun haklarına doğrudan doğruya halef olan şahıs arasında hüküm ifade eder.",
+   "token": 59,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (olumsuz koşul)",
+   "uyari": {},
+   "sn": 2.8515
+  },
+  "tekrar": {
+   "metin": "Bu son halde hak veya borç sahibi kimselerden birinin muvafakati olmadan bu değişiklik, ancak değişikliği yapan alacaklı ile onun haklarına doğrudan doğruya halef olan şahıs arasında hüküm ifade eder.",
+   "token": 59,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (olumsuz koşul)",
+   "uyari": {},
+   "sn": 2.75
+  }
+ },
+ "106": {
+  "ilk": {
+   "metin": "Donatma iştiraki mukavelesinin değiştirilmesine mütaallik veya bu mukavelenin kurallarına aykırı ya da donatma iştirakinin maksadına yabancı kararlar için müşterek donatanların hepsinin rey birliği gerekir.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.8515
+  }
+ },
+ "141": {
+  "ilk": {
+   "metin": "Hakem veya hakem kurulu, delillerin ikamesi, özlü beyanlarda bulunulması veya bilirkişiden açıklama istemesi gibi nedenlerle duruşma yapılmasına karar verebilir.",
+   "token": 41,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu",
+   "uyari": {},
+   "sn": 2.8515
+  },
+  "tekrar": {
+   "metin": "Hakem veya hakem kurulu, delillerin ikamesi, özlü beyanlarda bulunulması veya bilirkişiden açıklama istenmesi gibi nedenlerle duruşma yapılmasına karar verebilir.",
+   "token": 42,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu",
+   "uyari": {},
+   "sn": 2.94525
+  }
+ },
+ "262": {
+  "ilk": {
+   "metin": "Görevsizlik veya yetkisizlik kararından sonra davaya bir başka mahkemede devam edilmemişse talep üzerine davanın açıldığı mahkeme dosya üzerinden bu durumu tespit eder.",
+   "token": 45,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "davacı"
+    ]
+   },
+   "sn": 2.8515
+  }
+ },
+ "408": {
+  "ilk": {
+   "metin": "Ödeme süresi bir yıldan daha uzun veya belirsiz olan sözleşmelerde alıcı ödemeleri sözleşmede belirtilen bir bankada kendi adına açılacak gelir getiren bir tasarruf veya yatırım hesabına yatırmakla yükümlüdür.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "415": {
+  "ilk": {
+   "metin": "Bilirkişi raporunda ve özlü açıklamalarında çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapamaz hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerde bulunamaz.",
+   "token": 54,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "187": {
+  "ilk": {
+   "metin": "İşyerinde çalışan işçilerin niteliklerine uygun açık yer bulunduğunda kısmî süreliden tam süreliye veya kısmî süreliden kısmî süreliye geçirilme istekleri işverence dikkate alınır ve boş yerler zamanında duyurulur.",
+   "token": 60,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü",
+   "uyari": {},
+   "sn": 2.96875
+  },
+  "tekrar": {
+   "metin": "İşyerinde çalışan işçilerin niteliklerine uygun açık yer bulunduğunda kısmî süreliden tam süreliye veya kısmî süreliden kısmî süreliye geçirilme istekleri işverence dikkate alınır ve boş yerler zamanında duyurulur.",
+   "token": 60,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü",
+   "uyari": {},
+   "sn": 2.94525
+  }
+ },
+ "189": {
+  "ilk": {
+   "metin": "Bağit yargılama usulünün uygulanmasına karar verildiği takdirde mahkeme iddianame, mağdur ve şikâyetçiye tebliğ edilerek, beyan ve savunmalarını iki hafta içinde yazılı olarak bildirmeleri gerekir.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "sanık"
+    ]
+   },
+   "sn": 2.96875
+  }
+ },
+ "232": {
+  "ilk": {
+   "metin": "Satılanı devir süresi bir yıldan daha uzun veya belirsiz taksitle satışta alıcı, satılanın devrinden önce ödemeleri yapmakla yükümlüyse ön ödemeli taksitle satışa ilişkin kurallar kıyas yoluyla uygulanır.",
+   "token": 56,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.867
+  }
+ },
+ "258": {
+  "ilk": {
+   "metin": "Asıl borçlu anaparanın veya yarım yıllık döneme ait faizin ödenmesinde ya da yıldan yıla yapılması öngörülen anapara ödemelerinde altı ay gecikirse, alacaklının durumu kefile bildirmesi gerekir.",
+   "token": 59,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.867
+  }
+ },
+ "35": {
+  "ilk": {
+   "metin": "Ancak şirket mukavelesinin tescil ve ilan edilmiş olan kısmına göre şirket ilzam edilebilmesi için mütaaddit ortakların imzası şart kılınmışsa, bu şart üçüncü şahıslara da muteberdir.",
+   "token": 59,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.867
+  }
+ },
+ "52": {
+  "ilk": {
+   "metin": "Borçlu hamile yazılı bir senetten doğan alacağa karşı ancak senedin hükümsüzlüğüne taalluk eden veya senetten anlaşılan defilerle alacaklı her kimse ona karşı şahsan haiz olduğu defileri ileri sürebilir.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.867
+  }
+ },
+ "73": {
+  "ilk": {
+   "metin": "Şart bir ciranta veya aval veren bir kişi tarafından konduğu takdirde bu şarta rağmen çekilmiş bir protestonun gerektirdiği masrafları poliçeden dolayı taahhüt altına girenlerin hepsi tazmin ile mükelleftirler.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "92": {
+  "ilk": {
+   "metin": "Gemi tamamen veya kısmen memleket içinde inşa edilmişse, inşa halindeki gemilere mahsus sicilde kayıtlı bulunup bulunmadığına dair inşaat yeri sicil memurluğundan alınacak bir vesikanın tevdi edilmesi gerekir.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "156": {
+  "ilk": {
+   "metin": "Yetkili makamlar izin veren kuruluşlar ile kooperatiflerin alacaklarının güvence altına alınması için zilyetlik devredilmeden de icra dairesinde tutulacak özel icile yazılmak suretiyle hayvanlar üzerinde rehin kurulabilir.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "sicile kayıt işlemi"
+    ]
+   },
+   "sn": 2.9375
+  }
+ },
+ "207": {
+  "ilk": {
+   "metin": "Bir resmi belgeyi sahte olarak düzenleyen, gerçek bir resmi belgeyi başkalarını aldatacak şekilde değiştiren veya sahte resmi belgeyi kullanan kişiye iki yıldan beş yıla kadar hapis verilir.",
+   "token": 57,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "238": {
+  "ilk": {
+   "metin": "İşçinin geçici işçiyi çalıştıran işverenin işyerindeki çalışma süresince temel çalışma koşulları, bu işçilerin aynı iş için doğrudan istihdamı için sağlanacak koşullar altında olamaz.",
+   "token": 49,
+   "eos": true,
+   "neden": "terim kaybı — aynı işveren",
+   "uyari": {},
+   "sn": 2.9375
+  },
+  "tekrar": {
+   "metin": "İşçinin geçici işçiyi çalıştıran işverenin işyerindeki çalışma süresince temel çalışma koşulları, bu işçilerin aynı iş için doğrudan istihdamı için sağlanacak koşullar altında olamaz.",
+   "token": 49,
+   "eos": true,
+   "neden": "terim kaybı — aynı işveren",
+   "uyari": {},
+   "sn": 2.94525
+  }
+ },
+ "283": {
+  "ilk": {
+   "metin": "Feragat veya kabul, dosyanın temyiz incelemesine gönderilmesinden sonra yapılmış, Yargıtay temyiz incelemesi yapmaksızın dosyayı feragat veya kabul için ek karar verilmek üzere hükmü veren mahkemeye gönderir.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "356": {
+  "ilk": {
+   "metin": "Yargılamanın yenilenmesi isteği kanunda belirlenen şekilde yapılmamış veya yargılamanın yenilenmesini gerektirecek yasal hiçbir neden gösterilmemiş veya bunu doğrulayacak deliller açıklanmamışsa, bu istem kabule değer görülmeyerek reddedilir.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "357": {
+  "ilk": {
+   "metin": "Sözleşmeden dönülmesi durumunda paket tur düzenleyicisi veya aracısının dönme bildiriminin kendisine ulaştığı günden itibaren tüketicinin ödemiş olduğu tüm bedeli herhangi bir kesinti yapmaksızın derhâl iade etmesi zorunludur.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "382": {
+  "ilk": {
+   "metin": "Müteselsil borçlulardan biri veya birkaçı ile alacaklı arasında ya da müteselsil alacaklılardan biri veya birkaçı ile borçlu arasında oluşan kesin hüküm, diğerleri hakkında geçerli değildir.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "407": {
+  "ilk": {
+   "metin": "Yargıtay süresi içinde temyiz başvurusunda bulunmadığını, hükmün temyiz edilemez olduğunu, temyiz edenin buna hakkı olmadığını ya da temyiz dilekçesinin temyiz nedenlerini içermediğini saptarsa temyiz isteğini reddeder.",
+   "token": 57,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "436": {
+  "ilk": {
+   "metin": "Diğer tarafın ikinci fıkrada yazılan şartlara göre tutulan ticari defterlerinin ilgili hususta hiçbir kayıt içermemesi hâlinde ticari defterler sahibi lehine delil olarak kullanılamaz.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "36": {
+  "ilk": {
+   "metin": "Bir ortağın şahsına ait nedenlerden dolayı şirketin feshinin istenebileceği durumlarda ve mukavelede hüküm bulunduğu takdirde diğer ortakların ekseriyeti şirketten çıkararak şirketin devamına karar verebilir.",
+   "token": 54,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9375
+  }
+ },
+ "83": {
+  "ilk": {
+   "metin": "Protesto vaktinde çekilmemişse, lüzumu halinde ödiyecek kimseyi göstermiş olan veya araya girme yoluyla lehine poliçe kabul edilmiş olan kişiyle onlardan sonra gelen borçlular mesuliyetten kurtulmuş olur.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9845
+  }
+ },
+ "206": {
+  "ilk": {
+   "metin": "Bu Kanunun yürürlüğe girdiği tarihten önceki tüketici işlemlerine, bunların hukuken bağlayıcı olup olmadıklarına ve sonuçlarına bu işlemler hangi kanun yürürlükte iken gerçekleşmişse kural olarak o kanun kuralları uygulanır.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.9845
+  }
+ },
+ "242": {
+  "ilk": {
+   "metin": "İş payı karşılığı inşaat, taşınmaz satış vaadi, kira, alım, önalım, gerialım sözleşmelerinden doğan haklar tapu kütüğüne şerhedilebilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "tekrarlanan terim — şerh"
+    ]
+   },
+   "sn": 2.9845
+  },
+  "tekrar": {
+   "metin": "İş payı karşılığı inşaat, taşınmaz satış vaadi, kira, alım, önalım, gerialım sözleşmelerinden doğan haklar tapu kütüğüne şerhedilebilir.",
+   "token": 44,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "tekrarlanan terim — şerh"
+    ]
+   },
+   "sn": 2.94525
+  }
+ },
+ "380": {
+  "ilk": {
+   "metin": "Kişi dışarı çıkarırken direnç gösterir veya karışıklıklara neden olursa yakalanır ve hâkim veya mahkeme tarafından verilecek bir kararla dört güne kadar disiplin hapsine konulabilir.",
+   "token": 50,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {
+    "kapsam": [
+     "hariç"
+    ]
+   },
+   "sn": 2.9845
+  },
+  "tekrar": {
+   "metin": "Kişi dışarı çıkarırken direnç gösterir veya karışıklıklara neden olursa yakalanır ve hâkim veya mahkeme tarafından verilecek bir kararla derhâl dört güne kadar disiplin hapsine konulabilir.",
+   "token": 53,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {
+    "kapsam": [
+     "hariç"
+    ]
+   },
+   "sn": 3.0585
+  }
+ },
+ "27": {
+  "ilk": {
+   "metin": "Sermaye olarak gayrimenkul mülkiyeti veya gayrimenkul üzerinde mevcut veya tesis edilecek ayni bir hakkın konulması taahhüdünü ihtiva eden şirket mukavelesi kuralları, resmi şekil aranmaksızın muteberdir.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "53": {
+  "ilk": {
+   "metin": "Borçlu ile önceki hamillerden birisi arasında doğrudan doğruya mevcut münasebetlere dayanan defilerin dermeyanı, ancak senedi iktisabederken hamilin bilerek borçlunun zararına hareket etmişse caizdir.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "94": {
+  "ilk": {
+   "metin": "Şöyle ki gemi veya gemi payı, gemi yolculukta bulunduğu sırada temlikedilirse temlik edenle iktisapeden arasındaki münasebetlerde bu yolculuğun kar veya zararı aksine anlaşma olmadıkça iktisap edenindir.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "138": {
+  "ilk": {
+   "metin": "Kara, deniz, hava veya demiryolu ulaşım araçlarını kişilerin hayat, sağlık veya malvarlığı açısından tehlikeli olabilecek şekilde sevk ve idare eden kişiye dört aydan iki yıla kadar hapis verilir.",
+   "token": 59,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 2.96875
+  }
+ },
+ "140": {
+  "ilk": {
+   "metin": "Bu Kanunun dava şartı olarak arabuluculuğa ilişkin kuralları ilk derece mahkemeleri ve bölge adliye mahkemeleri ile Yargıtayda görülmekte olan davalar için uygulanmaz.",
+   "token": 47,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.2305
+  },
+  "tekrar": {
+   "metin": "Bu Kanunun dava şartı olarak arabuluculuğa ilişkin kuralları, bu kurallar yürürlüğe girdiği tarihte ilk derece mahkemeleri ve bölge adliye mahkemeleri ile Yargıtayda görülmekte olan davalar için uygulanmaz.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.0585
+  }
+ },
+ "161": {
+  "ilk": {
+   "metin": "İşi aksatmayacak biçimde geçici ve kısa süreli iş bırakmaları veya yavaşlatmaları halinde ceza da verilmeyebilir.",
+   "token": 33,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.2305
+  },
+  "tekrar": {
+   "metin": "İşi aksatmayacak biçimde geçici ve kısa süreli iş bırakmaları veya yavaşlatmaları halinde ceza da verilmeyebilir.",
+   "token": 33,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.0585
+  }
+ },
+ "375": {
+  "ilk": {
+   "metin": "Mahkeme boşanma veya ayrılığa karar verirken, olanak bulundukça ana ve babayı dinledikten ve çocuk vesayet altında ise vasinin ve vesayet makamının düşüncesini aldıktan sonra ana ve babanın haklarını ve çocuk ile olan kişisel ilişkilerini düzenler.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.2305
+  }
+ },
+ "171": {
+  "ilk": {
+   "metin": "Pay sahiplerinin değiştirilmek üzere şirkete geri verdikleri pay senetlerinin miktarı karar gereği değiştirmeye yetmezse, bu senetler iptal edilerek bunların karşılığında verilmesi gereken yeni senetler satılıp paylarına düşen miktar şirkette saklanır.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.2305
+  }
+ },
+ "200": {
+  "ilk": {
+   "metin": "İşçi işverenle anlaşarak kendi araç veya malzemesini işin görülmesine özgülerse aksi anlaşmada kararlaştırılmadıkça veya yerel âdet bulunmadıkça işveren, bunun için işçiye uygun bir karşılık ödemek zorundadır.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.2305
+  }
+ },
+ "229": {
+  "ilk": {
+   "metin": "Akol veya uyuşturucu madde etkisiyle ya da başka bir nedenle emniyetli bir şekilde araç sevk ve idare edemeyecekse araç kullanan kişi altı aydan iki yıla kadar hapis verilir.",
+   "token": 53,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.2305
+  },
+  "tekrar": {
+   "metin": "Akol veya uyuşturucu madde etkisiyle ya da başka bir nedenle emniyetli bir şekilde araç sevk ve idare edemeyecekse araç kullanan kişi altı aydan iki yıla kadar hapis verilir.",
+   "token": 53,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.0585
+  }
+ },
+ "236": {
+  "ilk": {
+   "metin": "Sözleşmede belirtilen sürenin dolmasına rağmen geçici iş ilişkisi devam ederse geçici işçi çalıştıran işveren ile işçi arasında belirsiz süreli iş sözleşmesi kurulmuş sayılır.",
+   "token": 48,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.2305
+  },
+  "tekrar": {
+   "metin": "Sözleşmede belirtilen sürenin dolmasına rağmen geçici iş ilişkisi devam ederse, geçici işçi çalıştıran işveren ile işçi arasında belirsiz süreli iş sözleşmesi kurulmuş sayılır.",
+   "token": 49,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.047
+  }
+ },
+ "33": {
+  "ilk": {
+   "metin": "Bir ortak idare, şirket işlerinin gidişi hakkında bizzat bilgi edinmek ve şirketin evrak ve defterlerini incelemek ve bunlara göre kendisi için şirketin mali durumunu gösterecek bir hesap varakası tanzim etmek hakkını haizdir.",
+   "token": 59,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.2305
+  },
+  "tekrar": {
+   "metin": "Bir ortak idare, şirket işlerinin gidişi hakkında bizzat bilgi edinmek ve şirketin evrak ve defterlerini incelemek ve bunlara göre kendisi için şirketin mali durumunu gösterecek bir hesap varakası tanzim etmek hakkını haizdir.",
+   "token": 59,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.047
+  }
+ },
+ "149": {
+  "ilk": {
+   "metin": "Bir ve ikinci fıkralarda tanımlanan suçların konusunu oluşturan eşyayı yanında bulunduran veya kullanan hükümlü veya tutuklu, bunu kimden ve ne yolla elde ettiği hakkında bilgi verirse, verilecek ceza yarı oranında indirilir.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.211
+  }
+ },
+ "158": {
+  "ilk": {
+   "metin": "Bu dinleme sırasında öncelikle tanıktan adı, soyadı, doğum tarihi, mesleği, adresi, taraflarla akrabalığının veya başka bir yakınlığının bulunup bulunmadığı, tanıklığına duyulacak güveni etkileyebilecek bir durumu olup olmadığı sorulur.",
+   "token": 66,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.211
+  }
+ },
+ "224": {
+  "ilk": {
+   "metin": "Satış daha uzun bir süre için üstlenmiş olmadıkça, satılandaki ayıp daha sonra ortaya çıksa bile, satılanın alıcıya devrinden başlayarak iki yıl geçmekle zamanaşımına uğrar.",
+   "token": 47,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "taraf": [
+     "satıcı"
+    ]
+   },
+   "sn": 3.211
+  },
+  "tekrar": {
+   "metin": "Satış daha uzun bir süre için üstlenmiş olmadıkça, satılandaki ayıp daha sonra ortaya çıksa bile, satılanın alıcıya devrinden başlayarak iki yıl geçmekle zamanaşımına uğrar.",
+   "token": 47,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "taraf": [
+     "satıcı"
+    ]
+   },
+   "sn": 3.047
+  }
+ },
+ "331": {
+  "ilk": {
+   "metin": "Bir başkasının hayatı, sağlığı veya malvarlığına önemli ölçüde zarar vermeye elverişli biçimde radyasyon yayan veya atom çekirdeklerinin parçalanması sürecine etki eden kişiye iki yıldan beş yıla kadar hapis verilir.",
+   "token": 58,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.211
+  }
+ },
+ "122": {
+  "ilk": {
+   "metin": "İşte hakikata muvafık cevap vereceğinize ve hiçbir şey saklamıyacağınıza Allahınız ve namusunuz üzerine yemin eder misiniz\" ve o kişi de \"Allahım ve namusum üzerine yemin ediyorum\" der.",
+   "token": 57,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.07825
+  }
+ },
+ "129": {
+  "ilk": {
+   "metin": "Bütün zabıta makam ve memurları el koydukları olayları, yakalanan kişiler ile uygulanan tedbirleri Cumhuriyet Savcılığına derhal bildirmek ve Cumhuriyet Savcılığının adliyeye ilişkin işlerde bütün emirlerini yerine getirmek zorundadır.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.07825
+  }
+ },
+ "199": {
+  "ilk": {
+   "metin": "Kişilik hakkı zedelenen kişinin rızası, daha üst nitelikte özel veya kamusal yarar ya da kanunun verdiği yetkinin kullanılması nedenlerinden biriyle haklı kılınmadıkça kişilik haklarına yapılan her saldırı hukuka aykırıdır.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.07825
+  }
+ },
+ "204": {
+  "ilk": {
+   "metin": "Ticari defterlerin ticari davalarda delil olarak kabul edilebilmesi için, kanuna göre eksiksiz ve usulüne uygun tutulmuş, açılış ve kapanış onayları yaptırılmış ve defter kayıtlarının birbirini doğrulamış olması şarttır.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.07825
+  }
+ },
+ "274": {
+  "ilk": {
+   "metin": "Yaşı veya hastalığı yüzünden kendini idare edemeyecek durumda olan ve bu nedenle koruma ve gözetim yükümlülüğü altında bulunan bir kişiyi kendi haline terk eden kişiye üç aydan iki yıla kadar hapis verilir.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.61325
+  }
+ },
+ "11": {
+  "ilk": {
+   "metin": "Alacaklı ihtirazi kayıt dermeyan etmeksizin borcun nakli müteahhidinin tediyesini kabul eder veya bunun borçlu sıfatı ile yaptığı diğer her hangi bir muameleye razı olur.",
+   "token": 55,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.61325
+  }
+ },
+ "56": {
+  "ilk": {
+   "metin": "Temile salahiyetli olmadığı halde bir şahsın temsilcisi sıfatıyla bir poliçeye imzasını koyan kişi, o poliçeden dolayı bizzat mesul olur ve poliçeyi ödediği takdirde temsil olunan haiz olabileceği haklara sahip olur.",
+   "token": 65,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — temsile / temile"
+    ]
+   },
+   "sn": 3.61325
+  }
+ },
+ "196": {
+  "ilk": {
+   "metin": "Yönetim kurulu ve kendisine bırakılan alanda yönetim, kanun ve esas sözleşmeyle genel kurulun yetkisinde bırakılmış bulunanlar dışında şirketin işletme konusu için gereken her çeşit iş ve işlemler hakkında karar almaya yetkilidir.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.61325
+  }
+ },
+ "218": {
+  "ilk": {
+   "metin": "Bir belgede sahtecilik suçunun konusu emre veya hamile yazılı kambiyo senedi, emtiayı temsil eden belge, hisse senedi, tahvil veya vasiyetname olması halinde resmi belgede sahtecilik suçuna dair kurallar uygulanır.",
+   "token": 62,
+   "eos": true,
+   "neden": "terim kaybı — özel belge",
+   "uyari": {},
+   "sn": 3.57425
+  },
+  "tekrar": {
+   "metin": "Bir belgede sahtecilik suçunun konusu emre veya hamile yazılı kambiyo senedi, emtiayı temsil eden belge, hisse senedi, tahvil veya vasiyetname olması halinde resmi belgede sahtecilik suçuna dair kurallar uygulanır.",
+   "token": 62,
+   "eos": true,
+   "neden": "terim kaybı — özel belge",
+   "uyari": {},
+   "sn": 3.047
+  }
+ },
+ "227": {
+  "ilk": {
+   "metin": "Sözleşmeden dönülmesi durumunda tüketiciye iade edilmesi gereken tutar ve tüketiciyi borç altına sokan her türlü belge, dönme bildiriminin satıcıya ulaştığı günden başlayarak en geç yüzseksen gün içinde tüketiciye geri verilir.",
+   "token": 65,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57425
+  }
+ },
+ "337": {
+  "ilk": {
+   "metin": "İşte bağlı her çeşit iddiaya karşı ileri sürülen ve senedin hüküm ve kuvvetini ortadan kaldıracak veya azaltacak hukuki işlemler ikibinbeşyüz Türk Lirasından az bir miktara ait olsa bile tanıkla ispat olmaz.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57425
+  }
+ },
+ "412": {
+  "ilk": {
+   "metin": "Kiracı olmayan eşin, kiraya verene bildirimde bulunarak kira sözleşmesinin tarafı sıfatını kazanırsa kiraya veren, fesih bildirimi ile fesih ihtarına bağlı bir ödeme süresini kiracıya ve eşine ayrı ayrı bildirmek zorundadır.",
+   "token": 65,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57425
+  }
+ },
+ "115": {
+  "ilk": {
+   "metin": "Bir Devlet, vilayet, belediye ve diğer amme hükmi şahıslarına ait olup denizde kazanç elde etme maksadına tahsis edilen veya fiilen böyle bir maksat için kullanılmıyan gemiler üzerinde kanuni rehin hakkı doğmaz.",
+   "token": 67,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.5235
+  }
+ },
+ "159": {
+  "ilk": {
+   "metin": "Müdürler ve yönetimle görevli kişiler görevlerini tüm özeni göstererek yerine getirmek ve şirketin çıkarlarını, dürüstlük kuralı çerçevesinde gözetmek zorundadır.",
+   "token": 48,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu",
+   "uyari": {},
+   "sn": 3.5235
+  },
+  "tekrar": {
+   "metin": "Müdürler ve yönetimle görevli kişiler görevlerini tüm özeni göstererek yerine getirmek ve şirketin çıkarlarını, dürüstlük kuralı çerçevesinde gözetmek zorundadır. 202 ilâ 205 inci madde kuralları saklıdır.",
+   "token": 60,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.2345
+  }
+ },
+ "191": {
+  "ilk": {
+   "metin": "Bir taşınmazın durumuna, niteliğine ve yerel âdete göre komşular arasında hoş görülebilecek dereceyi aşan duman, buğu, kurum, toz, koku çıkararak, gürültü veya sarsıntı yaparak rahatsızlık vermek yasaktır.",
+   "token": 66,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — çıkartarak / çıkararak"
+    ]
+   },
+   "sn": 3.5235
+  }
+ },
+ "269": {
+  "ilk": {
+   "metin": "Cebir ve şiddet kullanarak Türkiye Cumhuriyeti Anayasasının öngördüğü düzeni ortadan kaldırmaya veya bu düzen yerine başka bir düzen getirmeye veya bu düzenin fiilen uygulanmasını önlemeye teşebbüs eden ağırlaştırılmış müebbet hapis cezası verilir.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.5235
+  }
+ },
+ "413": {
+  "ilk": {
+   "metin": "Hukuka aykırı ve toplu biçimde görevlerini terk eden, görevlerine gelmeyen, görevlerini geçici de olsa kısmen veya tamamen yapmayan veya yavaşlayan kamu görevlilerinin her biri hakkında üç aydan bir yıla kadar hapis verilir.",
+   "token": 62,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — yavaşlatan / yavaşlayan"
+    ]
+   },
+   "sn": 3.57825
+  }
+ },
+ "113": {
+  "ilk": {
+   "metin": "Taşıyan taşıtanın muvafakatini almadan eşyayı başka gemiye yükliyemez, yüklerse bundan doğacak zarardan mesul olur.",
+   "token": 33,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.57825
+  },
+  "tekrar": {
+   "metin": "Taşıyan taşıtanın muvafakatini almadan eşyayı başka gemiye yükliyemez, yüklerse bundan doğacak zarardan mesul olur.",
+   "token": 33,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.2345
+  }
+ },
+ "172": {
+  "ilk": {
+   "metin": "Suçtan zarar gören, kovuşturmaya yer olmadığına dair kararın kendisine tebliğ edildiği günden başlayarak iki hafta içinde bu kararı veren Cumhuriyet savcısının yargı çevresinde görev yaptığı ağır ceza mahkemesinin bulunduğu yerdeki sulh ceza hâkimliğine itiraz edebilir.",
+   "token": 67,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57825
+  }
+ },
+ "188": {
+  "ilk": {
+   "metin": "Yapının maliki veya geminin yapıldığı tersanenin sahibi, tescil edilen hususlarda meydana gelen değişiklikleri ve geminin yapımının tamamlandığını tescil edilmek üzere bir kayıt dilekçesi ile gecikmeksizin sicil müdürlüğüne bildirmek zorundadır.",
+   "token": 68,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57825
+  }
+ },
+ "195": {
+  "ilk": {
+   "metin": "Ayaltma kararının uygulanabilmesi için pay senetleri miktarının değiştirme veya damgalama yoluyla ya da başka bir yolla azaltılmasının gerekli olduğu durumlarda bu husus için yapılan ihtara rağmen geri verilmeyen pay senetleri şirketçe iptal edilebilir.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — azaltma / ayaltma"
+    ]
+   },
+   "sn": 3.39075
+  }
+ },
+ "284": {
+  "ilk": {
+   "metin": "Kanunda veya şirket sözleşmesinde esas sermaye payının bedeli olarak gerçek değerin öngörüldüğü durumlarda, taraflar anlaşamamışlarsa bu değer, taraflardan birinin isteğiyle şirket merkezinin bulunduğu yerdeki asliye ticaret mahkemesince belirlenir.",
+   "token": 67,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.39075
+  }
+ },
+ "314": {
+  "ilk": {
+   "metin": "Beyan ve savunma için verilen süre dolduktan sonra mahkeme duruşma yapılmaksızın ve Cumhuriyet savcısının görüşü alınmaksızın 223 üncü maddede belirtilen kararlardan birine hükmedilebilir.",
+   "token": 48,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.39075
+  },
+  "tekrar": {
+   "metin": "Beyan ve savunma için verilen süre dolduktan sonra mahkeme duruşma yapılmaksızın ve Cumhuriyet savcısının görüşü alınmaksızın, Türk Ceza Kanununun 61 inci maddesi dikkate alınarak 223 üncü maddede belirtilen kararlardan birine hükmedilebilir.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.2345
+  }
+ },
+ "435": {
+  "ilk": {
+   "metin": "Eşya tazminatın ödenmesinden sonra bulunmuşsa, hak sahibi bundan haberdar edilmesini istemediği veya bulunma haberinden sonra eşyanın teslimine dair istem hakkını ileri sürmediği durumlarda taşıyıcı serbestçe tasarrufta bulunabilir.",
+   "token": 61,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.39075
+  }
+ },
+ "90": {
+  "ilk": {
+   "metin": "Ticaret siciline tescil edilen donatma iştiraklerinin malı olan gemiler paylarının yarısından fazlası Türklere ait ve iştiraki idare ve temsil etmeye yetkili müşterek donatanların çoğunluğu Türk vatandaşı olmak şartıyla Türk gemisi sayılır.",
+   "token": 67,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.4375
+  }
+ },
+ "326": {
+  "ilk": {
+   "metin": "Bir ncı, 68 inci ve 73 üncü maddeler gereği tüketici hakem heyetlerine yapılan başvurular ile mahkemelerde açılmış davalar için söz konusu başvuruların yapıldığı ve davaların açıldığı tarihte yürürlükte bulunan görev ve yetkiye ilişkin kurallar uygulanır.",
+   "token": 67,
+   "eos": true,
+   "neden": "sıra veya atıf değişti",
+   "uyari": {},
+   "sn": 3.4375
+  },
+  "tekrar": {
+   "metin": "Bir ncı, 68 inci ve 73 üncü maddeler gereği tüketici hakem heyetlerine yapılan başvurular ile mahkemelerde açılmış davalar için söz konusu başvuruların yapıldığı ve davaların açıldığı tarihte yürürlükte bulunan görev ve yetkiye ilişkin kurallar uygulanır.",
+   "token": 67,
+   "eos": true,
+   "neden": "sıra veya atıf değişti",
+   "uyari": {},
+   "sn": 3.2345
+  }
+ },
+ "336": {
+  "ilk": {
+   "metin": "İki mahkemenin aynı dava hakkında göreve veya yetkiye dair verdikleri kararlar kanun yoluna başvurmadan kesinleştiği takdirde görevli veya yetkili mahkeme, ilgisine göre bölge adliye mahkemesince veya Yargıtayca belirlenir.",
+   "token": 63,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.4375
+  }
+ },
+ "399": {
+  "ilk": {
+   "metin": "Hükümet izni olmadan bir yabancı veya yabancı Devlet hizmetinde veya bunların lehinde çalışmak için Ülke içinde vatandaşlardan asker yazan veya vatandaşları silahlandıran kişiye üç yıldan altı yıla kadar hapis verilir.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.4375
+  }
+ },
+ "108": {
+  "ilk": {
+   "metin": "Gemi henüz bağlama limanında bulunduğu sırada kaptan yapmış olduğu hukuki muameleler donatanı ilzam etmez.",
+   "token": 30,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.53125
+  },
+  "tekrar": {
+   "metin": "Gemi henüz bağlama limanında bulunduğu sırada kaptan yapmış olduğu hukuki muameleler donatanı ilzam etmez.",
+   "token": 30,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 3.49225
+  }
+ },
+ "305": {
+  "ilk": {
+   "metin": "Bu Kanun hükümleri, her türlü idari eylem ve işlemler ile idarenin sorumlu olduğu başka nedenlerin yol açtığı vücut bütünlüğünün kısmen veya tamamen yitirilmesine ya da kişinin ölümüne bağlı zararlara dair istem ve davalarda da uygulanır.",
+   "token": 68,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.53125
+  }
+ },
+ "346": {
+  "ilk": {
+   "metin": "Karar hâlinde görevlendirme söz konusuysa bilirkişilerin bilgilerine başvurulan hususu hemen aralarında müzakere etmelerine imkân tanınır ve müzakere sonucunda açıklanan oy ve görüş tutanakla tespit edilip tutanağın altı bilirkişilere imza ettirilir.",
+   "token": 68,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.53125
+  }
+ },
+ "74": {
+  "ilk": {
+   "metin": "Hamil protesto gününü ya da eğer poliçede “Masrafsız iade şartı” mevcutsa ibrazı gününü takip eden dört iş günü içinde kabul veya ödemeden imtina keyfiyetlerini kendi cirantasına ve keşideciye ihbar etmeye mecburdur.",
+   "token": 70,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.53125
+  }
+ },
+ "325": {
+  "ilk": {
+   "metin": "İş sahibinin kayıtlı bir hak üzerindeki tasarruf yetkisi belli bir kişile sınırlanmışsa, bu sınırlama iktisap eden hakkında ancak gemi sicilinde yazılı olması veya onun sicil kaydının doğru olmadığını bilmesi veya bilmesinin gerekmesi şartıyla hüküm ifade eder.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "kapsam": [
+     "lehine"
+    ]
+   },
+   "sn": 3.57425
+  }
+ },
+ "71": {
+  "ilk": {
+   "metin": "Bu şart poliçeye keşideci tarafından yazılmışsa, poliçeden dolayı taahhüt altına girenlerin hepsine karşı hüküm ifade eder.",
+   "token": 41,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "yalnız"
+    ]
+   },
+   "sn": 3.57425
+  },
+  "tekrar": {
+   "metin": "Bu şart poliçeye keşideci tarafından yazılmışsa, poliçeden dolayı taahhüt altına girenlerin hepsine karşı hüküm ifade eder. Bir ciranta veya aval veren bir kişi tarafından yazıldığı takdirde hükmü yalnız ona munhasır kalır.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.49225
+  }
+ },
+ "223": {
+  "ilk": {
+   "metin": "Ayılma veya ehliyetsizlik nedeniyle borçlunun sorumlu olduğu bir borç için kişisel güvence veren kişi, yükümlülük altına girdiği sırada sözleşmeyi sakatlayan eksikliği biliyorsa, kefaletle ilgili kanun kurallarına göre sorumlu olur.",
+   "token": 69,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 3.57425
+  },
+  "tekrar": {
+   "metin": "Ayılma veya ehliyetsizlik nedeniyle borçlunun sorumlu olmadığı bir borç için kişisel güvence veren kişi, yükümlülük altına girdiği sırada sözleşmeyi sakatlayan eksikliği biliyorsa, kefaletle ilgili kanun kurallarına göre sorumlu olur.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.49225
+  }
+ },
+ "341": {
+  "ilk": {
+   "metin": "Muhafaza edilmek üzere kendisine resmen teslim edilen rehinli veya hacizli veya herhangi bir nedenle elkonulmuş olan malın dikkat ve özen yükümlülüğüne aykırı davranması nedeniyle kaybolmasına veya bozulmasına neden olan kişi adlî para cezası verilir.",
+   "token": 70,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.57425
+  }
+ },
+ "379": {
+  "ilk": {
+   "metin": "Feragat veya kabul, hükmün verilmesinden sonra yapılmışsa, taraflarca kanun yoluna başvurulmuşsa, dosya kanun yolu incelemesine gönderilmez ve ilk derece mahkemesi veya bölge adliye mahkemesince feragat veya kabul için ek karar verilir.",
+   "token": 70,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.63675
+  },
+  "tekrar": {
+   "metin": "Feragat veya kabul, hükmün verilmesinden sonra yapılmışsa, taraflarca kanun yoluna başvurulmuşsa, dosya kanun yolu incelemesine gönderilmez ve ilk derece mahkemesi veya bölge adliye mahkemesince feragat veya kabul için ek karar verilir.",
+   "token": 70,
+   "eos": true,
+   "neden": "koşul — olsa bile veya buna rağmen anlamı kayıp",
+   "uyari": {},
+   "sn": 3.49225
+  }
+ },
+ "433": {
+  "ilk": {
+   "metin": "Dördüncü, beşinci, onuncu ve on dördüncü fıkralar ve dokuzuncu fıkranın (a) ve (f) bentleri ile (d) bendinin birinci cümlesinde düzenlenen hak ve yükümlülükler bu fıkraya göre kurulan geçici iş ilişkisinde de uygulanır.",
+   "token": 73,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.63675
+  }
+ },
+ "176": {
+  "ilk": {
+   "metin": "Ancak ortaklık sözleşmesinde ortaklardan biri kendi adına ve ortaklık hesabına belirli bazı işlemler yapılmışsa, bu ortak, ortaklığın bitmesinden sonra da o işlemleri tek başına yapmak ve diğerlerine hesap vermek zorundadır.",
+   "token": 64,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "öngörülen işlem ile gerçekleşen işlem"
+    ]
+   },
+   "sn": 3.63675
+  }
+ },
+ "216": {
+  "ilk": {
+   "metin": "Konut finansmanı sözleşmesi konut edinmeleri için tüketicilere kredi kullandırılması, konutların finansal kiralama yoluyla tüketicilere kiralanması, sahip oldukları konutların teminatı altında tüketicilere kredi kullandırılması ve bu kredilerin yeniden finansmanı için kredi kullandırılmasına yönelik sözleşmedir.",
+   "token": 70,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.63675
+  }
+ },
+ "230": {
+  "ilk": {
+   "metin": "İş konusu kararın öğrenilmesinden itibaren üç ayın geçmesi, belirlenen kâr payının ortak tarafından tamamen veya kısmen alınması veya başka bir kişiye devredilmesi, zararın ödenmesine başlanması gibi açık veya zımni kabulü gösteren durumlarda dava hakkı düşer.",
+   "token": 73,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım — söz konusu ifadesi iş konusu olmuş olabilir"
+    ]
+   },
+   "sn": 3.65225
+  }
+ },
+ "394": {
+  "ilk": {
+   "metin": "Taşıyıcı, kendisine talimat verilen durumlarda teslim engelinin taşıyıcının risk alanına giren bir nedenden kaynaklanmamışsa, 868 inci maddenin birinci fıkrasının üçüncü ve dördüncü cümlelerinde öngörülen istem haklarını ileri sürebilir.",
+   "token": 69,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.65225
+  }
+ },
+ "228": {
+  "ilk": {
+   "metin": "İşçi sağlama sözleşmesi ikinci fıkranın (a) bendinde sayılan hâllerin devamı süresince, (b) ve (c) bentlerinde sayılan hâllerde süre sınırı olmadan, diğer bentlerde sayılan hâllerde en fazla dört ay süreyle kurulabilir.",
+   "token": 68,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü"
+    ]
+   },
+   "sn": 3.65225
+  }
+ },
+ "266": {
+  "ilk": {
+   "metin": "Gerçek veya tüzel kişilerin alacaklarının güvence altına alınması için kanun gereği bir icile tescili zorunlu olan taşınır mallarda, zilyetlik devredilmeden de taşınır malın kayıtlı olduğu icile yazılmak suretiyle rehin kurulabilir.",
+   "token": 67,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "sicile kayıt işlemi"
+    ]
+   },
+   "sn": 3.65225
+  }
+ },
+ "246": {
+  "ilk": {
+   "metin": "Tüketici hakem heyeti başkan ve üyelerine, raportör olarak görevlendirilen diğer kamu personeline ödenecek huzur hakkı ve huzur ücreti ile bilirkişi ücreti ve bu ödemelere ilişkin usul ve esaslar Maliye Bakanlığının uygun görüşü alınarak Bakanlıkça belirlenir.",
+   "token": 76,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.8125
+  }
+ },
+ "376": {
+  "ilk": {
+   "metin": "İşte can ve mal koruma hakkındaki mevzuata göre tehlikeli sayılan eşya kaptanın bunlardan veya bunların tehlikeli cins veya niteliklerinden bilgisi olmadan gemiye getirilirse, taşıtan veya yükleten kendilerine bir kusur isnat edilmese dahi 1145 inci maddeye göre sorumludur.",
+   "token": 72,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.8125
+  }
+ },
+ "5": {
+  "ilk": {
+   "metin": "Birini istihdam eden bir kişi çalıştırdığı ameleye karşı hukuki mesuliyetlerini temin için sigorta yapıp amele sigorta ücretinin en aşağı yarısını tediyeye iştirak etmişse sigortadan mütevellit haklar münhasıran ameleye ait olur.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.8125
+  }
+ },
+ "15": {
+  "ilk": {
+   "metin": "Kefalet gayri mahdut bir zaman için akdolunmuşsa asıl borç muacceliyet kesbettikten sonra kefil alacaklıdan bir ay zarfında icra veya mahkemeye müracaatla hakkını takip etmesini ve uzun müddet fasıla vermeksizin takibata devam etmesini isteyebilir.",
+   "token": 76,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.8125
+  }
+ },
+ "183": {
+  "ilk": {
+   "metin": "Kurtaranın bu Bölümde düzenlenen alacaklarına, kurtarılan şeylerin 1303 üncü maddenin ikinci fıkrasının (c) bendiyle teslim alınmaları gereken tarihten ve eşya teslim edilemiyorsa özel tazminat için kurtarma faaliyetinin sonuçlandığı günden başlayarak faiz yürütülür.",
+   "token": 74,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.86325
+  }
+ },
+ "288": {
+  "ilk": {
+   "metin": "Bir davaya ait şeklî anlamda kesinleşmiş olan hükmün diğer bir davada maddi anlamda kesin hüküm oluşturabilmesi için her iki davanın taraflarının dava nedenlerinin ve ilk davanın hüküm fıkrası ile ikinci davaya ait talep sonucu aynı olması gerekir.",
+   "token": 72,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.86325
+  }
+ },
+ "316": {
+  "ilk": {
+   "metin": "İcra ve İflas Kanununun 126 ncı maddesine göre yapılacak ilan, bir internet haber sitesi ve tirajı ellibin üstünde olan ve yurt düzeyinde dağıtımı yapılan gazetelerden biriyle ve ayrıca yurt dışında dünya çapında dağıtımı yapılan denizcilikle ilgili günlük bir gazetede yayımlanır.",
+   "token": 76,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.86325
+  }
+ },
+ "405": {
+  "ilk": {
+   "metin": "Kanunî temsilcisinin bilgisi veya rızası dışında evi terk eden çocuğu, rızasıyla da olsa ailesini veya yetkili makamları durumdan haberdar etmeksizin yanında tutan kişi, şikâyet üzerine üç aydan bir yıla kadar hapis verilir.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.86325
+  }
+ },
+ "429": {
+  "ilk": {
+   "metin": "İşveren devir sırasında yazılı rızasını almak için bir işçi, holding bünyesi içinde veya aynı şirketler topluluğuna bağlı başka bir işyerinde iş görme edimini yerine getirmek üzere geçici olarak devretmesi hâlinde de geçici iş ilişkisi kurulmuş olur.",
+   "token": 72,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "işçi"
+    ]
+   },
+   "sn": 3.922
+  }
+ },
+ "137": {
+  "ilk": {
+   "metin": "Tüketici sorunlarının ve ihtiyaçlarının belirlenmesi ile çıkarlarının korunmasına dair gerekli tedbirleri araştırmak ve bu Kanunun uygulanmasına dair görüşleri öncelikle ele alınmak için ilgili mercilere iletmek amacıyla yılda en az bir kez Bakanlığın koordinatörlüğünde Tüketici Konseyi toplanır.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.922
+  }
+ },
+ "205": {
+  "ilk": {
+   "metin": "Taraflardan biri, diğer tarafın bu yoldaki talebinin kendisine ulaşmasından itibaren bir ay içinde hakemini seçmezse veya tarafların seçtiği iki hakem seçilmesinden sonraki bir ay içinde üçüncü hakemi belirlemezlerse, taraflardan birinin talebi üzerine mahkeme tarafından hakem seçimi yapılır.",
+   "token": 77,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.922
+  }
+ },
+ "352": {
+  "ilk": {
+   "metin": "Gönderenin, 868 inci maddedeki tasarruf yetkisine dayanarak malın üçüncü bir kişiye teslim edilmesi talimatını vermesinden sonra taşıma veya teslim engeli ortaya çıkarsa, birinci fıkranın uygulanmasında gönderilen gönderenin, üçüncü kişi de gönderilenin yerini alır.",
+   "token": 73,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 3.922
+  }
+ },
+ "131": {
+  "ilk": {
+   "metin": "Bir hastalık veya malüliyet veya iktihamı mümkün olmayan başka bir nedenle bir şahit veya ehlihibren uzun veya gayrı muayyen bir zaman için duruşmada hazır bulunması kabil olmayacağı anlaşılırsa mahkeme bir naip marifetiyle veya istinabe yoluyla onun dinlenmesine karar verebilir.",
+   "token": 79,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.01575
+  }
+ },
+ "194": {
+  "ilk": {
+   "metin": "Taraflardan her biri bir taşınmaza veya taşınır bir yapıya ilişkin kira sözleşmesini yerel âdette belirlenen kira döneminin sonu için veya böyle bir âdetin bulunmaması durumunda, altı aylık kira döneminin sonu için üç aylık fesih bildirim süresine uyarak feshedebilir.",
+   "token": 77,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.01575
+  }
+ },
+ "289": {
+  "ilk": {
+   "metin": "Poliçe herhangi bir nedenle hamilin elinden çıkmışsa, birinci fıkrada yazılı kurallara göre hakkı anlaşılan yeni hamil, ancak poliçeyi kötüniyetle iktisap etmiş olduğu veya iktisabında ağır bir kusur bulunduğu takdirde o poliçeyi geri vermekle yükümlüdür.",
+   "token": 78,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.01575
+  }
+ },
+ "23": {
+  "ilk": {
+   "metin": "İki kişi para, mal, hizmet ve diğer hususlardan dolayı birbirlerindeki alacaklarını ayrı ayrı istemekten karşılıklı olarak vazgeçip bunları kalem kalem zimmet ve matlup şekline çevirerek hesabın kesilmesinden çıkacak bakıyeyi isteyebileceklerine dair bulunan mukaveleye cari hesap mukavelesi denir.",
+   "token": 79,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — istiyebileceklerine / isteyebileceklerine"
+    ]
+   },
+   "sn": 4.01575
+  }
+ },
+ "280": {
+  "ilk": {
+   "metin": "Acele karar alınması gereken durumlarda borçlunun veya başka bir ilgilinin istemesi üzerine şahsen hareket etmesi kanun hükmü gereği olup da adı veya nerede olduğu bilinmeyen alacaklıya rehinli taşınmazın bulunduğu yer sulh hâkimi tarafından bir kayyım atanır.",
+   "token": 75,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.05075
+  }
+ },
+ "320": {
+  "ilk": {
+   "metin": "Raporda tarafların ad ve soyadları, bilirkişinin görevlendirdiği hususlar, gözlem ve inceleme konusu yapılan maddi vakıalar, gerekçe ve varılan sonuçlarla bilirkişiler arasında görüş ayrılığı varsa, bunun sebebi, düzenlenme tarihi ve bilirkişi ya da bilirkişilerin imzalarının bulunması gerekir.",
+   "token": 78,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.05075
+  }
+ },
+ "267": {
+  "ilk": {
+   "metin": "Alacak faizsiz veya faiz oranı o tarihte geçerli asgari kanuni faiz oranını düzenleyen hükümde belirlenen orandan aşağı ise ipotek, dereceleri eşit olan veya sonradan gelen hak sahiplerinin onayına gerek olmadan bu kanuni faizi de kapsayacak şekilde genişletilebilir.",
+   "token": 79,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.05075
+  }
+ },
+ "371": {
+  "ilk": {
+   "metin": "Yeni doğanın cesedi üzerinde adlî muayene veya otopside, doğum sırasında veya doğumdan sonra yaşam bulgularının varlığı ve olağan süresinde doğup doğmadığı ve biyolojik olarak yaşamını sürdürebilecek kadar olgunlaşmış olup olmadığı veya yaşama yeteneği bulunup bulunmadığı saptanır.",
+   "token": 78,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {},
+   "sn": 4.05075
+  },
+  "tekrar": {
+   "metin": "Yeni doğanın cesedi üzerinde adlî muayene veya otopside, doğum sırasında veya doğumdan sonra yaşam bulgularının varlığı ve olağan süresinde doğup doğmadığı ve biyolojik olarak yaşamını sürdürebilecek kadar olgunlaşmış olup olmadığı veya yaşama yeteneği bulunup bulunmadığı saptanır.",
+   "token": 78,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {},
+   "sn": 4.51175
+  }
+ },
+ "14": {
+  "ilk": {
+   "metin": "Bir kefil borçlu ile beraber müteselsil kefil ve müşterek müteselsil borçlu sıfatı ile veya bu gibi diğer bir sıfatla borcun ifasını deruhde etmişse alacaklı asıl borçluya müracaat ve rehinleri nakde tahvil ettirmeden evvel kefil aleyhinde takibat icra edebilir.",
+   "token": 82,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.21075
+  }
+ },
+ "21": {
+  "ilk": {
+   "metin": "Bir tutuklu veya hükümlünün muhafa zasına veya nakline memur olan kişi tutuklu veya hükümlünün tutuklu olduğu veya cezasını çekmekte olduğu yerden geçici de olsa kanun ve nizamın izin verdiği durumların dışında uzaklaşmasına müsaade ederse altı aydan iki yıla kadar hapsolur.",
+   "token": 80,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.21075
+  }
+ },
+ "279": {
+  "ilk": {
+   "metin": "1976 tarihli Deniz Alacaklarına Karşı Mesuliyetin Sınırlanması Hakkında Milletlerarası Sözleşmenin 20 ve 21 inci maddeleri ile 1996 tarihli Protokolün 8 inci maddesi uyarınca yapılacak değişikliklerin Türkiye Cumhuriyeti için yürürlüğe girdiği tarihten başlayarak bu madde, anılan değişiklikleri de içine alacak şekilde uygulanır.",
+   "token": 81,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.21075
+  }
+ },
+ "340": {
+  "ilk": {
+   "metin": "Bu Kısımda geçen “1976 tarihli sözleşme”, “19/11/1976 tarihli Deniz Alacaklarına Karşı Mesuliyetin Sınırlanması Hakkında Milletlerarası Sözleşme”yi, 2/5/1996 tarihli Protokolü ve bu Sözleşmeye dair değişikliklerden Türkiye Cumhuriyeti için yürürlüğe girmiş olanları topluca ifade eder.",
+   "token": 79,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.21075
+  }
+ },
+ "362": {
+  "ilk": {
+   "metin": "Mevcut durumda meydana gelebilecek bir değişim nedeniyle hakkın elde edilmesinin önemli ölçüde zorlaşacağından ya da tamamen imkânsız hâle geleceğinden veya gecikme nedeniyle bir sakıncanın ya da ciddi bir zararın doğacağından endişe edilmesi durumlarında uyuşmazlık konusu hakkında ihtiyati tedbir kararı verilebilir.",
+   "token": 82,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.42975
+  }
+ },
+ "68": {
+  "ilk": {
+   "metin": "Kişideci veya ciranta ya da aval veren kişi, senet üzerine “Masrafsız iade”, “Protestosuz” şartlarını veya bunlara muadil diğer her bir ibareyi yazarak imzalamak suretiyle hamili müracaat hakkını kullanmak için kabul etmeme veya ödememe protestosu keşidesinden muaf tutabilir.",
+   "token": 84,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "yazım veya terim — keşideci / kişideci"
+    ]
+   },
+   "sn": 4.42975
+  }
+ },
+ "237": {
+  "ilk": {
+   "metin": "Tacir sıfatını haiz borçlu, Türk Borçlar Kanununun 121 inci maddesinin ikinci fıkrasıyla 182 nci maddesinin üçüncü fıkrasında ve 525 inci maddesinde yazılı durumlarda aşırı ücret veya ceza kararlaştırılmışsa ücret veya sözleşme cezasının indirilmesini mahkemeden isteyemez.",
+   "token": 82,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "iddia ile gerçekleşmiş olgu ayrımı"
+    ]
+   },
+   "sn": 4.42975
+  }
+ },
+ "377": {
+  "ilk": {
+   "metin": "Bir gemi, teşkilatı, yükleme durumu, yakıtı, kumanyası, gemi adamlarının yeterliği ve ayısı bakımından yola elverişli sayılır.",
+   "token": 41,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "hariç"
+    ]
+   },
+   "sn": 4.42975
+  },
+  "tekrar": {
+   "metin": "İşe elverişli gemi, teşkilatı, yükleme durumu, yakıtı, kumanyası, gemi adamlarının yeterliği ve ayısı bakımından yola elverişli sayılır.",
+   "token": 45,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "hariç"
+    ]
+   },
+   "sn": 4.51175
+  }
+ },
+ "148": {
+  "ilk": {
+   "metin": "Azmettirenin belli olmadan kim olduğunu ortaya çıkmasını sağlayan fail veya diğer suç ortağı hakkında ağırlaştırılmış müebbet hapis cezası yerine yirmi yıldan yirmibeş yıla kadar hapis verilir.",
+   "token": 57,
+   "eos": true,
+   "neden": "sayı değişti",
+   "uyari": {
+    "kip": [
+     "izin"
+    ],
+    "inceleme": [
+     "tekrarlanan terim — hapis cezası",
+     "tekrarlanan terim — müebbet"
+    ]
+   },
+   "sn": 4.5585
+  },
+  "tekrar": {
+   "metin": "Azmettirenin belli olmadan kim olduğunu ortaya çıkmasını sağlayan fail veya diğer suç ortağı hakkında ağırlaştırılmış müebbet hapis cezası yerine yirmi yıldan yirmibeş yıla kadar hapis verilir.",
+   "token": 57,
+   "eos": true,
+   "neden": "sayı değişti",
+   "uyari": {
+    "kip": [
+     "izin"
+    ],
+    "inceleme": [
+     "tekrarlanan terim — hapis cezası",
+     "tekrarlanan terim — müebbet"
+    ]
+   },
+   "sn": 4.51175
+  }
+ },
+ "264": {
+  "ilk": {
+   "metin": "Başkanı olan müdür veya tek müdürün bulunması durumunda bu kişi, genel kurulun toplantıya çağrılması ve genel kurul toplantılarının yürütülmesi konularında olduğu gibi, genel kurul başka yönde bir karar almadığı ya da şirket sözleşmesinde farklı bir düzenleme öngörülmediği takdirde tüm açıklamaları ve ilanları yapmaya da yetkilidir.",
+   "token": 88,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.5585
+  }
+ },
+ "144": {
+  "ilk": {
+   "metin": "Bir ticari işletme sahibi işveren hesabına ve işletmesinin dışında her türlü işlemin yapılmasına aracılık etmeyi veya yazılı anlaşma varsa, bu anlaşmada belirtilen işlemleri yapmayı işletme sahibi işverenin de buna karşılık ücret ödemeyi üstlendiği sözleşmedir.",
+   "token": 71,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 4.5585
+  }
+ },
+ "184": {
+  "ilk": {
+   "metin": "Hâkim veya mahkeme tarafından verilen ve istinaf veya temyiz incelemesinden geçmeksiz kesinleşen karar veya hükümde hukuka aykırılık bulunduğunu öğrenen Adalet Bakanlığı, o karar veya hükmün Yargıtayca bozulması isteğini yasal nedenlerini belirterek Yargıtay Cumhuriyet Başsavcılığına yazılı olarak bildirir.",
+   "token": 88,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 4.5585
+  },
+  "tekrar": {
+   "metin": "Hâkim veya mahkeme tarafından verilen ve istinaf veya temyiz incelemesinden geçmeksiz kesinleşen karar veya hükümde hukuka aykırılık bulunduğunu öğrenen Adalet Bakanlığı, o karar veya hükmün Yargıtayca bozulması isteğini yasal nedenlerini belirterek Yargıtay Cumhuriyet Başsavcılığına yazılı olarak bildirir.",
+   "token": 88,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 4.51175
+  }
+ },
+ "110": {
+  "ilk": {
+   "metin": "Gemi bağlama limanı dışında bulunduğu sırada kaptan bu sıfatla geminin donatılmasına, yakıt ve kumanyasına, gemi adamlarına, geminin iyi halde muhafaza edilmesine ve umumi yolculuğun selametle icrasına mütaallik her türlü muamele ve tasarrufları üçüncü şahıslarla donatan namına yapmaya karar verir.",
+   "token": 87,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.1015
+  }
+ },
+ "308": {
+  "ilk": {
+   "metin": "Temsilcinin rızasına, sözleşmenin hüküm ve sonuçlarını doğurmasına ve geri alma açıklamasına, alıcının def’ilerine, satıcının alacağının devrine, hâkim tarafından sağlanan ödeme kolaylıkları ve yetkili mahkeme ile tahkime ilişkin olanlar ön ödemeli taksitle satışa da uygulanır.",
+   "token": 78,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.1015
+  }
+ },
+ "333": {
+  "ilk": {
+   "metin": "Bölge kurulunun hazırladığı listede bilgisine başvurulacak uzmanlık dalında bilirkişi bulunmaması hâlinde, diğer bölge kurullarının listelerinden burada da bulunmaması hâlinde, Bilirkişilik Kanununun 10 uncu maddesinin (d), (e) ve (f) bentleri hariç birinci fıkrasında yer alan şartları da taşımak şartıyla listelerin dışından bilirkişi görevlendirilebilir.",
+   "token": 94,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.1015
+  }
+ },
+ "351": {
+  "ilk": {
+   "metin": "Mirasbırakan yerleşim yerinden başka bir yerde ölmüşse, o yerin sulh hâkimi bu ölümü yerleşim yeri sulh hâkimine gecikmeden bildirir ve mirasbırakanın ölüm yerinde bulunan mallarının korunması için gerekli önlemleri alır.",
+   "token": 67,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "tekrarlanan terim — sulh"
+    ]
+   },
+   "sn": 5.1015
+  },
+  "tekrar": {
+   "metin": "Mirasbırakan yerleşim yerinden başka bir yerde ölmüşse, o yerin sulh hâkimi bu ölümü yerleşim yeri sulh hâkimine gecikmeden bildirir ve mirasbırakanın ölüm yerinde bulunan mallarının korunması için gerekli önlemleri alır.",
+   "token": 67,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "tekrarlanan terim — sulh"
+    ]
+   },
+   "sn": 14.44925
+  }
+ },
+ "243": {
+  "ilk": {
+   "metin": "Zarara böyle bir zarara sebep olmak kastıyla veya pervasızca bir davranışla ve böyle bir zararın meydana gelmesi ihtimalinin bilinci ile işlenmiş bir fiilinin veya ihmalinin neden olduğu ispat edilen taşıyan, 1262 ve 1263 üncü maddelerle 1264 üncü maddenin birinci fıkrasında öngörülen sorumluluk sınırlarından yararlanamaz.",
+   "token": 92,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 11.875
+  }
+ },
+ "152": {
+  "ilk": {
+   "metin": "Suç ceza hâkimliği kararını vermek için soruşturma genişletilmesine gerek görürse, o yer Cumhuriyet başsavcılığından talepte bulunabilir.",
+   "token": 36,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 11.875
+  },
+  "tekrar": {
+   "metin": "Suç ceza hâkimliği kararını vermek için soruşturma genişletilmesine gerek görürse, o yer Cumhuriyet başsavcılığından talepte bulunabilir. Bu nedenle itiraz edeni giderlere mahkûm eder ve dosyayı Cumhuriyet savcısına gönderir.",
+   "token": 61,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 14.44925
+  }
+ },
+ "319": {
+  "ilk": {
+   "metin": "Velayet yetkisi elinden alınmış olan ana veya babanın ya da üçüncü derece dahil kan hısmının onaltı yaşını bitirmemiş bir çocuğu veli, vasi veya bakım ve gözetimi altında bulunan kişinin yanından cebir veya tehdit kullanmaksızın kaçırması veya alıkoyması halinde üç aydan bir yıla kadar hapis verilir.",
+   "token": 91,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 11.875
+  }
+ },
+ "430": {
+  "ilk": {
+   "metin": "Tanığa dinlenmeden önce a) Gerçeği söylemesi önemi, b) Gerçeği söylememesi durumunda yalan tanıklık suçundan dolayı cezalandırılacağı, c) Doğruyu söyleyeceği hususunda yemin edeceği, ç) Duruşmada mahkeme başkanı veya hâkimin açık izni olmadan mahkeme salonunu terk edemeyeceği ve gerekirse diğer tanıklarla yüzleştirilebileceği, ç) Duruşmada mahkeme salonunu terk etmeyeceği ve gerekirse başka tanıklarla yüzleştirilebileceği, d) Duruşmada mahkeme başkanı ya da hâkimin açık izin olmadan mahkeme salonunu terk edeceği ve gerekirse diğer tanıklarla yüzleşebileceği, d) Doğruyu söyleyeceği için yemin edeceği, ç)",
+   "token": 172,
+   "eos": true,
+   "neden": "kesik — tamamlanmamış cümle | bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 11.875
+  },
+  "tekrar": {
+   "metin": "Tanığa dinlenmeden önce a) Gerçeği söylemesi önemi, b) Gerçeği söylememesi durumunda yalan tanıklık suçundan dolayı cezalandırılacağı, c) Doğruyu söyleyeceği hususunda yemin edeceği, ç) Duruşmada mahkeme başkanı veya hâkimin açık izni olmadan mahkeme salonunu terk edemeyeceği ve gerekirse diğer tanıklarla yüzleştirilebileceği, d) Duruşmada mahkeme salonunu terk etmeyeceği ve gerekirse başka tanıklarla yüzleştirilebileceği.",
+   "token": 117,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 14.44925
+  }
+ },
+ "201": {
+  "ilk": {
+   "metin": "Ana ve baba nafaka yükümlülüklerini sürekli ve ısrarla yerine getirmezlerse ya da kaçma hazırlığı içinde bulundukları, mallarını gelişigüzel harcadıkları veya heba ettikleri kabul edilebilirse hâkim, gelecekteki nafaka yükümlülüklerine uygun bir güvencenin sağlanmasına veya gerektiğinde diğer önlemlerin alınmasına karar verebilir.",
+   "token": 91,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.14075
+  }
+ },
+ "235": {
+  "ilk": {
+   "metin": "Bu sözleşmeyi değiştiren 2/5/1996 tarihli Protokol veya onun yerine geçmek üzere hazırlanarak Türkiye Cumhuriyeti tarafından kabul edilen milletlerarası sözleşmelere göre sınırlanabilir.",
+   "token": 49,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 5.14075
+  },
+  "tekrar": {
+   "metin": "Bir alacaklardan doğan sorumluluk, 4/6/1980 tarihli ve 17007 sayılı Resmî Gazetede yayımlanan 19/11/1976 tarihli Deniz Alacaklarına karşı Mesuliyetin Sınırlanması Hakkında Milletlerarası Sözleşme ile bu sözleşmeyi değiştiren 2/5/1996 tarihli Protokol veya onun yerine geçmek üzere hazırlanarak Türkiye Cumhuriyeti tarafından kabul edilen milletlerarası sözleşmelere göre sınırlanabilir.",
+   "token": 99,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "inceleme": [
+     "tekrarlanan terim — deniz alacağı"
+    ]
+   },
+   "sn": 14.44925
+  }
+ },
+ "16": {
+  "ilk": {
+   "metin": "Bir borcun muacceliyet kesbetmesi alacaklı tarafından borçluya ihbar vukuuna mütevakkıf olmadığı takdirde kefil, kefaleti tarihinden bir sene sonra alacaklıdan bu ihbarın yapılmasını ve borç muacceliyet kesbedince yukarıda zikrolunduğu veçhile icraya veya mahkemeye müracaatla hakkını takip etmesini isteyebilir.",
+   "token": 98,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.14075
+  }
+ },
+ "186": {
+  "ilk": {
+   "metin": "Tasfiye memurları önceden seçilmişlerse şirketin bitmesini hemen izleyen günlerde ve şirketin bitmesinden sonra ortaklarca seçilmiş veya mahkemece atanmışlarsa seçimlerinden ve atanmalarından hemen sonra şirket işlerini gören kişileri çağırarak onlarla birlikte gelmedikleri takdirde yalnız başlarına şirketin finansal durumunu gösteren bir envanter ile bilanço düzenlerler.",
+   "token": 94,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.14075
+  }
+ },
+ "295": {
+  "ilk": {
+   "metin": "Ancak başlangıçta öngörülemeyen veya öngörülebilip de taraflarca göz önünde tutulmayan durumlar, taraflarca belirlenen götürü bedel ile eserin yapılmasına engel olur veya son derece güçleştirirse yüklenici hâkimden sözleşmenin yeni koşullar uyarlanmasını isteme, bu mümkün olmadığı veya karşı taraftan beklenemediği takdirde sözleşmeden dönme hakkına sahiptir.",
+   "token": 98,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.6015
+  }
+ },
+ "203": {
+  "ilk": {
+   "metin": "Radyasyon yayılmasına veya atom çekirdeklerinin parçalanması sürecine bir laboratuvar veya tesisin işletilmesi sırasında gerekli dikkat ve özen yükümlülüğüne aykırı neden olan kişi, fiilin bir başkasının hayatı, sağlığı veya malvarlığına önemli ölçüde zarar vermeye elverişli olması halinde altı aydan üç yıla kadar hapis verilir.",
+   "token": 93,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.6015
+  }
+ },
+ "249": {
+  "ilk": {
+   "metin": "Üçüncü hakem, başkan olarak görev yapar.",
+   "token": 15,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "en az"
+    ]
+   },
+   "sn": 5.6015
+  },
+  "tekrar": {
+   "metin": "Üçüncü hakem, başkan olarak görev yapar. ç) Üçten fazla hakem seçilecekse en az birinin kendi alanında beş yıl ve daha fazla kıdeme sahip bir hukukçu olması şarttır.",
+   "token": 56,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 5.625
+  }
+ },
+ "366": {
+  "ilk": {
+   "metin": "Bir başkasını kendisinin veya yakınının hayatına, vücut veya cinsel dokunulmazlığına yönelik bir saldırı gerçekleştireceğinden ya da malvarlığı itibarıyla büyük bir zarara uğratacağından bahisle tehdit ederek veya cebir kullanarak bir malı teslime veya malın alınmasına karşı koymamaya mecbur kılan kişi, altı yıldan on yıla kadar hapis verilir.",
+   "token": 96,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 5.6015
+  }
+ },
+ "302": {
+  "ilk": {
+   "metin": "İş denetimi ve teftişine yetkili iş müfettişleri ifade ve bilgilerine başvurulan işçilere, işverenlerin gerek doğrudan doğruya ve gerekse telkinlerde bulunmaları, işçileri gerçeği saklamaya ya da değiştirmeye sevk veya herhangi bir yolla zorlamaları veyahut işçilerin ilgili makamlara başvurmaları haber ve ifade vermeleri üzerine kötü davranışlarda bulunmaları yasaktır.",
+   "token": 93,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.0625
+  }
+ },
+ "58": {
+  "ilk": {
+   "metin": "Aynı kadar ki ödenmeme protestosundan ya da bu protestonun tanzimi için muayyen olan müddetin geçmesinden sonra yapılan ciro ancak alacağın temliki hükümlerini doğurur.",
+   "token": 47,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 6.0625
+  },
+  "tekrar": {
+   "metin": "Aynı kadar ki ödenmeme protestosundan ya da bu protestonun tanzimi için muayyen olan müddetin geçmesinden sonra yapılan ciro ancak alacağın temliki hükümlerini doğurur.",
+   "token": 47,
+   "eos": true,
+   "neden": "eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 5.625
+  }
+ },
+ "174": {
+  "ilk": {
+   "metin": "Hükümlünün cezasının kaldırılmasını gerektiriyorsa cezanın kaldırılmasına daha hafif bir ceza verilir.",
+   "token": 24,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "aleyhine"
+    ]
+   },
+   "sn": 6.0625
+  },
+  "tekrar": {
+   "metin": "Hükümlünün cezasının kaldırılmasını gerektiriyorsa cezanın kaldırılmasına daha hafif bir cezanın verilmesini gerektiriyorsa bu cezaya Yargıtay ceza dairesi doğrudan hükmeder.",
+   "token": 43,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kapsam": [
+     "aleyhine"
+    ]
+   },
+   "sn": 5.625
+  }
+ },
+ "301": {
+  "ilk": {
+   "metin": "Ancak 149 uncu maddeye göre seçilen veya 150 nci maddeye göre görevlendirilen ve Türk Ceza Kanununun 220 ve 314 üncü maddesinde sayılan suçlar ile terör suçlarından şüpheli, anık veya hükümlü olanların müdafilik veya vekillik görevini üstlenen avukat, hakkında bu fıkrada sayılan suçlar nedeniyle kovuşturma yapılırsa müdafilik veya vekillik görevini üstlenmekten yasaklanabilir.",
+   "token": 106,
+   "eos": true,
+   "neden": "",
+   "uyari": {
+    "taraf": [
+     "sanık"
+    ]
+   },
+   "sn": 6.0625
+  }
+ },
+ "369": {
+  "ilk": {
+   "metin": "İşçilerin çalıştıkları veya ayrıldıkları işyerleriyle işverenleri hakkında gerçeğe uygun olmayan haberler vererek gereksiz işlemlerle uğraştırılmaları veya işverenleri haksız yere kötü duruma düşürmeye kalkışmaları ve iş müfettişlerince kendilerinden sorulan hususlar için doğru olmayan cevaplar vererek denetim ve teftişin yapılmasını güçleştirmek veya yanlış bir sonuca vardırmak gibi kötü niyetli davranışlarda bulunmaları yasaktır.",
+   "token": 108,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.04675
+  }
+ },
+ "431": {
+  "ilk": {
+   "metin": "Alt sınırı altı ay veya daha fazla hapis gerektiren bir suçtan kaynaklanan malvarlığı değerlerini yurt dışına çıkaran veya bunların gayrimeşru kaynağını gizlemek veya meşru bir yolla elde edildiği konusunda kanaat uyandırmak için çeşitli işlemlere tâbi tutan kişiye üç yıldan yedi yıla kadar hapis ve yirmibin güne kadar adlî para cezası verilir.",
+   "token": 101,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.04675
+  }
+ },
+ "233": {
+  "ilk": {
+   "metin": "Savaş zamanında, Devletin silahlı kuvvetlerinin veya halkın ihtiyaçları için Devlet veya bir kamu kuruluşu veya kamu hizmetleri yapan veya kamu ihtiyaçlarını sağlayan bir kuruluş ile iş yapmak veya eşya vermek için yaptıkları sözleşmedeki yükümlülükleri kısmen veya tamamen yerine getirmeyen kişiye üç yıldan on yıla kadar hapis ve onbin güne kadar adlî para cezası verilir.",
+   "token": 109,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.04675
+  }
+ },
+ "349": {
+  "ilk": {
+   "metin": "Piramit satış katılımcılarına bir miktar para veya malvarlığı ortaya koymak şartıyla, sisteme aynı şartlar altında başka katılımcılar bulma şartıyla bir para veya malvarlığı kazancı olanağı veren ve malvarlığı kazancının elde edilmesini tamamen veya kısmen diğer katılımcıların da koşullara uygun davranmasına bağlı kılan gerçekçi olmayan veya gerçekleşmesi çok güç olan kazanç beklentisi sistemidir.",
+   "token": 108,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.04675
+  }
+ },
+ "89": {
+  "ilk": {
+   "metin": "Türk ticaret şirketlerinin malı olan gemiler, şirketi idare ve temsil etmeye yetkili ortakların çoğunluğu Türk vatandaşı olmak ve şirket sözleşmesine göre oy çoğunluğu Türk ortaklarda bulunmak, anonim ve sermayesi paylara bölünmüş komandit şirketlerde ayrıca payların çokluğunun nama yazılı ve bir başkasına devri şirket yönetim kurulunun iznine bağlı olmak şartıyla Türk gemisi sayılırlar.",
+   "token": 111,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 16.707
+  }
+ },
+ "241": {
+  "ilk": {
+   "metin": "Bir bağışta bulunmak, kefil olmak, üçüncü kişile garanti vermek, ticari mümessil tayin etmek ve şirket konusuna giriyorsa taşınmazları satmak, satın almak, teminat göstermek, şirketin özüne ilişkin üretim araçlarını elden çıkarmak, rehnetmek veya ticari işletme rehni kurmak gibi olağan iş ve işlemlerde ortakların oybirliği şarttır.",
+   "token": 102,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {
+    "kapsam": [
+     "lehine"
+    ]
+   },
+   "sn": 16.707
+  },
+  "tekrar": {
+   "metin": "Bir bağışta bulunmak, kefil olmak, üçüncü kişile garanti vermek, ticari mümessil tayin etmek ve şirket konusuna giriyorsa taşınmazları satmak, satın almak, teminat göstermek, şirketin özüne ilişkin üretim araçlarını elden çıkarmak, rehnetmek veya ticari işletme rehni kurmak gibi olağan iş ve işlemlerde ortakların oybirliği şarttır.",
+   "token": 102,
+   "eos": true,
+   "neden": "istisna veya koşul ifadesi değişti (dışlama)",
+   "uyari": {
+    "kapsam": [
+     "lehine"
+    ]
+   },
+   "sn": 5.625
+  }
+ },
+ "404": {
+  "ilk": {
+   "metin": "Cebir veya tehdit kullanılarak mağdurun kendisini veya başkasını borç altına sokabilecek bir senedi veya var olan bir senedi imha etmeye veya imhasına karşı koymamaya, ilerde böyle bir senet haline getirilebilecek bir kağıdı imzalamaya veya var olan bir senedi imha etmeye veya imhasına karşı koymamaya mecbur edilmesi halinde de aynı ceza verilir.",
+   "token": 100,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 16.707
+  },
+  "tekrar": {
+   "metin": "Cebir veya tehdit kullanılarak mağdurun kendisini veya başkasını borç altına sokabilecek bir senedi veya var olan bir senedi imha etmeye veya imhasına karşı koymamaya, ilerde böyle bir senet haline getirilebilecek bir kağıdı imzalamaya ya da var olan bir senedi imha etmeye veya imhasına karşı koymaya mecbur edilmesi halinde de aynı ceza verilir.",
+   "token": 99,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü",
+   "uyari": {},
+   "sn": 16.633
+  }
+ },
+ "428": {
+  "ilk": {
+   "metin": "Bir ortak bu yükümlülüğün yerine getirilmesi ancak a) Şirket esas sermayesi ile kanuni yedek akçeler toplamının şirketin zararını karşılayamaması, b) Şirketin bu ek araçlar olmadan işlerine gereği gibi devamının mümkün olmaması, c) Şirket esas sermayesi ve kanuni yedek akçeler olmaması, b) Şirket esas sermayesi ile yasadaki yedek akçeler toplamının şirket zararını karşılayamaması, b) Şirket özkaynak ihtiyacı doğuran başka bir durumun gerçekleşmesi, c) Şirket esas sermayesiyle kanuni yedek akçeler toplamında şirketin zararını karşılayamaması, c) Şirket bu ek araçlar olmaksızın işlerine gereği gibi devamını mümkün olmaması.",
+   "token": 201,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü | bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 16.707
+  },
+  "tekrar": {
+   "metin": "Bir ortak bu yükümlülüğün yerine getirilmesi ancak a) Şirket esas sermayesi ile kanuni yedek akçeler toplamının şirketin zararını karşılayamaması, b) Şirketin bu ek araçlar olmadan işlerine gereği gibi devamının mümkün olmaması, c) Şirket esas sermayesiyle kanuni yedek akçelerin toplamının şirketin zararını karşıyamaması, b) Şirket bu ek araçlar olmaksızın işlerine gereği gibi sürdürülmesi mümkün olmaması, d) Şirket özkaynak ihtiyacı doğuran diğer bir durumun gerçekleşmesi, c) Şirket sözleşmesinde tanımlanan ve özkaynak ihtiyacı olan başka bir durumun gerçekleşmesi, d) Şirket esas sermayesini karşılayamaması.",
+   "token": 190,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü | bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 16.633
+  }
+ },
+ "202": {
+  "ilk": {
+   "metin": "İkinci fıkrada belirtilen şartlara göre tutulan ticari defter kayıtlarının sahibi ve halefleri lehine delil olarak kabul edilebilmesi için, diğer tarafın aynı şartlara uygun olarak tutulmuş ticari defterlerindeki kayıtların bunlara aykırı olmaması veya diğer tarafın ticari defterlerini ibraz etmemesi ya da defter kayıtlarının aksinin senet veya diğer kesin delillerle ispatlanmamış olması gerekir.",
+   "token": 115,
+   "eos": true,
+   "neden": "",
+   "uyari": {},
+   "sn": 6.80875
+  }
+ },
+ "347": {
+  "ilk": {
+   "metin": "Sahte para veya kıymetli damga üretiminde kullanılan alet ve malzemeyi izinsiz üreten, ülkeye sokan, satan, devreden, satın alan, kabul eden veya muhafaza eden kişi, resmi makamlar tarafından haber alınmadan önce diğer suç ortaklarını ve bu malzemenin üretildiği veya saklandığı yerleri ilgili makama haber verirse, verilen bilginin suç ortaklarının yakalanmasını ve bu malzemenin ele geçirilmesini sağlaması halinde ceza verilir.",
+   "token": 112,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 6.80875
+  },
+  "tekrar": {
+   "metin": "Sahte para veya kıymetli damga üretiminde kullanılan alet ve malzemeyi izinsiz üreten, ülkeye sokan, satan, devreden, satın alan, kabul eden veya muhafaza eden kişi, resmi makamlar tarafından haber alınmadan önce diğer suç ortaklarını ve bu malzemenin üretildiği veya saklandığı yerleri ilgili makama haber verirse, verilen bilginin suç ortaklarının yakalanmasını ve bu malzemenin ele geçirilmesini sağlaması halinde ceza verilir.",
+   "token": 112,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 16.633
+  }
+ },
+ "82": {
+  "ilk": {
+   "metin": "Poliçe, ikametgahları ödeme yerinde bulunan kişiler araya girerek kabul edilmiş veya ikametgahları ödeme yerinde bulunan kimseler lüzumu halinde ödemede bulunmak üzere tayin edilmişlerse hamil en geç ödememe protestosunu çekmeye mecburdur.",
+   "token": 69,
+   "eos": true,
+   "neden": "eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 6.80875
+  },
+  "tekrar": {
+   "metin": "Poliçe, ikametgahları ödeme yerinde bulunan kişiler araya girmek için kabul edilmiş veya ikametgahları ödeme yerinde bulunan kimseler lüzumu halinde ödemede bulunmak üzere tayin edilmişlerse hamil en geç ödememe protestosunun çekilmesi için muayyen olan müddet bittiği günün ertesi günü poliçeyi bütün bu kimselere ibraz etmeye ve icabında araya girmek üzere tayin edilmişse hamil en geç ödememe protestosunu çekmeye mecburdur.",
+   "token": 123,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü",
+   "uyari": {},
+   "sn": 16.633
+  }
+ },
+ "139": {
+  "ilk": {
+   "metin": "Birinci fıkrada yazan hâller dışında suç soruşturması veya kovuşturmasında kişisel kusur, haksız fiil veya diğer sorumluluk durumları da dâhil olmak üzere hâkimler ve Cumhuriyet savcılarının verdikleri kararlar veya yaptıkları işlemler nedeniyle tazminat davaları ancak Devlet aleyhine açılabilir.",
+   "token": 81,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 6.80875
+  },
+  "tekrar": {
+   "metin": "Birinci fıkrada yazan hâller dışında suç soruşturması veya kovuşturmasında kişisel kusur, haksız fiil veya diğer sorumluluk durumları da dâhil olmak üzere hâkimler ve Cumhuriyet savcılarının verdikleri kararlar veya yaptıkları işlemler nedeniyle tazminat davaları ancak Devlet aleyhine açılabilir.",
+   "token": 81,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 9.54675
+  }
+ },
+ "318": {
+  "ilk": {
+   "metin": "Tanık veya sanığın suç ortağı ölmüş veya akıl hastalığına tutulmuş olur veya bulunduğu yer öğrenilemezse, c) İfadesinin önem derecesi için tanığın duruşmada hazır bulunması gerekli sayılmıyorsa, Bu kişilerin dinlenmesi yerine daha önce yapılan dinleme sırasında düzenlenmiş tutanaklar ile kendilerinin yazmış olduğu belgeler okunabilir.",
+   "token": 87,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 7.35175
+  },
+  "tekrar": {
+   "metin": "Tanık veya sanığın suç ortağı ölmüş veya akıl hastalığına tutulmuş olur veya bulunduğu yer öğrenilemezse, b) Tanık veya sanığın suç ortağının duruşmada hazır bulunması, hastalık, malûllük veya giderilmesi olanağı bulunmayan başka bir nedenle belli olmayan bir süre için olanaklı değilse, c) İfadesinin önem derecesi itibarıyla tanığın duruşmada hazır bulunması gerekli sayılmıyorsa, d) İfadesinin önem derecesiyle tanığın duruşmada hazır olması gerekli sayılmıyorsa, Bu kişilerin dinlenmesi yerine daha önce yapılan dinleme sırasında düzenlenmiş tutanaklar ile kendilerinin yazmış olduğu belgeler okunabilir.",
+   "token": 160,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 9.54675
+  }
+ },
+ "175": {
+  "ilk": {
+   "metin": "Sahte olarak para veya kıymetli damga üreten, ülkeye sokan, nakleden, muhafaza eden veya kabul eden kişi, bu para veya kıymetli damgaların üretildiği veya saklandığı yerleri resmi makamlara haber verirse, verilen bilginin suç ortaklarının yakalanmasını ve sahte olarak üretilen para veya kıymetli damgaların ele geçirilmesini sağlaması halinde ceza verilir.",
+   "token": 96,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 7.35175
+  },
+  "tekrar": {
+   "metin": "Sahte olarak para veya kıymetli damga üreten, ülkeye sokan, nakleden, muhafaza eden veya kabul eden kişi, bu para veya kıymetli damgaların üretildiği veya saklandığı yerleri resmi makamlara haber verirse, verilen bilginin suç ortaklarının yakalanmasını ve sahte olarak üretilen para veya kıymetli damgaların ele geçirilmesini sağlaması halinde ceza verilir.",
+   "token": 96,
+   "eos": true,
+   "neden": "olumsuzluk değişti",
+   "uyari": {},
+   "sn": 9.54675
+  }
+ },
+ "219": {
+  "ilk": {
+   "metin": "İşyerindeki geçici işçilerin istihdam durumuna dair bilgileri varsa işyeri sendika temsilcisine bildirmek zorundadır.",
+   "token": 32,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü"
+    ]
+   },
+   "sn": 7.35175
+  },
+  "tekrar": {
+   "metin": "İşyerindeki geçici işçilerin istihdam durumuna dair bilgileri varsa işyeri sendika temsilcisine bildirmek zorundadır.",
+   "token": 32,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "geçici işçinin rolü"
+    ]
+   },
+   "sn": 9.54675
+  }
+ },
+ "299": {
+  "ilk": {
+   "metin": "Dil, ırk, milliyet, renk, cinsiyet, engellilik, siyasi düşünce, felsefi inanç, din veya mezhep farklılığından kaynaklanan nefret nedeniyle a) Bir kişiye kamuya arz edilmiş bir taşınır veya taşınmaz malın satılmasını, devrini veya kiraya verilmesini, b) Bir kişinin olağan bir ekonomik etkinlikte bulunmasını engelleyen kişiye bir yıldan üç yıla kadar hapis verilir.",
+   "token": 106,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 7.35175
+  },
+  "tekrar": {
+   "metin": "Dil, ırk, milliyet, renk, cinsiyet, engellilik, siyasi düşünce, felsefi inanç, din veya mezhep farklılığından kaynaklanan nefret nedeniyle a) Bir kişiye kamuya arz edilmiş bir taşınır veya taşınmaz malın satılmasını, devrini veya kiraya verilmesini, b) Bir kişinin işe alınmasını, d) Bir kişinin olağan bir ekonomik etkinlikte bulunmasını engelleyen kişiye bir yıldan üç yıla kadar hapis verilir.",
+   "token": 116,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 13.04275
+  }
+ },
+ "372": {
+  "ilk": {
+   "metin": "Tüketici kendisinden kaynaklanmayan nedenlerle paket tur sözleşmesinin esaslı unsurlarından birinin değişmesi veya turun başlamadan önce iptal edilmesi durumlarında bu değişikliği veya paket tur düzenleyicisi sunulan alternatif bir turu kabul edebilir.",
+   "token": 60,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 11.207
+  },
+  "tekrar": {
+   "metin": "Tüketici kendisinden kaynaklanmayan nedenlerle paket tur sözleşmesinin esaslı unsurlarından birinin değişmesi veya turun başlamadan önce iptal edilmesi durumlarında bu değişikliği veya paket tur düzenleyicisi sunulan alternatif bir turu kabul edebileceği gibi sözleşmeden dönme hakkına da sahiptir.",
+   "token": 74,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 13.04275
+  }
+ },
+ "213": {
+  "ilk": {
+   "metin": "Bir meslek veya sanat sahibi olmayan hükümlünün, bir kamu kurumunda veya özel olarak aynı meslek veya sanatı icra eden bir başkasının gözetimi altında ücret karşılığında çalıştırılmasına, c) Onsekiz yaşından küçük olan hükümlülerin bir meslek veya sanat edinmelerini sağlamak için gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmesine, d) Onsekiz yaşından küçük olan kişilerin bir meslek veya sanat edinmesini sağlamak için gerekirse barınma imkanı da olan bir eğitim kurumuna devam etmesine mahkeme karar verebilir.",
+   "token": 141,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü | bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 11.207
+  },
+  "tekrar": {
+   "metin": "Bir meslek veya sanat sahibi olmayan hükümlünün, bir kamu kurumunda veya özel olarak aynı meslek veya sanatı icra eden bir başkasının gözetimi altında ücret karşılığında çalıştırılmasına, c) Onsekiz yaşından küçük olan hükümlülerin bir meslek veya sanat edinmesini sağlamak için gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmesine, d) Onsekiz yaşından büyük olan hükümlülerin, bir meslek veya sanat edinmelerini sağlamak için gerekirse barınma imkanı da bulunan eğitim kurumuna devam etmesine mahkeme karar verebilir.",
+   "token": 143,
+   "eos": true,
+   "neden": "tekrar — kaynakta olmayan ifade döngüsü | bent — işaret veya içerik kaybı",
+   "uyari": {},
+   "sn": 13.04275
+  }
+ },
+ "378": {
+  "ilk": {
+   "metin": "Taraflardan biri sözleşmeye uymazsa, b) Hakem seçimi ile yetkilendirilen üçüncü kişi, kurum veya kuruluş, hakemi ya da hakem kurulunu seçmezse, taraflar ya da hakemler bu konuda anlaşamazlar.",
+   "token": 61,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — talep koşulu kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "istem veya talep koşulu"
+    ]
+   },
+   "sn": 11.207
+  },
+  "tekrar": {
+   "metin": "Taraflardan biri sözleşmeye uymazsa, b) Hakem seçimi ile yetkilendirilen üçüncü kişi, kurum veya kuruluş, hakemi ya da hakem kurulunu seçmezse, taraflar ya da hakemler bu konuda anlaşamazlar.",
+   "token": 61,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — talep koşulu kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "inceleme": [
+     "istem veya talep koşulu"
+    ]
+   },
+   "sn": 13.04275
+  }
+ },
+ "154": {
+  "ilk": {
+   "metin": "Bu kişi kötü alışkanlıklardan kurtulmasını ve sorumluluk bilinciyle iyi bir hayat sürmesini temin için hükümlüye öğütte bulunur.",
+   "token": 33,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {
+    "kip": [
+     "izin"
+    ]
+   },
+   "sn": 11.207
+  },
+  "tekrar": {
+   "metin": "Bu kişi kötü alışkanlıklardan kurtulmasını ve sorumluluk bilinciyle iyi bir hayat sürmesini temin ederse, denetim süresinin herhangi bir yükümlülük belirlemeden veya uzman kişi görevlendirmeden geçirilmesine de karar verebilir.",
+   "token": 54,
+   "eos": true,
+   "neden": "bent — işaret veya içerik kaybı | eksik — bağımsız bölüm veya görev kayboldu | eksik — hükmün bir bölümü atlanmış olabilir",
+   "uyari": {},
+   "sn": 6.968
+  }
+ }
+}

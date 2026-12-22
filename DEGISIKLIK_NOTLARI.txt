@@ -1,0 +1,1792 @@
+﻿TÜRKÇE HUKUKİ METİN SADELEŞTİRME
+Değişiklik defteri | 17 Aralık 2026
+
+Kapsam
+Bu defter, ilk incelemeden sonra uygulanan iki geliştirme aşamasını kapsar.
+Etkin model hukuki_model_e3 olarak kaldı. Model yeniden eğitilmedi.
+Ağırlıklar, eğitim defterleri, veri kümeleri, ortak eğitim filtreleri ve
+bağımlılıklar değiştirilmedi. Proje dosyalarına eklenen kontroller uygulamanın
+HybridSimplifier akışında çalışıyor. Modelin ham üretimini değiştirmiyorlar.
+
+İLK İNCELEME VE BAŞLANGIÇ ÖLÇÜMÜ
+İlk incelemede 212 yazılım testi geçti. E3 yerel olarak 124 modern v2 örneğinde
+çalıştırıldı. Model önerileri için SARI 47,56, uygulama için 47,12 ölçüldü.
+Özgün cümleye dönülen 3, aynı kalan 6, değiştirilen 115 örnek vardı.
+İnceleme raporu ve o gün alınan tahminler proje dışında şu klasöre kaydedildi.
+C:/Users/Casper/.codex/visualizations/2026/12/17/01a2841a-caf6-7093-9da2-1f2065c0cc2f
+  NLP-inceleme.md
+  E3-v2.jsonl
+JSONL içindeki output alanı ilk incelemedeki sonucu gösterir. Sonraki sınamalarda
+model_output alanı yeni uygulama kurallarından geçirildi. İlk kayıt korunmuştur.
+
+1. AŞAMA | Kip, kapsam ve hukuki terim uyarıları
+
+src/model.py
+- scripts/sade_filtreler.py içindeki kip_kaybi, kapsam_kaybi, terim_kaybi
+  kontrolleri anlam_uyarilari üzerinden uygulamaya bağlandı.
+- İzin kaybı, izin eklenmesi, olumsuz zorunluluk biçiminin değişmesi,
+  kapsam sözcükleri ve korunan terimler ayrı ayrı işaretleniyor.
+- sentence_details içine warnings alanı eklendi. Aynı cümlede birden çok
+  uyarı olabilir. Sözlük modunda, aynı kalan veya reddedilmiş önerilerde
+  bu alan boş. Mevcut dropped alanı silme uyarılarını tutmaya devam ediyor.
+- Sayı ve olumsuzluk denetimleri korunuyor. Denetim modülleri yüklenemezse
+  hata kaydediliyor ve model önerisi yerine özgün cümle kullanılıyor.
+- Yalnız uyarı verilen öneriler sonuç metninde ve indirilen metinde kalıyor.
+
+app.py
+- anlam_uyari_metni ile Türkçe açıklamalar eklendi. Sonuç alanında cümle
+  numarasıyla ve karşılaştırma tablosunda ilgili satırda gösteriliyor.
+- Kaynağa dönüş gerekçeleri artık sabit bir mesaj yerine reason alanından
+  alınıyor. Karşılaştırmada reddedilen öneri de görülebiliyor.
+
+tests/test_anlam_uyarilari.py
+- 10 yeni test eklendi. Olumlu ve olumsuz örnekler, aynı anda üç uyarı,
+  cümlelerin birbirinden ayrılması, reddedilen öneriler, filtre yükleme hatası
+  ve Streamlit AppTest ile uyarıların iki yerde görünmesi sınandı.
+- 222 test geçti. Kayıtlı 124 öneride sunulan metin değişmedi.
+  4721 m. 693 örneğindeki “sağlayabilir” kaybı kip uyarısını tetikledi.
+
+2. AŞAMA | Bent, istisna, süre ve taraf koruması
+
+src/anlam_koruma.py (yeni)
+- Bentler. Parantezli harf ve sayı işaretlerinin sırasını, eksilmesini,
+  yinelenmesini ve içeriklerinin tümüyle boşalmasını karşılaştırır.
+  Noktalı maddelerde tekil atıfları liste saymamak için en az iki işaret aranır.
+- İstisna ve koşul. “hariç”, “dışında”, “müstesna”, “saklı kalmak”,
+  “aksi” ve belli olumsuz koşul kalıplarının sayısını karşılaştırır.
+  “Bağlanmamış ise” ve “bağlanmamışsa” gibi eşdeğer yazımlar dikkate alındı.
+- Süre. Sayıyı gün, iş günü, hafta, ay, yıl, sene, saat, dakika veya saniye
+  ile birlikte inceler. Tekrarları, sıralamayı, bazı alt ve üst sınırları,
+  önce, sonra, içinde ve boyunca gibi zaman ilişkilerini denetler.
+  “Bir ay” ve “1 ay”, “on beş gün” ve “15 gün” eşleştirilebilir.
+- Ondalıklar. Genel sayı filtresinin ayırıcıları kaldırmasından doğan
+  “1,5 TL” → “15 TL” hatası için ek kontrol getirildi. Türkçe binlik
+  gruplama dikkate alınıyor. “1.500 TL” → “1500 TL” kabul edilir.
+- Taraflar. Kiracı ve kiraya veren, alacaklı ve borçlu, satıcı ve alıcı,
+  davacı ve davalı, işveren ve işçi, sanık ve mağdur, tüketici ve sağlayıcı
+  çiftleri için adlar ve bazı çekim ekleri karşılaştırılır. “Kiralayan”
+  ile “kiraya veren” eşleştirilir. Karşıt taraf değişimi veya yalın,
+  yönelme ve ayrılma biçimleri arasında açık değişim saptanırsa kaynak korunur.
+  Diğer ad ekleme ve silmelerinde inceleme uyarısı verilir.
+
+src/model.py
+- Paket ve doğrudan kullanım için denetim modüllerinin yüklenmesi düzenlendi.
+- anlam_denetimi önce sayıları, sonra yapısal riskleri, ardından olumsuzluğu
+  kontrol eder. İlk ret gerekçesi gösterilir. “Aksi belirtilmedikçe” silinirse
+  genel olumsuzluk mesajı yerine koşul değişikliği açıklanır.
+- Yapısal ret durumunda status alanı korundu, output özgün cümle olur.
+  model_output içinde model önerisi inceleme için saklanır.
+- Birinci aşamadaki genel kapsam uyarısı sürüyor. Süre sınırı değişikliği
+  gibi daha özel bir risk varsa ret önceliklidir. Örneğin “en az 15 gün”
+  ifadesi “en çok 15 gün” yapılırsa kaynak korunur.
+
+app.py
+- Taraf adlarına ilişkin belirsiz değişimler için Türkçe uyarı eklendi.
+  Yapısal retlerin nedeni sonuçta ve cümle karşılaştırmasında gösteriliyor.
+
+tests/test_anlam_koruma.py (yeni)
+- 46 test eklendi. 28 riskli çift, 17 geçerli yeniden yazım ve bir uçtan uca
+  Streamlit ekran testi yer alıyor. Ekran testi sabit model önerileriyle
+  aynı sonuçta hem kaynak korumasını hem taraf uyarısını denetliyor.
+- İlk turda iki istisna örneği korunmuş, ancak daha genel olumsuzluk
+  gerekçesi gösterilmişti. Denetim sırası düzeltildi. Süre için ek sınamalar
+  yapıldı ve bütün test paketi yeniden çalıştırıldı.
+
+SON DOĞRULAMA
+Proje kökünde çalıştırılan komut
+python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+
+268 geçti, 0 başarısız. anyio eklentisinden bir pytest uyumluluk uyarısı geldi.
+İki aşamada toplam 56 test eklendi.
+
+Kayıtlı 124 E3 önerisini son kurallardan tekrar geçirme sonucu
+- 114 cümle sadeleştirildi, 6 çıktı aynı kaldı, 4 öneri reddedildi.
+- 6100 m. 435, madde numarasının 437 yerine 343 yazılması engellendi.
+- 6098 m. 400, olumsuzluk değişimi nedeniyle kaynak korundu.
+- 5237 m. 261, olumsuz koşul kaybı nedeniyle kaynak korundu.
+- 5271 m. 221, b bendinin tamamen silinmesi engellendi. İlk sürümde yalnız
+  uyarı veriliyordu. Bu, önceki sürüme göre değişen tek sonuç metni.
+- 4721 m. 693, kip uyarısı veriliyor. Model önerisi halen gösteriliyor.
+- Son kullanıcı metinlerinde SARI 47,12 değerinden 47,00 değerine indi.
+  Bu küçük düşüş eksik listeyi sunmak yerine özgün listeyi koruma sonucudur.
+  SARI tek başına hukuki doğruluğu ölçmez.
+
+SINIRLAR
+- 124 insan onaylı referans ayrıca kurallara verildiğinde sekiz ret görüldü.
+  Önceki sayı ve olumsuzluk kontrolleri yedisini, yeni koşul kuralı birini
+  reddetti. 5237 m. 261 referansı istisnayı ayrı cümleyle ifade ediyor.
+  Yeni kural bu geçerli yeniden yazımı gereksiz yere reddedebiliyor.
+- Kurallar cümle düzeyinde çalışır. Etiket yerinde kalıp bent içeriğinin
+  bir bölümü bozulursa, koşul başka bir eyleme bağlanırsa veya taraflar
+  farklı adlarla ifade edilirse hata kaçabilir. Tüm süre ve para biçimleri
+  ile Türkçedeki bütün çekimler kapsanmıyor. Otomatik kontroller hukuki
+  eşdeğerliği garanti etmez.
+- Bu örnekler geliştirmede de incelendi. Bağımsız başarı ölçümü için yeni
+  bir test kümesi ve insan değerlendirmesi gerekir.
+
+SON SÜRÜM DOSYA ÖZETLERİ (SHA-256)
+app.py  2BBA1F9AF3E0B581426FE500166DFB24A3329A933264480F62AC9B945523385B
+src/model.py  C7418709946BEFADCBA7FA94C29584AC52B6126DA3937EAE618E8214A5C3BB1C
+src/anlam_koruma.py  BE8347270F5930DD7276188F23A2F2B1289F0ECF81B318A1C5A1E777F023F70C
+tests/test_anlam_uyarilari.py  1A46057944FDD05728A2928C5B768DF6876EB501D1BC640C3383BD1B7B005687
+tests/test_anlam_koruma.py  142FD6C81A31A60718773A5733538B332121469E6BF76ED5AD43052295D2A754
+
+3. AŞAMA | Bağımsız insan değerlendirmesi v3 için üretim · 17 Aralık 2026
+- S39 ön kaydı gereği iki değerlendirme kopyası kullanıcı (ben) ve hukukçu
+  (hukukcu) için planlanmış. Bu adımda form veya anahtar oluşturulmadı.
+- E3 dosyası görev başladığında hazırdı. Kontrol edildi, yeniden üretilmedi.
+- E1 klasöründe tokenizer.json mevcuttu. Drive dosyaları değiştirilmedi.
+  Proje kökünde CPU ile ve HF_HUB_OFFLINE=1, PYTHONIOENCODING=utf-8
+  ayarlarıyla çalıştırılan komut başarıyla tamamlandı.
+  python scripts/insan_degerlendirme_v3.py uret E1 "G:/Drive'ım/hukuki_sadelestirme/hukuki_model_e1"
+- Her iki CSV de 100 benzersiz kaynak cümlesiyle aynı sırada. output,
+  model_output, status alanları dolu. Sözlük moduna geçiş saptanmadı.
+  Kod, kaynak kümesi ve model ayarları değiştirilmedi. Puanlama yapılmadı.
+- data/processed içindeki dosyaların SHA-256 özetleri
+  test_modern_kaynak_v3.csv  53EAE554CEA637757478A4D0C1D2F14B97F6C644B92086C09737D73B91EB363B
+  insan_v3_cikti_E3.csv  1A06978198B417B6B7B1E92BFFA6F9D63740C677E69DEF8EB0110C9C05084001
+  insan_v3_cikti_E1.csv  292322E0DCAD77EFAA0885BD0234F6BA90DA2D31888387F62004609DF7FF9E6D
+
+3. AŞAMA | Kör değerlendirme formları · 17 Aralık 2026
+- E1 ve E3 çıktılarının dosya özetleri önceki kayıtla doğrulandı.
+- python -B scripts/insan_degerlendirme_v3.py form ben hukukcu
+- data/processed/degerlendirme_v3 altında form_ben.csv, form_hukukcu.csv
+  ve ayrı anahtar.csv oluşturuldu. Puanlama yapılmadı.
+- İki boş form aynı sırada ve aynı içerikte. 100 kaynak, 185 farklı
+  kaynak ve aday çifti var. Aynı 15 çift her formda tek kez yer alıyor.
+- Sütun, sıra numarası, model etiketi ve boş puan alanları kontrol edildi.
+  Başlangıçta iki boş formun SHA-256 özeti
+  E7915A2BE0846436FAC0D0A62A91245B59234E9645B1B7CD2BB31AFC8BB30CAB
+- Değerlendiricilere yalnızca kendi formları ve YONERGE.md verilmeli.
+  Puanlama tamamlanana kadar anahtar ve model çıktıları ayrı tutulmalı.
+
+3. AŞAMA | Bağımsız v3 puanlama · 2026-12-17 23:59
+- İki formdaki 185'er satırın numara, kaynak ve aday alanları anahtarla
+  eşleşti. 1.110 puanın tamamı dolu ve geçerli. Formlar değiştirilmedi.
+- python -B scripts/insan_degerlendirme_v3.py puanla
+- data/processed/degerlendirme_v3/rapor.md ve SONUC_OZETI.md oluşturuldu.
+- S39 kararı. E3 dil hedefini geçti (2,58/3). Anlam için 0 puan oranı
+  %20 ve sadelik 2,50/5 ile diğer iki hedefi geçemedi. Anlam kappa 0,86.
+  E1 karşılaştırması bilgi amaçlıdır. Model ve kurallar değiştirilmedi.
+
+4. AŞAMA | E3 kritik hata analizi · 18 Aralık 2026
+- Formlardaki en düşük anlam puanı 0 olan 20 E3 satırı, form no, anahtar,
+  kaynak ve model önerisiyle eşleştirildi. 12 çift 0/0, 8 çift 1/0.
+  V3 artık bu öneriler için geliştirme verisidir. Puanlama değişmedi.
+- data/processed/degerlendirme_v3/inceleme/E3_hata_analizi.html
+  Çevrimdışı filtrelenebilir rapor. Her maddede özgün metin, aday, iki not,
+  dilsel hata, düzeltme taslağı, teknik öneri ve cevaplı kontrol sorusu var.
+  5 terim, 5 eylem, 5 koşul/kapsam/zaman, 3 kişi/rol, 2 liste/atıf.
+  E3_20_vaka.jsonl aynı klasörde. Taslaklar hukukçu onaylı değildir.
+- Uygulama 20 ham öneriyi de değiştirmeden sundu. Denetimler tekrar
+  çalıştırıldığında 19 uyarısız çıktı görüldü. No 80 silme uyarısı ana
+  hatadan farklı bir bölümü işaretledi. Taslaklardan 36 ve 148'i mevcut
+  kurallar sırasıyla sayı ve süre nedeniyle reddetti. Gerekçeler raporda.
+- scripts/v3_risk_deneyi.py yalnızca çevrimdışı inceleme için oluşturuldu.
+  python -X utf8 -B scripts/v3_risk_deneyi.py
+  11 kontrol E3 kritiklerinde 12/20, diğerlerinde 0/80 uyarı üretti.
+  E1 kritiklerinde 5/22, diğerlerinde 1/78. V2 referanslarda 0/124,
+  sentetik eğitimde 6/2395. Uyarı hata kanıtı değildir. E3 örnekleri
+  görüldükten sonra yazılan bu kurallar bağımsız başarı göstermiyor.
+- tests/test_v3_risk_deneyi.py içinde 12 yeni test. Tüm proje testleri
+  284 geçti, tek anyio/pytest uyumluluk uyarısı var. HTML filtrelerinin
+  seçim ve sıfırlama mantığı Node ile kontrol edildi. 20 vakanın iki
+  dosyada da aynı olduğu doğrulandı. Uygulamaya kural eklenmedi.
+- Eğitim, model ağırlıkları, uygulama, formlar ve önceki puanlama raporu
+  değiştirilmedi. Yeni sonuçlar için ayrı maddelerle kör sınama gerekir.
+
+5. AŞAMA | E5 öncesi eğitim verisinin denetimi · 18 Aralık 2026
+
+Ayrıntılı not defteri
+data/processed/e5_aday/DEGISIKLIKLER.txt
+Her değişiklik için kimlik, kaynak dosya ve kayıt numarası, kaynak,
+önceki hedef, yeni hedef, gerekçe, uyarı ve karar bu ekte yer alır.
+Adaya alınmayan kayıtlar da kimlikleriyle listelendi.
+
+Kapsam
+- sentetik_modern_sade.csv içindeki 2.395 eğitim kaydı, egitim_gercek.csv
+  içindeki 758 ve egitim_gercek_v2.csv içindeki 1.466 kayıt ele alındı.
+  4.619 kayıttan aynı kaynak ve hedefe sahip olanlar tek incelemede
+  birleştirildi. 3.870 farklı çiftin 3.006'sı E3 eğitiminde kullanılmıştı.
+- Tüm çiftler ve değişen 176 hedef yerelde iki yönlü dil modeli
+  kontrolünden geçti. Her çift ayrıca sayı, olumsuzluk, terim, kip,
+  kapsam, yapı, süre, taraf, biçim, uzunluk ve okunabilirlik bakımından
+  tarandı. Seçilen riskli örnekler ayrıca tek tek metin üzerinden
+  incelendi. Tüm çiftler elle okunmadı. Hukukçu onayı yok.
+- 143 modern ve 33 tarihî hedefte düzeltme yapıldı. Anlam düzeltmelerine
+  ek olarak terim tutarlılığı, yazım ve açıklık iyileştirmeleri var.
+  M1659'da sekiz günün başlangıcı ve M0514'te tefhim veya tebliğ
+  geri kondu. M1585'te belge ile defter kaydı arasındaki ilişki düzeltildi.
+  K0024'te tarihî kaynakta geçen kırk sekiz saat korundu.
+- Adaylar yalnızca modern gruptan seçildi. 1.899 değişmeyen ve 111
+  düzeltilen hedefle toplam 2.010 çift. Düzeltilmiş diğer 65 örnek
+  (33 tarihî ve 32 modern) aday dışında. Hariç tutma hata sayısı değildir.
+- 1.860 kayıt aday dışında. Öncelik sırasına göre 105 test veya doğrulama
+  metni ya da maddesiyle çakıştı. 151 kaydın bir tarafı önceki bir adayla
+  aynıydı. Geriye kalan 1.224 tarihî ve 380 modern kayıt incelemeye ayrıldı.
+  Eski ve yeni kanunlar arasında kural değişiklikleri olduğu için toplam
+  1.475 tarihî çiftin hiçbiri doğrudan sadeleştirme eğitimine eklenmedi.
+- Bu seçim E3'ün eğitim karışımını değiştirir. E5 kazancı ölçülmedi.
+  Model ve eşik uyarıları kesin hata kanıtı sayılmaz. Özellikle zor
+  örneklerin dışarıda kalması veri dağılımını etkileyebilir.
+  Test ve doğrulama örnekleri sadece ayrım kontrollerinde kullanıldı.
+
+Eklenen dosyalar
+- scripts/e5_ciftler.py sabit kaynak doğrulaması, kimlik ve köken eşleme,
+  yerel çift yönlü anlam ölçümünü içerir.
+- scripts/e5_incele.py hedef düzeltmelerini uygular ve çıktıları üretir.
+- tests/test_e5_incele.py içinde 8 yeni test var.
+- data/processed/e5_aday/ altındaki dosyalar
+  egitim_e5_aday.csv        Yalnız eğitim adayları
+  satir_denetimi.csv        Tüm kayıtların önceki ve yeni hedefleri, ölçüm ve kararları
+  inceleme.csv              Aday dışı kayıtlar ve gerekçeleri
+  duzeltmeler.json          176 hedef değişikliği ve nedenleri
+  nli.csv, nli_ek.csv       İlk ölçümler
+  nli_duzeltilmis.csv       Hedefi değişen çiftlerin yeni ölçümleri
+  DEGISIKLIKLER.txt         Her değişikliği gösteren ayrıntılı ek
+  manifest.json             Özet ve dosya SHA-256 değerleri
+- Hugging Face üzerinden MoritzLaurer/mDeBERTa-v3-base-mnli-xnli
+  modelinin config.json, tokenizer.json ve model_quantized.onnx dosyaları
+  yerel önbelleğe indirildi. Proje cümleleri ağ üzerinden gönderilmedi.
+  C:\Users\Casper\.cache\hukuk_e5_nli\8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c
+
+Kontrol
+- python -X utf8 -B -m scripts.e5_incele
+  Kayıtlı ölçümlerle tekrar üretim aynı manifest ve çıktıları verdi.
+  egitim_e5_aday.csv SHA-256
+  c3a4666bb4eb69eb97cc0274d7a212aff11a9a6e8a4145034ad4022bf0f19816
+- python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  292 test geçti. Önceden var olan tek anyio ve pytest uyumluluk uyarısı sürüyor.
+- Mevcut eğitim, doğrulama, test dosyaları, eğitim defteri, uygulama,
+  formlar ve model ağırlıkları değiştirilmedi. E5 eğitimi başlatılmadı.
+  Mevcut Colab defteri yeni aday dosyasını kendiliğinden kullanmaz.
+
+6. AŞAMA | 380 modern eğitim çiftinin ikinci incelemesi · 18 Aralık 2026
+
+- data/processed/e5_aday/inceleme.csv içindeki modern_inceleme durumunda
+  olan 380 kimlik işlendi. Her satırın kaynak ve hedefindeki metin farkları
+  incelendi, seçilenlerde tam metin ayrıca karşılaştırıldı. Hukukçu onayı yok.
+- 134 yeni hedef yazıldı ve önceki aşamada indirilen yerel modelle iki yönde
+  puanlandı. 118'i kabul edildi, 16'sı yalnızca öneri olarak kaldı.
+  179 önceki hedef değişmeden eklendi. Bunların 20'si 5. aşamada düzeltilmişti.
+- 2.010 satırlık ana aday dosyasının tamamı korunarak 297 çift eklendi.
+  Yeni v2 dosyası 2.307 satırdır. E5 eğitimi başlatılmadı. Colab eğitim
+  betiğinin girdisi, eski dosyalar ve model ağırlıkları değiştirilmedi.
+- 83 kayıt dışarıda. 53 kayıt kaynak veya bağlam incelemesine ayrıldı,
+  23 kayıt okunabilirlik, 1 kayıt kip, 1 kayıt hem kip hem okunabilirlik,
+  4 kayıt yüksek çelişki, 1 kayıt metin eşleşmesi nedeniyle eklenmedi.
+- Önceki taramanın her uyarıyı dışlayan seçimi bu ek grup için değişti.
+  297 kabulün 226'sında uyarı sürüyor. Anlam farkı görülmeyen kimi
+  sözdizimi, süre, koşul, rol ve NLI uyarıları inceleme sonrası kabul edildi.
+  Çelişki puanının herhangi bir yönde 0,35 veya üzeri olması engel sayıldı.
+  Bu deneysel sınır başarı ölçümü değildir. Eğitimden önce özellikle bu
+  grubun hukukçu tarafından kontrol edilmesi önerilir.
+- Her karar ve önceki ve sonraki metin aşağıdaki not defterine kaydedildi.
+  data/processed/e5_aday/modern_380/DEGISIKLIKLER.txt
+  Aynı klasörde egitim_e5_aday_v2.csv birleştirilmiş eğitim adayı,
+  eklenen.csv yalnız eklenenler, ayrilan.csv kabul edilmeyenler,
+  karar_380.csv tam denetim ve puanlar, kararlar.json karar ve hedefler,
+  nli.csv, nli2.csv, nli3.csv, nli4.csv yerel ölçüm gruplarıdır.
+  Ara denemelerin puanları da bulunur. Nihai skorlar kaynak ve hedefin
+  SHA-256 değerine göre eşleştirilir. manifest.json dosya özetlerini tutar.
+- scripts/e5_modern_380.py kayıtlı ölçümleri kullanarak çıktıları üretir.
+  python -X utf8 -B -m scripts.e5_modern_380
+  tests/test_e5_modern_380.py üç yeni test içerir.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  295 test geçti. Önceden var olan anyio ve pytest uyarısı sürüyor.
+  Yeni eğitim adayı SHA-256
+  9d196892f52bc5f8e9f26cf3fcda586e11cf9fd29557ef6a9bfabc654d8519fd
+
+7. AŞAMA | E5 veri dağılımı ve dengeli örnekleme · 18 Aralık 2026
+
+- scripts/e5_denge.py ile v2 adayındaki 2.307 çiftin tamamı incelendi.
+  Kanun numarası konu göstergesi olarak kullanıldı. 1.495 farklı madde,
+  144 iş ve 104 tüketici hukuku örneği bulundu. Yeni madde eklenmedi.
+- data/processed/e5_aday/denge/ klasörüne RAPOR.txt, profil.csv,
+  dagilim.csv, alan_uzunluk.csv, yuksek_ortusme.csv, egitim_agirlikli.csv
+  ve tur_plani.csv eklendi. Ölçütler, parametreler, sınırlamalar ve
+  kullanım notları RAPOR.txt içinde. 31 yüksek örtüşmeli çift listelendi.
+- İlk planın uzun ve bölünen örnekleri azaltması üzerine 40 ve üstü
+  kelimede 1,20 ve cümle sayısı arttığında 1,12 katsayıları denendi.
+  İş hukuku payı %6,24'ten %7,95'e, tüketici hukuku %4,51'den %5,83'e
+  çıkacak biçimde sekiz turluk plan üretildi. Bunlar gösterim oranları.
+  Uyarılı, yüksek örtüşmeli veya aynı maddeden en az beş çift bulunan
+  örneklerde ağırlık 1'i aşmıyor. Ağırlık ile plan birlikte kullanılmaz.
+- python -X utf8 -B -m scripts.e5_denge ile yeniden üretimde altı CSV
+  dosyasının SHA-256 değerleri aynı kaldı. tests/test_e5_denge.py
+  üç test ekledi. python -X utf8 -B -m pytest tests -q -p no:cacheprovider
+  --tb=short ile 298 test geçti. Bir anyio uyumluluk uyarısı sürüyor.
+- Önceki veriler, Colab eğitim betiği ve model değiştirilmedi.
+  Plan henüz eğitimde kullanılmadı. Performans etkisi ölçülmedi.
+
+8. AŞAMA | E5 Türkçe hukuki metin sadeleştirme verisinin genişletilmesi · 18 Aralık 2026
+
+- scripts/e5_genisletme_kaynak.py ile 8 temel kanun (4721, 4857, 5237, 5271,
+  6098, 6100, 6102, 6502) taranarak mevcut v2, doğrulama, test, altın ve
+  e3_gecici/modern_380 kümeleriyle sızıntısız 996 aday (pilot 24 + grup_01..28)
+  seçildi; 3.990 aday reddedilen_kaynaklar.csv içine ayrıldı.
+- scripts/e5_genisletme_dogrula.py ile 996 aday için kural kapıları, E3
+  tokenizer uzunluğu (<=256), Ateşman artışı (>0), çapraz kopya (<0,85) ve
+  yerel iki yönlü ONNX NLI (MoritzLaurer/mDeBERTa-v3-base-mnli-xnli) denetimi
+  çalıştırıldı; nli_cache.csv ve 2. tur düzeltmeleriyle 705 temiz yeni çift
+  (kabul_yeni.csv; 689 farklı madde) kabul edildi, 217 aday inceleme.csv ve
+  74 aday reddedilen.csv dosyalarına ayrıldı.
+- data/processed/e5_aday/genisletme_v1/egitim_e5_aday_v3.csv dosyası 3.012
+  satır ve 1.855 farklı kanun-madde çiftiyle üretildi (4857: 180, 6502: 141;
+  40-80 kelime: 304 [%10,09], bölünen hedef: 513 [%17,03]). Tüm SHA-256
+  özetleri manifest.json içinde ve ayrıntılar RAPOR.txt içindedir.
+- tests/test_e5_genisletme.py beş yeni test ekledi.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short ile
+  303 test geçti. Önceden var olan anyio uyumluluk uyarısı sürüyor.
+- Önceki veriler, eğitim/doğrulama/test/model/arayüz dosyaları değiştirilmedi.
+  E5 eğitimi ve model performans ölçümü bu aşamada başlatılmadı.
+
+9. AŞAMA — 18.12.2026 — E5 genişletmesindeki 705 yeni çiftin denetimi
+- scripts/e5_bagimsiz.py eklendi. Yeniden üretim komutu
+  python -X utf8 -B -m scripts.e5_bagimsiz --olc
+- v3 dosyası, v2 öneki, 705 kaynağın aday havuzundaki kimliği, kanun,
+  madde ve SHA-256 değerleri doğrulandı. Kaynak metinler değiştirilmedi.
+- Her kayıtta kaynak-hedef farkları incelendi. Riskli örnekler tam metin
+  üzerinden ayrıca okundu. Tüm çiftler için ayrı ayrı tam metin insan
+  okuması veya hukukçu onayı yapılmadı. Eski kabul kararları puan yerine
+  kullanılmadı. Aynı yerel NLI modeliyle 705 ilk hedef ve 191 yeni hedef
+  iki yönde puanlandı. Puanlar metin ve kimlik özetiyle eşleştirildi.
+- Önceki kalite kurallarına terim, seçenek, rakam sırası ve tekrar kontrolü
+  eklendi. Ayrı ayrı ve parça parça doğal tekrar kabul edildi. 47, 82, 501
+  için iki cümleye bölünen seçenekler ve 128 için amaçlamadığı ifadesi
+  bağlamda incelenerek korundu. Sayılar kabul_yeni.csv veri sırasıdır.
+- 191 hedefe anlam, kapsam, kip, terim veya anlatım düzeltmesi önerildi.
+  514 hedef değişmeden, 99 hedef düzeltilerek alındı. 92 öneride uyarı
+  kaldı ve bunların eski hedefleri de v4'e alınmadı. Uyarılar kesin hata
+  sayısı değildir. 37 kayıtta Ateşman artışı yok, 32 kayıtta örtüşme yüksek.
+  Bir kayıt birden fazla uyarı alabilir. Önceki 2307 + 613 yeni = 2920.
+- data/processed/e5_aday/denetim_705/ içindeki tüm yeni dosyalar
+  DEGISIKLIKLER.txt — 705 kimlik, kaynak, önce/sonra, gerekçe ve karar
+  denetim_705.csv — satır düzeyinde puanlar, uyarılar ve nihai karar
+  duzeltilen.csv — 191 önerinin tamamı, ayrilan.csv — bunların 92'si
+  duzeltme_1.json ile duzeltme_6.json arası — gerekçeli hedef yamaları
+  ilk_nli.csv, puan_0.csv, puan_51.csv, puan_111.csv, puan_131.csv,
+  puan_149.csv, puan_167.csv — ilk ve yeni hedeflerin ölçüm önbellekleri
+  egitim_e5_aday_v4.csv — ayrı eğitim adayı, SHA-256
+  d0a2f0dcf2ab061d88f57cab1d5b57d997a2bf3090367b5798a0511f340c1810
+- tests/test_e5_bagimsiz.py ile 5 test eklendi. Kaynak sırası, hedef
+  değişiklikleri, ayrım, korunan kümelerle çakışma, tekrar, puan ve
+  not defteri kayıtları denetlendi. Tüm paket 308 başarılı, önceden
+  görülen anyio uyumluluk uyarısı sürüyor. Test komutu
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+- v2, v3 ve önceki veriler değiştirilmedi. E5 eğitimi başlatılmadı.
+
+10. AŞAMA — 18.12.2026 — V4 dışında kalan 92 çift
+- 92 kaynağı ve önceki öneriyi tek tek okuyup karşılaştırdım. Kip,
+  zaman sınırı, kişi, atıf, istisna, bağlaç, terim ve ceza kapsamını
+  denetledim. Dayanak proje içindeki kaynak metindir. Hukukçu onayı yoktur.
+- İlk turda 51 hedef geçti. 38 yeni yazım sonrası 68 hedef geçti.
+  Son okumada 18 hedefi yeniden değerlendirdim. 72 hedef eklendi,
+  20 hedef dışarıda kaldı. İlk 705 adaydan toplam 685 çift v5'te.
+  Uyarılar kesin hata değildir. 11'de devir kapsamı belirsiz, 191'de
+  değişiklik yalnız yüklemi kısaltıyor. Her ikisi de dışarıda tutuldu.
+- scripts/e5_doksaniki.py eklendi. Çalıştırma komutu
+  python -X utf8 -B -m scripts.e5_doksaniki
+  İlk girdilerin SHA-256 değerleri denetlenir. Ölçüm fonksiyonu var olan
+  dosyanın üzerine yazmadığı için değişen çiftler ayrı dosyada puanlanıp
+  metin özetiyle birleştirildi. Mevcut kalite eşikleri değiştirilmedi.
+- data/processed/e5_aday/denetim_92/ klasöründeki yeni çıktılar
+  oneriler.json, ikinci_tur.json, son_okuma.json — metinler ve gerekçeler
+  olcum.csv ve nli.csv — ilk tur ham ölçüm ve puan kaydı
+  ikinci_nli.csv, ek_olcum_*.csv ve son_nli.csv — sonraki ölçümler
+  denetim_92.csv ve DEGISIKLIKLER.txt — önceki metinler, tüm öneriler,
+  gerekçeler, son puanlar, kalan uyarılar ve her kayıt için karar
+  eklenen.csv — 72 kabul edilen çift
+  ayrilan.csv — 20 inceleme kaydı
+  egitim_e5_aday_v5.csv — ilk 2920 satır korunarak 2992 satır oluşturuldu
+  SHA-256 7d3a07f683d6ed73781e603c2a5f6c6e27fdfa512e86a5fcb02051df4813db38
+- tests/test_e5_doksaniki.py ile 5 yeni test eklendi. Önceki satırlar,
+  ayırma, puanlar, korunan kümelerle çakışma, tekrar, notlar ve seçilen
+  hassas ifadeler doğrulandı. Test komutu
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  313 test geçti. Önceden görülen anyio uyumluluk uyarısı sürüyor.
+- Önceki veri sürümleri, doğrulama, test verileri ve model değişmedi.
+  Eğitim başlatılmadı.
+
+11. AŞAMA — 18.12.2026 — E5 son dağılım analizi ve eğitim hazırlığı
+- scripts/e5_son_kontrol.py eklendi. 2992 kayıtlı v5 dosyası korunarak
+  her satırın kaynağı, kanunu, maddesi, uzunluğu, dönüşümü, okunabilirliği,
+  örtüşmesi, belirteç sayıları ve riskleri incelendi. Önceki çift yönlü
+  NLI puanları kimlik ve iki metin tam eşleştirilerek kullanıldı.
+- 8 kanun, 1840 farklı kanun-madde, 1176 tek örnekli madde. 298 kaynak
+  en az 40 sözcük, bunların 111'i ticaret hukukundan. 502 örnekte cümle
+  sayısı artıyor. Medyan Ateşman artışı 12,053. İş ve tüketici hukuku
+  toplam 319 çift. Tüm hedefler sentetik. 225 tekil kayıt uyarılı
+  (131 NLI, 99 yapı, 13 olumsuzluk, kategoriler kesişiyor). Bunlar
+  hata onayı sayılmadı. Özel ağırlık uygulanmadan inceleme listesine alındı.
+- Eğitimde tam tekrar ve korunanlarla tam metin veya madde kesişimi yok.
+  Üçlü sözcük Jaccard eşiği 0,80. İki eğitim içi yakın çift farklı
+  hükümler taşıdığı için korundu. Modern doğrulamayla yakın M0181
+  (Reklam Konseyi / Tüketici Konseyi) yalnız eğitim kopyasından ayrıldı.
+  Gerçek testle aynı metni taşıyan eski-yeni doğrulama hedefi 818/96
+  → 6098/112 yalnız izleme kopyasından çıkarıldı. Her iki kayıt ayrilan.csv
+  içinde saklandı. Önceki eğitim, doğrulama ve test dosyaları değişmedi.
+- scripts/e5_paket.py ile yeni Colab defteri ve paket oluşturuldu.
+  Eski defterden metrik, eğitim ve kaydetme hücreleri uyarlanarak
+  2991 eğitim, 300 modern seçim ve 136 eski-yeni izleme çifti ayrıldı.
+  Tek görev, doğal dağılım, google/mt5-base, tohum 42, 256/256,
+  etkin parti 16, Adafactor 0,0003, en fazla 8 tur, sabır 3.
+  Modern seçim puanı korundu. Ek olarak kanun başına SARI, makro SARI
+  ve uzun kaynak SARI izleniyor. Önceki 2307 satırlık ağırlıklar yok.
+  Test verisi ve model ağırlıkları pakete konmadı. Dosya özetleri doğrulanır.
+- scripts/e5_kuru_deneme.py eklendi. ZIP içinden 4, 5, 6. hücreler
+  yerelde çevrimdışı çalıştı. Eğitim maksimum belirteçleri 153/148,
+  doğrulama 152/165. Kesilme yok. Girdi kopyası modern SARI 14,09.
+  Bu bir model skoru değildir. GPU, Drive, eğitim ve kayıt çalıştırılmadı.
+- tests/test_e5_son_kontrol.py ile 3 test eklendi. Tüm paket 316 geçti,
+  önceki anyio uyarısı sürüyor. Çalıştırılan komutlar
+  python -X utf8 -B -m scripts.e5_son_kontrol
+  python -X utf8 -B -m scripts.e5_kuru_deneme
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+- Etkin E3, eski Colab defteri ve uygulama değiştirilmedi. Eğitim başlamadı.
+- data/processed/e5_aday/hazirlik_v5 içinde üretilen dosyalar ve SHA-256
+  alan_uzunluk.csv 7044ABF64B93DAE011A6070A6BBD8CD56A37DE072FDB82E070A60BE72492BAF2
+  ayrilan.csv 0AEF99A742575E960CF0A3E16508319B6E89D6E065054174A46D9B4599DED4BF
+  BASLA.txt 6DCA2F357B10067F87C28DA1B6068072F1C7177985E616C01C55E0B459BA2089
+  dagilim.csv 65BA0C90A341938590EC7369936409B81F8DE586CE248F65EA09B68514BE59CA
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  E5_egitim.ipynb F564BA892A42D100D504F1FA1C3A215C90B4C3C3B3B1F4A47410A4FF07116612
+  E5_hazirlik.zip 833B8828CCF0C20188C1E54E4194F58AA4B3B448327D877B1DCBA938962125E0
+  egitim.csv AFD6A574C3648F6A6020EDAD399CA0789C3BE262617CDEDB1EB29D53FFB73635
+  eslesmeler.csv A79F5A087B4BB56726D9B7669489B21453108F661C5A71F3E092D210701F3EF0
+  inceleme.csv 121C19287F4A9F558205DCCB99C3870FA1A1F9D0C6DE201D61CA60D704364E6D
+  manifest.json 3B05E79C560260B31E8B14119AA86C74FABBB412994D3307719933B250629A87
+  profil.csv 2422AC9DB375D37BE3F59C8B1A53B7FDBABD3E2612A5B7E27931ACD7E8AC7687
+  RAPOR.txt 420D75E8ED90CA58987AD0AA0720B7567E3A17B03B8D7D7C21BFF8016527897A
+
+12. AŞAMA — 18.12.2026 — E5 öncesinde 225 uyarılı çiftin tek tek incelenmesi
+- hazirlik_v5/inceleme.csv içindeki her kaynağı ve hedefi tam olarak okuyup
+  karşılaştırdım. Sıralama bu dosyanın 1 tabanlı kayıt sırasıdır.
+  59 hedefte anlam, terim, kapsam, dil bilgisi veya anlatım düzeltildi.
+  166 hedef gerekçeli biçimde korundu. Bu sayıların tamamı hukuki hata
+  sayısı değildir. Kaynak metnin güncel yürürlük durumu araştırılmadı.
+  Bağımsız hukukçu onayı alınmadı.
+- Örnekler arasında M1484'te duruşmayı belirleyen hâkim açıklaştırıldı.
+  M1579'da işçinin kapsam dışı geçirdiği süre, işyerinin niteliğinden
+  ayrıldı. M1917'de finansal şirketlerin örneklerle sınırlanması düzeltildi.
+- scripts/e5_inceleme_225.py eklendi. Yeniden üretim komutu
+  python -X utf8 -B -m scripts.e5_inceleme_225
+  İlk 225 hedef önerisi ve sonraki değişen öneriler için çift yönlü
+  yerel NLI ölçüldü. Kimlik ve metin özetiyle eşleştirme yapıldı.
+  İlk taramadaki 131 NLI uyarısından son taramada 95 uyarıya geçildi.
+  95'in 11'i değişen hedeflerde. Ek filtreler dahil 190 satırda en az
+  bir sinyal var. Bu sayıya yüksek örtüşme gibi uyarılar da dahil.
+  Değişen 59 satırın 24'ünde en az bir sinyal sürüyor. Otomatik ret
+  uygulanmadı. Kaynakla tek tek karşılaştırmaya göre bu metinler tutuldu.
+  Yeniden inceleme için 11 değişen NLI kaydı ayrıca dışarı aktarıldı.
+- data/processed/e5_aday/inceleme_225 içindeki DEGISIKLIKLER.txt tam satır
+  kaydıdır. kararlar.json, son_okuma.json ve son_kontrol.json kararları,
+  nli_*.csv puanları, denetim_225.csv ve duzeltilen.csv önce/sonra
+  karşılaştırmalarını, nli_kalan_11.csv daraltılmış uyarı listesini içerir.
+  RAPOR.txt, dagilim.csv, eslesmeler.csv ve manifest.json üretildi.
+- egitim_e5_aday_v6.csv 2992 çift. egitim.csv 2991 çift. M0181 önceki
+  yakınlık kararı gereği pakette yok. Doğrulama 300 modern ve 136 izleme
+  çifti olarak aynı kaldı. v5, eski paket, model ve test verisi değişmedi.
+  E5_egitim.ipynb, BASLA.txt ve E5_hazirlik.zip yeni klasörde üretildi.
+  Tüm eğitim hedeflerinde Ateşman farkı pozitif. Paketle korunan kümeler
+  arasında ölçülen metin, madde ve yakınlık eşiklerinde eşleşme yok.
+- tests/test_e5_inceleme_225.py dört yeni test içeriyor.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  320 test geçti. Önceki anyio uyumluluk uyarısı sürüyor.
+  scripts.e5_kuru_deneme modülünün OUT dizini bu çalıştırma için yeni
+  klasöre yönlendirilerek paket içindeki 4, 5 ve 6. hücreler çevrimdışı
+  doğrulandı. Eğitim en uzun girdi/hedef 153/148 belirteç. Eğitim ve GPU
+  başlatılmadı. Model başarısı ölçülmedi.
+- Yeni klasördeki dosyalar ve SHA-256 özetleri
+  BASLA.txt 6DCA2F357B10067F87C28DA1B6068072F1C7177985E616C01C55E0B459BA2089
+  dagilim.csv 2D9F7F36FBC29DF2E3526FF6B4BB497117447D2A860BBE1DA8F0A1BCFD1CA299
+  DEGISIKLIKLER.txt C4D67B394ACAC8DC7AA0B9967D4F578682F69EED6F4FBC93C283CDFE5798FB7F
+  denetim_225.csv 5ADD3DC832C117E00B2F879E09E69FBD8825BA086F6CDFBC08DD84897BFB8C53
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  duzeltilen.csv 6ADECF95026A2BF8686EDD26CF8BF9F9AE0C8149917217FA4F7CDA585097E0C7
+  E5_egitim.ipynb 078D655C787BDA3947BB0331D25AD0A722F36207DD5B5907F7FBAEDF67D6E94F
+  E5_hazirlik.zip 1AE7FDEE1008D1069FEAEEDD7913E5BE99BE579A1F63C485D48F8082EDE4DCF8
+  egitim_e5_aday_v6.csv B6799DEE069941A31CF21DC9EC7EF7812DD89314B8CBC04CA3512D0DEBC0CB8C
+  egitim.csv 5AF840BF41A21DF593ADE441825415BF1AD5C07CA2FCBEA987219DA9EDBF477B
+  eslesmeler.csv D8008F0CCBBE90AACADAC904750B835FD9CCB281D7369890BA6282D8AD0D7AEF
+  kararlar.json CFC52F97131DA4879DD08EEC3913739807E12586A0A00AA9C34CBBA4CACFEC4F
+  manifest.json 2DFFE85E3B1FC06952CE13B56EFB4758B02263DAB187558CF89D3744A8D82559
+  nli_90be8cc9bc1e.csv 7F06FEC4E410C7357BCEE39D3943CAAC36ACEE1B0A774A20B1AC24464E8A5A78
+  nli_d1d6c76ae7cd.csv 56C9C5C5193B65850326604F1C92473A3E7CD2E633DF998FB3595115BEF961C7
+  nli_d4b8ee6d28ca.csv 6F9BBBD00D11349E88432F9B8E9D3F3D168E4AFDE47FF6D963A2C221EB7E1DF8
+  nli_kalan_11.csv 99A2BCBFDD58E385695CC7E8C27DD934F4F00BEF98C4A92DE72C48EB292671CE
+  RAPOR.txt 6214B146818E5A94E90BF5BDC629E130AEAF39BF3C8FEF2361CA8BA4F177D802
+  son_kontrol.json F3A006FB64EF5DD80492CAD7F6765607F3917DB370B31D288D8359EF33E19DD8
+  son_okuma.json CC64CED99259D8539C23A84942DA0870085B0F7BCD9838D64986B2A69F8B84E4
+
+13. AŞAMA — 18.12.2026 — Düzeltilmiş hedeflerden NLI uyarısı süren 11 çift
+- Önceki nli_kalan_11.csv dosyasının tüm kayıtları kaynak metinle karşılaştırıldı.
+  Dört turda 31 öneri değerlendirildi. Çift yönlü NLI, terim, kip, sayı,
+  koşul, biçim, uzunluk, örtüşme ve Ateşman kontrolleri uygulandı.
+  Önceki eşikler korundu. Bağımsız hukukçu doğrulaması yapılmadı.
+- 8 hedef düzeltildi. M1484 tanığın yazılarına bakması ve duruşmayı hâkimin
+  belirlemesi konusunda anlamı açık tutan öneriler okunabilirlik veya NLI
+  eşiğini geçemedi. M1579 için işçinin Kanun kapsamı dışındaki süreleri
+  ile ilgili koşul veya NLI uyarısı sürdü. M2661 için akrabalık koşulları
+  ile bent yapısı ve anlam kontrolleri birlikte sağlanamadı. Üçü çıkarıldı.
+  Önceden değiştirilmemiş 84 NLI uyarılı hedef bu çalışmanın dışında kaldı.
+- scripts/e5_son_11.py eklendi. python -X utf8 -B -m scripts.e5_son_11
+  komutuyla önceki dosyalara dokunmadan v7 ve ayrı paket üretildi.
+  scripts/e5_paket.py ve scripts/e5_kuru_deneme.py artık eğitim sayısını
+  parametre olarak da alıyor. Eski varsayılan 2991 korundu.
+- data/processed/e5_aday/son_11/DEGISIKLIKLER.txt tüm önerileri, eski ve
+  yeni hedefleri, puanları, gerekçeleri ve kararları içerir. Ana v7 2989,
+  eğitim 2988 çift. M0181 önceki kararla paket dışında. Doğrulama aynı kaldı.
+  Test ve doğrulamayla yeni eşleşme yok. Yeni ZIP, defter ve özetler üretildi.
+- tests/test_e5_son_11.py eklendi. Eğitim başlatmadan ZIP içindeki veri,
+  belirteçleme ve metrik hücreleri denendi. Kesilme yok. Eğitim 153/148,
+  doğrulama 152/165 en yüksek belirteç sayıları. Model değiştirilmedi.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  322 test geçti. Önceki anyio uyumluluk uyarısı sürüyor.
+- Yeni çıktılar ve SHA-256 değerleri
+  ayrilan.csv 61373AD9B79A847CFC94B89D38B78A3ACE008B058A6492A6626E29DDA2CEF85A
+  BASLA.txt 6A8D4C8018039BE902F1E4B7D4EF62AE65F9933988462ED5A3A8AB1E6AA5E026
+  dagilim.csv FFAE2FA870BA20B5EEE11D079A399511D17791EF2E9B414BEDE345114EB83F62
+  DEGISIKLIKLER.txt F0D2C48B9A4D49F74193C33C98D7E65F5312BF5D60C6505490BCC4606B7F9650
+  denemeler.csv 94270CD19B39DAC2E6D0CFCE8D33D49077BBD09A0A3C9F49ACC24C7E43DBE96C
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  duzeltilen.csv 2E47905D39B5D3FE8F693EAB03CE1F0BCE1C050900E2FCE76F7CA61F2AC9BC18
+  E5_egitim.ipynb 0D45FC1EA69F31061EB355E646A1B5AF84E80B49A441A5CA1566C8EF98325D73
+  E5_hazirlik.zip 87EAB5697F52096F8B6F4942E9F0F3342D9786655075519A4C5470B3A575492B
+  egitim_e5_aday_v7.csv D08373EAC1099F36A8D8D01C46794B2CBD2FC75A7ABC62BE1307C2DFCA5D1BCC
+  egitim.csv EDAF538F8E548FA8E6E260A15257213A92FC09F23EF73D161F1B983DBC46B3B0
+  manifest.json C0F6ADE3F11FBD1C24E893A89FDB0007A151B43A2649CCE5156B7C9D6950B2F1
+  nli_1.csv A88EC06CBF98E75CDAB0E6E86D6DF61645FF91E49B3147AD6CB74D1B05550C55
+  nli_2.csv 789A031BBA8C5780026D3B6147AD45C97D2579EB695A1E59798F6ABD65F6ABCC
+  nli_3.csv 3386AEF457348E39C0C1BD3BB6ACE7763D797621360F521A810F8CF9061F39EF
+  nli_4.csv 9850F5367AA23657CA4F1AC116F6C4A055A92101BD58D56E4B82FF2081DAA842
+  oneriler.json B6E784D13DBF9BD7D81876F830394B4018BF2CBF30164A1A435FEADF8C0135C5
+  RAPOR.txt 0E12A7F3C745F66A09DF4FA1D1A711924899FADAC919DF6114D6B00CB3659576
+
+14. AŞAMA — 18.12.2026 | E5 son 84 kayıt ve eğitim hazırlığı
+225 kayıtlık incelemede korunan ve NLI uyarısı süren 84 çift kaynakla tek tek karşılaştırıldı. Önceki 11 kayıtla karıştırılmadı.
+5 turda 158 öneri ölçüldü. 69 hedef değişti, 15 çift eğitimden çıkarıldı. Son önerilerde 13 NLI uyarısı (birinde ayrıca yüksek örtüşme), 1 yalnız yüksek örtüşme, 1 olumsuz koşul uyarısı kaldı. Uyarı tek başına hukuk hatası kanıtı değildir.
+39 ve 112 için özne uyumu ve koşul kapsamı, 47 ve 149 için işlem ve sorumluluğun kime yüklendiği ayrıca incelendi. Puanı yeterli olan dört ara öneri bu sebeplerle elendi.
+v7 korunarak 2.974 satırlık v8 üretildi. Doğrulamaya yakın M0181 yine dışarıda tutuldu. 2.973 eğitim kaydı kaldı. Önceki iki eğitim içi benzer kaynak çifti dışında yeni eşleşme görülmedi. Doğrulama aynı kaldı (300 modern, 136 eski-yeni).
+Yeni öneriler için iki yönlü NLI çalıştı. Diğer çiftler kimlik, kaynak ve hedef üzerinden kayıtlı puanlarla doğrulandı. Her iki yönde destek >= 0,25 ve çelişki < 0,15. Eğitimde NLI uyarısı yok. Bağımsız hukukçu onayı alınmadı.
+scripts/e5_son_84.py ve tests/test_e5_son_84.py eklendi. Çıktılar data/processed/e5_aday/son_84 içinde. DEGISIKLIKLER.txt dosyasında her kaydın kaynağı, eski hedefi, tüm denemeler, ölçümler, uyarılar ve son karar var. Ayrılanlar ayrilan.csv içinde saklandı.
+E5_hazirlik.zip yeniden oluşturuldu. Yerel çevrimdışı denemede veri, belirteçleme ve ölçüm hücreleri geçti. Eğitim giriş/hedef en çok 153/148, doğrulama 152/165 belirteç. Modern kopya tabanı SARI 14,09. Bu bir model sonucu değildir.
+325 test geçti. anyio kaynaklı bir pytest uyumluluk uyarısı var. Drive'a aktarım veya eğitim yapılmadı. Model ağırlıkları değişmedi.
+Üretilen dosyaların SHA-256 özetleri
+  ayrilan.csv 20151C0914848AFEDEECD3F8B8BD3C63B3C2E1573ADDD0D93512EBA45B22CE53
+  BASLA.txt 1CC67FF6EF98DDD48719071431A1C723435B2C34294FD1E7D5448F115D14D611
+  dagilim.csv EA1D8615984923302C536DB17C67E2A80BE8753ADFC950CBE70E53981370F911
+  DEGISIKLIKLER.txt D968035DCC5815B31614C4DC075ABAAD2926FC8BEF20074F2AACBA01D1CF0CF6
+  denemeler.csv C4B3FEB173FB496383DC3D343725882780EB55DBF60152C81886B98C4307B240
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  duzeltilen.csv C8A589AF33551B527F8E4D1FB08A26992BBB11E448E6E8804E29C530670E31A3
+  E5_egitim.ipynb BF5561DD2F0A20C7AA2496C0D8FBE5FA25E348872AA26825AADAD32C8114CE74
+  E5_hazirlik.zip 83E6E368D36E4C1B9BDAA40B9E590EBDC08F789422515B2ED3CED29E8D08BEB1
+  egitim_e5_aday_v8.csv C0C6A3AB8B953B4D5FEF74CA316E9C2340028FC53C985B4992E6B018F5FC531B
+  egitim_nli.csv 37E4D6F3A54EEE11459B46FC4E58DA935CB20E8F912D1E7415CD6F6B3AB9C8F2
+  egitim.csv 4AAE4DB2447498C437B05C9261BC802BA187C3740C0C824D87FF107D63EADDAD
+  manifest.json 8CE33522D42F8C6D2F10DAA14200AC22F59718DE894DE80DC2DD668F5DA4327B
+  nli_1.csv BB62F9AB434F275D73BC86E33FFD223FD6BF9226BFDBA35C196FE7B5D64E4D58
+  nli_2.csv 2A5D564F2DAD5C0689EAF35A0EB254E1F1D3A0A5149653F08DAEEB7DC5870B99
+  nli_3.csv AEF760C40BB615878D43158D8ADF25AB7C2BA38A7B6AEA3401D24984D71840F1
+  nli_4.csv 27F8E715D5E254E1A6C2507A7CD61D6BFA7B038F4EDA3E0880615478054EF2D8
+  nli_5.csv 7CA0425114316834E79690545008B31AC78FECDB3E796155A4B6EAB31179C7C9
+  RAPOR.txt BF106925538B0BB38EBEC10B84E9323A2FF2AB3F017F582861A60667232C845C
+  tur_1.json E1BFC2FF8731E2A85A5D9F9BD77550FE0726109BE1B57784A0031B58757A8D41
+  tur_2.json 492EC5A645B652E7A5A0B33E940E0523E862D84D8236AF32FCA0465038FA79B1
+  tur_3.json BEAB0C4F836AAE5D78703502EF73E5975E292BA19BEC3313EF290D5A63C044B8
+  tur_4.json D2260137F99E729B3EE6350E26234653F0C2109ACB84960F8D676BA7E3B2BF7B
+  tur_5.json 81402FC66A0DD54F09794765CDFDBB65C279D0B49CCC94C60A7A15F8BC3059CE
+  e5_son_84.py EB09800290A52674B6B2C7534010B3B2E8A8C33E46E850EA9D5D50663FBE6A36
+  test_e5_son_84.py A873BDAA1EAAE9B99FD799A24DA9EF5F89D374D79D37297583030EAE74F756F3
+
+15. AŞAMA — 19.12.2026 | E5 eğitim öncesi beş denetim
+Yeni dizin data/processed/e5_aday/deney_v1. RAPOR.txt tüm kararları ve sınırlamaları açıklar.
+1. e5_ornek200.py ve e5_denetim.py ile 24 tabaka, 200 metin. NLI puanları gizli okuma, insan/hukukçu değerlendirmesi yapılmadı. inceleme_200.csv ve okuma.txt her satırın kararını içerir. 26 anlam riski, 28 terim, 49 dil veya sadelik, 97 belirgin sorun yok. Ayrı adayda 26+28+5 satır ayrilan.csv dosyasına alındı. 2.914 hedef aynen kaldı. e5_izleme.py 83 ek eşleşme buldu, izleme.csv inceleme içindir.
+2. E3 için 20 hata deseni, eğitim ve doğrulama sayıları, örnek kimlikleri e3_kapsam.csv içinde. Test metni eklenmedi.
+3. e5_deney_paket.py ayrı Colab defteri ve paket üretir. Parti 4, birikim 4, etkili 16. Drive kontrol noktaları ve devam denetimi eklendi. E3 ve son_84 korunuyor.
+4. e5_secim.py iki yönlü NLI ve yapısal ölçütleri ekler. 300 referans ve 300 tam kopya ölçüldü. Referans geçti, kopya elendi. Eski skor da saklanır.
+5. Kanun, madde, uzunluk, kaynak, cümle bölme, örtüşme ve zorluk dağılımları kaydedildi.
+e5_deney_kuru.py yerel veri ve metrik hücrelerini doğruladı. tests/test_e5_deney.py eklendi. 329 test geçti, bir anyio uyarısı. Eğitim, yükleme, dağıtım yapılmadı. GPU ve Drive kurtarma denenmedi.
+Dosyalar ve SHA-256
+  ayrilan.csv 88B7906A8BB4F8965C8A74EB9214A52D600C9932F7EA064EB62687377ED6BB3C
+  BASLA.txt 26D32EA96F2E3E3079C3C1F5A7E8F2EC664B3000809685C44ABB5126ED2EB642
+  dagilim.csv 709371D1826013C478C533267EB995135F50B0884DB94F529C5361C942F2B799
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  e3_kapsam.csv 2EC27E54CE40FF9AE203E40C90DE2AC4C7BD80522B745E437451FCF7E26F036E
+  E5_deney.ipynb AB85CC30EFA06795A30DF0C7FAD874A418C6DFA6A89E7E4F8A7377DA6F01624A
+  E5_deney.zip 702305C954CB3338BA03039AE75D71A645410027B9787D6F8FB83D78684B77E4
+  egitim.csv FAAED59F6413FFBD365FAAA6101BEF1E0C682E3F1307C474326A9BF45DA80D1A
+  inceleme_200.csv DE3148E5352376F2B78149224A5EDD88AFFA5CC38F060BBE49819ACAED3A5BFA
+  izleme.csv 6AF60AC4883EEED0C462EEE1090E2F86EBD6FEBB890F848A5FAB9B3AACC6FAC0
+  kalibrasyon.csv 70FA68BB95AC94FFB03AD324A5E82F2DF83F25CE836E52E8E0114B54ABC5A7D5
+  kopya_nli.csv 3830BA03146FEE89F0B24905113B0C398B17FA0401BB275D2C8E416D619217CE
+  kor_200.csv 849681EAFBDE928236713AF24F1AE35E7650361EA5A095F3318973998AB10C84
+  kuru_deneme.json 1BD1D989E26AD417C977E02A79F82C1E50024C3819F59986D64C7346F24BABB3
+  manifest.json FAC1BF6B5CF52180D0F018D175C602A3266A26C4A964EDB2009F0612DDF53BB1
+  okuma.txt 02121280B6A360959CA51E4E42908429810386ABB57DEC639A0BD7F6A2EBED8B
+  once.csv EA1D8615984923302C536DB17C67E2A80BE8753ADFC950CBE70E53981370F911
+  ozet.csv F74A950E50FE1FA2B2634A16760BAF2F4CC90E7FECF9342B75964DE623620ABA
+  RAPOR.txt EA0606A1FA721C59ED58BAB9D85A7DFB1CA3DE1787516765641F578709912C19
+  tabaka.csv 8C00989022692D80DF19234E00D3C39FF37F45B58045628476FDFC77B9F97CB7
+  val_nli.csv BA76977CC37BFC2D152C31021DF6177BAB0277209840C9A8C2C4D771EE1A410E
+  yapilar.csv E44CA36197DBB71D9212B28FA5A2BBB361DE1E0CFC9D20655EE4D3A3C66602D9
+  e5_ornek200.py 3B9DBA517AD46209CF54DB257084FD4A8A2C24CEE7383748421FAFF3519B295B
+  e5_denetim.py FF725EDB3D82F1898F0A6F73AA5C2CA5C95723B2A432BB495108C231B6E2744A
+  e5_izleme.py BEE3B7B52EFDC365AB844ECC2DFDFD06A26ED4F21B960463E412C7D8C8A95BF6
+  e5_secim.py ED525E0D19CBE9FC81C2C757B261E1FC3AD95B876194BF5515F6C39F5784CD90
+  e5_deney_paket.py E84AC57E54902F42710742D6AADAC58B01A0735A7A1CC9B38438D96A201B2928
+  e5_deney_kuru.py 220E945E16BFF9F32854B7DECF40233CCEAAA764DDCFF8377E5BAC1F898C7D90
+  test_e5_deney.py 47E21E43424ADF9659A15B17FF7237D2BCC8238283B88561DFFEAEC454CBF274
+
+16. AŞAMA — 20.12.2026 | 83 izleme ve 59 ayrılmış kayıt
+data/processed/e5_aday/deney_v2 klasörü oluşturuldu. Önceki deney_v1 ile son_84 dosyaları korundu.
+142 kaynak ve hedef tek tek okundu. İzleme grubunda 70 hedef değişti, 12 eşdeğer ifade korundu ve 1 çift çıkarıldı. Ayrılan grupta 57 çift düzeltilip eklendi, 2 çift dışarıda kaldı. Eğitim 2914 - 1 + 57 = 2970 çift, 1833 ayrı kanun-madde. M0181 önceki ayırma kararıyla dışarıda. Doğrulama aynı 436 örnek.
+71 E5N_C8F8C5240FAB, 5271 m.176 — yanına getirilen kişi bağlamda belirsiz. 97 M1628, 6102 m.400 — denetçi olamayacak kişi grupları ve bağlantıları eksik bağlamda karışıyor. 140 M1870, 5237 m.235 — kaynağın bent sınırları eksik. Üçü ayrilan.csv içinde saklandı.
+Kayıt bazında gerekçeler, kaynak, eski hedef, tüm öneriler, NLI ve diğer uyarılar, eğitim hedefi deney_v2/DEGISIKLIKLER.txt içinde. 1–83 izleme, 84–142 önceki ayrılanlar. Sürümler arasında id alanını kullanın. kararlar.csv tüm kararlar, duzeltilen.csv 127 hedef, eklenen.csv bunların geri alınan 57 tanesi. 10 dosyada 189 yeni öneri ölçüldü. Son adaylarda sayı, süre, kip, kapsam, terim, olumsuzluk, okunabilirlik, örtüşme ve iki yönlü NLI kontrollerinden uyarı kalmadı. Diğer çiftler kayıtlı NLI değerleriyle kontrol edildi. Yeni sızıntı eşleşmesi yok. Hukukçu onayı yok.
+scripts/e5_142.py eklendi. Tekrar üretim komutu python -X utf8 -B -m scripts.e5_142 --uret
+scripts/e5_deney_paket.py ve scripts/e5_deney_kuru.py farklı çıktı dizinleri ve satır sayılarını destekliyor. Önceki doğrulama eşikleri esikler.json içinde korundu. E5_deney.zip ile E5_deney.ipynb yeniden üretildi. Yerel çevrimdışı hazırlık ve metrik denemesi geçti. En uzun eğitim giriş/hedefi 153/148, doğrulama 152/165 belirteç. Kopya tabanı elendi. Eğitim ve Drive aktarımı yapılmadı.
+tests/test_e5_142.py eklendi. 332 test geçti, anyio kaynaklı bir pytest uyumluluk uyarısı var.
+Üretilen ve değiştirilen dosyaların SHA-256 özetleri
+  ayrilan.csv B61D852B1CA0D91B3D83B4BD3470F3A34C8B85ACC4DFCF575BE7D687D70C2335
+  BASLA.txt F677874D232906D6C5803C9823A4F78E7EF1038B6C5F2FCD5C687142F1DE356D
+  dagilim.csv 72A3A38065EE8EFDD2CB43BD765637962D239B77A8AC3EE0B0C7565AC71359FA
+  DEGISIKLIKLER.txt E65BF0C565B628692BABAF6AD2CDA195728F889D284FFDE6E07096BDDA479CE6
+  denemeler.csv 05878F82B0B4355B8C272C058DE13FA42DA5744572CB398C5E788DE6F3EB9875
+  dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  duzeltilen.csv 4FEEBCDD712C8BA27681FE9D71B4AAF6357BCB0C8170567647E7C5F4CE53CE18
+  E5_deney.ipynb A80AD205D77D1DEDFB6CB5DAC81229E09631010C906896CB10BD9700D05D71F4
+  E5_deney.zip 0729A4325A3E2C0B60748D8B01B6A64A887A8452B90BA6B42241C8FA399E035D
+  egitim_nli.csv D827F7255D780A982314201EE0F95621518D309CCEFF7882F71FAFE11DFE6540
+  egitim.csv 146C4E8F15EDB8BD9A2388A00678D43C2DF07827E89E3605C394212361DFADAC
+  eklenen.csv 42EB16EF4D4A0C98BF18F611D3E3A7E2CD2E663224ECF380E2C490FCF88D6FD6
+  esikler.json F3CADAFFA4210585A2657737559927929FD78D8D7E026073CE6D57058CBEACD2
+  kararlar.csv 5E247A5F5F541A34BBC968EDCD12E47E47B1A74F12321E2830D514CF82D237B9
+  kuru_deneme.json 1BD1D989E26AD417C977E02A79F82C1E50024C3819F59986D64C7346F24BABB3
+  manifest.json 2BFB0A6C0C212184D14BE400EB892DFBD7BAD9A084652922E74316EDEAA40BD1
+  nli_1.csv 0532C52EA3B95A85BB536835CCB73CEAF877FE5356A104B4163B19B5C2D8E668
+  nli_10.csv A740CD5E54100E248B140F79BA926AD365C8C7D9DE8960C250E1778E219F07E7
+  nli_2.csv 200F52349420037B70565AED33C11D6EB42247D43B78969200E89AC4862AA8EA
+  nli_3.csv 275748C4DDFF0FAD9D9D0B90F24A8609CFEAA9F9892BC335EDCA5A8A9B557C07
+  nli_4.csv 95E7D9EB2AAA142A296B2CE509221B8657C037452F9EEAF53C55C80D7F0AFC98
+  nli_5.csv E7F77D0968C7512CDDF1F457F4EA185CB82338075D67C827C55E3DB35A541C8F
+  nli_6.csv B9EC0FD07355E3896408C9FB85781FE3F607EBA19DDABA93048D2ED9B9BF8740
+  nli_7.csv 65FFF6A0CC1F5F1AAB30F96BCD69B152CFD52E26895D70B585D9CD35240657F5
+  nli_8.csv FD84086F89EF8EC22C7A125CC837E85B2D47BA06B251B37CF52BA3D30F69C178
+  nli_9.csv C35E17566049B621CBAE83AAC5FA5641B005EAE4AB64142C052FD24FF297E721
+  RAPOR.txt C701183A1C21D1A1734072EF2D157101FB0BCE8B748E1420385823288A90C331
+  tur_1.json 34B706102CA79CC3727BE4FFC63086289015BB46B9CECD3BB03A1767035AB17A
+  tur_10.json AB9D64FFCDC18BB7B0BA99D4CDA1205C8311948FAE86DEB83C54D6EA94380B67
+  tur_2.json A684D0ADB64FE091E67DF229E9B5D106056A80C7174C703EA4B93B70ADA6633B
+  tur_3.json A6A527F1839B66DC521EEB4049A3EF847F6CF32E798F333C9960F84975D032E4
+  tur_4.json 7E00E19E59FB22F6FB9992262BA33F6ECBEFD3C9EAD6819F79BBF7A453852901
+  tur_5.json A22488E9E0F2EE1382FE0C1A3965F03E68E8B11E592587296C2E0B54C333231C
+  tur_6.json 10787DA40006A41EF4DDECDBBE04BAA931BAE83F1B934324DC96BA42F614D41D
+  tur_7.json 2BCEAC3495A7F90D73DE7EA08FF6323F790842D93A6A0DDB31D1D0EEC2353D1C
+  tur_8.json CDAF0AB90BD0A22F0E133F842406D5D6019B15F9FE4600253D8351612E33E0D8
+  tur_9.json 7877017C38125D48DD77A18D70CBC485766D628230F7C5FE7F0A72D6EF8CFFAF
+  e5_142.py 5F83296D72255C8A7DECCE20E37E2A63C45FD98B7A4A01DE9B14E6B1D06DFC96
+  e5_deney_kuru.py 988B2300363DB7723DC45D506173061EF183EC32213D9D10A707C1F7E774895B
+  e5_deney_paket.py 8BA191C9308F97C2B7494EE2983BD968A9CA893C6AB94294A0D94B68833F5E9D
+  test_e5_142.py 2CBC15C2BD1A949C391E250D61E8A9B2A3931AB4C1F0F021C42DEA549DC001C5
+
+17. AŞAMA — 20.12.2026 | E5 Colab pilot hazırlığı
+data/processed/e5_aday/pilot içine E5_pilot.ipynb, E5_pilot_veri.zip ve COLAB_ADIMLARI.txt eklendi.
+scripts/e5_pilot.py deney_v2 paketinin özetlerini doğrulayıp aynı yedi dosyayı pilot için paketliyor. Notebook 3. hücrede yerel ZIP ister, dosyaları doğrular, Drive bağlamaz. 7. hücre tek GPU ile google/mt5-base modelini 1 tur eğitir. 2970 çift, beklenen 186 güncelleme, Adafactor, parti 4, birikim 4, 9 ısınma adımı ve tek tur doğrusal öğrenme oranı planı. 8. hücre 300 modern ve 136 eski-yeni örneği işler. 9. hücre rapor, çıktılar ve eğitim geçmişini ZIP olarak indirir. Pilot kontrol noktası veya model yazmaz. Eğitim ve doğrulama verileri, tam deney paketi ve E3 değişmedi.
+scripts/e5_pilot_kuru.py ile çevrimdışı olarak veri yükleme, özetler, belirteçleme, yerel NLI, kopya taban puanlaması ve 436 satırlık geçici rapor sınandı. Geçici rapor gerçek eğitim çıktısı değildir. Colab kurulumu, GPU eğitimi ve tarayıcı indirmesi denenmedi. Hiçbir dosya dışarı yüklenmedi.
+tests/test_e5_pilot.py eklendi. 334 test geçti. anyio kaynaklı bir uyumluluk uyarısı var.
+Dosya SHA-256 özetleri
+  COLAB_ADIMLARI.txt 0DC726255D769C40F0B7961E99E8DD9B2295B0C7CCBD4BCD2B17AA88565D56B7
+  E5_pilot_veri.zip 6FE7B8D2D436A52A052C5940C0014FB723E1CEA09B349292C6F580A220102788
+  E5_pilot.ipynb D72E4B02456114B204E8D9F49E2FE5C156DB632D1C80BFC3FF90788CADFEEFDA
+  e5_pilot.py F2D4E1AA0EF3347B4B6F3EC1E9C65B73EF56772E101DDACB4C8F18F6F455F175
+  e5_pilot_kuru.py 7A0A560A95A6FF2640306E1321DB009F321A02133BF9F098A8D22C5BB9D44696
+  test_e5_pilot.py 85C6B0DF8E47B883DA100B9CCAA8CE3A935E91E38CC6B896358C1B2D8D48419B
+
+18. AŞAMA — 20.12.2026 | Google Drive üzerinden E5 pilotu
+scripts/e5_pilot_drive.py ile data/processed/e5_aday/pilot_drive altında Drive sürümü hazırlandı. E5_pilot.ipynb ve E5_pilot_veri.zip, G:\Drive'ım\hukuki_sadelestirme\e5_pilot klasörüne yazıldı. İki dosyanın Drive masaüstü kopyaları SHA-256 ile doğrulandı. Bulutta görünürlük ayrıca doğrulanmadı.
+3. hücre Drive izniyle ZIP dosyasını otomatik okur. 7. hücre tek turluk pilotu çalıştırır. 8. hücre sonuçları aynı Drive klasörüne UTC zaman damgalı yeni ZIP olarak kaydeder. 9. hücre kaydı doğrular. Önceki elle yükleme sürümü ve veri kümesi değişmedi. Pilot ağırlıkları kaydedilmez.
+tests/test_e5_pilot_drive.py eklendi. Yerel pilot ve Drive pilotu için dört test geçti. Colab oturumu ve eğitim başlatılmadı.
+  E5_pilot_veri.zip 6FE7B8D2D436A52A052C5940C0014FB723E1CEA09B349292C6F580A220102788
+  E5_pilot.ipynb FCCF5B8F0920FE007719162F06ECF6AB449EAAD1F0C17D56BF36C3C1B224C373
+  e5_pilot_drive.py B28F4CF1B33D6A7C4A6A454A04CB590E54331245F8A9F58CAD11CF039E08856E
+  test_e5_pilot_drive.py A47FEF79076B0FF4CB33826E5150A74FCDE9285898FB3FCAC28A718935E36535
+
+19. AŞAMA — 20.12.2026 | Colab hücre 5 tokenizer uyumluluğu
+scripts/e5_pilot.py içinde tokenizer_config.json içindeki boş extra_special_tokens listesi yalnız yükleme anında boş sözlük olarak verildi. Tanımlı özel tokenlar, veri ZIP'i ve model dosyaları değişmedi. pilot ve pilot_drive altındaki E5_pilot.ipynb dosyaları yeniden üretildi. Açık Drive defteri korundu. Yeni sürüm G:\Drive'ım\hukuki_sadelestirme\e5_pilot\E5_pilot_v2.ipynb olarak kaydedildi ve yerel özetle eşleşti.
+tests/test_e5_pilot_drive.py içine uyumluluk testi eklendi. Beş pilot testi Transformers 5.19.0 ve 4.57.3 ile ayrı ayrı geçti. Geçici test klasörüne transformers 4.57.3, datasets 3.6.0, huggingface-hub 0.36.0 ve tokenizers 0.22.1 kuruldu. Yerel Python 3.11 ile 2970 eğitim ve 436 doğrulama satırı işlendi. Kopya tabanı ve rapor denemesi geçti. Colab GPU eğitimi başlatılmadı.
+  .\scripts\e5_pilot.py F8F0844BD14EEBE706CF1A857D90526BD0F51B0BC3D88F73139BD3AEAE89289D
+  .\tests\test_e5_pilot_drive.py 5466D31335CCC8ADDBCC2EB37B28108B384B1264DC06C6E0AF93C3BE1D5414F8
+  .\data\processed\e5_aday\pilot\E5_pilot.ipynb CAA6A49479C65D818CC4F0328EE3365C66198A2447787972C3350170DF19BD5A
+  .\data\processed\e5_aday\pilot_drive\E5_pilot.ipynb B0691F20AF055CE25F8E63E2A0BB64BE577E9E2F2353AB2E42A1973FA297325B
+
+20. AŞAMA — 20.12.2026 | E5 pilot sonuçlarının bağımsız incelemesi ve tam eğitim kararı
+G:\Drive'ım\hukuki_sadelestirme\e5_pilot içindeki E5_pilot_v2.ipynb ve E5_pilot_sonuc_20261220_195108_837539.zip incelendi. Sonuç ZIP'i yerel data/processed/e5_aday/pilot_analiz klasörüne değişmeden kopyalandı. Yedi girdi özeti ile 436 kaynak ve referans doğrulandı.
+Pilot 2.970 çift, bir tur, 186 adım, eğitim kaybı 3,0150 ve doğrulama kaybı 1,4425 ile tamamlanmış. Hazırladığım pilotta group_by_length=True nedeniyle değişen tahmin sırası sabit kaynak ve referans sırasıyla karşılaştırılmış. Tam eğitim defterinde aynı risk var. Doğrudan tam eğitime başlanması önerilmedi.
+sira_kontrol.py ve yeniden_nli.py ile 436 çıktının sırası yeniden kuruldu. Metin benzerliği ile gerçek örnekleyicinin sırası 436/436 eşleşti. 432 konum değişti. Metinler aynen korundu. Arşivde özgün label_ids olmadığından bu sonuçlar yeniden hesaplama, kesin Colab teyidi yok. esleme.csv oluşturuldu. Modern 300 örnekte proje NLI ve kural ölçütleri yeniden hesaplandı.
+analiz.py ile satirlar.csv, metrikler.csv, gruplar.csv ve inceleme.csv hazırlandı. Eski hatalı SARI değerleri 300/300 satırda tekrar elde edildi. Yeniden sıralandığında modern SARI 43,68, NLI 92/300, kritik 39/300, olumsuzluk değişimi 21/300 ve sayı-süre koruması %96. Dört seçim koşulu sağlanmadı. 40+ sözcüklü kaynakların 22/37'sinde kritik uyarı görüldü.
+fark.py, okuma.txt ve incele.py ile 100 uyarılı ve seçilmiş 26 uyarısız kaydın fark ve inceleme notları vaka_notlari.csv içine yazıldı. gorunum.py ile çevrimdışı VAKALAR.html üretildi. Node ile basitleştirilmiş DOM üzerinde yedi grup, sayfalama, numara, uzunluk ve boş sonuç sınandı. RAPOR.txt içinde bulgular, sınırlar, işlem sırası ve tekrar komutları kaydedildi.
+sira_guvencesi.py ve isteğe bağlı colab_kontrol.py hazırlandı. sira_test.py ile Transformers 4.57.3 ve Torch 2.14.1+cpu üzerinde örnekleyici, benzetilmiş dolgulu etiketler, doğru sıra ve dört bozuk giriş sınandı. Colab kontrolü doğru örnekleyici sırasını kabul etti, farklı sırayı reddetti. sira_test.json yazıldı. Son kayıt sayıları tekrar kontrol edildi. Bu aşamada proje test paketinin tamamı çalıştırılmadı.
+Önce değerlendirme sırası, örnek kimliği ve tam defterin tokenizer uyumu düzeltilmeli. Sonra uzun ve bentli kaynaklar, olumsuzluk, özne, terim, istisna, süre ve tekrarlar ele alınmalı. Etkin betikler ve defterler, Drive dosyaları, veri kümeleri, model ağırlıkları değiştirilmedi. Yeni eğitim başlatılmadı.
+Yerel pilot_analiz klasörü dosyaları ve SHA-256 özetleri
+  analiz.py 56982924333A0367706D5431F192D2BCBC664A62A21D40871696637A0AF3B5D7
+  colab_kontrol.py 9825C4AD6EB2D645354FAEE97254EB57DC561C48A5496ACAE9430C7EBF98D886
+  E5_pilot_sonuc_20261220_195108_837539.zip B68B85C8033B3DC4286914E9DBD9319270409A879893597804C0B0FA0613DA0A
+  esleme.csv 54221608289125AA3772EE37B18D68FA70BF6478EA93112AF54DA3AE3E07210C
+  fark.py 9F5FB10F3944F6AF36E85E664E0DB01D37779B4AE2766ACE81F4155CC126A86E
+  gorunum.py 4572597C69C44A1783AA95A8B9CC7D7CB1288D471F6C324F8F75D345B19ACA8B
+  gruplar.csv 155DAE97A4E572F514C5005D4DCFE5A15CF0E73B09AD1F163DE5571788C73DBF
+  incele.py CF66667B15DABCEA4FA91E6186073F6D1F093E3AEB1840EA300581C213CFD605
+  inceleme.csv 1F19B5F2C9BB331981DAF1B8D9D8C16720077D4B6C48A578C63BF91EFD0EEC2C
+  metrikler.csv F3652C6C23CF929CF215D2922C686F6195469BBF803150CDBF4C1770FEF8EA7F
+  okuma.txt 964D71CF11E231243D92A406A1D63E767C87AD6674257EBE6F23316183D120E3
+  RAPOR.txt 06109CE937E766844F1A18241A8DB7C0816ED0ED009AFFE55073D33B239DCA03
+  satirlar.csv 73F354394DB94F47B6B499946B00B055B8214332B89E117F1C7D2045D7156EE3
+  sira_guvencesi.py 70E20D378E80DA11758BAB81205757B17A26DDB3E7481A79FFECADC780346532
+  sira_kontrol.py FCB1A9E636439EC531B004E32FDCAB3D682E7B96B9B3C5E721EBAD859D3A430C
+  sira_test.json E37A69D97BC11198A107F5BC2C806D3F49B912B029EDC48647F4C814A6DD04CD
+  sira_test.py D4249A0301477D686AF1B8CA0EF1ADD91448EE2FC26287419260BB1CD325B034
+  vaka_notlari.csv 4F6D42E7B5128DE4E588CFB14F3607BA83CDDC7CD1849B44281B8BD795DAA344
+  VAKALAR.html EA88713C8B9890FB48AFA14C937C9CBE2B09678FFE879598F918B90DEEF32FAC
+  yeniden_nli.py 576E6BA7780F1E84C1626443DC8F894FFF9A3DB3EA14974208ED67B8A36DEA6B
+
+21. AŞAMA — 20.12.2026 | E5 pilot v3 ve tam eğitimde sıralama, kalıcı örnek kimliği ve tokenizer
+1. scripts/e5_deney_paket.py, scripts/e5_pilot.py ve scripts/e5_pilot_drive.py güncellendi. Etkin deney_v2, pilot ve pilot_drive defterleri yeniden üretildi. Her üç defterde group_by_length=False ve include_for_metrics=["inputs"] ayarlandı. Uzunluğa göre gruplama eğitimde de devreden çıktığından önceki pilotla aynı tohum kullanıldığında bile eğitim partileri farklı olabilir. Öğrenme oranı, tur sayısı, üretim parametreleri, eşikler ve veri içeriği değişmedi.
+2. Yeni scripts/e5_dogrulama.py defterlere gömüldü. Görev önekiyle kodlanmış gerçek kaynak tokenları ve birlikte dönen etiketler beklenen 436 örnekle karşılaştırılır. Sadece sondaki 0 ve -100 dolguları temizlenir. Sıra değişmişse kaynak ve hedefi doğrulanan tahminler metrik ve CSV için aynı sıraya getirilir. Eksik, yinelenen veya yabancı girdi, kesik hedef, kimlik çakışması ve tutarsız kaynak-hedefte puanlama durur. Aynı hedefi paylaşan farklı kaynaklar ayırt edilir. Metin benzerliğine veya önceki pilotun permütasyonuna başvurulmaz.
+3. ornek_id öneksiz kaynak metninin UTF-8 SHA-256 değeridir. Her satıra modelin dönüş sırası tahmin_no (1 tabanlı), doğrulanmış dolgusuz etiket_ids, dogrulama_sha256, adim, SARI ve modern kayıtlar için denetimler yazılır. sira_duzeltilen hareket eden satır sayısıdır. Pilot tek doğrulanmış tablodan rapor ve CSV üretir. Tam eğitimde her ölçümde aynı denetim erken durdurma ve model seçiminden önce çalışır. Çıktılar e5_deney/ckpt_819789a6c33d/dogrulama/adim_XXXXXX.csv altında tutulur. Önceki ckpt_7751f96fc9df dizininden devam edilmez. Nihai dizin hukuki_model_e5_819789a6c33d.
+4. Transformers 4.57.3 tam eğitimde de sabitlendi. Pilot v2 uyumluluğu ortak 5. hücreye taşındı. extra_special_tokens yalnız boş liste olduğunda yükleme sırasında boş sözlük olarak geçilir. Dolu tanımlara, tokenizer dosyalarına ve özel token kimliklerine dokunulmaz. Yerel Keras 3 içe aktarma çakışması görüldüğünden PyTorch defterlerinde USE_TF=0 kullanıldı. Tam eğitim tek GPU ve paket sürümünü kontrol eder.
+5. scripts/e5_deney_kuru.py ve scripts/e5_pilot_kuru.py güncellendi. tests/test_e5_dogrulama.py eklendi. Deney v2 paketi, başlangıç bilgisi, manifest ve kuru_deneme.json yenilendi. İki pilot veri ZIP'i aynı içerikle yeniden üretildi. Yerel hazırlama komutu proje kökünde
+  python -X utf8 -B -c "from scripts.e5_pilot import BASE,build; from scripts.e5_deney_paket import main; from scripts import e5_pilot_drive; main(BASE); build(); e5_pilot_drive.main()"
+6. Windows CPU, Python 3.11, Torch 2.14.1, Transformers 4.57.3, datasets 3.6.0, accelerate 1.15.0 ile çevrimdışı denemeler geçti. Eğitim 2970, doğrulama 436 satır (300 modern ve 136 eski-yeni). Gerçek tokenizer ve Seq2SeqTrainer.predict/evaluate kullanıldı. Deneme modeli kaynak kopyası döndürdü ve yapay kayıp kullandı. Düz pilotta 0 konum değişti. Tam eğitim denemesinde tamamı karıştırılan 436/436 konum doğru eşleşti. Kaynak, çıktı, etiket, kimlik ve kalite puanları aynı kaldı. Modern kopya SARI 14,09 ve eski-yeni 14,92. Kopya adayı beklendiği gibi uygun=0. Bu değerler yeni eğitim performansı değildir.
+  python -X utf8 -B -c "from scripts.e5_pilot import BASE; from scripts.e5_deney_kuru import main; main(BASE)"
+  python -X utf8 -B -m scripts.e5_pilot_kuru
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short  -> 351/351 geçti
+  Transformers 4.57.3 ile test_e5_dogrulama, test_e5_pilot, test_e5_pilot_drive ve test_e5_142 -> 22/22 geçti. İki pytest koşusunda da mevcut anyio PytestRemovedIn10Warning görüldü. Kuru denemede datasets geçici fonksiyon parmak izi uyarısı verdi.
+7. G:\Drive'ım\hukuki_sadelestirme altında e5_pilot/E5_pilot_v3.ipynb, e5_deney/E5_deney.ipynb ve e5_deney/e5_veri altında yedi dosya oluşturuldu. Drive masaüstünde bu dokuz dosya ve mevcut pilot veri ZIP'i SHA-256 ile doğrulandı. Pilot v3 yerel pilot_drive/E5_pilot.ipynb ile, tam defter yerel deney_v2/E5_deney.ipynb ile aynı. Önceki Drive defterleri ve pilot sonucu korundu. Bulut eşitlemesi ve Colab GPU oturumu ayrıca sınanmadı. Pilot veya tam eğitim başlatılmadı. Model ağırlıkları ve eski deney_v1 paketi değişmedi.
+Dosyaların SHA-256 özetleri
+  scripts/e5_dogrulama.py F6EB15F5C56439E4BCA99988CDDA9E34B673BA3FB8AAC25CC1B84C1D738558C7
+  scripts/e5_deney_paket.py 6E06F7E75BC27AEF8B0827C31A584EAA95768F75151D3D3CA6C4E94666C3ECF2
+  scripts/e5_pilot.py 5491324A7345E34C1E74FF7F362195241220C32A599166543DBA05588F57EAC9
+  scripts/e5_pilot_drive.py A1C7D597DD5143E505FC243CF4F7D0311444CC093D47CA59E305674A89828C8C
+  scripts/e5_deney_kuru.py 2A400D09D73ECA93F4BFEFB59AF3E3C30410834D1F21731D4FEAFE9D537A12C8
+  scripts/e5_pilot_kuru.py 71259C67A5DB6C23DD4D19058CF1114617092B259C095AA0ECD72B1AD938FE20
+  tests/test_e5_dogrulama.py 6CA903064AD5E52BF70E7A7834EF849F4730FD7395F7065C7C47B8C1647894CF
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb 9E82B7BC189CD04EB1517E0B39C5929291FD10D47E37978330116F06E293DC61
+  data/processed/e5_aday/deney_v2/E5_deney.zip 215FE960A0517B0187634C1AF40D2416C3C9E548FFA874403334B543B158A29E
+  data/processed/e5_aday/deney_v2/BASLA.txt EE2F6FE7910E871B81FAB0CAFAFB3392C9D0AB4775A834CFDE6EBB13DB1C19C0
+  data/processed/e5_aday/deney_v2/manifest.json 41BDE46963432513CF36C061164642E8E3B575267D17BD1030382BBA7ABCBACB
+  data/processed/e5_aday/deney_v2/kuru_deneme.json 41FEF736957D6BA158640936EA3AC8F1B20175B70C596220864610559BAC1533
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 9D750E665F5E731EA3AC431CDB483C9DBB68348E32C78070DCB119F5EBB8CE15
+  data/processed/e5_aday/pilot_drive/E5_pilot.ipynb DC35E75A75D2454AF55061C256C1EC1D6033C4ED9E4533A5A8E23D1901BF8C2C
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip 6FE7B8D2D436A52A052C5940C0014FB723E1CEA09B349292C6F580A220102788
+  data/processed/e5_aday/pilot_drive/E5_pilot_veri.zip 6FE7B8D2D436A52A052C5940C0014FB723E1CEA09B349292C6F580A220102788
+  e5_deney/e5_veri/egitim.csv 146C4E8F15EDB8BD9A2388A00678D43C2DF07827E89E3605C394212361DFADAC
+  e5_deney/e5_veri/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  e5_deney/e5_veri/sade_filtreler.py E9DEC25E37CC4511AE050515041FDEAD734D42454A6F5C3E5BE22D1831E9EDE4
+  e5_deney/e5_veri/tokenizer_config.json 593ADC68372DE4B7B48EE74432E303DFB6E12F142358427431472BF714B422D1
+  e5_deney/e5_veri/tokenizer.json 8CF2A14A94CE0311130A99A8664EE11C6D8C1D313D53F29C6B06F8FDDFA5638A
+  e5_deney/e5_veri/anlam_koruma.py BE8347270F5930DD7276188F23A2F2B1289F0ECF81B318A1C5A1E777F023F70C
+  e5_deney/e5_veri/e5_secim.py ED525E0D19CBE9FC81C2C757B261E1FC3AD95B876194BF5515F6C39F5784CD90
+
+22. AŞAMA — 20.12.2026 | E5 5. adım, hukuki anlam koruma ve v4 paketleri
+Kullanıcının kararıyla eğitim verisini büyütme atlandı. 2.970 eğitim ve 436 doğrulama satırı korunuyor. Veri, model ağırlıkları, öğrenme ve üretim ayarları ile seçim eşikleri değiştirilmedi. Eğitim başlatılmadı.
+1. src/anlam_koruma.py içinde ek_denetim ve olumsuzluk_degisti eklendi. Olumsuz fiil yönü ve koşul çekimleri, olsa bile / rağmen ayrımı, şartlar, istem sahibi, Devlet ve diğer taraflar, hariç tutulan taraf, süre, derhâl karşılıkları, yüzde, sıra ve atıflar, ceza türü ve indirim/artırım, failin düşmesi, bent içeriği ve kritik terimler için kurallar geliştirildi. Sulh, taksir, kast, ispat, kesin hüküm, ilam, şerh, kovuşturma gibi terimler denetleniyor. Yazım şüphesi, rol, iddia, sicil ve yinelenen terim gibi daha belirsiz durumlar inceleme düzeyinde tutuldu. Eski yapısal denetimde olumsuz koşullar, ilk/birinci ve süre üst sınırı düzeltildi.
+2. src/model.py ve app.py içinde yüksek riskli model önerisinde özgün cümleyi koruma ve düşük kesinlikli bulgularda karşılaştırma uyarısı uygulandı. Boş çıktıda ilgili cümle, model çıktı sayısı uyuşmazsa tüm kaynak cümleler korunuyor. Sözlük modu değişmedi.
+3. scripts/e5_secim.py, scripts/e5_deney_paket.py ve scripts/e5_pilot_drive.py güncellendi. Model seçiminde ham tahmin değerlendiriliyor. Modern çıktılarda kritik_neden ve inceleme alanları ayrıldı. İnceleme notu tek başına seçim puanına girmiyor. Deney anahtarı 33b53c8cd643 oldu. Etkin deney_v2 ve pilot paketleri yeniden üretildi. Yeni pilot_drive_v4 oluşturuldu. Drive'da e5_pilot_v4/E5_pilot_v4.ipynb ve e5_deney_v4/E5_deney.ipynb ile gerekli dosyalar yeni dizinlere yazıldı. Eski Drive defterleri ve veri ZIP'leri korundu. Masaüstü kopyaları doğrulandı, bulut eşitlemesi ve gerçek GPU oturumu ayrıca sınanmadı.
+4. scripts/e5_anlam_karsilastir.py, data/processed/e5_aday/anlam_v1 altında once.zip (korunan eski paket), karsilastirma.csv, ozet.json ve RAPOR.txt oluşturuldu. 300 modern pilot çıktısı ve 300 referans, aynı kayıtlı NLI değerleriyle karşılaştırıldı. Pilot kritik 39 → 62 (25 eklenen, 2 kalkan), referans 20 → 11 (9 kalkan). Pilot NLI 92 ve kritik veya NLI 114. Eski denetimlerin sessiz kaldığı seçilmiş 26 kayıttan 12 kritik, 12 inceleme ve 2 sessiz (194, 230). Bulgular önceki arşivden yeniden kurulan sıralamaya dayanıyor. Geliştirmede görülen örnekler bağımsız hukukçu değerlendirmesi veya genel doğruluk ölçüsü değildir. TBMM'nin TCK 21–22 ve HMK 313 kabul metinleri örnek terimler için incelendi. Bağlantılar RAPOR.txt dosyasında.
+5. scripts/e5_pilot_kuru.py güçlendirildi. tests/test_e5_anlam.py eklendi. Gerçek tokenizer ve Seq2SeqTrainer, sabit deneme çıktıları ve yerel NLI ile CPU doğrulaması geçti. Bilerek karıştırılan 436 örnek yeniden eşlendi. Sulh/Suç kritik, Yazılı/Yazlı inceleme olarak pilot ZIP ve tam eğitim CSV'sinde aynı kayıtlarla doğrulandı. Transformers 4.57.3 koşusunda ilk testte iki hızlı Drive kaydı aynı zaman damgasını aldı. Önceki dosyayı koruyarak sayısal ekle yeniden deneme ve tests/test_e5_pilot_drive.py içinde sabit saatle çakışma testi eklendi. Yeniden çalıştırmada 137/137 ilgili test ve proje genelinde 410/410 test geçti. Mevcut anyio PytestRemovedIn10Warning ile kuru denemedeki datasets parmak izi uyarısı dışında engel görülmedi.
+  python -X utf8 -B -m scripts.e5_anlam_karsilastir
+  python -X utf8 -B -c "from scripts.e5_pilot import BASE,build; from scripts.e5_deney_paket import main; from scripts import e5_pilot_drive; main(BASE); build(); e5_pilot_drive.main()"
+  python -X utf8 -B -c "from scripts.e5_pilot import BASE; from scripts.e5_deney_kuru import main; main(BASE)"
+  python -X utf8 -B -m scripts.e5_pilot_kuru
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  python -X utf8 -B -m pytest tests/test_e5_anlam.py tests/test_e5_dogrulama.py tests/test_e5_pilot.py tests/test_e5_pilot_drive.py tests/test_e5_142.py tests/test_anlam_koruma.py tests/test_anlam_uyarilari.py -q -p no:cacheprovider --tb=short
+Yerel değişiklikler ve Drive masaüstü kopyalarının SHA-256 özetleri
+  app.py 5CA9B2411541FD017CD0E671157221ADFC7EC12FC95036363F8AC8F90DA52F16
+  src/model.py 658FAE6D18CAB843EEADB79EA2EC85C01BBC707D66113E31AD341DCCB4D11A39
+  src/anlam_koruma.py 346FE56AAE9D7A7514762A10DD8FF87D0BD59A245FB599C94FC28963373ADF4A
+  scripts/e5_secim.py 06E1AA63716B411DF03EB270E2C3574E23CD966D8B9F430D2CD59593F5F41EC0
+  scripts/e5_deney_paket.py 9BB5B8AB2C3D6DAEECF1C294293A5690DE24F5473C25F3536AB9EF6A3030BBF8
+  scripts/e5_pilot_drive.py 0F77DAE437A86B9E2BC90E79FF99DCB2C294C2A0C19CFC74F7557480DBD22997
+  scripts/e5_pilot_kuru.py AD6A4101A576B0DD2EA9B837B033E73D3FE3C57E3F4F75B81D7A28B8031D1C07
+  scripts/e5_anlam_karsilastir.py 6ABBDB205B04D0F56FBE19CCC6114ED9411B8608874A68DE6B48408588C0E074
+  tests/test_e5_anlam.py F3C025B21B44ADEDA04A7427E3BABF94B06688BA895A9EF764611F32886720B7
+  tests/test_e5_pilot_drive.py E40ACC13510AB981F240E497D9950C8FE1E5F9850F2DB5C42CD3886084BAAC3C
+  data/processed/e5_aday/deney_v2/BASLA.txt 4D71C6BCBEC4422BE9F893FF211178B7E09B1DDA80A974F171BE71803AFA9A6F
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb 9F38BC619A81FF91750746BF6C214A32BD5329C5ADCFDF0A1A88208F296836AF
+  data/processed/e5_aday/deney_v2/E5_deney.zip 720881A9BE5A9AF76B9B2AD5E0C83DAE3A92FF5F0EC34A329191B618E4E2CC46
+  data/processed/e5_aday/deney_v2/kuru_deneme.json 41FEF736957D6BA158640936EA3AC8F1B20175B70C596220864610559BAC1533
+  data/processed/e5_aday/deney_v2/manifest.json E0E3DD782B505A5095BB64A185D7E5FD811267588C7BA45771AE7B2FAC64F11D
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 63A2A7A4F7B50EDA21BDCAB6466187B5A3A7D6C830DEBD3D98B5850A9039A4B1
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip B279C6DE681AC53594BC71B38677F0D236D501D17BF8E32B586C5077D4521E59
+  data/processed/e5_aday/pilot_drive_v4/E5_pilot.ipynb 78B440E1AEFC59ECB92453714B11AB667DEA6EF4DA0CE3726E047428661DF54C
+  data/processed/e5_aday/pilot_drive_v4/E5_pilot_veri.zip B279C6DE681AC53594BC71B38677F0D236D501D17BF8E32B586C5077D4521E59
+  data/processed/e5_aday/anlam_v1/once.zip 6FE7B8D2D436A52A052C5940C0014FB723E1CEA09B349292C6F580A220102788
+  data/processed/e5_aday/anlam_v1/RAPOR.txt 1BC9AB5A6332E77053BB920101A3F87B8745606F6FD1139156C68855CACF7A52
+  data/processed/e5_aday/anlam_v1/ozet.json DC6961F72752E2D561DC94F685C2FEA04EAE98603741B2F52D85D2736F71790D
+  data/processed/e5_aday/anlam_v1/karsilastirma.csv 54874E6073F690450056A569083B7D0576E309D557D06FF4EAAA9B2FC9C985CC
+  Drive e5_deney_v4/E5_deney.ipynb 9F38BC619A81FF91750746BF6C214A32BD5329C5ADCFDF0A1A88208F296836AF
+  Drive e5_deney_v4/e5_veri/anlam_koruma.py 346FE56AAE9D7A7514762A10DD8FF87D0BD59A245FB599C94FC28963373ADF4A
+  Drive e5_deney_v4/e5_veri/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  Drive e5_deney_v4/e5_veri/e5_secim.py 06E1AA63716B411DF03EB270E2C3574E23CD966D8B9F430D2CD59593F5F41EC0
+  Drive e5_deney_v4/e5_veri/egitim.csv 146C4E8F15EDB8BD9A2388A00678D43C2DF07827E89E3605C394212361DFADAC
+  Drive e5_deney_v4/e5_veri/sade_filtreler.py E9DEC25E37CC4511AE050515041FDEAD734D42454A6F5C3E5BE22D1831E9EDE4
+  Drive e5_deney_v4/e5_veri/tokenizer_config.json 593ADC68372DE4B7B48EE74432E303DFB6E12F142358427431472BF714B422D1
+  Drive e5_deney_v4/e5_veri/tokenizer.json 8CF2A14A94CE0311130A99A8664EE11C6D8C1D313D53F29C6B06F8FDDFA5638A
+  Drive e5_pilot_v4/E5_pilot_v4.ipynb 78B440E1AEFC59ECB92453714B11AB667DEA6EF4DA0CE3726E047428661DF54C
+  Drive e5_pilot_v4/E5_pilot_veri.zip B279C6DE681AC53594BC71B38677F0D236D501D17BF8E32B586C5077D4521E59
+
+23. AŞAMA — 20.12.2026 | E5 6. adım, tekrar, yarım cümle ve eksik hüküm denetimleri
+
+Uygulama ve model
+- src/uretim_koruma.py eklendi. Tekrar sınırı, her girdi ve arama dalı için 10 tokenlık dizinin kaynakta kaç defa geçtiğini gözetir. Kaynakta bulunmayan bir dizi bir kez üretilebilir. Sözcük düzeyinde tekrar, gerçek EOS, eksik son, açık parantez, bağlaçta kalma, bent ve olası bölüm kaybı ayrıca taranır.
+- src/model.py tekli, toplu ve hibrit üretimde aynı denetimleri uygular. Önek dahil 512 tokenı aşan tek cümle kırpılmadan korunur. Ayrı cümleler ayrı işlenir. Bentler ve madde numaraları korunmaya çalışılır. Toplu çıktı sayısı denetlenir. Varsayılan çıktı bütçesi 256 tokendır.
+- Yalnız üretim riski olan cümle tekrar denenir. İkinci aramada 8 tokenlık kaynak sayımı, length_penalty=1,25 ve early_stopping=False kullanılır. Üretim veya hukuki anlam kontrollerinden geçmeyen ikinci adayın yerine özgün cümle gösterilir. app.py yeniden denenen cümle sayısını bildirir.
+- Yerel E3'ün ayrı kaydedilmiş giriş ve çıkış ağırlıklarıyla yapılandırması arasındaki fark incelendi. Transformers 4.57.3 için yerel mT5 yüklenirken matris farkı doğrulanırsa bağlama kapatılır. 5.19.0 kendi yükleme davranışını kullanır. Tokenizer içindeki boş ek özel token listesi yüklenirken uyarlanır. Diskteki ağırlıklar ve yapılandırma değişmedi.
+
+E5 pilot ve tam eğitim
+- e5_deney_paket.py, e5_pilot.py, e5_pilot_drive.py, e5_secim.py ve e5_pilot_kuru.py güncellendi. Ortak üretim modülü pakete eklendi. Trainer tekrar sınırını model girdisinden hesaplar. Başarı hesabında uygulamanın ikinci denemesi ve kaynağa dönüşü kullanılmaz.
+- Ham ilk çıktıda uretim_token, eos, uretim_riski, uretim_tekrar, uretim_kesik, uretim_eksik ve uretim_bent kaydedilir. Modern örneklerde risk kritik sayılır. Tarihî örnekler izlenir. Seçim eşikleri, 2.970 eğitim ve 436 doğrulama örneği değişmedi.
+- deney_v2 ve pilot paketleri yeniden oluşturuldu. pilot_drive_v5 hazırlandı. Masaüstü Drive altında hukuki_sadelestirme/e5_pilot_v5 ve e5_deney_v5 klasörlerinde 11 dosyanın SHA-256 değeri yerel karşılıklarıyla doğrulandı. Eski Drive sürümleri korundu. Bulut eşitlemesi ayrıca kontrol edilmedi.
+
+Denetim ve deneyler
+- e5_uretim_deneyi.py, e5_uretim_denetle.py ve e5_uretim_uygulama.py eklendi. Ayrıntılı sonuçlar data/processed/e5_aday/uretim_v1/RAPOR.txt ve yanındaki CSV ile JSON dosyalarında.
+- Eski pilotun 300 modern çıktısında 36 farklı kayıt riskli bulundu. 6 tekrar, 3 kesik görünüm, 29 olası eksilme ve 11 bent uyarısı kesişiyor. 40 ve üzeri sözcüklü 37 kaynağın 20'sinde uyarı var. V4 kritik denetimine ek 7 kayıt işaretlendi. Eski arşivde EOS bilinmiyor.
+- 300 referansta yalnız iki bent uyarısı var. Yeniden kodlanmış sabit metinlerde kaynak sayımlı 10 token sınırı 7 pilot çıktısına müdahale ederdi, hiçbir referansa müdahale etmezdi. Ayar bu örneklerle seçildi. Bağımsız ölçüm yapılmadı.
+- Yerel E3 ile beş kaynak ve dört ayarda 20 ilk üretimin tümü EOS ile sonlandı. Son uygulama ayarıyla beş örneğin dördü ilk üretimde geçti. 187'de çalışma biçiminin yönü ikinci denemede de bozulduğu için özgün cümle sunuldu. 141'de anlatım bozukluğu sürüyor. İlk iki geçersiz yükleme denemesi ayrı tanı dosyalarında tutuldu ve sonuçlardan çıkarıldı.
+- Serbest yeniden yazımlarda hüküm eksilmesi kaçabilir. Bent biçimi değişince gereksiz uyarı oluşabilir. Önceki pilotun E5 ağırlıkları saklanmadığından yeni E5 üretimi ölçülmedi. Eğitim başlatılmadı.
+
+Testler
+- test_uretim_koruma.py eklendi. test_e5_anlam.py, test_e5_pilot.py ve test_e5_pilot_drive.py güncellendi. Tüm paket 431 testi geçti. Colab için sabitlenen Transformers 4.57.3 ile 169 odaklı test geçti. Her koşuda bir anyio uyarısı vardı.
+- Her iki defterin yerel çevrimdışı kuru denemesi geçti. 436 satırın sıralanması, yapay tekrar, eksik son hüküm, EOS yokluğu ve anlam hataları sınandı. Bunlar model kalite puanı değildir. Colab GPU çalıştırılmadı.
+
+Yerel ve Drive dosyalarının SHA-256 özetleri
+  app.py AE98CBC164AA07E96C9E9EE0A3A30EA14F75F8549D9EE979AB179AB1E746467F
+  src/model.py 7BD9CA5C3A07C6B06D6DE945FB01451630DDC64E9499C0494CCC0E996D71F4F4
+  src/uretim_koruma.py 99A16E0B27156A37846C48787CD00006D2C500CEA9A257DF082B02C32E9004BD
+  scripts/e5_secim.py 2D46BC097C0A5041DA0627D698C4F2B000947DB67250A420BCC207FC6A1DE4E6
+  scripts/e5_deney_paket.py 2FBBCF8F0CECA4D402F5E7228A2F9625F0423230F45EBCD10B1D6C5918F70E8A
+  scripts/e5_pilot.py AD20FB889567E3A676904B22925D806B963C524BB0FCC6ABC1AB8F05C68957C6
+  scripts/e5_pilot_drive.py 5B4ADC31C243D8B6F6A308485C4A146123EA7D4B8BE0993D35F7BC1A8EC5540A
+  scripts/e5_pilot_kuru.py 2F3D2CF73993862E96F4CCBB9E8E11BEC79B66B637DB0B11F4B6BF5EFC6C32FF
+  scripts/e5_uretim_denetle.py 761A7865ABB0BE69310F2BA3BEEB9C24DFFE4A671595D86DF3E6632DB216F324
+  scripts/e5_uretim_deneyi.py B0C1142AF26C2DBA29165BDCDE169BD149977370FD193E7EBB560E137710E6FF
+  scripts/e5_uretim_uygulama.py 269004BCEF4BFD4F4EBF3B5C3108843059ED843CD27263B66DA11481813F803D
+  tests/test_e5_anlam.py 6B7259FA466C8D432895B4FBE0A6A53D1B746484610E53189BB9D85356D9B3E9
+  tests/test_e5_pilot_drive.py B359A2B9D20E7772D04406EEC72740E82FE10D159118CD2C326514279A35D388
+  tests/test_e5_pilot.py 60F480FFFD182D4682F2A99488F2EAA27C7D5673B48C6473D0120B8CB2BA1AF1
+  tests/test_uretim_koruma.py FE53CB8E717D218F8EB1D80C84E1E27E0DEE48A20E3BD617CF9702A449FBD8EE
+  data/processed/e5_aday/deney_v2/BASLA.txt 3C9B3FFE452FC581E96CE083ABAB90DCB295F82C85868B1C86564003EE796FDC
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb DD6171B0C089A02198E0C8CD5FE8C84F8F5E0D691B1E7748B9BBB74658B902AB
+  data/processed/e5_aday/deney_v2/E5_deney.zip 6B699551CC75391F8D23190D24C3EC01F8CF37ED5B52EAB7823F5F25F0EB653F
+  data/processed/e5_aday/deney_v2/kuru_deneme.json D345EA7B19C47DBF7FEAD011E46C084EDF0B8089D4AA913D6015E669A7FFA8F8
+  data/processed/e5_aday/deney_v2/manifest.json DB6E08EB1B70E91995B4B82F92EB0071B52B0279C373B4DA654A6379FFD7BA4B
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 9BB82C826467ACE9737FD4E08B74F9A35B1F514D8E86A874375D8FD5A2C5DB8F
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+  data/processed/e5_aday/pilot_drive_v5/E5_pilot.ipynb 3CC8029BAC7C172EF67247CB565893656DC2B567D74D1110FB678781BD8D6B89
+  data/processed/e5_aday/pilot_drive_v5/E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+  data/processed/e5_aday/uretim_v1/arsiv.csv AD798E5B718E151A28AD2F01D7EF49EBB01162A6052FFC217A2C3C054E13B460
+  data/processed/e5_aday/uretim_v1/e3_4573_gecersiz.csv A3897F23163A9D5D1C2F5207FB43B78A028CF915B02109F17D225C3CE2B22150
+  data/processed/e5_aday/uretim_v1/e3_karsilastirma.csv F325946EA6B52A3A551D182BCF9462977025D023D7EE3D12AEDCB10ED57D6686
+  data/processed/e5_aday/uretim_v1/e3_uretim.csv 86920D99AD46429C21299B5C97A6039CE3A26AF60B99D62A88458C9F0398D6E1
+  data/processed/e5_aday/uretim_v1/e3_uygulama.csv DC9A74155CD3F7F8DBDF089C7E3214387733FDCD930D294B2CD22B73576F4D9A
+  data/processed/e5_aday/uretim_v1/e3_yukleme_tani.csv 68E9C1E97E809DCA54B4CBD9773912ABCED3682D7C85DBAEAC9856E8E6BE83FD
+  data/processed/e5_aday/uretim_v1/ozet.json 2E2B6505C1479465E71A3FCAE89AC2C47DD48DEA0F855C8D69E8F126961942B2
+  data/processed/e5_aday/uretim_v1/RAPOR.txt 848CADC63E9144383D1F556A8298027CD8F0D36D58970F2935E95B216B6BDD8D
+  Drive e5_deney_v5/E5_deney.ipynb DD6171B0C089A02198E0C8CD5FE8C84F8F5E0D691B1E7748B9BBB74658B902AB
+  Drive e5_deney_v5/e5_veri/anlam_koruma.py 346FE56AAE9D7A7514762A10DD8FF87D0BD59A245FB599C94FC28963373ADF4A
+  Drive e5_deney_v5/e5_veri/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  Drive e5_deney_v5/e5_veri/e5_secim.py 2D46BC097C0A5041DA0627D698C4F2B000947DB67250A420BCC207FC6A1DE4E6
+  Drive e5_deney_v5/e5_veri/egitim.csv 146C4E8F15EDB8BD9A2388A00678D43C2DF07827E89E3605C394212361DFADAC
+  Drive e5_deney_v5/e5_veri/sade_filtreler.py E9DEC25E37CC4511AE050515041FDEAD734D42454A6F5C3E5BE22D1831E9EDE4
+  Drive e5_deney_v5/e5_veri/tokenizer_config.json 593ADC68372DE4B7B48EE74432E303DFB6E12F142358427431472BF714B422D1
+  Drive e5_deney_v5/e5_veri/tokenizer.json 8CF2A14A94CE0311130A99A8664EE11C6D8C1D313D53F29C6B06F8FDDFA5638A
+  Drive e5_deney_v5/e5_veri/uretim_koruma.py 99A16E0B27156A37846C48787CD00006D2C500CEA9A257DF082B02C32E9004BD
+  Drive e5_pilot_v5/E5_pilot_v5.ipynb 3CC8029BAC7C172EF67247CB565893656DC2B567D74D1110FB678781BD8D6B89
+  Drive e5_pilot_v5/E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+
+24. AŞAMA — 20.12.2026 | E5 V5 pilot ağırlıklarını Drive'a kaydetme ve yeniden yükleme
+
+- scripts/e5_pilot_agirlik.py eklendi. Model 186. adım tamamlandığında Colab diskine safetensors olarak kaydedilir. Tokenizer, model ve üretim yapılandırmaları aynı klasördedir. Dosyalar tarih, saat ve benzersiz ek taşıyan bir Drive klasörüne parçalar halinde aktarılır. SHA-256 karşılaştırılır. Yerel kopya CPU'da tekrar yüklenir, tokenizer kontrol edilir ve tüm model ağırlıkları eğitim sonundaki değerlerle karşılaştırılır. kayit.json yalnız doğrulama geçerse yazılır. Eğitim geçmişi, ayarlar, paket ve model dosyalarının özetleri saklanır.
+- scripts/e5_pilot_drive.py güncellendi. Kayıt kodu deftere gömüldü. 3. hücrede KAYITLI_MODEL varsayılan olarak boştur. 7. hücre tek tur eğitim yapar. 8. hücre değerlendirme öncesi modeli saklar. 9. hücre 436 tahmini ve model klasörüyle ağırlık özetini içeren raporu ayrı bir ZIP'e kaydeder. 10. hücre model ile raporun eşleşmesini, satır sayısını ve dosya bütünlüğünü denetler.
+- Kayıt sonrası oturum kaybında yeni GPU oturumunda 3. hücrede yalnız E5_model_ klasör adı verilirse veri paketi ve model doğrulanarak eğitim atlanır. Yeni değerlendirme önceki raporun üzerine yazmaz. Eğitim sırasında ara kayıt ve optimizasyon durumu tutulmaz. 8. hücre başarılı olmadan oturum kapanırsa yarım eğitime devam edilemez.
+- scripts/e5_pilot_kuru.py, tests/test_e5_pilot_drive.py ve tests/test_e5_dogrulama.py güncellendi. Küçük mT5 ile gerçek kayıt ve yeniden yüklemede tensörlerin eşitliği doğrulandı. Bozuk ağırlık, yanlış veri paketi, eksik adım ve geçersiz klasör testleri geçti. Geçici yerel klasörle 436 örneklik yapay tahmin akışı, rapor-model bağlantısı ve yeni oturumda eğitimi atlama sınandı.
+- Yerel test paketinde 433 test, Transformers 4.57.3 ile odaklı pakette 171 test geçti. Her test koşusunda bir anyio uyumluluk uyarısı vardı. Çevrimdışı pilot kuru denemesi başarılı. Testler E5 kalite ölçümü değildir.
+- pilot_drive_v5/E5_pilot.ipynb yeniden üretildi. E5_pilot_veri.zip aynı içerikle kopyalandı. COLAB_V5_AGIRLIKLI.txt adım adım kullanım ve kesinti yönergesi eklendi.
+- Masaüstü Drive altında hukuki_sadelestirme/e5_pilot_v5 klasörüne E5_pilot_v5_agirlikli.ipynb ve COLAB_V5_AGIRLIKLI.txt eklendi. Drive'dan geri okunan dosya özetleri yerel kopyalarla eşleşti. Eski E5_pilot_v5.ipynb ve E5_pilot_veri.zip değişmedi. Bulut eşitlemesi ayrıca doğrulanmadı.
+- Veri, eğitim ayarları, tam eğitim defteri ve önceki model ağırlıkları değişmedi. Colab'da gerçek eğitim henüz çalıştırılmadı. Yeni model ve rapor, kullanıcı ağırlıklı defteri çalıştırdığında oluşturulacak.
+
+Drive SHA-256 özetleri
+  E5_pilot_v5_agirlikli.ipynb 783337583F65A16ABFD9CB07FDF94B862607E50D211D808502D6EA08856E4EA8
+  COLAB_V5_AGIRLIKLI.txt 6A8A3D42A1B84C20BB372D380B3616AECDAB5544B04BD332435140618F46D5EF
+  E5_pilot_v5.ipynb 3CC8029BAC7C172EF67247CB565893656DC2B567D74D1110FB678781BD8D6B89
+  E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+
+Yerel SHA-256 özetleri
+  scripts/e5_pilot_agirlik.py 512A6630DB01DF5617E022A5978CEE90E78B94B1A3BC2B50A1482789C6A37CFB
+  scripts/e5_pilot_drive.py 85A72ED9DD8433E3E41157AE895A0890948318B13D088AB1CC4659778802E0BB
+  scripts/e5_pilot_kuru.py 1001737BD8C02B1CBFD5CA7E11B2AFB80C2C8A0D8A8C08B357C8AE1F87E8AB25
+  tests/test_e5_dogrulama.py 4BC5F15BF7C0790E3704D87E9EF5B4203DE229C2FB00CFCD11C57ED47931363C
+  tests/test_e5_pilot_drive.py 4A26B27C8356F9A6ABF449FCC3404C339522E7863D852D32D47EC17F649C3785
+  data/processed/e5_aday/pilot_drive_v5/E5_pilot.ipynb 783337583F65A16ABFD9CB07FDF94B862607E50D211D808502D6EA08856E4EA8
+  data/processed/e5_aday/pilot_drive_v5/E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+  data/processed/e5_aday/pilot_drive_v5/COLAB_V5_AGIRLIKLI.txt 6A8A3D42A1B84C20BB372D380B3616AECDAB5544B04BD332435140618F46D5EF
+
+25. AŞAMA — 21.12.2026 | E5 pilot karşılaştırması ve tam eğitim kararı
+
+- Drive'da önce e5_pilot/E5_pilot_sonuc_20261220_211120_607024.zip bulundu. Bu V3 koşusu model kaydetmemişti. Kullanıcının ardından çalıştırdığı V5 ağırlıklı defterin 10. hücresinde E5_model_20261220_212256_1bc26e96 ile E5_pilot_sonuc_20261220_213300_149626.zip dosyalarının eşleşmesi doğrulandı. V3 ve V5 rapor ZIP'leri analiz için yerel klasörlere kopyalandı. Drive'a analiz sırasında yazılmadı.
+- scripts/e5_pilot_karsilastir.py eklendi. V2'nin sıralama düzeltmesi yeniden sınandı. V3'te ve V5'te 436 kaynak kimliği, hedef tokenları ve veri özetleri eşleşti. V2 ve V3 metinlerine güncel kurallar uygulandı. NLI aynı yerel modelde yeniden ölçüldü. Sonuçlar pilot_karsilastirma_v3 içinde.
+- scripts/e5_pilot_agirlik_analiz.py ile V5 dosyaları geçici yerel kopyada doğrulandı. Tüm parametreler tarandı. 282 tensör ve 582.401.280 sonlu değer bulundu. Model çevrimdışı yüklendi. Altı örnekte tekrar sınırı açık ve kapalı 12 üretim alındı. Korumalı yerel tahminlerden beşi Colab ile aynıydı. 428 farklı çıktı. Yerel geçici model kopyası işlem sonunda kaldırıldı. Model SHA-256 değeri 4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047.
+- scripts/e5_pilot_saglama.py ile Drive modeli, çalıştırılan defter ve rapor tekrar doğrulandı. Tokenizer yükleme uyarısının ardından iki sözlük ve 6.812 dizi karşılaştırıldı. Fark yok.
+- scripts/e5_pilot_v5_analiz.py, scripts/e5_pilot_dagilim.py ve scripts/e5_pilot_gorunum.py eklendi. V5, önceki iki koşu ve referanslar karşılaştırıldı. V5 Colab ve yerel NLI toplamı 88 olsa da 40 satırda karar değişti. 172 kanun-madde grubuyla eşleştirilmiş 10.000 yeniden örnekleme yapıldı.
+- pilot_analiz_v5 klasöründe RAPOR.txt, KARSILASTIRMA.html, eşleştirilmiş satırlar, tensör ve eğitim tabloları, denetim sonuçları, farklı metinler ve 30 öncelikli kayıt oluşturuldu. V3 ile V5 arasında değişen 34 modern örneğin tamamına ve 16 ek örneğe vaka notu yazıldı.
+- V5 modern SARI 41,14. Yerel karşılaştırmada V3 → V5 tekrar 8 → 4, kesik görünüm 3 → 0, eksik bölüm 22 → 21, bent 12 → 12. V5'te 436/436 EOS. Kritik 58/300, NLI 88/300, olumsuzluk 13/300, sayı ve süre koruma 287/300. Dört sınır karşılanmadı. Karar tam eğitimi ertelemek ve aynı ağırlıklarla kapsam ve anlam korumayı sınamak.
+- Üçlü karşılaştırmanın ilk CSV yazımında farklı sütunlar nedeniyle oluşan hata sütun birleşimiyle düzeltildi. Tablolar baştan üretilip doğrulandı. Model ve ZIP özeti, 436 eşleşme, 50 farklı tahmin, 50 vaka notu, 121 inceleme satırı, 30 benzersiz öncelikli örnek ve HTML kayıtları kontrol edildi. Transformers 4.57.3 ile 101 odaklı test geçti. Bir anyio uyumluluk uyarısı vardı.
+- Eğitim ve doğrulama verileri, test kümesi, mevcut defterler, uygulama, kurallar, seçim eşikleri ve Drive'daki model dosyaları değiştirilmedi. Tam eğitim başlatılmadı.
+
+Eklenen betikler ve yerel analiz dosyalarının SHA-256 özetleri
+  scripts/e5_pilot_agirlik_analiz.py A7CE3488939456662C66B80BA9DDCA318C598BE9D0C546E68389812A2946D087
+  scripts/e5_pilot_dagilim.py 9F368B6087898E577D5E2B0ADC255F1AD529E750EEC5A34033EB5E76B1602A9F
+  scripts/e5_pilot_gorunum.py 89CE112939046000C490ABC85858049F7789938E2E496217ADB2C723F2F54B7E
+  scripts/e5_pilot_karsilastir.py 0DDB258A0F3B8EA2B7751AC03511DC27CEC8C7CD77013B8F98F24D26E50BA629
+  scripts/e5_pilot_saglama.py 5806502D3811B7080965AE97140BD16CE2E92C695F47BE36BC17259A4C0D2072
+  scripts/e5_pilot_v5_analiz.py FE251DC55EA295CC5A72E151BE1C574FACBEC9533895B9C917947852C732CB49
+  data/processed/e5_aday/pilot_karsilastirma_v3/E5_pilot_sonuc_20261220_211120_607024.zip 0CB034939A9620BEAC372155FE6ABECED8AD3A57C8DEF97F053720314F4859C5
+  data/processed/e5_aday/pilot_karsilastirma_v3/eslesmis_436.csv E2374DFA7EB4E519589D205B93ACAE1A68FB827C9A8CB1348E8513303678A95A
+  data/processed/e5_aday/pilot_karsilastirma_v3/gruplar.csv D661F6F8E579857D3DB93075D66A7E71CF6CF2C608E29B239179136DE1755F66
+  data/processed/e5_aday/pilot_karsilastirma_v3/nli.csv 59BBB60F4E8C52586F5AB90F30D8BC07AC36AA89B2FE12B3D8220B1AB2BA5A85
+  data/processed/e5_aday/pilot_karsilastirma_v3/ozet.json 08F5A14238D7B529BAECB3AF58A63D0113F8131CEAA83EF268E4EA32BEF0282E
+  data/processed/e5_aday/pilot_karsilastirma_v3/riskli_v3.csv F836DF520C993036CFD40312535F23D08DB27517027FC47C5ACF4D964C4610A1
+  data/processed/e5_aday/pilot_analiz_v5/agirlik_ozet.json E3121CB764C67D9E1E35BA99D722A3401F7A67513F396DABFD6C7D8B0CF46C64
+  data/processed/e5_aday/pilot_analiz_v5/cpu_uretim.csv A2F957525FC025115E170254300FF5726F96CCE4AC5888A3CA79946BCD9778C6
+  data/processed/e5_aday/pilot_analiz_v5/dagilim.csv 4006BA3F63AE106F8AE2BE3C9334FB1FC800F6B0EE9815E1EAF69747425689ED
+  data/processed/e5_aday/pilot_analiz_v5/E5_pilot_sonuc_20261220_213300_149626.zip B10C704F4F1BBD1FCB3C5F268DF73CFDD2635EA69FA29B8E2DD90DD02F623577
+  data/processed/e5_aday/pilot_analiz_v5/egitim.csv 8ED365AEE1359A441873A9ABDDDEE0B9955ECAD89E6BEDA5DA07A685905087FC
+  data/processed/e5_aday/pilot_analiz_v5/eslesmis_436.csv 5F14B788815BECDD57ED41734B1AEB045A854524F2F35B83675C872ED5366062
+  data/processed/e5_aday/pilot_analiz_v5/eslesmis_fark.csv BFAE81B99FAEE09863510428B5B2C0786F1BA969482C0E18AC2EAB159006BB7C
+  data/processed/e5_aday/pilot_analiz_v5/gruplar.csv BCA9AA6583EE9B949FD9AC1006BE36AB3AF2B5AA5CAFC1966ADAEFAB59A0842F
+  data/processed/e5_aday/pilot_analiz_v5/KARSILASTIRMA.html 404FC9C6B1FCDF55B35742934079DEA28A8B3FE4748CBA0B19A0B27CA4E38F2E
+  data/processed/e5_aday/pilot_analiz_v5/kayit.json E95A13FCAA9CD58621412148FEEE3EE67C1BD2E8FFB53B73B453EC84A08BF3F6
+  data/processed/e5_aday/pilot_analiz_v5/nli.csv 043216398B5929000596C1C041F49367523E4D69E0A011432CC021BA2415064C
+  data/processed/e5_aday/pilot_analiz_v5/oncelikli.csv 0EC1933635A9E4A2F069F9FEF97FE70D532D1994FA4CA82248964EB51172C656
+  data/processed/e5_aday/pilot_analiz_v5/ozet.json F992F3380E78C5B7A4E93D8FAC20632D7419FB6780582098E639C9C861623165
+  data/processed/e5_aday/pilot_analiz_v5/RAPOR.txt 51900F79FFC1028B5874F3A8948BA6F5768239B225DF2D72C8CB1EA9151C806F
+  data/processed/e5_aday/pilot_analiz_v5/referans.csv 07251F6BE1688E9E7073076EF6F96CF7CAE9E7FAD7A23B9665F4A1E4F8272010
+  data/processed/e5_aday/pilot_analiz_v5/saglama.json E2E1C44A566D15347D0ECF47E59591B179A18268FEB87BC72E7BE3D014A63B7F
+  data/processed/e5_aday/pilot_analiz_v5/tensorler.csv 2C70B38275F75CB86F1EB2CCDD71BD7937DE75D0582054A7B05D02CCE3E3B59F
+  data/processed/e5_aday/pilot_analiz_v5/v3_v5_farklar.csv 3BF39D0CBFACD690D24C47EB391D344E5D52A4DABC78DD250D14D66238A67331
+  data/processed/e5_aday/pilot_analiz_v5/v5_inceleme.csv 09A93AE81E4EED7F1113DE31CF01BF9B68D61EAA092B5775D90585E1C97E31C4
+  data/processed/e5_aday/pilot_analiz_v5/vaka_notlari.txt 4ABB3B238CA4469EDECB8DD6979BBA613E1AC0F87055BD1CAD49642FC57D593E
+
+26. AŞAMA — 21.12.2026 | 30 öncelikli hükmün tek tek incelenmesi
+- V2, V3, V5, kaynak ve referanslar karşılaştırıldı. Her kayıt için gözlem, olası neden, öneri ve kabul ölçütü yazıldı. 13 yapı, 6 kip, 6 atıf/istisna/süre, 2 terim, 2 dil ve 1 inceleme kaydı. 23 V3 ve V5 metni aynı.
+- scripts/e5_oncelikli_30.py ile 30 kayıt ve 300 kritik karar doğrulandı. Dar örüntüler 300 V5 ve 300 referansta denendi. 7 V5 bulgusu ve 0 referans eşleşmesi görüldü. 160, 291 ve liste dışındaki 427 ana kontrollerden geçmişti. 230 süre uyarısı ek farkıyla yeniden üretildi. Üç olumsuz kontrol örneği ayrıldı.
+- pilot_inceleme_30 içinde teshis.txt, inceleme_30.csv, deneme.csv ve RAPOR.txt oluşturuldu. Rapor üç araştırma kaynağını ve deney sırasını içeriyor. Liste sırası kaynakla doğrulandı.
+- Denemeler analizle sınırlı kaldı. Eğitim ve doğrulama verisi, model, Drive, uygulama ve seçim kuralları değiştirilmedi. Eğitim yapılmadı.
+SHA-256
+  scripts/e5_oncelikli_30.py 2C282CF4E278CDC66AFED3DDDAB66BC43175B429E9F3B2B0BC70F99B78938932
+  data/processed/e5_aday/pilot_inceleme_30/deneme.csv 030DF9A80AE1A3A45C6249B78B6F07A86C75C1D9C65DC9ED620D20AA570480BF
+  data/processed/e5_aday/pilot_inceleme_30/inceleme_30.csv 68AF4E7C2957BE98F0DDF1A76F1EEF6D46E80A67A67E039174B567E3E70F64DE
+  data/processed/e5_aday/pilot_inceleme_30/RAPOR.txt 63FB94FD76C79A76F1D4D82C3F9FD5F9A2489600CDE997F1823C283953D271CF
+  data/processed/e5_aday/pilot_inceleme_30/teshis.txt 3EB64B036845E9B2304DAD3914F1E009543B25E0BF3BB146DA614AF55D51C4B7
+
+27. AŞAMA — 21.12.2026 | Hukuki sonuç, kip ve olumsuzluk koruması
+- src/anlam_koruma.py içinde kesin ceza, cezasızlık, ceza verme ve vermeme takdiri ayrıldı.
+  Açık koşullarda yaptırımın taşınması, birden fazla sonuçtan birinin kaybı ve seçili
+  tarafların sorumluluk, ödeme ve başvuru yönleri karşılaştırılıyor. Zorunluluk ve izin
+  dönüşümleri, koşul ve sıfat fiil olumsuzluğu kritik gerekçelere eklendi.
+  Tekrar açıklanan aynı yaptırım, çoğul çekim ve işverene karşı gibi yönelme ekli
+  ifadeler için yanlış alarmlar giderildi. Bunlar sınırlı kalıp denetimleridir.
+- src/model.py içinde kip kaybı kaynak korumasına alındı. İlk üretim de denetleniyor.
+  Riskli aday yeniden deneniyor. Güvenli aday bulunamazsa kaynak korunuyor.
+  Kapsam ve terim uyarıları arayüzde sürüyor. E5 seçiminde ortak kurallar kullanılıyor.
+- Yerel paket üreticileri V6 klasörlerine yönlendirildi. Ağırlık kaydı V6 etiketi
+  kullanıyor. Eski V5 kaydı aynı paket kimliği koşuluyla okunabiliyor. Önceki etkin
+  defter ve paketler sonuc_koruma_v6/onceki altında yedeklendi. Yerel deney ve pilot
+  paketleri yeniden üretildi. Drive, V5 arşivi, eğitim ve test verileri, ağırlıklar değişmedi.
+- python -X utf8 -B -m scripts.e5_sonuc_denetle ile 300 modern V5 çıktısı ve
+  eşleşen 300 referans yeniden tarandı. Yeni üretim veya NLI hesabı yapılmadı.
+  Seçim kararları değişmedi. 58 V5 ve 11 referans kritik. Uygulama 55 V5 çıktısını
+  engelliyor. 292, 325 ve 355 için terim veya kapsam uyarısı veriyor.
+  148 yaptırım kesinliği, 175 ve 347 cezasızlık, 223 borçlu sorumluluğu,
+  241 koşul yönü ve 298 izin ile zorunluluk için iki denetim de riski buldu.
+  Altısı önceden de kritikti. Bu sonuç model başarısında artış göstermez.
+- Testlerde tehlikeli ve eşdeğer çiftler, gerçek referans 180, ilk üretimden sonra
+  yeniden deneme, arayüz ve V6 paket yolu sınandı.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  460 test başarılı. anyio kaynaklı bir PytestRemovedIn10Warning var.
+  Transformers 4.57.3 ile python -X utf8 -B -m scripts.e5_pilot_kuru başarılı.
+  Küçük model, geçici kayıt alanı ve eğitim atlama yolu kullanıldı. E5 eğitimi başlamadı.
+Dosyalar ve SHA-256 özetleri
+  src/anlam_koruma.py 3985D56150B52D37DACCA1931B918775BAC3ACFC0B18BF783ACB89F12B21CE27
+  src/model.py 8423803D84C2D075561B2242576CE697BF37A2E55A67C66D9C81899C76D57FB4
+  scripts/e5_deney_paket.py 9C1895872C25E52B5B3C69BD221E41CC848647E678B222D630798F3776C4141E
+  scripts/e5_pilot_agirlik.py 240CE958A37B9F9D165B40AAAB7125F592F476846CCF2CF896FB8843C846A97E
+  scripts/e5_pilot_drive.py 061B5EBE45623ED7E9093B1718E91FC40366C0C4D8CC1630A674416565AFA3F8
+  scripts/e5_sonuc_denetle.py 76F2BC0D7EB91DAF3B75CA6E26B73D1178FE5EB212BA8253BC723C56A4999E44
+  tests/test_anlam_uyarilari.py 718B8C68400697C14349E678AD99ECB1B3E475FC1E25F320CA4C2F80DEC5667E
+  tests/test_e5_anlam.py 9950384C9C09FE4ACE362E52244B36CBA9B1C4F2C2DD5523F53AF1C0866DB1AC
+  tests/test_sonuc_koruma.py F545C1558624C3B21948ABEFA4D947BE60873A4A0FE6037780A3F2359D3E3A59
+  tests/test_uretim_koruma.py EF439D770DB11D51DC919C7F4A14E3744A13D6AC0D56B5A37C017099769E12C7
+  data/processed/e5_aday/deney_v2/BASLA.txt 59F4CF82D3AD8657060BD6B1AFC940A270E4A7DB69F70112378D8211AAAD09FB
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb 4BD3BD47046F1BCCE9A6EABAEF97E22FC90F55A758D9091D2BB704146F0CBBE0
+  data/processed/e5_aday/deney_v2/E5_deney.zip 09F413B607F37F7727BBF41E9993391857E783618F4AE0994DCB253B7BEF8ED6
+  data/processed/e5_aday/deney_v2/manifest.json E48135227E07CF6684AE73A40D86304F4D04CEBDA861C41B7F5B8EF492B476AA
+  data/processed/e5_aday/pilot/E5_pilot.ipynb BCC5B1D34E0EB72CAD3790C9C9AF2DA74A184820563E2B3133523D9CB05B8D66
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip A6B76A1846B6C3540030C5216A0240D949FFB04380FB4E19044B0605DBB6AEB3
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot.ipynb 230E65EC5A574962863F8864608FA8B1FD09534FB603123572DF099D5CEC78A7
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot_veri.zip A6B76A1846B6C3540030C5216A0240D949FFB04380FB4E19044B0605DBB6AEB3
+  data/processed/e5_aday/sonuc_koruma_v6/karsilastirma.csv 9202AF8B61E4FFC0E9254C13ED4D605525E7091402D26A8EBB13EDDC58E3413A
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/deney_v2\BASLA.txt 3C9B3FFE452FC581E96CE083ABAB90DCB295F82C85868B1C86564003EE796FDC
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/deney_v2\E5_deney.ipynb DD6171B0C089A02198E0C8CD5FE8C84F8F5E0D691B1E7748B9BBB74658B902AB
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/deney_v2\E5_deney.zip 6B699551CC75391F8D23190D24C3EC01F8CF37ED5B52EAB7823F5F25F0EB653F
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/deney_v2\kuru_deneme.json D345EA7B19C47DBF7FEAD011E46C084EDF0B8089D4AA913D6015E669A7FFA8F8
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/deney_v2\manifest.json DB6E08EB1B70E91995B4B82F92EB0071B52B0279C373B4DA654A6379FFD7BA4B
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/pilot\E5_pilot_veri.zip C2F22E4A989C2F4514E1B8E305157592B8D5E7F33A220DE48E6E318CDB6F5183
+  data/processed/e5_aday/sonuc_koruma_v6/onceki/pilot\E5_pilot.ipynb 9BB82C826467ACE9737FD4E08B74F9A35B1F514D8E86A874375D8FD5A2C5DB8F
+
+28. AŞAMA — 21.12.2026 | Uzun hükümlerde bent ve ortak yüklem kapsamı
+- src/model.py içinde tamamlanmış cümleden sonra gelen küçük harfli bentler ayrı
+  işleniyor. Bağımlı liste giriş ve ortak yüklemle aynı girdide tutuluyor.
+  Kaynakta bulunan etiketlerin biçimi yalnız sıra ve kimlik eşleşince geri yazılıyor.
+  Birleştirilen bentler yeniden denetleniyor. Eksik bent uydurulmuyor.
+- src/anlam_koruma.py içinde liste girişi, etiketli içerik, ortak sonucun fiili,
+  olumsuzluğu ve kipi karşılaştırılıyor. Sonucun liste başına taşınabildiği örnekler
+  destekleniyor. Koşul, istisna, taraf, sayı, süre, talep ve izin kaydı yerel olarak
+  kontrol ediliyor. Fıkra numarası ile boşluklu etiket ve iç içe liste başlangıcı
+  ele alındı. Etiket veya doluluk farkı ek denetimde de bildiriliyor.
+  Noktalı virgülle ayrılmış görevlerde ve uzun cümlelerde bölüme özgü sözcük
+  başlangıçlarının topluca kaybı aranıyor. src/uretim_koruma.py üretim aşamasına
+  bent ve eksik bölüm gerekçelerini iletiyor. Risk sürerse uygulama kaynağı koruyor.
+- scripts/e5_sonuc_denetle.py öncelik kümesini ve hedef klasörü parametre alacak
+  şekilde genişletildi. scripts/e5_bent_denetle.py ile 300 modern V5 çıktısı ve
+  eşleşen 300 referans yeniden tarandı. 27. aşama karşılaştırması korunuyor.
+  13 yapı kaydının hepsi uygulamada ve seçimde engellendi. Önceden de kritikti.
+  V5 seçiminde 58 -> 59, uygulamada 55 -> 56. Tek yeni ret 141 numaralı örnek.
+  Duruşma dışında dosya üzerinden yargılama seçeneği düşmüş. Referanslarda 11
+  kritik kayıt değişmedi. Yeni model üretimi, NLI veya bağımsız başarı ölçümü yok.
+- Aynı betik etiketleri koruyan 15 yapay kapsam hatasını bellekte oluşturdu.
+  Tamamı üretim, uygulama ve seçim denetimlerinde yakalandı. Bunlar geliştirme
+  örnekleridir. Kalıplar bütün Türkçe fiilleri ve bağlam ilişkilerini kapsamaz.
+- tests/test_bent_kapsami.py içinde 29 yeni test var. İlk denemelerde talep/talebi
+  biçimleri, ortak yüklemi öne alma, seçilecekse, boşluklu fıkra ve boş giriş
+  sorunları görüldü ve düzeltildi. Son çalıştırmalar
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  489 test başarılı, anyio kaynaklı bir PytestRemovedIn10Warning var.
+  python -X utf8 -B -m scripts.e5_bent_denetle başarılı.
+  python -X utf8 -B -m scripts.e5_pilot_kuru küçük modelle çevrimdışı başarılı.
+- Yerel deney ve pilot paketleri ve defterleri yeniden üretildi. V6 paketlerinin
+  önceki kopyaları bent_koruma_v6/onceki altında saklandı. Üç ZIP içindeki iki
+  denetim dosyası ve eğitim CSV özeti yerel dosyalarla doğrulandı. Drive, V5
+  arşivi, eğitim ve test verileri, ağırlıklar değişmedi. E5 eğitimi başlatılmadı.
+Dosyalar ve SHA-256 özetleri
+  src/anlam_koruma.py 918A382CD5CB73A711400CF0B5FB45BC4BF8AE503546750B17E443FC2634E3D4
+  src/uretim_koruma.py 60CB618E0A03338C1BE2BF1877698D72F79A2FF357228E117329C4EBAB1A1E99
+  src/model.py 9F2312268416EFFE6473C85901C3F416916E95A789CF31DF094600CD045E274D
+  scripts/e5_sonuc_denetle.py C0BB9BFFE0614D3C291DF9AECB2667B59C0F874E50E49B8C64FF63EB010A917C
+  scripts/e5_bent_denetle.py DB65FF1FE1FBCD5C57EB59FAA820D0DD6D4974AAC7A5EE43018DD731227E06B0
+  tests/test_bent_kapsami.py F18CA08770DBBDE37E509098897055E7B6FB3D4E736A79B07B1AEA7471F55559
+  data/processed/e5_aday/deney_v2/BASLA.txt A94DB0D761FDE10712466474B2E116B4E10E75222F8CE44B2019C60B906D87C8
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb F3ECFD55D7DF74BE7343F571A399C0D0B24445B4D69B2CE6E718C315A6B6B322
+  data/processed/e5_aday/deney_v2/E5_deney.zip DA482CDA28734921A28858F1A055132DF56AE8167EA56582C50F00AF12DC290E
+  data/processed/e5_aday/deney_v2/manifest.json 45B256A0E461E10B1565DDD22A40372EA5E19685063B9573164C45203C53F6A7
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 3DF6317108FA5CF0A557A6EEC039999BADFBC17D00F442517B1CA419A9385C0A
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip 16236D9BA3DB74D43AD5C0A3FA2C4BBF2DE94CB0F92AA4342713991F29990344
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot.ipynb 4F09E53913AAE9053208A5B58AC97D3A794EFADCDD95C8267910006599ACCBDE
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot_veri.zip 16236D9BA3DB74D43AD5C0A3FA2C4BBF2DE94CB0F92AA4342713991F29990344
+  data/processed/e5_aday/bent_koruma_v6/karsilastirma.csv B0071FCF0141781A58CA06C5B540C4AA537FA9B0FFA81C7678787D8FF54087B0
+  data/processed/e5_aday/bent_koruma_v6/yapay_bozmalar.csv 9A521816F31BC5FC5223404CF060A0AEAE3C77CC8E7906EEA0D4D11D2DF8F125
+  data/processed/e5_aday/bent_koruma_v6/onceki/deney_v2/BASLA.txt 59F4CF82D3AD8657060BD6B1AFC940A270E4A7DB69F70112378D8211AAAD09FB
+  data/processed/e5_aday/bent_koruma_v6/onceki/deney_v2/E5_deney.ipynb 4BD3BD47046F1BCCE9A6EABAEF97E22FC90F55A758D9091D2BB704146F0CBBE0
+  data/processed/e5_aday/bent_koruma_v6/onceki/deney_v2/E5_deney.zip 09F413B607F37F7727BBF41E9993391857E783618F4AE0994DCB253B7BEF8ED6
+  data/processed/e5_aday/bent_koruma_v6/onceki/deney_v2/manifest.json E48135227E07CF6684AE73A40D86304F4D04CEBDA861C41B7F5B8EF492B476AA
+  data/processed/e5_aday/bent_koruma_v6/onceki/pilot/E5_pilot_veri.zip A6B76A1846B6C3540030C5216A0240D949FFB04380FB4E19044B0605DBB6AEB3
+  data/processed/e5_aday/bent_koruma_v6/onceki/pilot/E5_pilot.ipynb BCC5B1D34E0EB72CAD3790C9C9AF2DA74A184820563E2B3133523D9CB05B8D66
+  data/processed/e5_aday/bent_koruma_v6/onceki/pilot_drive_v6/E5_pilot_veri.zip A6B76A1846B6C3540030C5216A0240D949FFB04380FB4E19044B0605DBB6AEB3
+  data/processed/e5_aday/bent_koruma_v6/onceki/pilot_drive_v6/E5_pilot.ipynb 230E65EC5A574962863F8864608FA8B1FD09534FB603123572DF099D5CEC78A7
+
+29. AŞAMA — 21.12.2026 | Atıf, tarih, süre, sayısal sınır ve mahkeme denetimi
+- src/anlam_koruma.py artık madde, fıkra, bent, derece, daire ve kanun
+  numaralarının sırasını, tekrarını, aralık ve alternatif ayrımını karşılaştırıyor.
+  Seçili kanun adları ve kısaltmaları, mahkeme ve kanun yolu sırası, hükümle birlikte
+  başvuru koşulu eklendi. Tam sayısal tarihler ve Türkçe ay adları gün, ay, yıl ve
+  zaman yönü ile denetleniyor. Tarih, ondalık değer veya süre olarak sayılmıyor.
+  Süre başlangıcı, üst ve alt sınırlar, tutarlar, para birimi ve oranlar için
+  kurallar eklendi. Üç ayın geçmesi ile üç ay geçmesi eşleştirildi.
+- src/model.py atıf ve tarih farkında ayrıntılı neden döndürüyor. Üretimdeki
+  yeniden deneme ve risk sürerse kaynağı kullanma yolu korunuyor.
+  scripts/e5_secim.py ve uygulamada azamî / azami, asgarî / asgari eşleştiriliyor.
+  scripts/sade_filtreler.py için denenen düzenleme geri alındı. Dondurulmuş
+  hazırlık paketindeki dosyayla birebir eşitlik paket üreticisi tarafından doğrulandı.
+- scripts/e5_sonuc_denetle.py inceleme nedenlerini de yazıyor. Yeni
+  scripts/e5_atif_denetle.py arşiv, yapay bozma ve eğitim inceleme raporlarını
+  data/processed/e5_aday/atif_koruma_v6 altına yazıyor.
+  300 modern V5 ve 300 referansta 28. aşama ile tek karar farkı 230 numara.
+  V5 kritik sayısı 59 -> 58, uygulama retleri 56 -> 55, referans 11 -> 10.
+  Söz konusu / İş konusu yazım farkı inceleme uyarısı olarak kaldı.
+  159, 248, 314, 326, 348 ve 380 önceden de kritikti. Altısı da engellendi.
+  14 yapay bozmanın tamamı uygulama ve seçimde yakalandı.
+  2.970 eğitim çiftine yeni kurallar salt okunur uygulandı. 27 çift için inceleme
+  önerildi. 11 sınır, 11 süre başlangıcı, 3 merci, 1 atıf ve 1 ortak merci/atıf uyarısı var.
+  Bunlar doğrulanmış hata değildir. Eşdeğer anlatım ve sözcük sırası
+  değişiklikleri de işaretlenebilir. Veri silinmedi, düzeltilmedi veya eklenmedi.
+- tests/test_atif_koruma.py ile 48 test eklendi. Yazılı ve rakamlı biçimler,
+  ters sıralama, eksilen ve yinelenen atıflar, aynı sayılarla değişen görevler,
+  tarih ve süre eşdeğerlikleri, merci ve başvuru yolu sınandı.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  537 test geçti. anyio kaynaklı bir PytestRemovedIn10Warning var.
+  python -X utf8 -B -m scripts.e5_atif_denetle başarılı.
+  python -X utf8 -B -m scripts.e5_pilot_kuru çevrimdışı küçük modelle başarılı.
+- Yerel deney ve pilot paketleri yeniden oluşturuldu. Önceki kopyalar
+  atif_koruma_v6/onceki altında saklandı. Üç ZIP içindeki denetim kodları,
+  seçim betiği, temel filtre ve eğitim CSV özetleri yerel dosyalarla karşılaştırıldı.
+  Drive, V5 arşivi ve model ağırlıkları değişmedi. Gerçek E5 eğitimi, yeni V5
+  üretimi ve NLI çalıştırılmadı. Sonuçlar kural denetimidir. Tüm olası Türkçe
+  atıfları kapsamaz ve güncel mevzuata uygunluk değerlendirmesi değildir.
+Dosyalar ve SHA-256 özetleri
+  src/anlam_koruma.py 7065D9715506B8DF19127F0FB1D1E14AEBA02C554A28966CFB7D5CB2D66AC54A
+  src/model.py CA567B57D4DAB81ADD9F45BCFB312FACEEEAB195832E6A989794332214DC0894
+  scripts/e5_secim.py 9969F31D1EB7F2150B46428AC40C269CD636F0DD2C3722D56721020D35E2B838
+  scripts/e5_sonuc_denetle.py F46B92DDA5ADDAC9AFF6254DECC8CE04DC4FADB3D8C649584BE85E32EA895785
+  scripts/e5_atif_denetle.py 14E1F0D2BC1BD92022D9A29F5A484E782CC9F19E93B4B51F6244FC8C291FA0E8
+  tests/test_atif_koruma.py 2D23AF306F38D8C5A3304FA2418B139A910112EF3DF2952DD100CD63A380EE05
+  data/processed/e5_aday/deney_v2/BASLA.txt D18E9BC024858255DFE6D217D2CFB9E1D094EA894131E82D4BD495655CBE59F0
+  data/processed/e5_aday/deney_v2/E5_deney.ipynb 770082CED370ABF8DE59167F36C0A0C58942FC1C4EE65F70991FD5E8073A1C8F
+  data/processed/e5_aday/deney_v2/E5_deney.zip AF9CE59EB66F0FCFCF5B8FC531669179B3E1854697812E5D23B17B0DCA7FA30C
+  data/processed/e5_aday/deney_v2/manifest.json 3066D9435470CCB90109455DDF2B8A07DC9A08BBF588B1798E58C6C5A60DB616
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 9796E8576A62451066461FCC23022B079A872AE1B17E1B4250C6FD6B69652164
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip F3BF949D6CE88C7ADC6CF4EF5C640C6A3AC159664D4BD78A4602E78BCEF020BE
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot.ipynb 747CD6C9AA4D2D4A4A250835E413FD8A2ACC95E305DAE73C6E598F252906A4ED
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot_veri.zip F3BF949D6CE88C7ADC6CF4EF5C640C6A3AC159664D4BD78A4602E78BCEF020BE
+  data/processed/e5_aday/atif_koruma_v6/karsilastirma.csv 6967CD8927913DF9359B9C1C04CDD12EE89D321572E620F887B07D355B97F32B
+  data/processed/e5_aday/atif_koruma_v6/yapay_bozmalar.csv 278FC05F3A08A8CBE9145F8881AFBFAA380F2C07E0D4A42D14303BB1ECE7F7DE
+  data/processed/e5_aday/atif_koruma_v6/egitim_inceleme.csv CBD668754DE029F5E2C18BBFC3DE90142B4B75DC0FBC4EC5F9C74C8CBC3495A1
+  data/processed/e5_aday/atif_koruma_v6/onceki/deney_v2/BASLA.txt A94DB0D761FDE10712466474B2E116B4E10E75222F8CE44B2019C60B906D87C8
+  data/processed/e5_aday/atif_koruma_v6/onceki/deney_v2/E5_deney.ipynb F3ECFD55D7DF74BE7343F571A399C0D0B24445B4D69B2CE6E718C315A6B6B322
+  data/processed/e5_aday/atif_koruma_v6/onceki/deney_v2/E5_deney.zip DA482CDA28734921A28858F1A055132DF56AE8167EA56582C50F00AF12DC290E
+  data/processed/e5_aday/atif_koruma_v6/onceki/deney_v2/manifest.json 45B256A0E461E10B1565DDD22A40372EA5E19685063B9573164C45203C53F6A7
+  data/processed/e5_aday/atif_koruma_v6/onceki/pilot/E5_pilot_veri.zip 16236D9BA3DB74D43AD5C0A3FA2C4BBF2DE94CB0F92AA4342713991F29990344
+  data/processed/e5_aday/atif_koruma_v6/onceki/pilot/E5_pilot.ipynb 3DF6317108FA5CF0A557A6EEC039999BADFBC17D00F442517B1CA419A9385C0A
+  data/processed/e5_aday/atif_koruma_v6/onceki/pilot_drive_v6/E5_pilot_veri.zip 16236D9BA3DB74D43AD5C0A3FA2C4BBF2DE94CB0F92AA4342713991F29990344
+  data/processed/e5_aday/atif_koruma_v6/onceki/pilot_drive_v6/E5_pilot.ipynb 4F09E53913AAE9053208A5B58AC97D3A794EFADCDD95C8267910006599ACCBDE
+
+30. AŞAMA — 21.12.2026 | 27 eğitim çiftinin tek tek incelenmesi ve E5 deney_v3
+- 27 kaynak ve hedef karşılaştırıldı. 15 hedef düzeltildi veya açıklaştırıldı,
+  12 hedef aynen korundu. Kayıt eklenmedi ve silinmedi. Her kararın metni,
+  gerekçesi ve önceki uyarısı deney_v3/DEGISIKLIKLER.txt ile kararlar.csv içinde.
+- scripts/e5_atif_27.py önceki eğitim özetini ve 27 kimliği doğruluyor. Değişen
+  hedefler için yerel mDeBERTa ile iki yönde NLI tekrar hesaplandı. Diğerlerinde
+  önceki skorlar korundu. Her iki yönde de gerektirme en az 0,25 ve çelişki 0,15 altındaydı.
+  15 yeni hedefin kaynağına göre ortalama Ateşman farkı +13,99 puan.
+  Örtüşme ortalaması 0,683. Bunlar model performans ölçümü değildir.
+- src/anlam_koruma.py içinde olumsuz sınırların yönü, koşul ekleri, tek işlem
+  ve toplam süre, yayım ve öğrenme gibi başlangıç olayları, istinaf hükümlerinin
+  temyizde kıyasen uygulanması ve mahkeme derecesinin atıf dizisinden ayrılması
+  düzenlendi. Bazı yükümlülüklere özgü muafiyet ve başkan ile üyelerin kapsamı
+  kontrol ediliyor. Önceki eğitim filtresinin dosyası scripts/e5_genisletme_dogrula.py
+  için denenen değişiklik geri alındı. Eski SHA-256 kontrolü geçti.
+  M1007 için eski filtredeki olumsuzluk sayısı farkı ayrı sütunda saklandı.
+  Yeni denetimde on beş dakikadan az olmamak üzere ile en az on beş dakika
+  aynı sınırdır. Diğer olumsuzluklar, eşik ve süre ayrıca doğrulandı.
+- Ara taramalarda ek yanlış uyarı veren M0217, M0936, M1211, M1302, M1314,
+  M1340 ve M0225 de incelendi. Eğitim hedefleri korunarak karşılıklar düzeltildi.
+  scripts/e5_atif_denetle.py yeni sürümü tarayıp deney_v3/atif_denetimi içine
+  yazıyor. Eski 27 satırlık liste korundu. Son 2.970 çiftte bu atıf ve sınır
+  taramasında kalan uyarı yok. Bu sonuç tüm dil ve hukuk hatalarını dışlamaz.
+- scripts/e5_pilot.py eğitim girdisi ve sabit özeti deney_v3 sürümüne taşındı.
+  Yeni veri c52d21fda9de5c4ef02c2305e285bb3a9298829654d2cbfec34e3dbee545e515
+  Önceki deney_v2 ve eşikler korundu. 436 doğrulama örneği değişmedi.
+  Eğitim, doğrulama ve ayrılmış kümeler arasında yeni çakışma bulunmadı.
+  Üç ZIP içindeki eğitim CSV, seçim ve denetim dosyaları doğrulandı.
+  Yerel pilot defter ve ZIP dosyalarının eski kopyaları deney_v3/onceki altında.
+- tests/test_e5_atif_27.py ile 24 test eklendi. Veri bütünlüğü, kararlar, anlam
+  ve NLI kontrolleri, eşdeğer ifadeler ve gerçek risklerin engellenmesi sınandı.
+  python -X utf8 -B -m scripts.e5_atif_27
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  561 test geçti. Bir anyio PytestRemovedIn10Warning uyarısı görüldü.
+  python -X utf8 -B -m scripts.e5_atif_denetle ile 14 yapay risk yakalandı.
+  300 V5 ve 300 referansın kritik kararlarında önceki aşamaya göre fark yok.
+  python -X utf8 -B -m scripts.e5_pilot_kuru küçük modelle çevrimdışı başarılı.
+  Drive, eski ağırlıklar ve bağımsız test verisi değiştirilmedi. E5 eğitimi
+  çalıştırılmadı. Kaynak metin esas alındı. Bağımsız hukukçu onayı yok.
+
+M0004 | 6102 md. 1445 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Sigortacı sözleşmenin süresi içinde, rizikonun gerçekleşmesi veya mevcut durumun ağırlaşması ihtimalini ya da sözleşmede riziko ağırlaşması olarak kabul edilebilecek olayların varlığını öğrendiği takdirde, bu tarihten itibaren bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Önce — Sigortacı, sözleşme süresi içinde rizikonun gerçekleşme veya var olan durumun ağırlaşma olasılığını ya da sözleşmede riziko ağırlaşması sayılabilecek olayların bulunduğunu öğrenirse, öğrendiği tarihten başlayarak bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Sonra — Sigortacı, sözleşme süresi içinde rizikonun gerçekleşme veya var olan durumun ağırlaşma olasılığını ya da sözleşmede riziko ağırlaşması sayılabilecek olayların bulunduğunu öğrenirse, öğrendiği tarihten başlayarak bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Gerekçe — Öğrenme tarihi açıklaştırılmış. Süre, fesih ve prim farkı seçenekleri aynı.
+
+M0163 | 6100 md. 366 | korundu
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — Bu Kanunun istinaf yolu ile ilgili 343 ilâ 349 ve 352 nci maddeleri hükümleri, temyizde de kıyas yoluyla uygulanır.
+Önce — Temyiz yolunda da bu Kanunun istinafla ilgili 343 ilâ 349 ve 352 nci maddeleri kıyas yoluyla geçerlidir.
+Sonra — Temyiz yolunda da bu Kanunun istinafla ilgili 343 ilâ 349 ve 352 nci maddeleri kıyas yoluyla geçerlidir.
+Gerekçe — Temyiz başa alınmış. İstinaf maddelerinin temyizde kıyasen uygulanma yönü korunuyor.
+
+M0356 | 6100 md. 365 | korundu
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — Temyiz dilekçesi, kararı veren bölge adliye mahkemesi hukuk dairesine veya Yargıtayın bozması üzerine hüküm veren ilk derece mahkemesine yahut temyiz edenin bulunduğu yer bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine verilebilir.
+Önce — Kişi temyiz dilekçesini kararı veren bölge adliye mahkemesi hukuk dairesine ya da Yargıtayın bozması üzerine karar veren ilk derece mahkemesine verebilir; dilerse bulunduğu yerdeki bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine de verebilir.
+Sonra — Kişi temyiz dilekçesini kararı veren bölge adliye mahkemesi hukuk dairesine ya da Yargıtayın bozması üzerine karar veren ilk derece mahkemesine verebilir; dilerse bulunduğu yerdeki bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine de verebilir.
+Gerekçe — Dilekçenin verilebileceği dört seçenek aynı. İkinci temyiz sözcüğü başvurucuyu niteliyor.
+
+M0429 | 5271 md. 311 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bu hâlde yargılamanın yenilenmesi, Avrupa İnsan Hakları Mahkemesi kararının kesinleştiği tarihten itibaren bir yıl içinde istenebilir.
+Önce — Bu durumda yargılamanın yenilenmesi, Avrupa İnsan Hakları Mahkemesi kararı kesinleştikten sonra bir yıl içinde istenebilir.
+Sonra — Bu durumda yargılamanın yenilenmesi için bir yıl içinde başvuru yapılabilir. Süre, Avrupa İnsan Hakları Mahkemesi kararının kesinleştiği tarihten başlar.
+Gerekçe — Kesinleşme tarihini belirsiz bir sonralık yerine açık başlangıç olarak yazdım.
+
+M0517 | 4721 md. 307 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Otuz yaşını doldurmuş olan eş, diğer eşin ayırt etme gücünden sürekli olarak yoksunluğu veya iki yılı aşkın süreden beri nerede olduğunun bilinmemesi ya da mahkeme kararıyla iki yılı aşkın süreden beri eşinden ayrı yaşamakta olması yüzünden birlikte evlât edinmesinin mümkün olmadığını ispat etmesi hâlinde, tek başına evlât edinebilir.
+Önce — Otuz yaşını dolduran eş, öteki eşin ayırt etme gücünden sürekli yoksun olması, iki yıldan uzun süredir nerede olduğunun bilinmemesi veya mahkeme kararıyla iki yıldan uzun süredir ayrı yaşaması yüzünden birlikte evlât edinmesinin mümkün olmadığını kanıtlarsa tek başına evlât edinebilir.
+Sonra — Otuz yaşını dolduran eş, öteki eşin ayırt etme gücünden sürekli yoksun olması, iki yıldan uzun süredir nerede olduğunun bilinmemesi veya mahkeme kararıyla iki yıldan uzun süredir ayrı yaşaması yüzünden birlikte evlât edinmesinin mümkün olmadığını kanıtlarsa tek başına evlât edinebilir.
+Gerekçe — Her iki koşulda da iki yılı aşma ve birlikte evlât edinememeyi ispat şartı korunmuş.
+
+M0539 | 6100 md. 437 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Taraflardan her biri, hakem kararının kendilerine bildirilmesinden itibaren bir ay içinde, karşı tarafa da bilgi vermek kaydıyla, yargılama sırasında ileri sürülmüş olmasına rağmen karara bağlanmamış konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Önce — Taraflardan her biri, hakem kararının kendisine ulaşmasından başlayarak bir ay içinde karşı tarafa da bilgi vermek şartıyla, yargılamada öne sürüldüğü hâlde karara bağlanmayan konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Sonra — Taraflardan her biri, hakem kararının kendisine bildirildiği günden başlayarak bir ay içinde karşı tarafa da bilgi vermek şartıyla, yargılamada öne sürülmesine rağmen karara bağlanmayan konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Gerekçe — Kararın ulaşması bildirim yerine kullanılmış. Bir aylık sürenin başlangıcını ve karşı tarafa bilgi verme şartını açık tuttum.
+
+M0556 | 6102 md. 1022 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bununla beraber, sigortacı veya sigorta ettiren kişi, zararın meydana geldiğini alacaklıya bildirmiş ve bildirimden itibaren iki haftalık bir süre geçmişse, sigortacı, tazminatı sigortalıya ödemekle alacaklıya karşı da sorumluluktan kurtulur.
+Önce — Bununla birlikte sigortacı, kendisi veya sigorta ettiren kişi zararı alacaklıya bildirmiş ve bunun üstünden iki haftalık bir süre geçmişse, tazminatı sigortalıya ödeyerek alacaklıya karşı da sorumluluktan kurtulur.
+Sonra — Ancak sigortacı ya da sigorta ettiren kişi zararı alacaklıya bildirmiş ve bildirimden itibaren iki hafta geçmişse, sigortacı tazminatı sigortalıya ödeyerek alacaklıya karşı da sorumluluktan kurtulur.
+Gerekçe — Bunun üstünden ifadesi zarar tarihine de bağlanabilir. İki haftayı bildirime bağladım.
+
+M1076 | 6100 md. 394 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — İhtiyati tedbir kararının uygulanması sebebiyle menfaati açıkça ihlal edilen üçüncü kişiler de ihtiyati tedbiri öğrenmelerinden itibaren bir hafta içinde ihtiyati tedbirin şartlarına ve teminata itiraz edebilirler.
+Önce — İhtiyati tedbir kararı uygulanınca çıkarı açıkça zedelenen üçüncü kişiler de, tedbiri öğrendikleri günden sonra bir hafta içinde tedbirin şartlarına ve güvenceye itiraz edebilir.
+Sonra — İhtiyati tedbir kararı uygulanınca çıkarı açıkça zedelenen üçüncü kişiler de tedbiri öğrendikleri tarihten başlayarak bir hafta içinde tedbirin şartlarına ve güvenceye itiraz edebilir.
+Gerekçe — Öğrenilen günden sonra ifadesinin başlangıcı kaydırma riskini giderdim. İtirazın iki konusunu korudum.
+
+M1331 | 6100 md. 442 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Yargılamanın durdurulduğunun taraflara bildirilmesinden itibaren bir ay içinde avans ödenirse yargılamaya devam olunur; aksi hâlde tahkim yargılaması sona erer.
+Önce — Yargılamanın durduğu taraflara bildirildikten sonra bir ay içinde avans yatırılırsa yargılama sürer. Aksi hâlde tahkim yargılaması biter.
+Sonra — Yargılamanın durdurulduğunun taraflara bildirildiği tarihten itibaren bir ay içinde avans ödenirse yargılama sürer. Aksi hâlde tahkim yargılaması biter.
+Gerekçe — Durdurma kararının taraflara bildirimini başlangıç olarak belirttim. Ödenmemenin sonucunu korudum.
+
+M1488 | 6102 md. 474 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — İlanda alacaklılara, Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan itibaren iki ay içinde, alacaklarını bildirerek bunların ödenmesini veya teminat altına alınmasını isteyebileceklerini belirtir.
+Önce — Duyuruda alacaklılara, Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan sonra iki ay içinde alacaklarını bildirip ödenmesini veya güvence verilmesini isteyebilecekleri yazılır.
+Sonra — İlanda alacaklılara şu bilgi verilir. Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan itibaren iki ay içinde alacaklarını bildirip bunların ödenmesini veya güvence altına alınmasını isteyebilirler.
+Gerekçe — Süreyi üçüncü ilandan başlattım. Alacakların ödenmesi ve güvence altına alınması seçeneklerini ayırdım.
+
+M1507 | 5271 md. 285 | korundu
+Uyarı — sıra veya atıf değişti
+Kaynak — 23/4/2016 tarihli ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası hükmü hariç; diğer kanunlarda temyiz edilebileceği veya haklarında Yargıtaya başvurulabileceği belirtilmiş olup da bölge adliye mahkemelerinin görev alanına giren dava ve işlere ilişkin ilk derece mahkemelerinin karar ve hükümlerine karşı istinaf yoluna başvurulur.
+Önce — Başka yasalarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazılıp da bölge adliye mahkemesinin görevine giren dava ve işlerde, ilk derece mahkemelerinin karar ve hükümlerine karşı istinafa gidilir. 23/4/2016 günlü ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası bu kuraldan hariç kalır.
+Sonra — Başka yasalarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazılıp da bölge adliye mahkemesinin görevine giren dava ve işlerde, ilk derece mahkemelerinin karar ve hükümlerine karşı istinafa gidilir. 23/4/2016 günlü ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası bu kuraldan hariç kalır.
+Gerekçe — İstisna ayrı cümleye alınmış. Kanun, madde ve fıkra sırası kendi içinde doğru. İlk derece ifadesi ayrı bir mahkeme niteliği.
+
+M1825 | 4721 md. 634 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Mirasçılar ve tereke alacaklıları, sulh mahkemesine, tasfiye memuru tarafından yapılan veya tasarlanan işlemlerden dolayı bunu öğrendikleri tarihten başlayarak yedi gün içinde yazılı olarak şikâyette bulunabilirler.
+Önce — Mirasçılar ve miras alacaklıları, tasfiye memurunun yaptığı veya planladığı işlemleri öğrendikleri günden sonra yedi gün içinde sulh mahkemesine yazılı olarak şikayet edebilir.
+Sonra — Mirasçılar ve tereke alacaklıları, tasfiye memurunun yaptığı ya da planladığı işlemleri öğrendikleri tarihten itibaren yedi gün içinde sulh mahkemesine yazılı olarak şikâyette bulunabilir.
+Gerekçe — Öğrenme tarihini ve tereke alacaklısı sıfatını açıkça korudum.
+
+M1921 | 6100 md. 326 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Aleyhine hüküm verilenler birden fazla ise mahkeme yargılama giderlerini, bunlar arasında paylaştırabileceği gibi, müteselsilen sorumlu tutulmalarına da karar verebilir.
+Önce — Aleyhine karar verilenler birden çoksa mahkeme dava giderlerini aralarında bölebilir, müteselsilen sorumlu olmalarına da karar verebilir.
+Sonra — Aleyhine karar verilenler birden çoksa mahkeme dava giderlerini aralarında bölebilir, müteselsilen sorumlu olmalarına da karar verebilir.
+Gerekçe — Birden çoksa ile birden fazla ise aynı eşiği bildiriyor. Mahkemenin iki seçeneği korunmuş.
+
+M2081 | 6502 md. 53 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Süreli yayının birden fazla sayıda satın alınmasını gerektiren ve belirli bir zamana yayılan promosyon uygulamalarının süresi; günlük süreli yayınlarda yetmiş beş günü, haftalık süreli yayınlarda on sekiz haftayı, daha uzun süreli yayınlarda ise on iki ayı geçemez.
+Önce — Günlük yayınlarda yetmiş beş günü, haftalık yayınlarda on sekiz haftayı, daha uzun aralıklı yayınlarda ise on iki ayı geçemez. Bu üst süre, süreli yayının birden çok kez alınmasını gerektiren ve belli bir döneme yayılan promosyonlarda geçerlidir.
+Sonra — Bu sınırlar, süreli yayının birden çok sayısını satın almayı gerektiren ve belli bir döneme yayılan promosyonlar için geçerlidir. Promosyon süresi günlük yayınlarda yetmiş beş günü, haftalık yayınlarda on sekiz haftayı, daha uzun aralıklı yayınlarda ise on iki ayı geçemez.
+Gerekçe — Öznesiz başlangıcı giderdim. Promosyon süresini her yayın aralığının üst sınırına bağladım.
+
+M1007 | 6502 md. 59 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları 08.00-22.00 saatleri arasında, ayda on beş dakikadan az olmamak üzere tüketicinin bilinçlendirilmesi amacıyla yayınlar yapmak zorundadır.
+Önce — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları, tüketiciyi bilinçlendirmek için 08.00-22.00 saatleri arasında ayda en az on beş dakika yayın yapmak zorundadır.
+Sonra — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları, tüketiciyi bilinçlendirmek için 08.00-22.00 saatleri arasında ayda en az on beş dakika yayın yapmak zorundadır.
+Gerekçe — Dakikadan az olmamak üzere ifadesinin karşılığı en az. Aylık yükümlülük ve saat aralığı aynı.
+Sınır eşdeğerliği doğrulandı. Eski olumsuzluk sayacı farklı.
+
+M1008 | 5271 md. 91 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Toplu olarak işlenen suçlarda, delillerin toplanmasındaki güçlük veya şüpheli sayısının çokluğu nedeniyle; Cumhuriyet savcısı gözaltı süresinin, her defasında bir günü geçmemek üzere, üç gün süreyle uzatılmasına yazılı olarak emir verebilir.
+Önce — Toplu işlenen suçlarda delil toplamak güçse veya şüpheli sayısı fazlaysa Cumhuriyet savcısı gözaltı süresinin üç gün süreyle uzatılmasına yazılı emir verebilir. Her uzatma bir günü geçemez.
+Sonra — Toplu işlenen suçlarda delil toplamak güçse veya şüpheli sayısı fazlaysa Cumhuriyet savcısı gözaltı süresini uzatmak için yazılı emir verebilir. Süre, her defasında bir günü geçmemek üzere üç gün süreyle uzatılabilir.
+Gerekçe — Bir günlük sınırın her defasında uygulandığını açık ettim. Üç günlük süreyi ve savcının yazılı emir yetkisini korudum.
+
+M2003 | 6100 md. 317 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Ancak mahkeme durum ve koşullara göre cevap dilekçesinin bu süre içinde hazırlanmasının çok zor yahut imkânsız olduğu durumlarda, yine bu süre zarfında mahkemeye başvuran davalıya, cevap süresinin bitiminden itibaren işlemeye başlamak, bir defaya mahsus olmak ve iki haftayı geçmemek üzere ek bir süre verebilir.
+Önce — Ancak koşullara göre cevap dilekçesini bu sürede hazırlamak çok zor veya imkânsızsa mahkeme aynı sürede kendisine başvuran davalıya ek süre verebilir. Ek süre cevap süresi bitince başlar, yalnız bir kez verilebilir ve iki haftayı geçemez.
+Sonra — Ancak koşullara göre cevap dilekçesini bu sürede hazırlamak çok zor veya imkânsızsa mahkeme aynı sürede kendisine başvuran davalıya ek süre verebilir. Ek süre cevap süresi bitince başlar, yalnız bir kez verilebilir ve iki haftayı geçemez.
+Gerekçe — Başvuru zamanı, bir defaya özgü olma, cevap süresinin bitiminde başlama ve iki haftalık üst sınır aynı.
+
+M2457 | 5271 md. 333 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bu maddeyi ihdas eden Kanunla; a) 102 nci maddede yapılan düzenleme, bu maddenin yayımlandığı tarihten itibaren üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarında yapılan düzenleme uyarınca kurulması gereken merkezler, en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Önce — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Sonra — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Gerekçe — Yayımından üç ay sonra ifadesinde olay ve zaman yönü korunmuş. İki bent ve son tarih aynı.
+
+E5N_F7DEF3C8A814 | 4857 md. 18 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — İşçinin altı aylık kıdemi, aynı işverenin bir veya değişik işyerlerinde geçen süreler birleştirilerek hesap edilir.
+Önce — İşçinin altı aylık kıdemi, aynı işverenin bir veya birden fazla işyerinde çalıştığı süreler toplanarak hesaplanır.
+Sonra — İşçinin altı aylık kıdemi hesaplanırken aynı işverenin tek bir işyerinde ya da farklı işyerlerinde geçen süreler toplanır.
+Gerekçe — İşyerinde geçen süreleri sadece çalışılan süreler gibi göstermemek için kaynak kapsamını geri getirdim.
+
+E5N_8B5633E159B5 | 6102 md. 1476 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Sigortacı, 1475 inci maddeye uygun olarak bildirimde bulunulması tarihinden itibaren beş gün içinde, zarara uğrayanın istemleriyle ilgili olarak ve sigortalının adına, fakat sorumluluk ve tüm giderler kendisine ait olmak üzere, gerekli hukuki işlemlerin gerçekleştirilip, kararların alınmasını ve ayrıca savunmaya yardımda bulunmayı üstlenip üstlenmeyeceğini sigortalıya bildirir; aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Önce — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Sonra — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Gerekçe — 1475 inci maddeye uygun bildirim ile sigortacının cevabı ayrı. Başlangıç olayı, beş gün ve dördüncü fıkra korunmuş.
+
+E5N_3F3BEB95E898 | 6100 md. 341 | düzeltildi
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — İlk derece mahkemelerinin diğer kanunlarda temyiz edilebileceği veya haklarında Yargıtaya başvurulabileceği belirtilmiş olup da bölge adliye mahkemelerinin görev alanına giren dava ve işlere ilişkin nihai kararlarına karşı, bölge adliye mahkemelerine başvurulabilir.
+Önce — İlk derece mahkemelerinin bölge adliye mahkemelerinin görev alanına giren dava ve işlerdeki son kararlarına karşı, başka kanunlarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazsa bile bölge adliye mahkemelerine başvurulabilir.
+Sonra — İlk derece mahkemelerinin başka kanunlarda temyiz edilebileceği veya Yargıtaya başvurulabileceği belirtilen dava ve işlerdeki nihai kararlarına karşı, bu dava ve işler bölge adliye mahkemelerinin görevine giriyorsa bölge adliye mahkemelerine başvurulabilir.
+Gerekçe — Yazsa bile sözü kanundaki koşulu genelleştirebilir. Yargıtay atfını, görev alanını ve nihai karar şartını birlikte korudum.
+
+E5N_34D069298CD0 | 5271 md. 96 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Soruşturma ve kovuşturması şikâyete bağlı olan suç hakkında 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanmış olursa şikâyete yetkili olan kimseye ve bunlar birden fazla ise hiç olmazsa birine yakalama bildirilir.
+Önce — Soruşturma ve kovuşturması şikâyete bağlı suçta 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanırsa, şikâyete yetkili kişiye yakalama bildirilir. Yetkililer birden fazlaysa hiç olmazsa birine yakalama bildirilir.
+Sonra — Soruşturma ve kovuşturması şikâyete bağlı suçta 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanırsa, şikâyete yetkili kişiye yakalama bildirilir. Yetkililer birden fazlaysa hiç olmazsa birine yakalama bildirilir.
+Gerekçe — Birden fazlaysa koşulu ikinci cümlede korunuyor. En az bir yetkiliye bildirim şartı aynı.
+
+E5N_554F98BD8982 | 5271 md. 25 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Ancak bu istemin, ret sebebinin öğrenilmesinden itibaren yedi gün içinde yapılması şarttır.
+Önce — Ancak bu talebin, ret nedeni öğrenildikten sonraki yedi gün içinde yapılması gerekir.
+Sonra — Ancak ret nedeninin öğrenildiği günden itibaren yedi gün içinde bu talebi yapmak gerekir.
+Gerekçe — Sonraki yedi gün ifadesi yerine süreyi ret sebebinin öğrenilmesinden başlattım.
+
+E5N_F977ED093B1B | 6100 md. 47 | düzeltildi
+Uyarı — sıra veya atıf değişti | sıra — mahkeme veya kanun yolu değişti
+Kaynak — Devlet aleyhine açılan tazminat davası, ilk derece ve bölge adliye mahkemesi hâkimlerinin fiil ve kararlarından dolayı, Yargıtay ilgili hukuk dairesinde; Yargıtay Başkan ve üyeleri ile kanunen onlarla aynı konumda olanların fiil ve kararlarından dolayı Yargıtay Dördüncü Hukuk Dairesinde ilk derece mahkemesi sıfatıyla görülür.
+Önce — Devlete karşı açılan tazminat davası, ilk derece ve bölge adliye hâkimlerinin iş ve kararlarından dolayı Yargıtay ilgili hukuk dairesinde görülür. Yargıtay Başkan ve üyeleriyle aynı konumdakilerin iş ve kararlarından dolayı ise ilk derece mahkemesi olarak Yargıtay Dördüncü Hukuk Dairesinde görülür.
+Sonra — Devlete karşı açılan tazminat davası, ilk derece ve bölge adliye mahkemesi hâkimlerinin fiil ve kararları için Yargıtayın ilgili hukuk dairesinde görülür. Yargıtay Başkan ve üyeleri ile kanunen onlarla aynı konumda olanların fiil ve kararları için ise Yargıtay Dördüncü Hukuk Dairesinde görülür. Davaya bakan daire ilk derece mahkemesi sıfatıyla hareket eder.
+Gerekçe — Başkan ve üyelerin kendileri listeden düşmüş. Kanunen aynı konumda olanları da korudum ve ilk derece sıfatını iki gruba bağladım.
+
+E5N_DD514D1EE52B | 5271 md. 110 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Hâkim, Cumhuriyet savcısının istemiyle, adlî kontrol uygulamasında şüpheliyi bir veya birden çok yeni yükümlülük altına koyabilir; kontrolun içeriğini oluşturan yükümlülükleri bütünüyle veya kısmen kaldırabilir, değiştirebilir veya şüpheliyi bunlardan bazılarına uymaktan geçici olarak muaf tutabilir.
+Önce — Hâkim, Cumhuriyet savcısının isteği üzerine adlî kontroldeki şüpheliye bir veya daha fazla yeni kural koyabilir. Mevcut kuralları tamamen veya kısmen kaldırabilir, değiştirebilir ya da şüpheliyi bunlardan geçici olarak bağışık tutabilir.
+Sonra — Hâkim, Cumhuriyet savcısının isteği üzerine adlî kontroldeki şüpheliye bir veya birden çok yeni yükümlülük koyabilir. Mevcut yükümlülükleri tamamen veya kısmen kaldırabilir, değiştirebilir ya da şüpheliyi bunlardan bazılarına uymaktan geçici olarak muaf tutabilir.
+Gerekçe — Kurallar yerine yükümlülükleri ve geçici muafiyetin yalnız bazı yükümlülüklere ilişkin olduğunu geri getirdim.
+
+E5N_0D67B6D62196 | 6502 md. 27 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Tüketici, vadesi gelmemiş bir veya birden çok taksit ödemesinde bulunabilir veya kredi borcunun tamamını erken ödeyebilir.
+Önce — Tüketici günü gelmemiş bir ya da birkaç taksiti ödeyebilir veya tüm kredi borcunu vaktinden önce kapatabilir.
+Sonra — Tüketici, vadesi henüz gelmeyen bir ya da birden çok taksiti ödeyebilir. Kredi borcunun tümünü de erken ödeyebilir.
+Gerekçe — Birkaç ifadesi sayı bakımından daraltıcı okunabilir. Taksit sayısını açık uçlu bıraktım.
+
+E5N_065B97D50C00 | 6100 md. 427 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Taraflar aksini kararlaştırmadıkça, bir hakemin görev yapacağı davalarda hakemin seçildiği, birden çok hakemin görev yapacağı davalarda ise hakem kurulunun ilk toplantı tutanağının düzenlendiği tarihten itibaren bir yıl içinde, hakem veya hakem kurulunca esas hakkında karar verilir.
+Önce — Taraflar aksini kararlaştırmadıkça hakem veya hakem kurulu esas hakkındaki kararı bir yıl içinde verir. Bu süre tek hakemli davalarda hakemin seçildiği, çok hakemli davalarda ise kurulun ilk toplantı tutanağının yazıldığı tarihten başlar.
+Sonra — Taraflar aksini kararlaştırmadıkça hakem veya hakem kurulu esas hakkındaki kararı bir yıl içinde verir. Bu süre tek hakemli davalarda hakemin seçildiği, çok hakemli davalarda ise kurulun ilk toplantı tutanağının yazıldığı tarihten başlar.
+Gerekçe — Tek hakem ile çok hakem ayrımı, iki ayrı başlangıç tarihi ve aksine anlaşma olanağı korunmuş.
+
+Dosyalar ve SHA-256 özetleri
+  src/anlam_koruma.py F2306153401CD48579EB8F92B29D09AF53329CBDAD632A64B03A4A3C585E07AC
+  scripts/e5_atif_27.py EB3A100741E2BC93B94003D2586E0486F72437833EA16404CC57DFE3E824CFD0
+  scripts/e5_atif_denetle.py 622A8E3CB5BCC18D6810AC97BDDBEE13C5529847D5C8D47274FFEC6924208054
+  scripts/e5_pilot.py 88AA832A784E82C257AC0663B352B602DDFE2285789E4C6BC960F7A8235F3589
+  tests/test_e5_atif_27.py 42FB21BF8CC4EAB59BF111EFD0CF4CCAF5863D1ABF0DC25CB20D82AB7D95AA0B
+  data/processed/e5_aday/deney_v3/BASLA.txt 3C3A383760441DECAAEE61A31B3EFEAA150FE0B8A6B6FD76C6C6A80BCC630010
+  data/processed/e5_aday/deney_v3/dagilim.csv 7894C531CE6CA0C052C5EF332A8A6CA05BBAF788D7BF871D8112E8F959CBB3BD
+  data/processed/e5_aday/deney_v3/DEGISIKLIKLER.txt 46000CF6317DA6C83871AF87B5828004F9A0AEC9E8600CE5D843D752E00824D2
+  data/processed/e5_aday/deney_v3/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  data/processed/e5_aday/deney_v3/E5_deney.ipynb 99A4C936FD2C5208203916B46D17ABAC4BBD5EE344B14C869E92C15E85D23FAE
+  data/processed/e5_aday/deney_v3/E5_deney.zip 9E1C5986B7BDDA740C0EB7763FC7CF547A67E1D8D65685F1C383DB6C69E60F66
+  data/processed/e5_aday/deney_v3/egitim_nli.csv 7A32DC7CA1591077BF07B757E41386BF346860BA5AEB0B2FBF90641DC18F1BA5
+  data/processed/e5_aday/deney_v3/egitim.csv C52D21FDA9DE5C4EF02C2305E285BB3A9298829654D2CBFEC34E3DBEE545E515
+  data/processed/e5_aday/deney_v3/esikler.json F3CADAFFA4210585A2657737559927929FD78D8D7E026073CE6D57058CBEACD2
+  data/processed/e5_aday/deney_v3/kararlar.csv E3E51889033D7B769DE400427EA31DF0724A7CBBD36B664BD1B66C447C3ED3C3
+  data/processed/e5_aday/deney_v3/manifest.json 3C013B71EFE91B4A4A7C6A4A4782E07334E3CCD229F3464AD048A9F57BD6BB79
+  data/processed/e5_aday/deney_v3/atif_denetimi/egitim_inceleme.csv 3938EB20B8F9BE6E2C1E1344DBF9DB7FC2638CA358723F362EF7D5C8E08F9382
+  data/processed/e5_aday/deney_v3/atif_denetimi/karsilastirma.csv 6967CD8927913DF9359B9C1C04CDD12EE89D321572E620F887B07D355B97F32B
+  data/processed/e5_aday/deney_v3/atif_denetimi/yapay_bozmalar.csv 278FC05F3A08A8CBE9145F8881AFBFAA380F2C07E0D4A42D14303BB1ECE7F7DE
+  data/processed/e5_aday/deney_v3/onceki/pilot/E5_pilot_veri.zip F3BF949D6CE88C7ADC6CF4EF5C640C6A3AC159664D4BD78A4602E78BCEF020BE
+  data/processed/e5_aday/deney_v3/onceki/pilot/E5_pilot.ipynb 9796E8576A62451066461FCC23022B079A872AE1B17E1B4250C6FD6B69652164
+  data/processed/e5_aday/deney_v3/onceki/pilot_drive_v6/E5_pilot_veri.zip F3BF949D6CE88C7ADC6CF4EF5C640C6A3AC159664D4BD78A4602E78BCEF020BE
+  data/processed/e5_aday/deney_v3/onceki/pilot_drive_v6/E5_pilot.ipynb 747CD6C9AA4D2D4A4A250835E413FD8A2ACC95E305DAE73C6E598F252906A4ED
+  data/processed/e5_aday/pilot/E5_pilot.ipynb 11590000C749E84C2FA4513626D676FBCAC7CC122F8D6500BE6A8917C67280D2
+  data/processed/e5_aday/pilot/E5_pilot_veri.zip 215EF387E59B0BEDB2E5E5412188D7F37EEB87D59CA4657643252AB42EE94544
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot.ipynb 583CB45FC019BE4349366899D272C03ADC27EAF5A6F2A664924000A36BBF2E46
+  data/processed/e5_aday/pilot_drive_v6/E5_pilot_veri.zip 215EF387E59B0BEDB2E5E5412188D7F37EEB87D59CA4657643252AB42EE94544
+
+31. AŞAMA — 22.12.2026 | V5 ağırlıklarıyla 436 örneğin yeniden üretimi
+- scripts/e5_v5_tekrar.py ile Drive'daki E5_model_20261220_212256_1bc26e96
+  modeli salt okunur açıldı. Paket ve model özetleri, adım 186, 436 kaynak,
+  referans ve sıraları doğrulandı. Tokenizer uyarısı üzerine 872 dizi karşılaştırıldı,
+  kimlikler aynı. Yerel CPU, PyTorch 2.14.1, Transformers 4.57.3, dört ışın,
+  256 token, V5 arama ayarları ve uzunluk sıralı dörtlü parti kullanıldı.
+  İlk 436 aday ve 69 ikinci aday üretildi. 422 ham çıktı öncekiyle birebir aynı.
+- scripts/e5_v5_uygulama.py değişmeyen girdilerin adaylarını uygulamanın gerçek
+  seçim yolunda kullandı. Bölme veya etiket ayırma uygulanan 14 kayıtta ayrıca
+  25 ilk ve 6 ikinci aday üretildi. Toplam 447 uygulama birimi.
+- scripts/e5_v5_olc.py V5'in arşivlenmiş ve güncel kurallarını aynı çıktılarda
+  karşılaştırdı. SARI, Ateşman, tekrar, eksilme, bent, kip, sayı, süre ve modern
+  kümede çift yönlü NLI ölçüldü. scripts/e5_v5_rapor.py ile eşli aralıklar ve
+  HTML karşılaştırma üretildi. Arşiv eşleşmesi ile kaynağa eşitlik alanlarının
+  isim çakışması düzeltildi, tüm tablolar yeniden hesaplandı. scripts/e5_v5_incele.py
+  öncelikli 30 ve 10 ek kayıt için gözlemleri ve sözcük bazlı kopyaları kaydetti.
+- 300 modern örnekte yeni ham -> uygulama. Kritik 59 -> 3, NLI 88 -> 54,
+  SARI 40,98 -> 37,28, birebir aynı 24 -> 69. NLI %18, eşik %14.
+  Yalnız aynı ham çıktıda eski -> yeni kural 58 -> 59. Koruma kaynak
+  dönüşlerinden yararlanıyor. Belirgin hatalar sürdüğü için tam eğitim ertelensin.
+- tests/test_e5_v5_tekrar.py dört yeni test. Tüm paket 565 test başarılı.
+  Mevcut anyio PytestRemovedIn10Warning uyarısı dışında sorun yok.
+  Komutlar sırasıyla python -X utf8 -B -m scripts.e5_v5_tekrar, scripts.e5_v5_uygulama,
+  scripts.e5_v5_olc, scripts.e5_v5_rapor ve scripts.e5_v5_incele modülleri.
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  Yeni sonuç klasörü data/processed/e5_aday/v5_tekrar_436. Eğitim, doğrulama,
+  bağımsız test, Drive dosyaları, eski sonuçlar, model ve uygulama kodu değişmedi.
+  Bu çalışma yeni eğitim veya bağımsız insan değerlendirmesi değildir.
+Dosyalar ve SHA-256 özetleri
+  scripts/e5_v5_tekrar.py 38F50FF23E185047425E3353B76CB9BCC8FF1A4833428A778AB9C673BC55FF6B
+  scripts/e5_v5_uygulama.py F1FA769FC4BA4B7095E45C750D2DF6857D15EA2332F493AEF8A43F0B312AF1B8
+  scripts/e5_v5_olc.py 7D5BC02DCF4A053BC90558DAF60D950D5FFE451F6984A23D4FE40F7D5189E06C
+  scripts/e5_v5_rapor.py 8F3C2DA4276680AF97D1A6D30AF99423209CA67A38DCFB1A90D7B2CD62193C52
+  scripts/e5_v5_incele.py 3BE7B03AE1D90BF8DF9D32EA91E4A81677D0310FF9B8A731200B971B4A8214D7
+  tests/test_e5_v5_tekrar.py 2A659918AABCFA549CC9AE1D0F5C207B9DCF014703037F68B58020FE1CE92EC3
+  data/processed/e5_aday/v5_tekrar_436/akis.json 6F39DB9A12A1062ABE8084E303E68A216D9358E175A96A70814C0DEC7613ABB1
+  data/processed/e5_aday/v5_tekrar_436/ayar.json 870C6C1AB27D9029818ED2B15187F90B7B8E101DC69EAFD65D6A453713E5CD94
+  data/processed/e5_aday/v5_tekrar_436/esli_farklar.csv 8EF3858CF5902FC64126F9B8F4444E0D62E316CC5CE6ABD2A21B31897C02E464
+  data/processed/e5_aday/v5_tekrar_436/gruplar.csv 3DA592E011C20ABFCC91824737E9544577CEE01B9B272002F77750E1D4FD81C4
+  data/processed/e5_aday/v5_tekrar_436/inceleme.csv 0E09ECB7168490A3407008C72F91B1193BD6BFBAAC6C27714D54FC03B73BC85A
+  data/processed/e5_aday/v5_tekrar_436/KARSILASTIRMA.html 1BD7F1FDCE21177A3CA2B5A474110CDB095D4458AA6484E9D2F7D147A105E706
+  data/processed/e5_aday/v5_tekrar_436/karsilastirma_436.csv 5A1657BB63752C01C0DB35F59E6D69C3D4EB9B73597567C06B6FEF801AE8A8F4
+  data/processed/e5_aday/v5_tekrar_436/olcumler.csv BFFD75F18C3A51DAD06CE1786981D594F930C6B3A3C8A8F8CFB2689855C2A5DF
+  data/processed/e5_aday/v5_tekrar_436/oncelikli_30.csv 95320E09D967EC3DD949CC95ADDF891A5363FF13DB36CC0CEA9A3402B50F8A90
+  data/processed/e5_aday/v5_tekrar_436/puanlar.json 12970EA0CCA4933F79D6160F2C5AA7FB2DBFCF3BF5B014281EEB0C79A5604073
+  data/processed/e5_aday/v5_tekrar_436/RAPOR.txt 5DD611FE4C5F035E0FB71A361E76F8030D84AD7EAF67F9457B6C632F98D3E7F0
+  data/processed/e5_aday/v5_tekrar_436/sozcukler.json 762049302CDFC7E872830E4AC629D9FF9544B29ACA49EEF4290D3D91BE678FDA
+  data/processed/e5_aday/v5_tekrar_436/uretim.json F6D5999DCCB660844D10E54CBE0764721FFA3210A5F85F1E94322E1E6A8F0692
+  data/processed/e5_aday/v5_tekrar_436/uygulama.json 548E84B4EB46E39281DF202BC6B1D273F4F2C5430BB51C2D844BCFD79F5E2F8D
+
+32. AŞAMA — 22.12.2026 — V5 kavram koruması
+
+Beş kaydın ayrı incelemesi
+159 — İkinci cümlede “202 ilâ 205” önüne “Bir ilâ” geldi. Önceki sayı kontrolü tek “bir”i atladığı için geçerli son aralık hatayı gizledi. Madde, fıkra ve bent atıflarında birbirine eklenen sınırlar denetleniyor. İki aday da reddedildi. İlk cümlenin sadeleştirmesi kaldı.
+160 — “Sözlü” sözcüğü “özlü” oldu. Ayrıca “gerekli görmesi üzerine” koşulu “gerekli görmesi için” biçiminde amaca dönüştü. İki ayrı kontrol eklendi. İkinci adayda da sözlü biçim kayıptı. Kaynak korundu.
+219 — İlk cümlede “geçici işçiler” tüm işçileri kapsayacak biçimde genişledi. Sonraki bentlerdeki “geçici” sözcüğü kaybı gizleyebiliyordu. Nitelikli ve genel kullanımlar karşılaştırılıyor. İkinci aday “Bir Geçici işçiler” diye başladı. Yeni sayı kontrolü bu adayı da reddetti. İlk cümle ve f bendi kaynak biçiminde kaldı. e bendinde “ilişkin” yerine “dair”, “yükümlüdür” yerine “zorundadır” kullanıldı. Birleşik metin NLI uyarısı aldı. Bu kayıt ayrıca insan incelemesine ayrılmalı.
+223 — “Yanılma” iki üretimde de “Ayılma” oldu. İlk adayda olumsuzluk kontrolü devreye girmişti. İkinci aday bu kontrolü geçiyordu. Yanılma kavramının korunması artık ayrıca aranıyor. Kaynak korundu.
+291 — Ulaşım türleri listesinde “Deniz” yerine “İş” geldi. Birden çok tür içeren ulaşım metinlerinde tür kümeleri karşılaştırılıyor. Sıra değişimi ve demir yolu yazım çeşitleri kabul ediliyor. İkinci aday da denizi kaybetti. Kaynak korundu.
+
+Aynı kurallarla bulunan yedi ek kayıt
+130 — Sözlü emir yazılı emre dönüştü.
+228, 244, 297 — Sırasıyla geçici işçi sağlama sözleşmesinin kapsamı, geçici işçi ifadesinin yazımı ve geçici işçi çalıştıran işverenin rolü bozuldu.
+391, 415, 427 — Sözlü ifade biçimi “özlü” oldu.
+Yedi kayıtta da kaynak korundu.
+
+Yöntem ve sonuçlar
+436 V5 uygulama izindeki mevcut adaylar yeniden değerlendirildi. Eksik 11 ikinci aday kayıtlı V5 ağırlıklarıyla CPU üzerinde üretildi. 223 için önceki ikinci aday vardı. ek_uretim.json üretim anındaki gerekçeyi, izler.json son kuralların kararını tutar. 219 için son karar izler.json dosyasındadır. Drive tokenizer yükleyicisi regex uyarısı verdi. Karşılaştırılabilirlik için V5 paketindeki tokenizer ayarları korundu.
+denetim_436.csv bütün kayıtları, degisen.csv değişen 12 kaydı içerir. Diğer 424 çıktı aynı kaldı. Yeni kavram uyarısı eski çıktılarda 12, güncel çıktılarda 0. Bu örnekler kural geliştirmede kullanıldığı için sonuç bağımsız başarı ölçümü değildir.
+Kaynağın tamamını aynen döndürme 96/436 → 106/436 (%22,02 → %24,31). Modern grupta 69 → 78, eski-yeni grubunda 27 → 28. Modern 300 metinde değişen çıktılara NLI yeniden uygulandı. Diğerlerinde arşiv puanları kullanıldı. 228 ve 297 kaynakla aynı olunca uyarı kalktı, 219 eklendi. Net 54 → 53. Eski-yeni grubuna NLI uygulanmadı. Önceden kritik olan 111, 292, 325 ve 355 değişmedi.
+2.970 eğitim ve 436 doğrulama referans çiftinde yeni kurallar uyarı üretmedi. Bu tarama tüm anlam kayıplarını dışlamaz. Örneğin türlerin aynı metinde farklı koşullara bağlanmasını küme karşılaştırması tek başına denetleyemez.
+588 test geçti. anyio kaynaklı tek kullanımdan kaldırma uyarısı var. Yerel pilot kuru denemesi ve üç paketteki 15 dosya özeti karşılaştırması geçti. Model eğitilmedi. Sonuçlar kaynak korumasındaki değişimi ölçüyor.
+
+
+Uygulama ve dosya değişiklikleri
+- src/anlam_koruma.py içinde kavram_riskleri ortak kritik denetime eklendi. Uygulama ve E5 seçiminde aynı koruma kullanılıyor. Kaynağa bağlı kontroller ve eşdeğer biçimler için örnekler eklendi.
+- scripts/e5_kavram_denetle.py V5 karar akışını tekrarlar. Çalıştırma komutu V5 ortamında python -X utf8 -B -m scripts.e5_kavram_denetle
+- tests/test_kavram_koruma.py ile 23 test eklendi. tests/test_e5_v5_tekrar.py arşiv üretimini SHA-256 ile sabitler ve tam metin kararlarında beklenen 10 farkı ve 244 yazım uyarısı değişimini kontrol eder. Bölünmüş uygulamada 159 ve 219 da değişti.
+- deney_v3, pilot ve pilot_drive_v6 yerel paketleri yeniden oluşturuldu. Önceki dosyalar data/processed/e5_aday/kavram_v6/onceki klasörüne yedeklendi. Drive, V5 arşivi, eğitim ve doğrulama çiftleri ile model ağırlıkları değiştirilmedi.
+- python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short ve python -X utf8 -B -m scripts.e5_pilot_kuru çalıştırıldı.
+Dosyalar ve SHA-256
+  src/anlam_koruma.py 771EF949CD4F7CA1B377BB8CD6608E382600E2BBC2E351E9153A1F548CEB0007
+  scripts/e5_kavram_denetle.py 8A8D83C7341E4A59E73E9AD63D2D6AC2BC668AFDC4BBC3C2CFC75FFF4BC617F3
+  tests/test_e5_v5_tekrar.py 06B378B89D2B37FEB8858B83AB18DBA5CFDCB3B2E123BCDC5E8F54094BE458ED
+  tests/test_kavram_koruma.py DD7222B823AF3D8B26C2DCE6E20F5D4F032362E23EB632FF18FF761132F0AD3B
+  data/processed/e5_aday/deney_v3\BASLA.txt C64746919243857A14E0466119023413D4C09ECEDC225CFDB9AA45CF71AE90AF
+  data/processed/e5_aday/deney_v3\E5_deney.ipynb 3E40782BEC4532DC613CA35D92E610D6486621EBE40D0B194200882B8421971C
+  data/processed/e5_aday/deney_v3\E5_deney.zip E47EA5DBA22DD2F1E66B97E3FEB205BB6FBFD3D9DE661085E78C63173136C770
+  data/processed/e5_aday/deney_v3\manifest.json 9D1910C1D5CCD54C6A85CFFEC8599EF4966F7F7B97004A93FB346C4640B6402B
+  data/processed/e5_aday/pilot\E5_pilot_veri.zip 435DD992B20123FE41733C78C1B12A28E0964F2888165C7DB4DD4D9A1B93D749
+  data/processed/e5_aday/pilot\E5_pilot.ipynb DB83A90E7E9A9A67B0D20177DDB85E64364CE5C51BAD20874FEA1FFEF0F835C3
+  data/processed/e5_aday/pilot_drive_v6\E5_pilot_veri.zip 435DD992B20123FE41733C78C1B12A28E0964F2888165C7DB4DD4D9A1B93D749
+  data/processed/e5_aday/pilot_drive_v6\E5_pilot.ipynb A9D406504A0087070ADBB894D7AC205BABE964B97ECAE13546959B1EC5BB23FC
+  data/processed/e5_aday/kavram_v6/degisen.csv AFA490D0D813ECBB9524D62AD271D0074830A7D870B0AB5E0521EE2E43CE463E
+  data/processed/e5_aday/kavram_v6/denetim_436.csv AB594BADCAB646EF6DCF20045560A5E683EF3C3544F4E255D17B39437BFE9A78
+  data/processed/e5_aday/kavram_v6/ek_uretim.json 1FF0E25EE749F807E533BED085DB2EBC290A64AA29AFDB686DC88E6C1FD8EF99
+  data/processed/e5_aday/kavram_v6/izler.json A3D5846026D8B9136923C2DB81DCD5E994E0016358F166DAB2A9BD6E6C812F9C
+  data/processed/e5_aday/kavram_v6/RAPOR.txt 0FC54E8A703469CFA93EEA4F1ED0F2C3F3A401CF6E78BD6867F3664D6C04FD0D
+  data/processed/e5_aday/kavram_v6/onceki\anlam_koruma.py F2306153401CD48579EB8F92B29D09AF53329CBDAD632A64B03A4A3C585E07AC
+  data/processed/e5_aday/kavram_v6/onceki\deney_v3\BASLA.txt 3C3A383760441DECAAEE61A31B3EFEAA150FE0B8A6B6FD76C6C6A80BCC630010
+  data/processed/e5_aday/kavram_v6/onceki\deney_v3\E5_deney.ipynb 99A4C936FD2C5208203916B46D17ABAC4BBD5EE344B14C869E92C15E85D23FAE
+  data/processed/e5_aday/kavram_v6/onceki\deney_v3\E5_deney.zip 9E1C5986B7BDDA740C0EB7763FC7CF547A67E1D8D65685F1C383DB6C69E60F66
+  data/processed/e5_aday/kavram_v6/onceki\deney_v3\manifest.json 3C013B71EFE91B4A4A7C6A4A4782E07334E3CCD229F3464AD048A9F57BD6BB79
+  data/processed/e5_aday/kavram_v6/onceki\pilot\E5_pilot_veri.zip 215EF387E59B0BEDB2E5E5412188D7F37EEB87D59CA4657643252AB42EE94544
+  data/processed/e5_aday/kavram_v6/onceki\pilot\E5_pilot.ipynb 11590000C749E84C2FA4513626D676FBCAC7CC122F8D6500BE6A8917C67280D2
+  data/processed/e5_aday/kavram_v6/onceki\pilot_drive_v6\E5_pilot_veri.zip 215EF387E59B0BEDB2E5E5412188D7F37EEB87D59CA4657643252AB42EE94544
+  data/processed/e5_aday/kavram_v6/onceki\pilot_drive_v6\E5_pilot.ipynb 583CB45FC019BE4349366899D272C03ADC27EAF5A6F2A664924000A36BBF2E46
+
+33. AŞAMA — 22.12.2026 — Kaynaktan alternatif üretimi ve seçim
+
+Aynı 436 V5 kaydı üzerinde eşleştirilmiş uygulama deneyi
+                         Önce       Sonra        Fark
+Kaynakla aynı            106        90           −16 (%15,09 göreli azalma)
+Oran                     %24,31     %20,64       −3,67 yüzde puanı
+Modern 300               78         71           −7
+Eski-yeni 136            28         19           −9
+Ret sonrası aynı         64         55           −9
+Modelin aynen üretimi    42         35           −7
+Kritik kayıt             4          4            111, 292, 325, 355
+Modern NLI uyarısı       53         53           219 uyarısı da sürüyor
+
+Önceki 32. aşamanın kavram_v6/izler.json kararları kullanıldı. Alternatif kapalıyken 436 çıktının tamamı aynı kaldı. Kaynaktan farklı olan 330 sonuç korundu. Kaynakla aynı 106 kaydın 46'sında 65 aday oluşturuldu. 60 kayıtta uygun kalıp yoktu. 30 kayıtta adaylar seçim koşullarını geçemedi. 16 kayıtta yeni ifade seçildi. Bunların dokuzunda Ateşman yükseldi, yedisinde değişmedi. Değişenlerde ortalama +1,62 puan. Kazanımın çoğu sözcük veya kısa ifade düzeyinde.
+
+Yeni 16 metin kaynaklarıyla tek tek karşılaştırıldı. Örneğin 130'da “acele hallerde” yerine “acil durumlarda” seçilirken yazılı ve sözlü ayrımı kaldı. 170'te “ödemekle yükümlüdür” yerine “ödemek zorundadır” seçildi. 225'te görevin bitiş koşulu korundu. Önceki beş kavram hatasına ait 159, 160, 219, 223, 291 değişmedi. Geliştirme sırasında 99 ve 112'de tamlama ve fiil ekleri bozulduğundan bu dönüşümler kaldırıldı. Dil bilgisi hatalarını NLI tek başına eleyemedi.
+
+Uygulama
+src/alternatif.py tam ifade eşleşmeleri üzerinden en fazla üç tekli ve bir birleşik aday oluşturuyor. Alıntılar, tekrar eden eşlemeler, aşırı uzun birimler ve boş model çıktıları atlanıyor. Mevcut anlam ve uyarı kontrolleri, Ateşman alt sınırı, E5 kritik kontrolü ve iki yönlü NLI kullanılıyor. Her iki yönde gerektirme en az 0,60, çelişki 0,10 altında olmalı. Sıralamada anlam puanına değişiklik adedi ve sınırlı hece kazancı ekleniyor. Çok cümleli sonuç birleşik olarak da denetleniyor. Seçilenlerde en düşük gerektirme 0,601481 ve en yüksek çelişki 0,079393.
+src/model.py içinde HybridSimplifier.simplify aşamasında varsayılan açık. alternatif=False eski akışı seçer. Alt düzey model üretimi değiştirilmedi. app.py seçilen değişiklikleri gösterir. requirements.txt yerel ONNX çalıştırıcısını içerir. Doğrulama için mevcut ~/.cache/hukuk_e5_nli/<REV> dosyaları gerekir. İndirme yapılmaz. Model yoksa veya doğrulama hata verirse kaynak korunur. scripts/e5_kavram_denetle.py ve scripts/e5_v5_uygulama.py önceki deneyler için seçeneği kapatır.
+
+Ölçüm
+python -X utf8 -B -m scripts.e5_alternatif
+denetim_436.csv tüm karşılaştırmaları, degisen.csv seçilen 16 metni ve puanlarını, izler.json cümle kararlarını içerir. Değişmeyenlerin ölçümleri arşivden alındı. Yeni adaylar her iki grupta NLI ile doğrulandı. Eski-yeni grubu genel NLI toplamına katılmadı. NLI seçimde de kullanıldığından aynı ölçütün sonucu bağımsız doğrulama değildir. Kural geliştirmede aynı örnekler görüldü. Hukukçu değerlendirmesi yapılmadı.
+tests/test_alternatif.py ile 23 yeni test. python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short sonucunda 611 test geçti, anyio kaynaklı bir uyarı kaldı. Yedi Python dosyası sözdizimi denetiminden geçti. Arayüz görsel olarak denenmedi. Yeni model eğitimi veya V5 üretimi yapılmadı. Eğitim verileri, Drive, ağırlıklar ve Colab paketleri değişmedi.
+
+Önceki uygulama ve deney betikleri onceki klasöründe yedeklendi. Dosyalar ve SHA-256
+  src/alternatif.py 6693E216A4CE81417F0F95EB081A52EC1E042CCBA7CA61E098AF433DAA5CBAF9
+  src/model.py 129D4420FE2F771FE2CFB4C4B10BC522CC64029070E59DD702F8270AAC45C37E
+  app.py E9E2F9E0273AD91383E5B0D056205A8D4302F225CE5A73D58EC614C101B6DE2A
+  requirements.txt 4DF32F4AABFCC51F5B34A43B1B635FC4318C01C95B99C950DF6AE61E1D7FEDA5
+  scripts/e5_alternatif.py 0DC93072E13CFDBCA67371BD067B600B38F8B9F4831D7AA61A4D4EFD3791382F
+  scripts/e5_kavram_denetle.py F88506C7F2480EF908E4263A7F9AC23ACD514972C4A7B9B8449EDE462792252A
+  scripts/e5_v5_uygulama.py A8A11CE02B4AB5E4188FC72538902647AB96A1E0397B01AF6BDC51F9A85C0C16
+  tests/test_alternatif.py 782499BA1CD831C5D14C46D09659FECD4AE97B8A7D413136247B9D3FEACF7899
+  data/processed/e5_aday/alternatif_v7/degisen.csv 5641F90B87B13D55AA791F9616E75CE492CED1F20FBE71E657CAE8698D511ACC
+  data/processed/e5_aday/alternatif_v7/denetim_436.csv B827A92690CE65F94D0E3E0A5E8C8219B865F8A9FC0EE34533B9B62A631D164A
+  data/processed/e5_aday/alternatif_v7/izler.json BF2B750F4110C229C9DA007C4F14CEEE4636EECDE9978900D92FACA9909584F3
+  data/processed/e5_aday/alternatif_v7/RAPOR.txt D50292D30D9287EA1FF0AD0787B6E6E6714A78A357B8382F608A47E19A856DC0
+  data/processed/e5_aday/alternatif_v7/onceki\app.py AE98CBC164AA07E96C9E9EE0A3A30EA14F75F8549D9EE979AB179AB1E746467F
+  data/processed/e5_aday/alternatif_v7/onceki\scripts\e5_kavram_denetle.py 8A8D83C7341E4A59E73E9AD63D2D6AC2BC668AFDC4BBC3C2CFC75FFF4BC617F3
+  data/processed/e5_aday/alternatif_v7/onceki\scripts\e5_v5_uygulama.py F1FA769FC4BA4B7095E45C750D2DF6857D15EA2332F493AEF8A43F0B312AF1B8
+  data/processed/e5_aday/alternatif_v7/onceki\src\model.py CA567B57D4DAB81ADD9F45BCFB312FACEEEAB195832E6A989794332214DC0894
+
+34. AŞAMA — 22.12.2026 — V7 sonrasında kritik işaretler ve NLI incelemesi
+
+Kapsam ve yöntem
+4 kritik kayıt ve modern grupta 53 NLI uyarısı var. 292 iki listede de yer aldığından 56 farklı kaynak ve çıktı çifti tek tek karşılaştırıldı. İnceleme metin içi anlam eşdeğerliğini değerlendiriyor. Hukukçu onayı veya bağımsız test yapılmadı. Ölçümde kullanılan örnekler kuralların geliştirilmesinde görüldü.
+inceleme_56.csv her kayıt için kaynak, eski çıktı, sınıf, gerekçe, uygulama çıktısı, varsa editör önerisi ve ölçümleri içerir. ek_6.csv taramada ayrıca bulunan sorunları gösterir. Öneriler otomatik çıktıdan ayrı tutuldu. Yanlış alarmlarda editör önerisi boş bırakıldı. Eğitim veya doğrulama verilerine öneri eklenmedi.
+
+Sınıf                          53 NLI       56 benzersiz
+Anlam kaybı veya açık kip kaybı    18                21
+Dil bilgisi sorunu                 10                10
+Yoruma açık                         3                 3
+Yanlış alarm                       22                22
+
+Dört kritik kaydın tamamında anlam değişimi görüldü.
+111 — Kaptanın yetkisi sorumluluğa dönüştü.
+292 — Haksız fiil haklı fiile dönüştü. Hükmün dava kapsamı da silindi.
+325 — Hak sahibi iş sahibi oldu ve lehine sınırlama ilişkisi kayboldu.
+355 — Kararların kapsamı amaca dönüştü.
+Bu dördünde otomatik sonuç kaynaktır. Sadeleştirme önerileri inceleme dosyasındadır.
+186, 201 ve 294 teknik terim, güvence ilişkisi ve olası uyuşmazlık kapsamı bakımından ikinci görüşe ayrıldı. 354'te geniş zamanın normatif okunabilmesi mümkün olsa da açık zorunluluğun silinmesi kip kaybı sayıldı.
+Ek tarama 8, 34, 86 ve 110'da yetki kaybı, 189 ve 301'de sanık kaybı buldu. Altısı da ayrıca okundu. Böylece 34 hedef ve 6 ek kayıt için toplam 40 editör önerisi hazırlandı.
+
+Aynı 436 kayıtta karşılaştırma
+V7 arşiv çıktısı yeni kontroller kapalıyken 436/436 eşleşti. Aynı adaylarla HybridSimplifier yeniden çalıştırıldı. Model yeniden eğitilmedi ve sinir ağıyla yeni V5 metni üretilmedi. Değişenlerde E5 ölçütleri ve yerel NLI tekrar uygulandı. Eşit kaynak ve hedefte mevcut puanlama yöntemi tam eşleşme verir. Değişmeyenlerde eski ölçüm korundu.
+Kritik işaret 4 → 0. Modern 300 kayıtta ham NLI uyarısı 53 → 22. Uyarı eşiği değiştirilmedi. Kalan 22'nin tamamı bu incelemede yanlış alarm olarak değerlendirildi. Puanlar silinmedi.
+40 sonuç değişti, 396 sonuç aynı kaldı. 86, 177 ve 294'te denetimden geçen sınırlı ifade değişiklikleri seçildi. 37 ek kayıtta kaynak aynen korundu. Kaynağı aynen gösterme 90/436 (%20,64) → 127/436 (%29,13). Bu artış 8,49 yüzde puanı. Uyarı azalmasının büyük bölümü kaynak korumasından geliyor. 0 kritik işaret tüm metinlerin hukuken eksiksiz olduğunu göstermez.
+Yeni kurallar 2.970 eğitim çiftinde 0, 436 referansta 1 uyarı üretti. Referans 297'de “geçici işçi çalıştıran işveren” yalnız “işveren” olmuş. Öneri — Geçici işçi çalıştıran işveren, iş sözleşmesi feshedilen işçisini fesih tarihinden itibaren altı ay geçmeden geçici iş ilişkisi kapsamında çalıştıramaz. Sabit karşılaştırma verisi korunmuştur.
+
+Değişiklikler
+- src/son_koruma.py kaynak ve çıktıdaki taraf, yetki, yükümlülük, kapsam, koşul, fiil ve ek değişimlerini denetler. Kayıt kimliği kullanmaz. Eş anlamlı karşılıklar için toleranslar eklendi.
+- src/model.py içinde HybridSimplifier model çıktılarını alternatif seçiminden önce denetler. Tek birimin reddinde özgün kesme işareti de korunur. Doğrudan alt model üretimleri ve Colab eğitim kodu bu uygulama katmanını çalıştırmaz.
+- src/alternatif.py yeni koruma nedeniyle reddedilenler için ek ifade seçeneklerini önceki NLI, okunabilirlik ve anlam eşikleriyle değerlendirir.
+- scripts/e5_v5_uygulama.py, scripts/e5_kavram_denetle.py, scripts/e5_alternatif.py eski deneyler için son_koruma=False kullanır.
+- scripts/e5_inceleme_v8.py kararlar.txt ve ek.txt içindeki editör notlarını sonuçlara bağlar. Bu notlar uygulama seçimine girmez. denetim_436.csv ve izler.json tam karşılaştırma ve karar izleridir. onceki klasöründe önceki sürümler ve değişmeyen app.py yedeği bulunur.
+- tests/test_son_koruma.py ile 22 test eklendi. Uygulama, hatalı ve eşdeğer örnekler, referanslar, arşiv ve öneriler sınandı.
+- python -X utf8 -B -m scripts.e5_inceleme_v8 ve python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short çalıştırıldı. 633 test geçti. anyio kaynaklı bir kullanımdan kaldırma uyarısı kaldı.
+- Model ağırlıkları, Drive, Colab paketleri ve geçmiş sonuçlar değiştirilmedi.
+
+Dosyalar ve SHA-256
+  src/alternatif.py 6B7C6B741B8E0771AFC00A64E9990558D8861F5F18BF639862A6F1A3E62D369A
+  src/model.py 2D8106014B48172EAF37D7A0DFD72B9F37111C31055E4DD85430DCC25C47A23C
+  src/son_koruma.py AC4E6397FC832BA7DB42783B2C1C675B3C62EB0087BEB6848CBBAD53361E3170
+  scripts/e5_alternatif.py 9788B7AE98BC2F06A5B7F89A5108FD1C7356920EA71FE2F96EF71D7C37907932
+  scripts/e5_kavram_denetle.py 9BD69AC977499574A541F6197D5ADEBB106606963A3FECCA73887FE34F6647AB
+  scripts/e5_v5_uygulama.py 997918595B4CCCB41045EC9D793AF024BC274E895D35A955A63A16C0BF7D5F77
+  scripts/e5_inceleme_v8.py 95AEFF0B0A5E2F3E379BD7B6214FC9A8E9F5FABE71442D5A6583B0010A7471DB
+  tests/test_son_koruma.py 22DD22B2CA840F76DE9980BBFAAD6B000990F904F50014037D14389DD420E467
+  data/processed/e5_aday/inceleme_v8/denetim_436.csv D9338125543D6D4528671CEC3C2037A78EAD807274D1D2367ED89D7F21486474
+  data/processed/e5_aday/inceleme_v8/ek_6.csv 1E1C897BD14F4CC25F84307613AA719F004088E7B30A338226CF8DEDAFEFC21F
+  data/processed/e5_aday/inceleme_v8/ek.txt 403B31690B99B6EB6B542945DECE32116A793B698EE2DF3AEF16614B2457CCFB
+  data/processed/e5_aday/inceleme_v8/inceleme_56.csv 6B3B19B9472B09CDD6DC9F1344F9A8035B86F9C7C97FB60DE63F87DDB3B444CA
+  data/processed/e5_aday/inceleme_v8/izler.json D24A775A4CFEB179DD7126A9CDB75F625C366061217A92A4267662E91F183E68
+  data/processed/e5_aday/inceleme_v8/kararlar.txt 357F58CC49C843A161E94842B87DBB624D41344D761AAA978A491D21D8D6DDFE
+  data/processed/e5_aday/inceleme_v8/RAPOR.txt 7CB6C41A804330DB89F33491F9F62A012B51D3B80FB8A533DB24D148E6D458AA
+  data/processed/e5_aday/inceleme_v8/onceki\app.py E9E2F9E0273AD91383E5B0D056205A8D4302F225CE5A73D58EC614C101B6DE2A
+  data/processed/e5_aday/inceleme_v8/onceki\scripts\e5_alternatif.py 0DC93072E13CFDBCA67371BD067B600B38F8B9F4831D7AA61A4D4EFD3791382F
+  data/processed/e5_aday/inceleme_v8/onceki\scripts\e5_kavram_denetle.py F88506C7F2480EF908E4263A7F9AC23ACD514972C4A7B9B8449EDE462792252A
+  data/processed/e5_aday/inceleme_v8/onceki\scripts\e5_v5_uygulama.py A8A11CE02B4AB5E4188FC72538902647AB96A1E0397B01AF6BDC51F9A85C0C16
+  data/processed/e5_aday/inceleme_v8/onceki\src\alternatif.py 6693E216A4CE81417F0F95EB081A52EC1E042CCBA7CA61E098AF433DAA5CBAF9
+  data/processed/e5_aday/inceleme_v8/onceki\src\model.py 129D4420FE2F771FE2CFB4C4B10BC522CC64029070E59DD702F8270AAC45C37E
+
+35. AŞAMA — 22.12.2026 — E5 hedefli veri genişletme iş listesi
+[ ] 34. aşama hata türlerini eğitim hedeflerine eşleştir, önceki paket ve sızıntı sınırlarını belirle.
+[ ] Yeni, izlenebilir kaynak-hedef çiftlerini hazırla. Değerlendirme örneklerini eğitim dışında tut.
+[ ] Tekrar, yakın benzerlik, kapsam, kip, taraf, sayı, terim, uzunluk ve iki yönlü NLI denetimlerini çalıştır.
+[ ] Uyarıları incele, uygun olmayan çiftleri ayır. Yeni sürümü önceki verileri koruyarak oluştur.
+[ ] Eğitim paketi ve bütünlük kontrollerini, otomatik testleri ve mümkün olan kuru denemeyi tamamla.
+[ ] Dosyaları, sonuçları, sınırlamaları ve eğitimden önce kalan işleri not defterine yaz. Tam eğitimi başlatma.
+
+35. AŞAMA — E5 tam eğitimi için hedefli genişletme — 22.12.2026
+Yerel sürüm data/processed/e5_aday/deney_v4. Deney kimliği 645fa17f0798.
+
+Tamamlanan iş listesi
+[x] 34. aşamadaki hata türleri eğitim hedeflerine eşlendi. 56 değerlendirme kaydı ve ek 6 kayıt eğitim hedefi olarak kullanılmadı.
+[x] genisletme_v1/inceleme.csv dosyasındaki 217 kaynaktan daha önce eğitime girmemiş 126 metin seçildi. Bunlar proje arşivindeki mevzuat cümleleridir. Hedefler kaynaklardan yeniden yazıldı. Beş dosyada 183 farklı deneme saklandı. Eski inceleme hedefleri otomatik olarak kabul edilmedi.
+[x] Kaynak ve hedefler sabit değerlendirme, karantina, önceki eğitim ve yeni kabul metinleriyle karşılaştırıldı. Korunan kanun ve madde eşleşmeleri dışlandı. Normalleştirilmiş eşitlik ve projenin üçlü kelime benzerliği ile dizi benzerliği taraması kullanıldı. Yakınlık taraması sezgiseldir.
+[x] Kip, taraf, kapsam, sayı, süre, olumsuzluk, terim, son koruma, biçim, uzunluk, kopya oranı, Ateşman ve iki yönlü NLI denetlendi. Her iki yönde gerektirme en az 0,25, çelişki 0,15 altında olmalı. İzin verilen kopya oranı 0,85 altında. Uyarı veren hiçbir son deneme eklenmedi. Ayırma gerekçeleri denetim.csv dosyasındadır.
+[x] 64 çift kabul edildi, 62 aday ayrıldı. Seçilmeyen 91 kaynak bu aşamada işlenmedi. Eski 2.970 satır aynı içerik ve sırada tutuldu. 436 doğrulama satırı ve seçim eşikleri bayt düzeyinde değişmedi. Eğitimde 3.034 çift, 1.864 kanun-madde çifti var. Önceden 1.833 farklı kanun-madde çifti vardı. Yeni çiftlerin tümü birbirinden farklı 64 maddeye ait. 31 madde eğitimde ilk kez yer aldı.
+[x] Yeni örneklerin 31'inde hedef birden çok cümleye ayrıldı. Sekiz kaynak en az 40 kelime. Medyan Ateşman artışı 12,26, ortalama artış 18,55 puan. Ortalama kopya oranı 0,699. En uzun yeni girdi 121, hedef 108 belirteç. Sınır 256.
+[x] Paket manifesti, satır sırası, kaynaklar, eğitim ve doğrulama ayrımı ile kabul koşulları için 5 test yazıldı. 638 test geçti. anyio için bir kullanımdan kaldırma uyarısı var. Yerel kuru denemede 3.034 eğitim ve 436 doğrulama metni işlendi. Kopya üreten deneme girdisi beklenildiği gibi uygun bulunmadı. Veri kümesi dönüşümünün önbellek özeti için uyarı alındı. Bu deneme model performansını ölçmez.
+
+Yeni çiftlerin birincil hedefleri
+Yetki 10, istisna 9, koşul 9, taraf 8, süre 7, zorunluluk 7, kapsam 6, sonuç 3, yaptırım 3, olumsuzluk 2.
+Kanun dağılımı 4721 için 12, 4857 için 3, 5237 için 7, 5271 için 9, 6098 için 10, 6100 için 13, 6102 için 9, 6502 için 1.
+
+Eşiğe yakın son okuma — denetim.csv içindeki sıfır tabanlı indeksler
+10 — Yalnız hâkim veya heyet dinliyor. Kâtibin dışlanması korunuyor.
+20 — Ayrı dava ve resmiyet kazandıran kişinin de taraf gösterilmesi birlikte korunuyor.
+115 — Ret sonrası on gün ve diğer hâllerde makul süre ayrımı ile mahkeme korunuyor.
+137 — Hizmet izni ile sözleşmelerin niteliğine bakılmaması korunuyor.
+172 — İfa anına kadar bildirim, sözleşmeyle saklama ve koşullardan anlaşılma yolları korunuyor.
+187 — İndirim sebebi ile alt ve üst oranlar aynı.
+191 — Taahhütlü mektup, diğer alacaklılar için üç ilan, birer hafta ve bildirim çağrısı korunuyor.
+Bu okuma hukukçu onayı değildir. Kaynak metinler güncel mevzuat görüşü olarak sunulmaz.
+
+Dosyalar ve tekrar çalıştırma
+scripts/e5_hedefli.py son hedefleri birleştirir ve denetler. tur1.txt–tur5.txt içinde aynı kimlik için son kayıt kullanılır. nli_cache.json ikili metin özetiyle puanları saklar. yeni.csv sadece yeni kabullerdir. egitim.csv tüm eğitim kümesidir. egitim_nli.csv aynı sıradaki puanlardır.
+scripts/e5_deney_paket.py yeni paket için ayrı Drive yolu kullanır. Önceki betik e5_deney_paket_onceki.py.txt içinde saklandı. E5_deney.zip, defteri ve veri klasörünü içerir. E5_deney.ipynb ve BASLA.txt ayrı olarak da yazıldı. manifest.json paket içeriğini doğrular. kuru_deneme.json yalnız ön işleme ve puanlama denetimidir.
+python -X utf8 -B -m scripts.e5_hedefli
+Transformers 4.57.3 ortamında python -X utf8 -B -c "from scripts.e5_hedefli import OUT; from scripts.e5_deney_kuru import main; main(OUT)"
+python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+tests/test_e5_hedefli.py yeni test dosyasıdır.
+
+Kalan ve sonraki işler
+[ ] Eğitimden önce mümkünse özellikle yedi sınır örneğini ve uzun hükümleri bağımsız hukukçuya okut. 297 numaralı doğrulama referansına ilişkin önceki notu ayrıca incele. Karşılaştırma kümesini sessizce değiştirme.
+[ ] 62 ayrılan kaydı kullanmadan önce yeniden yazıp bütün kontrolleri tekrarla. Kalan 91 kaynak ileride değerlendirilebilir. 6502 ile olumsuzluk ve yaptırım örneklerine öncelik ver.
+[ ] Eğitim başlatılacağı zaman yeni paketteki e5_veri klasörünü MyDrive/hukuki_sadelestirme/e5_deney_v7 altında hazırla. Eşleşen E5_deney.ipynb ile tek GPU üzerinde ön kontrolleri çalıştır. Eski sürüm kontrol noktasını kullanma.
+[ ] Önce kısa pilotla veri etkisini aynı koşullarda ölç, ardından tam eğitim kararını ver. Ham çıktıları ve uygulama koruması sonrası sonuçları ayrı raporla. Bağımsız test ile kör hukukçu değerlendirmesini koru.
+Bu aşamada Drive'a yazılmadı. Eğitim, pilot ve ağırlık güncellemesi yapılmadı.
+
+Dosyalar ve SHA-256
+  scripts/e5_hedefli.py BF569DB6DAC78E1C2F1220A9A098F3E96031BB7AE1DFF16F2397443BB3B3CD32
+  scripts/e5_deney_paket.py F48379BC2AD5073A815F0EB1BEF69E009C61F9A691DD63475181D3BC4E4B8604
+  tests/test_e5_hedefli.py DED7AE6E4F107B8E9B0D9ED3BE4A98B2E761B1CC626D6B12D47BEC4E2238FECB
+  data/processed/e5_aday/deney_v4/BASLA.txt BD42B1EACA28854333B6178DCCA905C72C8AC1F4BC096A3E45AFABF418A2D2C2
+  data/processed/e5_aday/deney_v4/denetim.csv E4BAB92FA6FEC859176C8E72946DA83822FE808C1043566F5FF852F99D8CFBFA
+  data/processed/e5_aday/deney_v4/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  data/processed/e5_aday/deney_v4/e5_deney_paket_onceki.py.txt 9C1895872C25E52B5B3C69BD221E41CC848647E678B222D630798F3776C4141E
+  data/processed/e5_aday/deney_v4/E5_deney.ipynb 2131CB95FE4AE0C0CB8794550F3F62F0BAEE7897F8A0CBE79A9F6F2DE55E8E1F
+  data/processed/e5_aday/deney_v4/E5_deney.zip CCB3EBB0AE7488A9B1938BEDEDA7F9AA77C46D87BBAA565E7E9E51B74408C7F1
+  data/processed/e5_aday/deney_v4/egitim_nli.csv 92361741DE6B41675E9975450C82C75594DE1DF817FE830E7DE1847D8D7C4F75
+  data/processed/e5_aday/deney_v4/egitim.csv 5E1AADD7EE7C969C12A6D6F903542EB590F4C9434178BA8C0D29C646B4733710
+  data/processed/e5_aday/deney_v4/esikler.json F3CADAFFA4210585A2657737559927929FD78D8D7E026073CE6D57058CBEACD2
+  data/processed/e5_aday/deney_v4/kuru_deneme.json D345EA7B19C47DBF7FEAD011E46C084EDF0B8089D4AA913D6015E669A7FFA8F8
+  data/processed/e5_aday/deney_v4/manifest.json 997C3D86091D9CE0404DB466915B4761A2EC47E01D2CDBA2AE4CDC22D64405CC
+  data/processed/e5_aday/deney_v4/nli_cache.json F908A09B97089F3354095B3DC9CBCF9A9090D61187E8020499CFDDAE030FEBDC
+  data/processed/e5_aday/deney_v4/RAPOR.txt CA97600F0BDF4C8E1A7F086620BB9011FDAA667B3AB882E58BDF6482C5AF4A0C
+  data/processed/e5_aday/deney_v4/tur1.txt FE6FB5B45E249F0CD1C3F85C4E40511EFE670C3DF064F42E4AFD57783570C6D3
+  data/processed/e5_aday/deney_v4/tur2.txt D1D6FA47F76D1990BEDAA7F71B4751AC452EF70770700DB54B15178447C9F265
+  data/processed/e5_aday/deney_v4/tur3.txt BAD36CE3D5F93BBFF638F24D28B488F6CCE043DC100B52D995224B1E722F5C89
+  data/processed/e5_aday/deney_v4/tur4.txt A07205FE1E40766AC762598F53121AC9BED7F1660649D3AF535CCED4754DDF02
+  data/processed/e5_aday/deney_v4/tur5.txt B2338ACDB4E79EA882B3E6565E0F9ED52B8273B4483B94A98A77F0A6C40CE3F2
+  data/processed/e5_aday/deney_v4/yeni.csv 6CE10F32E850774D568025E1B220317ABEAA4E251E8702900D67CFCB98B13617
+
+36. AŞAMA — 22.12.2026 — Kalan 153 kaynak için iş listesi
+[ ] Havuzu 64 kabulden ayır, 62 önceki uyarıyı ve 91 ek kaynağı kimlikle doğrula.
+[ ] Her kaynağı ayrı oku. Hukuki koruma noktasını, düzenlemeyi veya ayırma gerekçesini kaydet.
+[ ] Sızıntı, biçim, anlam, sayı, kip, kapsam, uzunluk, okunabilirlik ve NLI denetimlerini çalıştır.
+[ ] Uygun çiftleri yeni sürüme ekle. Retleri, sınır durumlarını ve gerçekleşen dağılımları raporla.
+[ ] Paket bütünlüğünü, kuru denemeyi, geriye dönük testleri ve kalan işleri kaydet.
+
+36. AŞAMA — E5 kalan 153 kaynağın değerlendirilmesi — 22.12.2026
+Yerel sürüm data/processed/e5_aday/deney_v5. Deney kimliği 4ac1069bdfa1. Codex'in 98 kararı devralındı, kalan 55 kaynak ve yeniden yazımlar Claude ile tamamlandı.
+
+Tamamlanan iş listesi
+[x] Havuz 64 kabulden ayrıldı. Önceki 62 uyarı ve 91 ek kaynak kimlikle doğrulandı. scripts/e5_devir.py eksik kaynak göstermiyor.
+[x] 153 kaynağın her biri için koruma notu ve hedef ya da ayırma gerekçesi kaydedildi. Kaynağı bozuk, belirsiz veya formül niteliğinde olan 15 kayıt için hedef yazılmadı. 138 kaynak için beş dosyada 216 farklı deneme saklandı. Aynı kimlik için son kayıt geçerlidir.
+[x] Biçim, sayı, süre, kip, kapsam, taraf, olumsuzluk, terim, uzunluk, kopya oranı, Ateşman, sızıntı ve iki yönlü NLI denetimleri V4 ile aynı kural ve eşiklerle çalıştırıldı. Uyarı veren hiçbir son deneme eklenmedi.
+[x] 56 çift kabul edildi, 97 kaynak ayrıldı. Kabullerin 25'i önceki 62, 31'i ek 91 grubundan. V4'teki 3.034 satır aynı içerik ve sırada. Yeni toplam 3.090. Doğrulama satırları ve seçim eşikleri bayt düzeyinde değişmedi.
+[x] Eğitimdeki kanun-madde çifti 1.864'ten 1.896'ya çıktı. Yeni çiftler 56 farklı maddeye ait, 32 madde ilk kez yer aldı.
+[x] Yeni hedeflerin 42'si kaynaktan fazla cümle içeriyor. 23 kaynak en az 40 kelime. Medyan Ateşman artışı 31,72, ortalama 36,73. Ortalama kopya oranı 0,738. En uzun girdi 168, hedef 162 belirteç. Sınır 256.
+[x] tests/test_e5_kalan153.py ile 5 test eklendi. 643 test geçti. Testler üç paralel grupta çalıştırıldı, her grupta aynı anyio uyarısı var. Transformers 4.57.3 ile kuru deneme başarılı. Kopya girdisi beklenildiği gibi uygun bulunmadı. Bu deneme model performansını ölçmez.
+
+Kabul edilenlerin kanun dağılımı
+4721 için 9, 4857 için 6, 5237 için 6, 5271 için 3, 6098 için 5, 6100 için 4, 6102 için 18, 6502 için 5.
+
+Son okuma
+Kabul edilen çiftler kaynakla karşılaştırılarak okundu. Otomatik denetimden geçen iki hedef bu okumada geri çekildi. 194'te “sebebe dayanmak” yükümlülüğü “sebep göstermek” olmuştu. 178'de hedefin dil bilgisi bozuktu. Düzeltilmiş biçimleri denetimden geçmediği için ikisi de ayrıldı. Bu, otomatik denetimin anlam kaymasını tek başına yakalayamadığını gösterir.
+
+Hukukçunun öncelikle okuması önerilen kabuller — denetim.csv indeksleri
+51, 60, 61, 86, 147 — NLI değeri eşiğe yakın.
+67 — Şirketlerin tescil kayıtları ifadesi şirketlerin tescili biçiminde yazıldı.
+190 — Ücret alacağına ayrılan kısım için “işçilerin payı” kullanıldı.
+211 — Rücu davası yetki kuralı, dava açılabileceğini belirten ayrı bir cümleyle yazıldı.
+Bu okuma hukukçu onayı değildir. Kaynak metinler güncel mevzuat görüşü olarak sunulmaz.
+
+Sınırlamalar
+Uyarı alan hedefler sonucu görülerek yeniden yazıldı. Bu nedenle kabul oranı denetimin bağımsız başarı ölçüsü değildir. En sık ayırma nedenleri NLI kayıp riski 45, NLI ekleme riski 32 ve yüksek örtüşme 30. Bir kayıtta birden çok neden olabilir. Bazı uyarılar yanlış alarm olabilir, yine de eşik gevşetilmedi ve elle kabul yapılmadı. Yakın benzerlik taraması sezgiseldir.
+
+Dosyalar ve tekrar çalıştırma
+inceleme_153.csv bütün kararları, ayrilan.csv 97 ayrılan kaynağı, denetim.csv 138 hedefin ölçümlerini, yeni.csv yeni kabulleri içerir. egitim.csv tüm eğitim kümesidir. onceki klasörü V4 betiklerinin yedeğidir.
+python -X utf8 -B -m scripts.e5_devir
+python -X utf8 -B -m scripts.e5_kalan153
+Transformers 4.57.3 ortamında python -X utf8 -B -c "from scripts.e5_kalan153 import OUT; from scripts.e5_deney_kuru import main; main(OUT)"
+python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+
+Kalan ve sonraki işler
+[ ] Yukarıdaki sekiz kabulü, V4'ün yedi sınır örneğini ve 297 numaralı doğrulama referansını bağımsız hukukçuya okut.
+[ ] 217 kaynaklık havuz tükendi. Daha fazla çift gerekiyorsa yeni kaynak seç. Ayrılan 97 kaydı aynı eşikler için tekrar tekrar yazma.
+[ ] Eğitimden önce paketteki e5_veri klasörünü MyDrive/hukuki_sadelestirme/e5_deney_v8 altında hazırla. Eşleşen E5_deney.ipynb dosyasını tek GPU ile kullan. Eski sürüm kontrol noktasını kullanma.
+[ ] Önce kısa pilotla veri etkisini ölç, sonra tam eğitim kararını ver.
+Bu aşamada Drive'a yazılmadı. Eğitim, pilot ve ağırlık güncellemesi yapılmadı.
+
+Dosyalar ve SHA-256
+  scripts/e5_devir.py 6CE9B6A9C47BD6F11BCB3C352BE98F5619DD500F9001518C1B9A3170CBC057EC
+  scripts/e5_hedefli.py E7860360B1D3AE090D7E14FB5B767AE89A08690877CA2BE60ED14B062AD8E301
+  scripts/e5_kalan153.py E9D2A82D96EFD730A09BC2FD950E205C6AE926E13F90117A2D58104765DFBF1C
+  scripts/e5_deney_paket.py CC66769C8629BB4FB05782787995545CCA73981C7A227DD4AA45A5AB64F5453C
+  tests/test_e5_kalan153.py 7A0681D7EBA241F50557E34940CC3347662E3FB610FA23B95B805CBC19364BC1
+  data/processed/e5_aday/deney_v5/BASLA.txt 2CE0994EC648D5756EAFB1F5EC83011570636EB675398AFC30FE9EA033746F86
+  data/processed/e5_aday/deney_v5/E5_deney.ipynb DE559D136CE81C6DA564CCA65299689C206CAECCCED7D51ACDB1BE01CABAF556
+  data/processed/e5_aday/deney_v5/E5_deney.zip 9E2D91D6134E7E5D1873FB5D35844689D442F8AA61AAD84798FD7C51AE6A0A78
+  data/processed/e5_aday/deney_v5/RAPOR.txt E0647F7157C69603F788CE868818AF4B37C81EE64D516A97CC389DF2486C5470
+  data/processed/e5_aday/deney_v5/ayrilan.csv BCA693228F18BDDA59CB13D8C70C0D04457FCD2756891577C79433C49C15405E
+  data/processed/e5_aday/deney_v5/denetim.csv 9612E84BC3E8ED24FCBF3C9F6D70AB5319F7DED2BD8C3C83CE4E945BFC1D273B
+  data/processed/e5_aday/deney_v5/dogrulama.csv 6AB5AF5AF46D0067594929A144596568F56AE0115209E73D0588ED4F9C4131E9
+  data/processed/e5_aday/deney_v5/egitim.csv EAE95A28B8F75771F032863BD4EDD547DEDC6F2A0AFDEA9EE0BB6DE3A1F63C13
+  data/processed/e5_aday/deney_v5/egitim_nli.csv 19443FC2A2FBB0309A3A58727F81DE432C084410B50FE0542A114C1DFE8FDCEA
+  data/processed/e5_aday/deney_v5/esikler.json F3CADAFFA4210585A2657737559927929FD78D8D7E026073CE6D57058CBEACD2
+  data/processed/e5_aday/deney_v5/inceleme_153.csv 7F73CAF6ECD3FEA6931A2A0738A47299EC809085BA9DFCC491CDBDF96C4EA883
+  data/processed/e5_aday/deney_v5/kuru_deneme.json D345EA7B19C47DBF7FEAD011E46C084EDF0B8089D4AA913D6015E669A7FFA8F8
+  data/processed/e5_aday/deney_v5/manifest.json 2AF9019EB00537AABA9E3CF0CA1391CCF125DC7FDE803F1CA2D50C21C865A96A
+  data/processed/e5_aday/deney_v5/nli_cache.json 7ADBA71B76077DF142A576CE46B7BB9D15BF8C477807A1F99B2CF023111AC2E1
+  data/processed/e5_aday/deney_v5/onceki/e5_deney_paket.py.txt F48379BC2AD5073A815F0EB1BEF69E009C61F9A691DD63475181D3BC4E4B8604
+  data/processed/e5_aday/deney_v5/onceki/e5_hedefli.py.txt BF569DB6DAC78E1C2F1220A9A098F3E96031BB7AE1DFF16F2397443BB3B3CD32
+  data/processed/e5_aday/deney_v5/tur1.txt ADCF2100CC0924233529E486082DD5B2A609E60438B1187638EA5CD71FDB06E9
+  data/processed/e5_aday/deney_v5/tur2.txt CA8767539F2A3E0305FCDC3E5CC96ED18613CB8CADE0A091769F0EBCB8D27AA6
+  data/processed/e5_aday/deney_v5/tur3.txt 32730A2CBF0CAE4D39A1CFCF4E72A0455C4551791FC480DA0A2501D2D27634EB
+  data/processed/e5_aday/deney_v5/tur4.txt 1CEE9CEDF03E047B03A61F0AC648BF88CCE4580534B0AF6445E4E669E0942EBE
+  data/processed/e5_aday/deney_v5/tur5.txt 5DF449EA923B7A54B1DF104899BA440AEE53D337E34DB8DF4CD01A601C9AFD17
+  data/processed/e5_aday/deney_v5/yeni.csv 22E29F61DE130E6C54BAD29E6AE51A262921341D5E3494E1597F155C4A0A6FFE

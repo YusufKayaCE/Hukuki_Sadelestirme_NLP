@@ -1,0 +1,1073 @@
+﻿E5 | Son 84 kaydın denetimi
+69 düzeltme kabul edildi. 15 çift eğitimden çıkarıldı.
+v8 adayı 2974 kayıt. Eğitim 2973 kayıt. M0181 önceki kararla eğitim dışında.
+Doğrulama değişmedi. Modern 300, eski-yeni 136. Eğitim başlatılmadı.
+Eğitimde NLI uyarısı kalan kayıt yok. Yeni öneriler ölçüldü, diğer çiftlerin kayıtlı puanları eşleştirildi.
+Kaynakla karşılaştırma ve proje filtreleri birlikte kullanıldı. Hukukçu doğrulaması yapılmadı.
+İki yönde destek en az 0,25 ve çelişki 0,15 altında olmalı. Kural ve okunabilirlik uyarıları da incelendi.
+Ayrılan öneriler hata kanıtı sayılmadı. Eski hedefleri de eğitimde tutulmadı.
+v7 d08373eac1099f36a8d8d01c46794b2cbd2fc75a7abc62be1307c2dfca5d1bcc
+v8 c0c6a3ab8b953b4d5fef74ca316e9c2340028fc53c985b4992e6b018f5fc531b
+Eğitim 4aae4db2447498c437b05c9261bc802ba187c3740c0c824d87ff107d63eaddad
+
+M0012 | 1 | düzeltildi
+Kaynak — Aksine yazılı anlaşma olmadıkça pazarlamacı, sadece işlemlere aracılık etmeye yetkilidir.
+Eski hedef — Taraflar arasında aksini belirten yazılı bir anlaşma yoksa, pazarlamacı yalnızca işlemlere aracılık yapabilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Yazılı anlaşma istisnası ve yalnız aracılık sınırı korunuyor.
+Tur 1 — Aksine yazılı bir anlaşma yoksa pazarlamacı sadece işlemlere aracılık edebilir.
+Uyarı — yok
+NLI ileri/geri 0.965903 / 0.838463 | Çelişki 0.001532 / 0.006792 | Ateşman farkı 16.07 | Kopya 0.7
+Eğitime alınan hedef — Aksine yazılı bir anlaşma yoksa pazarlamacı sadece işlemlere aracılık edebilir.
+
+M0017 | 2 | düzeltildi
+Kaynak — Boşanma veya ayrılık davası açılınca hâkim, davanın devamı süresince gerekli olan, özellikle eşlerin barınmasına, geçimine, eşlerin mallarının yönetimine ve çocukların bakım ve korunmasına ilişkin geçici önlemleri re'sen alır.
+Eski hedef — Boşanma veya ayrılık davası açılınca hâkim, dava sürerken gereken geçici önlemleri resen alır. Bu önlemler özellikle eşlerin barınması, geçimi, mallarının yönetimi ile çocukların bakımı ve korunmasıyla ilgilidir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Hâkimin resen alacağı geçici önlemler ve dava süresi tam.
+Tur 1 — Boşanma veya ayrılık davası açılınca hâkim dava boyunca özellikle eşlerin barınması, geçimi, mallarının yönetimi ve çocukların bakımı ve korunması için gereken geçici önlemleri resen alır.
+Uyarı — yok
+NLI ileri/geri 0.941410 / 0.819761 | Çelişki 0.001573 / 0.003804 | Ateşman farkı 13.654 | Kopya 0.6
+Eğitime alınan hedef — Boşanma veya ayrılık davası açılınca hâkim dava boyunca özellikle eşlerin barınması, geçimi, mallarının yönetimi ve çocukların bakımı ve korunması için gereken geçici önlemleri resen alır.
+
+M0033 | 4 | düzeltildi
+Kaynak — İyiniyetli zilyet, geri vermeyi isteyen kimseden şey için yapmış olduğu zorunlu ve yararlı giderleri tazmin etmesini isteyebilir ve bu tazminat ödeninceye kadar şeyi geri vermekten kaçınabilir.
+Eski hedef — İyiniyetli zilyet, malın geri verilmesini isteyen kişiden o mal için yaptığı zorunlu ve yararlı giderleri ödemesini isteyebilir. Bu ödeme yapılana kadar zilyet malı geri vermekten kaçınabilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İki gider türü ve ödeme yapılana dek geri vermeme yetkisi var.
+Tur 1 — İyiniyetli zilyet, malı geri isteyen kişiden mal için yaptığı zorunlu ve yararlı giderleri karşılamasını isteyebilir ve bu tazminat ödenene kadar malı geri vermekten kaçınabilir.
+Uyarı — yok
+NLI ileri/geri 0.785226 / 0.593679 | Çelişki 0.009767 / 0.014684 | Ateşman farkı 2.645 | Kopya 0.7083
+Eğitime alınan hedef — İyiniyetli zilyet, malı geri isteyen kişiden mal için yaptığı zorunlu ve yararlı giderleri karşılamasını isteyebilir ve bu tazminat ödenene kadar malı geri vermekten kaçınabilir.
+
+M0066 | 11 | düzeltildi
+Kaynak — Bilirkişi tarafından düzenlenen rapor örnekleri, duruşma sırasında Cumhuriyet savcısına, katılana, vekiline, şüpheliye veya sanığa, müdafiine veya kanunî temsilciye doğrudan verilebileceği gibi; kendilerine iadeli taahhütlü mektupla da gönderilebilir.
+Eski hedef — Bilirkişinin hazırladığı rapor örnekleri, duruşmada Cumhuriyet savcısına, katılana, vekiline, şüpheli veya sanığa, müdafiine ya da yasal temsilciye elden verilebilir. Bu raporlar onlara iadeli taahhütlü mektupla da yollanabilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Rapor örneklerinin alıcıları ve iki iletim yolu korunuyor.
+Tur 1 — Bilirkişinin hazırladığı rapor örnekleri duruşmada Cumhuriyet savcısına, katılana, vekiline, şüpheliye veya sanığa, müdafiine ya da yasal temsilciye doğrudan verilebilir veya kendilerine iadeli taahhütlü mektupla gönderilebilir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.739719 / 0.791869 | Çelişki 0.005161 / 0.004524 | Ateşman farkı -27.337 | Kopya 0.76
+Tur 3 — Bilirkişinin rapor örnekleri duruşmada doğrudan Cumhuriyet savcısına, katılana, vekiline, şüpheliye veya sanığa, müdafiine veya yasal temsilciye verilebilir. Bu kişilere iadeli taahhütlü mektupla da gönderilebilir.
+Uyarı — yok
+NLI ileri/geri 0.644147 / 0.843952 | Çelişki 0.006276 / 0.002800 | Ateşman farkı 10.611 | Kopya 0.75
+Eğitime alınan hedef — Bilirkişinin rapor örnekleri duruşmada doğrudan Cumhuriyet savcısına, katılana, vekiline, şüpheliye veya sanığa, müdafiine veya yasal temsilciye verilebilir. Bu kişilere iadeli taahhütlü mektupla da gönderilebilir.
+
+M0089 | 13 | düzeltildi
+Kaynak — Kiracının Türk Ticaret Kanununda tacir olarak sayılan kişiler ile özel hukuk ve kamu hukuku tüzel kişileri olduğu işyeri kiralarında, 11/1/2011 tarihli ve 6098 sayılı Türk Borçlar Kanununun 323, 325, 331, 340, 342, 343, 344, 346 ve 354 üncü maddeleri 1/7/2012 tarihinden itibaren 8 yıl süreyle uygulanmaz.
+Eski hedef — 11/1/2011 tarihli ve 6098 sayılı Türk Borçlar Kanununun 323, 325, 331, 340, 342, 343, 344, 346 ve 354 üncü maddeleri, 1/7/2012 gününden başlayarak 8 yıl boyunca belirli işyeri kiralarında uygulanmaz. Bu kural, kiracının Türk Ticaret Kanununda tacir sayılan kişiler ile özel hukuk ve kamu hukuku tüzel kişileri olduğu işyeri kiraları için geçerlidir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Maddeler, kiracı grupları, başlangıç ve sekiz yıllık süre tam.
+Tur 1 — Türk Ticaret Kanununda tacir sayılan kişilerin ya da özel hukuk veya kamu hukuku tüzel kişilerinin kiracı olduğu işyeri kiralarında, 11/1/2011 tarihli ve 6098 sayılı Türk Borçlar Kanununun 323, 325, 331, 340, 342, 343, 344, 346 ve 354 üncü maddeleri 1/7/2012 tarihinden itibaren 8 yıl boyunca uygulanmaz.
+Uyarı — yok
+NLI ileri/geri 0.737705 / 0.722255 | Çelişki 0.008993 / 0.005237 | Ateşman farkı 1.217 | Kopya 0.7742
+Eğitime alınan hedef — Türk Ticaret Kanununda tacir sayılan kişilerin ya da özel hukuk veya kamu hukuku tüzel kişilerinin kiracı olduğu işyeri kiralarında, 11/1/2011 tarihli ve 6098 sayılı Türk Borçlar Kanununun 323, 325, 331, 340, 342, 343, 344, 346 ve 354 üncü maddeleri 1/7/2012 tarihinden itibaren 8 yıl boyunca uygulanmaz.
+
+M0101 | 14 | düzeltildi
+Kaynak — Dava açma hakkını haiz bulunan kimsenin talebi üzerine mahkeme, mevcut durumun olduğu gibi korunmasına, 56 ncı maddenin birinci fıkrasının (b) ve (c) bentlerinde öngörüldüğü gibi haksız rekabet sonucu oluşan maddi durumun ortadan kaldırılmasına, haksız rekabetin önlenmesine ve yanlış veya yanıltıcı beyanların düzeltilmesine ve diğer tedbirlere, Hukuk Usulü Muhakemeleri Kanununun ihtiyati tedbir hakkındaki hükümlerine göre karar verebilir.
+Eski hedef — Dava açma hakkı olan kişi isterse mahkeme, Hukuk Usulü Muhakemeleri Kanununun ihtiyati tedbir kurallarına göre çeşitli önlemlere karar verebilir. Buna göre mahkeme, var olan durumun olduğu gibi korunmasına, 56 ncı maddenin birinci fıkrasının (b) ve (c) bentlerindeki gibi haksız rekabetten doğan maddi durumun kaldırılmasına, haksız rekabetin önlenmesine, yanlış veya yanıltıcı açıklamaların düzeltilmesine ve başka tedbirlere hükmedebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Talep, ihtiyati tedbir dayanağı ve bent atıfları korunuyor.
+Tur 1 — Dava açma hakkı olan kişinin talebi üzerine mahkeme, Hukuk Usulü Muhakemeleri Kanununun ihtiyati tedbir kurallarına göre mevcut durumun korunmasına, 56 ncı maddenin birinci fıkrasının (b) ve (c) bentlerindeki gibi haksız rekabetin yarattığı maddi durumun ortadan kaldırılmasına, haksız rekabetin önlenmesine, yanlış veya yanıltıcı beyanların düzeltilmesine ve diğer tedbirlere karar verebilir.
+Uyarı — yüksek örtüşme | NLI ekleme riski
+NLI ileri/geri 0.187759 / 0.710283 | Çelişki 0.004238 / 0.005604 | Ateşman farkı 16.596 | Kopya 0.878
+Tur 3 — Dava açma hakkı olan kişi isterse mahkeme, Hukuk Usulü Muhakemeleri Kanununun ihtiyati tedbir kurallarına göre şu tedbirlere karar verebilir. Mahkeme mevcut durumun olduğu gibi korunmasına, 56 ncı maddenin birinci fıkrasının (b) ve (c) bentlerindeki gibi haksız rekabetten doğan maddi durumun kaldırılmasına, haksız rekabetin önlenmesine, yanlış veya yanıltıcı beyanların düzeltilmesine ve başka tedbirlere hükmedebilir.
+Uyarı — yok
+NLI ileri/geri 0.883353 / 0.391527 | Çelişki 0.004351 / 0.005360 | Ateşman farkı 77.235 | Kopya 0.7778
+Eğitime alınan hedef — Dava açma hakkı olan kişi isterse mahkeme, Hukuk Usulü Muhakemeleri Kanununun ihtiyati tedbir kurallarına göre şu tedbirlere karar verebilir. Mahkeme mevcut durumun olduğu gibi korunmasına, 56 ncı maddenin birinci fıkrasının (b) ve (c) bentlerindeki gibi haksız rekabetten doğan maddi durumun kaldırılmasına, haksız rekabetin önlenmesine, yanlış veya yanıltıcı beyanların düzeltilmesine ve başka tedbirlere hükmedebilir.
+
+M0130 | 17 | çıkarıldı
+Kaynak — Özel hukuk tüzel kişilerinin, ortaklık veya üyelik ilişkileriyle sınırlı olmak kaydıyla, bir ortağına veya üyesine karşı veya bir ortağın yahut üyenin bu sıfatla diğerlerine karşı açacakları davalar için, ilgili tüzel kişinin merkezinin bulunduğu yer mahkemesi kesin yetkilidir.
+Eski hedef — Bir özel hukuk tüzel kişisinin merkezinin bulunduğu yer mahkemesi, ortaklık veya üyelik ilişkileriyle sınırlı kalmak şartıyla, tüzel kişinin bir ortağına veya üyesine ya da bir ortağın veya üyenin bu sıfatla ötekilere açacağı davalarda kesin yetkilidir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Ortaklık ilişkisi sınırı ve kesin yetki korunuyor.
+Tur 1 — Ortaklık veya üyelik ilişkileriyle sınırlı olmak şartıyla özel hukuk tüzel kişisinin bir ortağına veya üyesine karşı ya da bir ortağın veya üyenin bu sıfatla diğerlerine karşı açacağı davalarda tüzel kişinin merkezinin bulunduğu yer mahkemesi kesin yetkilidir.
+Uyarı — NLI kayıp riski | NLI çelişki riski
+NLI ileri/geri 0.290322 / 0.180812 | Çelişki 0.170414 / 0.204023 | Ateşman farkı 6.139 | Kopya 0.8333
+Tur 3 — Özel hukuk tüzel kişilerinin ortaklık veya üyelik ilişkileriyle sınırlı olarak bir ortağına ya da üyesine karşı veya bir ortağın ya da üyenin bu sıfatla diğerlerine karşı açacağı davalarda ilgili tüzel kişinin merkezindeki mahkeme kesin yetkilidir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.553120 / 0.225742 | Çelişki 0.021504 / 0.013783 | Ateşman farkı 9.036 | Kopya 0.7429
+Tur 4 — Özel hukuk tüzel kişisinin ortağına veya üyesine karşı açacağı davalarda veya bir ortağın ya da üyenin bu sıfatla diğerlerine açacağı davalarda, ortaklık veya üyelik ilişkileriyle sınırlı olmak üzere tüzel kişinin merkezinin bulunduğu yer mahkemesi kesin yetkilidir.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.052438 / 0.203177 | Çelişki 0.018796 / 0.017153 | Ateşman farkı 0.559 | Kopya 0.7778
+Eğitime alınan hedef — yok
+
+M0139 | 18 | çıkarıldı
+Kaynak — Kendi tutum ve davranışlarıyla veya malın kullanılmasını bıraktığı ya da fiillerinden sorumlu olduğu kişilerin tutum ve davranışlarıyla diğer paydaşların tamamına veya bir kısmına karşı olan yükümlülüklerini ağır biçimde çiğneyen paydaş, bu yüzden onlar için paylı mülkiyet ilişkisinin devamını çekilmez hâle getirmişse, mahkeme kararıyla paydaşlıktan çıkarılabilir.
+Eski hedef — Kendi tutum ve davranışlarıyla ya da malı kullanmasına izin verdiği veya eylemlerinden sorumlu olduğu kişilerin tutum ve davranışlarıyla diğer paydaşların tümüne veya bir kısmına karşı yükümlülüklerini ağır biçimde ihlal eden paydaş, bu yüzden onlar için paylı mülkiyet ilişkisini sürdürmeyi çekilmez hâle getirmişse mahkeme kararıyla paydaşlıktan çıkarılabilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Ağır ihlalle çekilmezlik arasındaki neden bağı ve mahkeme kararı var.
+Tur 1 — Kendi tutum ve davranışlarıyla ya da malın kullanımını bıraktığı veya eylemlerinden sorumlu olduğu kişilerin tutum ve davranışlarıyla diğer paydaşların hepsine veya bir kısmına karşı yükümlülüklerini ağır biçimde ihlal eden paydaş, bu yüzden onlar için paylı mülkiyet ilişkisinin devamını çekilmez hâle getirmişse mahkeme kararıyla paydaşlıktan çıkarılabilir.
+Uyarı — yüksek örtüşme | NLI çelişki riski
+NLI ileri/geri 0.381092 / 0.386435 | Çelişki 0.197027 / 0.204602 | Ateşman farkı 2.678 | Kopya 0.8889
+Tur 3 — Bir paydaş kendi davranışlarıyla veya malın kullanımını bıraktığı ya da eylemlerinden sorumlu olduğu kişilerin davranışlarıyla diğer paydaşların tümüne veya bir kısmına karşı yükümlülüklerini ağır biçimde ihlal ederse ve bu yüzden paylı mülkiyet ilişkisinin sürmesini onlar için çekilmez hâle getirirse mahkeme kararıyla paydaşlıktan çıkarılabilir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.143762 / 0.842792 | Çelişki 0.003834 / 0.003025 | Ateşman farkı 5.22 | Kopya 0.8372
+Tur 4 — Kendi tutum ve davranışlarıyla ya da malın kullanımını bıraktığı veya eylemlerinden sorumlu olduğu kişilerin tutum ve davranışlarıyla diğer paydaşların tümüne veya bir kısmına karşı yükümlülüklerini ağır biçimde çiğneyen paydaş, bu yüzden onlar için paylı mülkiyetin devamını çekilmez hâle getirmişse mahkeme kararıyla paydaşlıktan çıkarılabilir.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.380189 / 0.562201 | Çelişki 0.006690 / 0.005476 | Ateşman farkı 7.089 | Kopya 0.907
+Eğitime alınan hedef — yok
+
+M0162 | 20 | düzeltildi
+Kaynak — Finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisi, genel kurulun toplantısından en az onbeş gün önce, şirketin merkez ve şubelerinde, pay sahiplerinin incelemesine hazır bulundurulur.
+Eski hedef — Genel kurul toplantısından en az on beş gün önce şu belgeler şirket merkezinde ve şubelerinde pay sahiplerinin incelemesine hazır tutulur. Bunlar finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisidir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Belge listesi ve toplantıdan en az on beş gün önce şartı tam.
+Tur 1 — Finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisi genel kurul toplantısından en az on beş gün önce şirket merkezinde ve şubelerinde pay sahiplerinin incelemesi için hazır tutulur.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.258147 / 0.210116 | Çelişki 0.008248 / 0.007454 | Ateşman farkı 2.257 | Kopya 0.7838
+Tur 3 — Şirket merkezinde ve şubelerinde genel kurul toplantısından en az on beş gün önce pay sahiplerinin incelemesine hazır tutulacak belgeler şunlardır. finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisidir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.226029 / 0.484146 | Çelişki 0.008514 / 0.047451 | Ateşman farkı 44.75 | Kopya 0.7632
+Tur 4 — Genel kurul toplantısından en az on beş gün önce finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisi şirket merkezinde ve şubelerinde pay sahiplerinin incelemesine hazır tutulur.
+Uyarı — yok
+NLI ileri/geri 0.869126 / 0.767637 | Çelişki 0.003126 / 0.002465 | Ateşman farkı 2.906 | Kopya 0.8333
+Eğitime alınan hedef — Genel kurul toplantısından en az on beş gün önce finansal tablolar, konsolide finansal tablolar, yönetim kurulunun yıllık faaliyet raporu, denetleme raporları ve yönetim kurulunun kâr dağıtım önerisi şirket merkezinde ve şubelerinde pay sahiplerinin incelemesine hazır tutulur.
+
+M0173 | 21 | düzeltildi
+Kaynak — Zarar gören, iddiasının haklılığını gösteren inandırıcı kanıtlar sunduğu ve ekonomik durumu da gerektirdiği takdirde hâkim, istem üzerine davalının zarar görene geçici ödeme yapmasına karar verebilir.
+Eski hedef — Zarar gören, haklılığını gösteren inandırıcı kanıtlar sunar ve mali durumu da bunu gerektirirse, hâkim istek üzerine davalının zarar görene geçici ödeme yapmasına karar verebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İnandırıcı kanıt ve mali ihtiyaç birlikte, talep şartı da var.
+Tur 1 — Zarar gören, iddiasının haklılığını gösteren inandırıcı kanıtlar sunar ve ekonomik durumu da bunu gerektirirse, hâkim talep üzerine davalının zarar görene geçici ödeme yapmasına karar verebilir.
+Uyarı — yok
+NLI ileri/geri 0.686991 / 0.745328 | Çelişki 0.007370 / 0.006935 | Ateşman farkı 3.214 | Kopya 0.84
+Eğitime alınan hedef — Zarar gören, iddiasının haklılığını gösteren inandırıcı kanıtlar sunar ve ekonomik durumu da bunu gerektirirse, hâkim talep üzerine davalının zarar görene geçici ödeme yapmasına karar verebilir.
+
+M0199 | 22 | düzeltildi
+Kaynak — Donatma iştirakinin yapılmasını izleyen onbeş gün içinde iştirak, ticaret ve gemi sicillerine tescil edilir.
+Eski hedef — Donatma iştiraki, kurulduğu tarihi izleyen on beş gün içinde ticaret ve gemi sicillerine tescil edilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — İki sicil ve kuruluşu izleyen on beş gün korunmuş.
+Tur 1 — Donatma iştiraki, kuruluşunu izleyen on beş gün içinde hem ticaret hem gemi siciline tescil edilir.
+Uyarı — yok
+NLI ileri/geri 0.664692 / 0.503273 | Çelişki 0.014466 / 0.023737 | Ateşman farkı 15.947 | Kopya 0.5333
+Eğitime alınan hedef — Donatma iştiraki, kuruluşunu izleyen on beş gün içinde hem ticaret hem gemi siciline tescil edilir.
+
+M0204 | 23 | düzeltildi
+Kaynak — Bir sicile kayıtlı olan Türk ve yabancı bayraklı gemiler, İcra ve İflas Kanununun taşınmazların satışına ilişkin hükümlerine göre, bir sicile kayıtlı olmayan Türk ve yabancı bayraklı gemiler ise, aynı Kanunun taşınırların satışına ilişkin hükümleri uyarınca paraya çevrilirler.
+Eski hedef — Bir sicile kayıtlı Türk ve yabancı bayraklı gemiler, İcra ve İflas Kanununun taşınmaz satış kurallarına göre paraya çevrilir. Bir sicile kayıtlı olmayan Türk ve yabancı bayraklı gemiler ise aynı Kanunun taşınır satış kurallarına göre paraya çevrilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Sicile göre taşınmaz ve taşınır satışı ayrılmış.
+Tur 1 — Türk ve yabancı bayraklı gemiler bir sicile kayıtlıysa İcra ve İflas Kanununun taşınmaz satışına ilişkin kurallarına, bir sicile kayıtlı değilse aynı Kanunun taşınır satışına ilişkin kurallarına göre paraya çevrilir.
+Uyarı — yok
+NLI ileri/geri 0.686746 / 0.431730 | Çelişki 0.030384 / 0.028301 | Ateşman farkı 20.506 | Kopya 0.7586
+Eğitime alınan hedef — Türk ve yabancı bayraklı gemiler bir sicile kayıtlıysa İcra ve İflas Kanununun taşınmaz satışına ilişkin kurallarına, bir sicile kayıtlı değilse aynı Kanunun taşınır satışına ilişkin kurallarına göre paraya çevrilir.
+
+M0205 | 24 | düzeltildi
+Kaynak — Satılanın değerindeki eksiklik satış bedeline çok yakın ise alıcı, ancak sözleşmeden dönme veya satılanın ayıpsız bir benzeriyle değiştirilmesini isteme haklarından birini kullanabilir.
+Eski hedef — Satılan malın değerindeki eksiklik satış fiyatına çok yakınsa alıcı, ancak sözleşmeden dönme veya malın ayıpsız bir benzeriyle değiştirilmesini isteme haklarından birini kullanabilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Değer farkı koşulu ve seçimlik iki hak tam.
+Tur 1 — Satılanın değerindeki eksiklik satış bedeline çok yakınsa alıcı ancak sözleşmeden dönebilir veya satılanın ayıpsız bir benzeriyle değiştirilmesini isteyebilir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.851779 / 0.090365 | Çelişki 0.005745 / 0.003918 | Ateşman farkı 2.121 | Kopya 0.8333
+Tur 3 — Satılan malın değer kaybı satış bedeline çok yakınsa alıcı ancak sözleşmeden dönme veya malın ayıpsız bir benzeriyle değiştirilmesini isteme haklarından birini kullanabilir.
+Uyarı — yok
+NLI ileri/geri 0.827226 / 0.920950 | Çelişki 0.011635 / 0.006305 | Ateşman farkı 10.957 | Kopya 0.7273
+Eğitime alınan hedef — Satılan malın değer kaybı satış bedeline çok yakınsa alıcı ancak sözleşmeden dönme veya malın ayıpsız bir benzeriyle değiştirilmesini isteme haklarından birini kullanabilir.
+
+M0212 | 25 | düzeltildi
+Kaynak — Yapı hâlindeki gemilere özgü sicile kayıtlı olmayan yapılar ve yapı payları üzerindeki mülkiyetin iktisabı ve zıyaı, sicile kayıtlı olmayan gemiler ve gemi payları üzerindeki mülkiyetin iktisabı ve zıyaı ile ilgili hükümlere tabidir.
+Eski hedef — Yapı hâlindeki gemilere özgü sicile kayıtlı olmayan yapılar ve yapı paylarında mülkiyetin kazanılması ve kaybı için sicile kayıtlı olmayan gemiler ve gemi paylarında mülkiyetin kazanılması ve kaybıyla ilgili kurallar uygulanır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Tescilsiz yapılar ve paylar için mülkiyetin kazanılması ve kaybı korunuyor.
+Tur 1 — Yapı hâlindeki gemilere özgü sicile kaydedilmemiş yapılar ve yapı payları üzerindeki mülkiyetin kazanılması ve kaybında, sicile kayıtlı olmayan gemi ve gemi paylarının mülkiyetinin kazanılması ve kaybına ilişkin kurallar uygulanır.
+Uyarı — yok
+NLI ileri/geri 0.594221 / 0.623844 | Çelişki 0.009116 / 0.005968 | Ateşman farkı 2.548 | Kopya 0.6552
+Eğitime alınan hedef — Yapı hâlindeki gemilere özgü sicile kaydedilmemiş yapılar ve yapı payları üzerindeki mülkiyetin kazanılması ve kaybında, sicile kayıtlı olmayan gemi ve gemi paylarının mülkiyetinin kazanılması ve kaybına ilişkin kurallar uygulanır.
+
+M0235 | 27 | düzeltildi
+Kaynak — Yukarıdaki fıkralarda tanımlanan suçların eş, üstsoy, kayın üstsoy, kardeş, evlat edinen, vasi, eğitici, öğretici, bakıcı, koruma ve gözetim yükümlülüğü bulunan diğer kişiler tarafından ya da kamu görevi veya hizmet ilişkisinin sağladığı nüfuz kötüye kullanılmak suretiyle işlenmesi halinde, verilecek ceza yarı oranında artırılır.
+Eski hedef — Yukarıdaki fıkralardaki suçları eş, üstsoy, kayın üstsoy, kardeş, evlat edinen, vasi, eğitici, öğretici, bakıcı ya da koruma ve gözetim görevi olan başka kişiler işlerse veya bu suçlar kamu görevi ya da hizmet ilişkisinin verdiği güç kötüye kullanılarak işlenirse, ceza yarı oranında artırılır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Nüfuzun kötüye kullanılması, kişi listesi ve yarı oranı korunuyor.
+Tur 1 — Yukarıdaki fıkralardaki suçları eş, üstsoy, kayın üstsoy, kardeş, evlat edinen, vasi, eğitici, öğretici, bakıcı ya da koruma ve gözetim görevi olan başka kişiler işlerse veya bu suçlar kamu görevi ya da hizmet ilişkisinin sağladığı nüfuz kötüye kullanılarak işlenirse, verilecek ceza yarı oranında artırılır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.235997 / 0.433689 | Çelişki 0.010103 / 0.009952 | Ateşman farkı 7.601 | Kopya 0.8095
+Tur 3 — Yukarıdaki fıkralarda belirtilen suçları eş, üstsoy, kayın üstsoy, kardeş, evlat edinen, vasi, eğitici, öğretici, bakıcı ya da koruma ve gözetim yükümlülüğü bulunan başka kişiler işlerse veya bu suçlar kamu görevi ya da hizmet ilişkisinin sağladığı nüfuz kötüye kullanılarak işlenirse, ceza yarı oranında artırılır.
+Uyarı — yok
+NLI ileri/geri 0.500840 / 0.350524 | Çelişki 0.002946 / 0.001718 | Ateşman farkı 5.732 | Kopya 0.8095
+Eğitime alınan hedef — Yukarıdaki fıkralarda belirtilen suçları eş, üstsoy, kayın üstsoy, kardeş, evlat edinen, vasi, eğitici, öğretici, bakıcı ya da koruma ve gözetim yükümlülüğü bulunan başka kişiler işlerse veya bu suçlar kamu görevi ya da hizmet ilişkisinin sağladığı nüfuz kötüye kullanılarak işlenirse, ceza yarı oranında artırılır.
+
+M0276 | 29 | düzeltildi
+Kaynak — Yapılan kazandırma miras payını aştığı takdirde mirasçı, mirasbırakanın bunu kendisine bırakmak istediğini ispat ederse, bu fazlalık denkleştirmeye tâbi olmaz.
+Eski hedef — Kazandırma miras payını aşarsa ve mirasçı, mirasbırakanın bunu kendisine bırakmak istediğini kanıtlarsa, bu fazlalık denkleştirmeye girmez.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Payı aşan kısım ve mirasçının ispat yükü korunuyor.
+Tur 1 — Kazandırma miras payını aşmışsa mirasçı, mirasbırakanın bu fazlayı kendisine bırakmak istediğini kanıtlarsa fazlalık denkleştirmeye tabi olmaz.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.863393 / 0.836998 | Çelişki 0.008553 / 0.007570 | Ateşman farkı -0.496 | Kopya 0.75
+Tur 3 — Miras payını aşan bir kazandırmada mirasçı, mirasbırakanın fazlalığı kendisine bırakmak istediğini ispat ederse bu fazlalık denkleştirmeye girmez.
+Uyarı — yok
+NLI ileri/geri 0.750378 / 0.749995 | Çelişki 0.010119 / 0.008994 | Ateşman farkı 2.359 | Kopya 0.7059
+Eğitime alınan hedef — Miras payını aşan bir kazandırmada mirasçı, mirasbırakanın fazlalığı kendisine bırakmak istediğini ispat ederse bu fazlalık denkleştirmeye girmez.
+
+M0303 | 30 | düzeltildi
+Kaynak — Çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hâllerde bilirkişinin oy ve görüşünün alınmasına re'sen, Cumhuriyet savcısının, katılanın, vekilinin, şüphelinin veya sanığın, müdafiinin veya kanunî temsilcinin istemi üzerine karar verilebilir.
+Eski hedef — Çözümü uzmanlık, özel veya teknik bilgi isteyen durumlarda, resen ya da Cumhuriyet savcısı, katılan, vekili, şüpheli veya sanık, müdafii veya yasal temsilcinin isteği üzerine bilirkişinin oy ve görüşünün alınmasına karar verilebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Resen ve talep üzerine karar seçenekleri ile oy ve görüş mevcut.
+Tur 1 — Çözümü uzmanlık, özel veya teknik bilgi gerektiren durumlarda, resen ya da Cumhuriyet savcısının, katılanın, vekilinin, şüphelinin veya sanığın, müdafiinin veya yasal temsilcinin isteği üzerine bilirkişinin oy ve görüşünün alınmasına karar verilebilir.
+Uyarı — yok
+NLI ileri/geri 0.634881 / 0.350557 | Çelişki 0.007768 / 0.011786 | Ateşman farkı 1.451 | Kopya 0.7419
+Eğitime alınan hedef — Çözümü uzmanlık, özel veya teknik bilgi gerektiren durumlarda, resen ya da Cumhuriyet savcısının, katılanın, vekilinin, şüphelinin veya sanığın, müdafiinin veya yasal temsilcinin isteği üzerine bilirkişinin oy ve görüşünün alınmasına karar verilebilir.
+
+M0408 | 39 | düzeltildi
+Kaynak — Taraflardan biri kanun gereğince tedavi, gözlem veya koruma altına alınmış yahut başkalarıyla görüşmekten yasaklanmış olup da kendisi veya vekilinin mahkemede bulunması mümkün değilse, o kimse hakkında davayı takip için kayyım atanıncaya kadar yargılama ertelenebilir.
+Eski hedef — Taraflardan biri yasa gereği tedavi, gözlem ya da koruma altına alınmış veya başkalarıyla görüşmekten yasaklanmışsa ve kendisi ya da vekili mahkemede bulunamıyorsa, davayı izlemesi için ona kayyım atanana kadar yargılama ertelenebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Mahkemede bulunamama ve kayyım atanana dek erteleme korunuyor.
+Tur 1 — Taraflardan biri kanun gereği tedavi, gözlem ya da koruma altına alınmış veya başkalarıyla görüşmekten yasaklanmışsa ve kendisi ya da vekili mahkemede bulunamıyorsa, o kişi adına davayı takip etmek için kayyım atanana kadar yargılama ertelenebilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.664432 / 0.569642 | Çelişki 0.003748 / 0.009336 | Ateşman farkı 5.908 | Kopya 0.6765
+Tur 3 — Taraflardan biri kanun gereği tedavi, gözlem ya da koruma altına alınmış veya başkalarıyla görüşmekten yasaklanmışsa ve kendisi ya da vekili mahkemede bulunması mümkün değilse, davayı takip etmesi için ona kayyım atanana kadar yargılama ertelenebilir.
+Uyarı — Özne ile bulunması arasında tamlayan uyumsuzluğu
+NLI ileri/geri 0.425393 / 0.413534 | Çelişki 0.007890 / 0.005113 | Ateşman farkı 5.908 | Kopya 0.7353
+Tur 4 — Taraflardan biri kanun gereği tedavi, gözlem ya da koruma altına alınmış veya başkalarıyla görüşmekten yasaklanmışsa ve kendisinin ya da vekilinin mahkemede bulunması mümkün değilse davayı takip etmesi için ona kayyım atanana kadar yargılama ertelenebilir.
+Uyarı — yok
+NLI ileri/geri 0.866179 / 0.561497 | Çelişki 0.001973 / 0.004970 | Ateşman farkı 3.545 | Kopya 0.7353
+Eğitime alınan hedef — Taraflardan biri kanun gereği tedavi, gözlem ya da koruma altına alınmış veya başkalarıyla görüşmekten yasaklanmışsa ve kendisinin ya da vekilinin mahkemede bulunması mümkün değilse davayı takip etmesi için ona kayyım atanana kadar yargılama ertelenebilir.
+
+M0420 | 40 | düzeltildi
+Kaynak — Bu Kanun hükümlerinin tam ve gerektiği gibi uygulanabilmesi için işyerlerini teftiş ve denetlemeye yetkili iş müfettişlerinin gerekli görmeleri ve istemeleri halinde, zabıta kuvvetleri, bu iş müfettişlerinin görevlerini iyi bir şekilde yapabilmelerini sağlamak üzere her türlü yardımda bulunmakla yükümlüdürler.
+Eski hedef — Bu Kanunun tam ve gereği gibi uygulanması için işyerlerini denetleyen yetkili iş müfettişleri gerekli görüp isterse, kolluk güçleri müfettişlerin görevlerini iyi yapabilmesi için her türlü yardımı sağlamak zorundadır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Müfettişin gerekli görmesi ve istemesi birlikte aranıyor.
+Tur 1 — Bu Kanunun tam ve gereği gibi uygulanması için işyerlerini teftiş ve denetlemeye yetkili iş müfettişleri gerekli görüp isterse, zabıta kuvvetleri müfettişlerin görevlerini iyi yapabilmesi için her türlü yardımı sağlamak zorundadır.
+Uyarı — yok
+NLI ileri/geri 0.974290 / 0.454718 | Çelişki 0.000463 / 0.001816 | Ateşman farkı 29.126 | Kopya 0.6667
+Eğitime alınan hedef — Bu Kanunun tam ve gereği gibi uygulanması için işyerlerini teftiş ve denetlemeye yetkili iş müfettişleri gerekli görüp isterse, zabıta kuvvetleri müfettişlerin görevlerini iyi yapabilmesi için her türlü yardımı sağlamak zorundadır.
+
+M0430 | 41 | düzeltildi
+Kaynak — Maruz kaldığı ağır bir hastalık veya engellilik nedeniyle ceza infaz kurumu koşullarında hayatını yalnız idame ettiremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrası uyarınca tespit edilen şüpheli ile gebe olan veya doğurduğu tarihten itibaren altı ay geçmemiş bulunan kadın şüphelinin tutuklanması yerine adlî kontrol altına alınmasına karar verilebilir.
+Eski hedef — Ağır bir hastalık veya engellilik yüzünden cezaevinde hayatını yalnız sürdüremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrasına göre saptanan şüpheli için tutuklama yerine adlî kontrol kararı verilebilir. Gebe olan veya doğumundan sonra altı ay geçmemiş kadın şüpheli için de aynı karar verilebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Tespit dayanağı, gebelik, altı ay ve tutuklama yerine kontrol yetkisi tam.
+Tur 1 — Ağır bir hastalık veya engellilik yüzünden ceza infaz kurumu koşullarında yaşamını tek başına sürdüremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrasına göre saptanan şüpheli için tutuklama yerine adlî kontrol kararı verilebilir. Gebe olan veya doğumundan sonra altı ay geçmemiş kadın şüpheli için de tutuklama yerine adlî kontrol kararı verilebilir.
+Uyarı — kapsam: yalnız
+NLI ileri/geri 0.805119 / 0.574866 | Çelişki 0.005582 / 0.009294 | Ateşman farkı 76.131 | Kopya 0.6923
+Tur 3 — Ağır bir hastalık veya engellilik yüzünden ceza infaz kurumu koşullarında hayatını yalnız sürdüremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrasına göre saptanan şüpheli için tutuklama yerine adlî kontrol kararı verilebilir. Gebe olan veya doğumundan sonra altı ay geçmemiş kadın şüpheli için de tutuklama yerine adlî kontrol kararı verilebilir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.401090 / 0.105815 | Çelişki 0.006565 / 0.007011 | Ateşman farkı 76.888 | Kopya 0.7451
+Tur 4 — Ağır bir hastalık veya engellilik yüzünden ceza infaz kurumunda hayatını yalnız sürdüremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrasına göre saptanan şüpheli için tutuklama yerine adlî kontrol kararı verilebilir. Gebe olan veya doğurduğu tarihten itibaren altı ay geçmemiş kadın şüpheli için de aynı şekilde adlî kontrol kararı verilebilir.
+Uyarı — yok
+NLI ileri/geri 0.640169 / 0.473859 | Çelişki 0.010429 / 0.009766 | Ateşman farkı 77.619 | Kopya 0.7451
+Eğitime alınan hedef — Ağır bir hastalık veya engellilik yüzünden ceza infaz kurumunda hayatını yalnız sürdüremediği 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 16 ncı maddesinin üçüncü fıkrasına göre saptanan şüpheli için tutuklama yerine adlî kontrol kararı verilebilir. Gebe olan veya doğurduğu tarihten itibaren altı ay geçmemiş kadın şüpheli için de aynı şekilde adlî kontrol kararı verilebilir.
+
+M0540 | 45 | düzeltildi
+Kaynak — Taşıyıcı ve taşıma işleri komisyoncusu, taşıma işini 852 nci maddede öngörülen özel hükümlere bağlı bulunan bir kuruluşa gördürdükleri takdirde de Kanunun kendilerine yüklediği sorumluluğun hafifletilmesini veya kaldırılmasını isteyemezler.
+Eski hedef — Taşıyıcı ve taşıma işleri komisyoncusu, taşıma işini 852 nci maddedeki özel kurallara bağlı bir kuruluşa yaptırsalar bile, Kanunun kendilerine yüklediği sorumluluğun azaltılmasını veya kaldırılmasını isteyemez.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Özel hükme tabi kuruluşa yaptırmak sorumluluğu azaltmıyor.
+Tur 1 — Taşıyıcı ve taşıma işleri komisyoncusu, taşıma işini 852 nci maddedeki özel hükümlere bağlı bir kuruluşa yaptırsalar bile, Kanunun kendilerine yüklediği sorumluluğun hafifletilmesini veya kaldırılmasını isteyemezler.
+Uyarı — yüksek örtüşme | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.046099 / 0.016290 | Çelişki 0.008503 / 0.003702 | Ateşman farkı 5.784 | Kopya 0.9091
+Tur 3 — Taşıyıcı ve taşıma işleri komisyoncusu, taşıma işini 852 nci maddede belirtilen özel hükümlere bağlı bir kuruluşa yaptırdıklarında bile Kanunun onlara yüklediği sorumluluğun azaltılmasını veya kaldırılmasını isteyemezler.
+Uyarı — yok
+NLI ileri/geri 0.357373 / 0.572616 | Çelişki 0.004105 / 0.003642 | Ateşman farkı 5.518 | Kopya 0.7826
+Eğitime alınan hedef — Taşıyıcı ve taşıma işleri komisyoncusu, taşıma işini 852 nci maddede belirtilen özel hükümlere bağlı bir kuruluşa yaptırdıklarında bile Kanunun onlara yüklediği sorumluluğun azaltılmasını veya kaldırılmasını isteyemezler.
+
+M0552 | 47 | düzeltildi
+Kaynak — En az bir yıldan beri yürürlükte bulunan ve bir yıllık primi ödenmiş olan sigorta sözleşmelerinde, sigorta ettirenin istemesi hâlinde sigortacı, istem anındaki, genel kabul görmüş aktüerya kurallarına uygun bir biçimde hesaplanan değer üzerinden sigortalıya ödünç para vermek zorundadır.
+Eski hedef — En az bir yıldır yürürlükte olan ve bir yıllık primi ödenen sigorta sözleşmelerinde sigorta ettiren isterse, sigortacı istek anında genel kabul görmüş aktüerya kurallarına göre hesaplanan değer üstünden sigortalıya ödünç para vermek zorundadır.
+İlk uyarı — NLI kayıp riski | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — İstek anı, prim şartı, isteyen ve ödünç alan ayrılmış.
+Tur 1 — En az bir yıldır yürürlükte olan ve bir yıllık primi ödenmiş sigorta sözleşmelerinde sigorta ettiren isterse, sigortacı istem anındaki değeri genel kabul görmüş aktüerya kurallarına göre hesaplayıp bu değer üzerinden sigortalıya ödünç para vermek zorundadır.
+Uyarı — Hesaplama işi doğrudan sigortacıya yüklenmiş
+NLI ileri/geri 0.776316 / 0.859810 | Çelişki 0.004192 / 0.002394 | Ateşman farkı 9.884 | Kopya 0.8
+Tur 5 — Sigorta sözleşmesi en az bir yıldır yürürlükteyse ve bir yıllık primi ödenmişse sigorta ettirenin istemi üzerine sigortacı sigortalıya ödünç para vermek zorundadır. Bunun için istem anında genel kabul görmüş aktüerya kurallarına göre hesaplanan değer esas alınır.
+Uyarı — yok
+NLI ileri/geri 0.815733 / 0.675147 | Çelişki 0.001513 / 0.004670 | Ateşman farkı 53.903 | Kopya 0.6667
+Eğitime alınan hedef — Sigorta sözleşmesi en az bir yıldır yürürlükteyse ve bir yıllık primi ödenmişse sigorta ettirenin istemi üzerine sigortacı sigortalıya ödünç para vermek zorundadır. Bunun için istem anında genel kabul görmüş aktüerya kurallarına göre hesaplanan değer esas alınır.
+
+M0610 | 51 | düzeltildi
+Kaynak — Hakkında mahkûmiyet hükmü verilmiş ve bu hükümle ilgili olarak istinaf veya temyiz kanun yoluna başvurulmuş olması hâlinde, UYAP kayıtlarını incelemek suretiyle hükmü veren ilk derece mahkemesi de adlî kontrol kararı verebilir.
+Eski hedef — Hakkında mahkûmiyet kararı verilip istinaf ya da temyize gidilmişse, hükmü veren ilk derece mahkemesi de UYAP kayıtlarını inceleyerek adlî kontrol kararı verebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İstinaf veya temyiz, UYAP incelemesi ve ilk derece yetkisi tam.
+Tur 1 — Hakkında mahkûmiyet hükmü verilmiş ve bu hüküm için istinaf ya da temyize gidilmişse, hükmü veren ilk derece mahkemesi de UYAP kayıtlarını inceleyerek adlî kontrol kararı verebilir.
+Uyarı — yok
+NLI ileri/geri 0.550622 / 0.439119 | Çelişki 0.126220 / 0.047352 | Ateşman farkı 19.929 | Kopya 0.7308
+Eğitime alınan hedef — Hakkında mahkûmiyet hükmü verilmiş ve bu hüküm için istinaf ya da temyize gidilmişse, hükmü veren ilk derece mahkemesi de UYAP kayıtlarını inceleyerek adlî kontrol kararı verebilir.
+
+M0644 | 55 | düzeltildi
+Kaynak — Savaştan evvel başlamış olsa bile, birinci fıkrada yazılı haller dışında, nerede bulunursa bulunsun düşman devlet vatandaşıyla veya düşman devlet topraklarında oturan diğer kimselerle Türkiye Devleti zararına veya düşman devletin savaş gücüne olumlu etki yapacak nitelikte doğrudan doğruya veya dolaylı olarak ticaret yapan vatandaşa veya Türkiye'de oturan yabancıya iki yıldan beş yıla kadar hapis ve onbin güne kadar adlî para cezası verilir.
+Eski hedef — Savaştan önce başlamış olsa bile, birinci fıkradaki durumlar dışında, nerede olursa olsun düşman devlet vatandaşıyla ya da düşman devlet topraklarında yaşayan başkalarıyla Türkiye Devleti zararına veya düşman devletin savaş gücüne olumlu etki edecek biçimde doğrudan ya da dolaylı ticaret yapan vatandaşa veya Türkiye'de yaşayan yabancıya iki yıldan beş yıla kadar hapis ve onbin güne kadar adlî para cezası verilir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Birinci fıkra istisnası, ticaret kapsamı ve birlikte verilen iki ceza korunmuş.
+Tur 1 — Savaştan önce başlamış olsa bile, birinci fıkradaki durumlar dışında, nerede bulunursa bulunsun düşman devlet vatandaşıyla ya da düşman devlet topraklarında yaşayan başkalarıyla Türkiye Devleti zararına veya düşman devletin savaş gücüne olumlu etki yapacak nitelikte doğrudan ya da dolaylı ticaret yapan vatandaşa veya Türkiye'de yaşayan yabancıya iki yıldan beş yıla kadar hapis ve on bin güne kadar adlî para cezası verilir.
+Uyarı — yok
+NLI ileri/geri 0.611658 / 0.489900 | Çelişki 0.084079 / 0.110683 | Ateşman farkı 6.147 | Kopya 0.8136
+Eğitime alınan hedef — Savaştan önce başlamış olsa bile, birinci fıkradaki durumlar dışında, nerede bulunursa bulunsun düşman devlet vatandaşıyla ya da düşman devlet topraklarında yaşayan başkalarıyla Türkiye Devleti zararına veya düşman devletin savaş gücüne olumlu etki yapacak nitelikte doğrudan ya da dolaylı ticaret yapan vatandaşa veya Türkiye'de yaşayan yabancıya iki yıldan beş yıla kadar hapis ve on bin güne kadar adlî para cezası verilir.
+
+M0671 | 57 | düzeltildi
+Kaynak — Birinci fıkrada belirtilen rehin ve hapis haklarının, rehnin paraya çevrilmesi yoluyla ilamlı takip konusu yapılabilmeleri için, hem alacağın hem de rehin veya hapis hakkının, ilam veya ilam niteliğindeki belgelerde veya gemi sicil müdürlüğünde düzenlenmiş gemi ipoteği sözleşmesinde tespit edilmiş olması şarttır.
+Eski hedef — Birinci fıkradaki rehin ve hapis haklarının rehnin paraya çevrilmesi yoluyla ilamlı takibe konu olabilmesi için, hem alacağın hem de rehin veya hapis hakkının ilamda, ilam niteliğindeki belgelerde ya da gemi sicil müdürlüğünde yapılan gemi ipoteği sözleşmesinde saptanmış olması şarttır.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Hem alacağın hem hakkın tespit edilmesi şartı ve belge türleri tam.
+Tur 1 — Birinci fıkradaki rehin ve hapis haklarının rehnin paraya çevrilmesi yoluyla ilamlı takibe konulması için, hem alacağın hem de rehin veya hapis hakkının ilamda, ilam niteliğindeki belgelerde ya da gemi sicil müdürlüğünde yapılan gemi ipoteği sözleşmesinde tespit edilmiş olması gerekir.
+Uyarı — yok
+NLI ileri/geri 0.731355 / 0.598638 | Çelişki 0.022524 / 0.073848 | Ateşman farkı 8.662 | Kopya 0.8108
+Eğitime alınan hedef — Birinci fıkradaki rehin ve hapis haklarının rehnin paraya çevrilmesi yoluyla ilamlı takibe konulması için, hem alacağın hem de rehin veya hapis hakkının ilamda, ilam niteliğindeki belgelerde ya da gemi sicil müdürlüğünde yapılan gemi ipoteği sözleşmesinde tespit edilmiş olması gerekir.
+
+M0685 | 58 | düzeltildi
+Kaynak — Hâkim veya mahkemenin zorunlu gördüğü durumlarda, aynı anda görüntülü ve sesli iletişim tekniğinin kullanılması suretiyle yurt içinde bulunan sanığın sorgusu yapılabilir veya duruşmalara katılmasına karar verilebilir.
+Eski hedef — Hâkim veya mahkeme zorunlu görürse, yurt içindeki sanığın eşzamanlı görüntülü ve sesli iletişimle sorgusu yapılabilir veya duruşmalara katılmasına karar verilebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Zorunluluk değerlendirmesi ve eşzamanlı ses ve görüntü korunuyor.
+Tur 1 — Yurt içindeki sanık, hâkim veya mahkeme zorunlu görürse aynı anda sesli ve görüntülü iletişim yoluyla sorgulanabilir veya bu yolla duruşmalara katılmasına karar verilebilir.
+Uyarı — yok
+NLI ileri/geri 0.948842 / 0.930736 | Çelişki 0.000738 / 0.001168 | Ateşman farkı 20.796 | Kopya 0.6522
+Eğitime alınan hedef — Yurt içindeki sanık, hâkim veya mahkeme zorunlu görürse aynı anda sesli ve görüntülü iletişim yoluyla sorgulanabilir veya bu yolla duruşmalara katılmasına karar verilebilir.
+
+M0691 | 59 | düzeltildi
+Kaynak — Elkonulan gönderiler, ilgili posta görevlilerinin huzuru ile mühür altına alınıp derhâl elkoyma kararını veya emrini veren hâkim veya Cumhuriyet savcısına teslim edilir.
+Eski hedef — Elkonulan gönderiler, ilgili posta görevlilerinin önünde mühürlenip hemen elkoyma kararını ya da emrini veren hâkime veya Cumhuriyet savcısına teslim edilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Posta görevlileri önünde mühürleme ve derhal teslim sırası tam.
+Tur 1 — El konulan gönderiler ilgili posta görevlilerinin önünde mühürlenir ve derhâl el koyma kararını veya emrini veren hâkime ya da Cumhuriyet savcısına teslim edilir.
+Uyarı — yok
+NLI ileri/geri 0.814795 / 0.533706 | Çelişki 0.015597 / 0.028025 | Ateşman farkı 9.538 | Kopya 0.5652
+Eğitime alınan hedef — El konulan gönderiler ilgili posta görevlilerinin önünde mühürlenir ve derhâl el koyma kararını veya emrini veren hâkime ya da Cumhuriyet savcısına teslim edilir.
+
+M0720 | 62 | düzeltildi
+Kaynak — Anılan müteahhitlerin bu işverenlerdeki her çeşit teminat ve hakedişleri üzerinde yapılacak her türlü devir ve el değiştirme işlemleri veya haciz ve icra takibi bu işte çalışan işçilerin ücret alacaklarını karşılayacak kısım ayrıldıktan sonra, kalan kısım üzerinde hüküm ifade eder.
+Eski hedef — Bu müteahhitlerin söz konusu işverenlerdeki her tür teminat ve hakedişinden önce bu işte çalışan işçilerin ücret alacaklarını karşılayacak kısım ayrılır. Her türlü devir ve el değiştirme işlemi veya haciz ve icra takibi yalnız kalan kısım üzerinde hüküm doğurur.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Ücret alacağı ayrıldıktan sonra yalnız kalana işlem yapılması korunuyor.
+Tur 1 — Bu müteahhitlerin söz konusu işverenlerdeki her türlü teminat ve hakedişleri üzerinde yapılacak tüm devir ve el değiştirme işlemleri veya haciz ve icra takibi, bu işteki işçilerin ücret alacaklarını karşılayacak tutar ayrıldıktan sonra kalan kısımda hüküm doğurur.
+Uyarı — yok
+NLI ileri/geri 0.724717 / 0.674565 | Çelişki 0.027940 / 0.011653 | Ateşman farkı 7.572 | Kopya 0.8056
+Eğitime alınan hedef — Bu müteahhitlerin söz konusu işverenlerdeki her türlü teminat ve hakedişleri üzerinde yapılacak tüm devir ve el değiştirme işlemleri veya haciz ve icra takibi, bu işteki işçilerin ücret alacaklarını karşılayacak tutar ayrıldıktan sonra kalan kısımda hüküm doğurur.
+
+M0755 | 64 | düzeltildi
+Kaynak — İşçi, kendisine teslim edilen malzeme veya iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse, işverene karşı onun kullanılmaz hâle geldiği gündeki rayiç bedeli kadar sorumludur.
+Eski hedef — İşçi kendisine teslim edilen malzeme veya iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse işverene karşı sorumludur. Bu sorumluluk, malzeme veya aracın kullanılmaz hâle geldiği günkü piyasa değeri kadardır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Kusur ve kullanılmaz olduğu gündeki piyasa değeri korunuyor.
+Tur 1 — İşçi kendisine verilen malzeme veya iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse işverene karşı bunların kullanılmaz hâle geldiği günkü rayiç bedeli kadar sorumludur.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.654303 / 0.918588 | Çelişki 0.006666 / 0.006925 | Ateşman farkı 1.082 | Kopya 0.8696
+Tur 3 — İşçi kendisine teslim edilen malzeme veya iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse işverene karşı o malzeme veya aracın kullanılmaz olduğu günkü piyasa değeri kadar sorumludur.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.457769 / 0.376166 | Çelişki 0.035600 / 0.043758 | Ateşman farkı -4.061 | Kopya 0.7692
+Tur 4 — İşçi kendi kusuruyla kendisine teslim edilen malzemeyi veya iş araçlarını kullanılmaz hâle getirirse o günkü rayiç bedel kadar işverene karşı sorumludur.
+Uyarı — olumsuzluk
+NLI ileri/geri 0.916999 / 0.891026 | Çelişki 0.006968 / 0.004658 | Ateşman farkı 12.374 | Kopya 0.8095
+Tur 5 — İşçi, kendisine verilen malzemeyi ya da iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse işverene karşı sorumludur. Sorumluluğu, bunların kullanılmaz hâle geldiği günkü rayiç bedel kadardır.
+Uyarı — yok
+NLI ileri/geri 0.745613 / 0.901152 | Çelişki 0.012528 / 0.002804 | Ateşman farkı 28.207 | Kopya 0.64
+Eğitime alınan hedef — İşçi, kendisine verilen malzemeyi ya da iş araçlarını kendi kusuruyla kullanılmaz hâle getirirse işverene karşı sorumludur. Sorumluluğu, bunların kullanılmaz hâle geldiği günkü rayiç bedel kadardır.
+
+M0760 | 65 | düzeltildi
+Kaynak — Elkonulan eşya, soruşturma evresinde Cumhuriyet Başsavcılığı, kovuşturma evresinde mahkeme tarafından, bakım ve gözetimiyle ilgili tedbirleri almak ve istendiğinde derhâl iade edilmek koşuluyla, muhafaza edilmek üzere, şüpheliye, sanığa veya diğer bir kişiye teslim edilebilir.
+Eski hedef — Elkonulan eşya, soruşturmada Cumhuriyet Başsavcılığınca, kovuşturmada ise mahkemece bakım ve gözetim önlemleri alınmak ve istendiğinde hemen geri verilmek şartıyla saklanmak üzere şüpheliye, sanığa ya da başka bir kişiye teslim edilebilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Evreye göre teslim makamları ve hemen iade koşulu doğru.
+Tur 1 — El konulan eşya, soruşturma aşamasında Cumhuriyet Başsavcılığınca, kovuşturma aşamasında mahkemece bakım ve gözetim önlemleri alınmak ve istendiğinde hemen geri verilmek şartıyla saklanmak üzere şüpheliye, sanığa ya da başka bir kişiye teslim edilebilir.
+Uyarı — yok
+NLI ileri/geri 0.929414 / 0.901730 | Çelişki 0.002947 / 0.002186 | Ateşman farkı 11.17 | Kopya 0.4688
+Eğitime alınan hedef — El konulan eşya, soruşturma aşamasında Cumhuriyet Başsavcılığınca, kovuşturma aşamasında mahkemece bakım ve gözetim önlemleri alınmak ve istendiğinde hemen geri verilmek şartıyla saklanmak üzere şüpheliye, sanığa ya da başka bir kişiye teslim edilebilir.
+
+M0777 | 67 | düzeltildi
+Kaynak — Bilirkişilik görevi, mahkemece yapılan davete uyup tayin edilen gün ve saatte mahkemede hazır bulunmayı, yemin etmeyi ve bilgisine başvurulan konuda süresinde oy ve görüşünü mahkemeye bildirmeyi kapsar.
+Eski hedef — Bilirkişi mahkemenin çağrısına uyup belirlenen gün ve saatte mahkemede hazır bulunmak ve yemin etmekle görevlidir. Ayrıca kendisine sorulan konuda oy ve görüşünü süresinde mahkemeye bildirmekle görevlidir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Hazır bulunma, yemin ve süresinde oy ve görüş tam.
+Tur 1 — Bilirkişinin görevi mahkemenin çağrısına uyarak belirlenen gün ve saatte mahkemede bulunmayı, yemin etmeyi ve kendisine sorulan konuda oy ve görüşünü süresinde mahkemeye bildirmeyi kapsar.
+Uyarı — yok
+NLI ileri/geri 0.506994 / 0.456300 | Çelişki 0.048436 / 0.025199 | Ateşman farkı 1.878 | Kopya 0.7083
+Eğitime alınan hedef — Bilirkişinin görevi mahkemenin çağrısına uyarak belirlenen gün ve saatte mahkemede bulunmayı, yemin etmeyi ve kendisine sorulan konuda oy ve görüşünü süresinde mahkemeye bildirmeyi kapsar.
+
+M0850 | 70 | düzeltildi
+Kaynak — Ölen kiracının ortakları veya bu ortakların aynı meslek ve sanatı yürüten mirasçıları ve ölen kiracı ile birlikte aynı konutta oturanlar, sözleşmeye ve kanun hükümlerine uydukları sürece, taraf olarak kira sözleşmesini sürdürebilirler.
+Eski hedef — Ölen kiracının ortakları, bu ortakların aynı meslek ve sanatı sürdüren mirasçıları ile ölen kiracıyla aynı evde yaşayanlar, sözleşmeye ve yasa kurallarına uydukları sürece taraf olarak kira sözleşmesini sürdürebilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Ortaklar, nitelikli mirasçılar ve birlikte oturanlar için uyma şartı tam.
+Tur 1 — Ölen kiracının ortakları veya bu ortakların aynı meslek ve sanatı sürdüren mirasçıları ile ölen kiracıyla aynı konutta oturanlar, sözleşmeye ve kanun hükümlerine uydukları sürece taraf olarak kira sözleşmesini sürdürebilir.
+Uyarı — yüksek örtüşme | NLI çelişki riski
+NLI ileri/geri 0.289277 / 0.317062 | Çelişki 0.042826 / 0.219830 | Ateşman farkı 2.717 | Kopya 0.8966
+Tur 3 — Ölen kiracının ortakları veya bu ortakların aynı meslek ve sanatı sürdüren mirasçıları ve ölen kiracıyla aynı evde oturanlar, sözleşme ve kanun hükümlerine uydukları sürece kira sözleşmesini taraf olarak sürdürebilir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.247831 / 0.528329 | Çelişki 0.014282 / 0.011371 | Ateşman farkı 6.873 | Kopya 0.8276
+Tur 4 — Ölen kiracının ortakları veya bu ortakların aynı meslek ve sanatı sürdüren mirasçıları ile ölen kiracıyla aynı konutta oturan kişiler, sözleşmeye ve kanun hükümlerine uydukları sürece taraf olarak kira sözleşmesini sürdürebilir.
+Uyarı — yok
+NLI ileri/geri 0.429663 / 0.323092 | Çelişki 0.007654 / 0.004650 | Ateşman farkı 1.4 | Kopya 0.8333
+Eğitime alınan hedef — Ölen kiracının ortakları veya bu ortakların aynı meslek ve sanatı sürdüren mirasçıları ile ölen kiracıyla aynı konutta oturan kişiler, sözleşmeye ve kanun hükümlerine uydukları sürece taraf olarak kira sözleşmesini sürdürebilir.
+
+M0872 | 72 | düzeltildi
+Kaynak — Hazır bulunanlar listesinde adı bulunan senede bağlanmamış payların, ilmuhaberlerin nama yazılı payların sahipleri ve Sermaye Piyasası Kanununun 13 üncü maddesi uyarınca kayden izlenen pay sahipleri veya anılanların temsilcileri genel kurula katılır.
+Eski hedef — Hazır bulunanlar listesinde adı yazan senede bağlanmamış payların, ilmuhaberlerin, nama yazılı payların sahipleri ile Sermaye Piyasası Kanununun 13 üncü maddesine göre kayden izlenen pay sahipleri ya da bunların temsilcileri genel kurula katılır.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Pay türleri, liste koşulu, temsil ve 13 üncü madde atfı mevcut.
+Tur 1 — Hazır bulunanlar listesinde adı yer alan senede bağlanmamış payların, ilmuhaberlerin ve nama yazılı payların sahipleri ile Sermaye Piyasası Kanununun 13 üncü maddesine göre kayden izlenen pay sahipleri veya bu kişilerin temsilcileri genel kurula katılır.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.663906 / 0.160081 | Çelişki 0.013286 / 0.023613 | Ateşman farkı 2.396 | Kopya 0.8065
+Tur 3 — Hazır bulunanlar listesinde adı bulunan senede bağlanmamış payların, ilmuhaberlerin, nama yazılı payların sahipleri ile Sermaye Piyasası Kanununun 13 üncü maddesine göre kayden izlenen pay sahipleri veya bu kişilerin temsilcileri genel kurula katılır.
+Uyarı — yüksek örtüşme | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.220838 / 0.056963 | Çelişki 0.005488 / 0.012568 | Ateşman farkı 1.451 | Kopya 0.8621
+Tur 4 — Hazır bulunanlar listesinde adı geçen senede bağlanmamış payların, ilmuhaberlerin ve nama yazılı payların sahipleri ile Sermaye Piyasası Kanununun 13 üncü maddesi gereği kayden izlenen pay sahipleri veya bu kişilerin temsilcileri genel kurula katılır.
+Uyarı — yok
+NLI ileri/geri 0.566675 / 0.383786 | Çelişki 0.013228 / 0.023443 | Ateşman farkı 2.648 | Kopya 0.8333
+Eğitime alınan hedef — Hazır bulunanlar listesinde adı geçen senede bağlanmamış payların, ilmuhaberlerin ve nama yazılı payların sahipleri ile Sermaye Piyasası Kanununun 13 üncü maddesi gereği kayden izlenen pay sahipleri veya bu kişilerin temsilcileri genel kurula katılır.
+
+M0877 | 73 | düzeltildi
+Kaynak — Bir mirasçı ödemeden aciz hâlinde ise, mirasın açılması üzerine diğer mirasçılar, haklarının korunması için gerekli önlemlerin gecikmeksizin alınmasını sulh mahkemesinden isteyebilirler.
+Eski hedef — Bir mirasçı borçlarını ödeyemez durumdaysa, miras açılınca öteki mirasçılar haklarını korumak için gereken önlemlerin gecikmeden alınmasını sulh mahkemesinden isteyebilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Aciz hâli, mirasın açılması ve gecikmeden önlem isteme yetkisi tam.
+Tur 1 — Bir mirasçı ödemeden aciz hâlindeyse, miras açılınca diğer mirasçılar haklarını korumak için gereken önlemlerin gecikmeden alınmasını sulh mahkemesinden isteyebilir.
+Uyarı — yok
+NLI ileri/geri 0.786475 / 0.735947 | Çelişki 0.020346 / 0.006611 | Ateşman farkı 9.952 | Kopya 0.5789
+Eğitime alınan hedef — Bir mirasçı ödemeden aciz hâlindeyse, miras açılınca diğer mirasçılar haklarını korumak için gereken önlemlerin gecikmeden alınmasını sulh mahkemesinden isteyebilir.
+
+M0898 | 75 | düzeltildi
+Kaynak — Tanıma, babanın, nüfus memuruna veya mahkemeye yazılı başvurusu ya da resmî senette veya vasiyetnamesinde yapacağı beyanla olur.
+Eski hedef — Baba nüfus memuruna veya mahkemeye yazılı başvuruyla ya da resmî senette veya vasiyetnamesinde beyanda bulunarak çocuğu tanır.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Babanın yazılı başvuru ve belgeyle beyan yolları korunuyor.
+Tur 1 — Tanıma, babanın nüfus memuruna ya da mahkemeye yazılı başvurması veya resmî senette ya da vasiyetnamesinde beyanda bulunmasıyla gerçekleşir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.903691 / 0.867690 | Çelişki 0.008058 / 0.006239 | Ateşman farkı -2.741 | Kopya 0.7778
+Tur 3 — Baba, nüfus memuruna veya mahkemeye yazılı başvuru yaparak ya da resmî senet veya vasiyetnamesinde beyanda bulunarak tanımayı gerçekleştirir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.764670 / 0.971603 | Çelişki 0.009264 / 0.002478 | Ateşman farkı -4.973 | Kopya 0.5556
+Tur 4 — Tanıma, babanın nüfus memuruna ya da mahkemeye yazılı başvurusu veya resmî senette ya da vasiyetnamesinde beyanı ile olur.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.634230 / 0.586817 | Çelişki 0.032948 / 0.053171 | Ateşman farkı 8.418 | Kopya 0.8889
+Tur 5 — Tanıma için baba nüfus memuruna ya da mahkemeye yazılı başvuruda bulunur veya resmî senette ya da vasiyetnamesinde beyanda bulunur.
+Uyarı — yok
+NLI ileri/geri 0.725272 / 0.722742 | Çelişki 0.016067 / 0.018392 | Ateşman farkı 5.104 | Kopya 0.6842
+Eğitime alınan hedef — Tanıma için baba nüfus memuruna ya da mahkemeye yazılı başvuruda bulunur veya resmî senette ya da vasiyetnamesinde beyanda bulunur.
+
+M0909 | 77 | düzeltildi
+Kaynak — Uyuşmazlık konusu vakıaları ispata elverişli yazılı veya basılı metin, senet, çizim, plan, kroki, fotoğraf, film, görüntü veya ses kaydı gibi veriler ile elektronik ortamdaki veriler ve bunlara benzer bilgi taşıyıcıları bu Kanuna göre belgedir.
+Eski hedef — Bu Kanuna göre belge; uyuşmazlık konusu olayları kanıtlamaya yarayan yazılı veya basılı metin, senet, çizim, plan, kroki, fotoğraf, film, görüntü ya da ses kaydı gibi veriler ile elektronik veriler ve benzer bilgi taşıyıcılarıdır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İspata elverişlilik ve elektronik veriler dahil belge kapsamı tam.
+Tur 1 — Uyuşmazlık konusu olayları kanıtlamaya elverişli yazılı ya da basılı metin, senet, çizim, plan, kroki, fotoğraf, film, görüntü veya ses kaydı gibi veriler, elektronik veriler ve benzeri bilgi taşıyıcıları bu Kanuna göre belge sayılır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.204720 / 0.440190 | Çelişki 0.046330 / 0.093226 | Ateşman farkı 5.51 | Kopya 0.7879
+Tur 3 — Bu Kanuna göre belgeler; uyuşmazlık konusu olayları ispata elverişli yazılı veya basılı metin, senet, çizim, plan, kroki, fotoğraf, film, görüntü ya da ses kaydı gibi veriler ile elektronik veriler ve benzer bilgi taşıyıcılarıdır.
+Uyarı — yok
+NLI ileri/geri 0.705732 / 0.611656 | Çelişki 0.016744 / 0.011813 | Ateşman farkı 51.01 | Kopya 0.8485
+Eğitime alınan hedef — Bu Kanuna göre belgeler; uyuşmazlık konusu olayları ispata elverişli yazılı veya basılı metin, senet, çizim, plan, kroki, fotoğraf, film, görüntü ya da ses kaydı gibi veriler ile elektronik veriler ve benzer bilgi taşıyıcılarıdır.
+
+M1083 | 91 | düzeltildi
+Kaynak — Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.
+Eski hedef — Birinci fıkradaki suçtan yabancı mahkemede ceza alan, beraat eden, herhangi bir nedenle davası veya cezası düşen ya da suçu kovuşturulabilir olmaktan çıkan yabancı kişi, Adalet Bakanının isteğiyle Türkiye'de yeniden yargılanır.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Yabancı hakkında yeniden yargılama halleri ve Bakanın istemi tam.
+Tur 1 — Birinci fıkradaki suçtan yabancı mahkemece mahkûm edilen, beraat eden, herhangi bir nedenle davası veya cezası düşen ya da suçu kovuşturulabilir olmaktan çıkan yabancı, Adalet Bakanının talebi üzerine Türkiye'de yeniden yargılanır.
+Uyarı — yüksek örtüşme | NLI çelişki riski
+NLI ileri/geri 0.579994 / 0.641568 | Çelişki 0.166476 / 0.068662 | Ateşman farkı 15.835 | Kopya 0.8621
+Tur 3 — Birinci fıkraya giren suçtan yabancı mahkemede mahkûm edilen ya da herhangi bir nedenle davası veya cezası düşen, beraat eden veya suçu kovuşturulabilir olmaktan çıkan yabancı, Adalet Bakanının istemiyle Türkiye'de yeniden yargılanır.
+Uyarı — yok
+NLI ileri/geri 0.757227 / 0.765230 | Çelişki 0.002302 / 0.003129 | Ateşman farkı 16.749 | Kopya 0.8333
+Eğitime alınan hedef — Birinci fıkraya giren suçtan yabancı mahkemede mahkûm edilen ya da herhangi bir nedenle davası veya cezası düşen, beraat eden veya suçu kovuşturulabilir olmaktan çıkan yabancı, Adalet Bakanının istemiyle Türkiye'de yeniden yargılanır.
+
+M1102 | 92 | düzeltildi
+Kaynak — Devlet topraklarının tamamını veya bir kısmını yabancı bir devletin egemenliği altına koymaya veya Devletin bağımsızlığını zayıflatmaya veya birliğini bozmaya veya Devletin egemenliği altında bulunan topraklardan bir kısmını Devlet idaresinden ayırmaya yönelik bir fiil işleyen kimse, ağırlaştırılmış müebbet hapis cezası ile cezalandırılır.
+Eski hedef — Devlet toprağının hepsini veya bir bölümünü yabancı bir devletin egemenliğine sokmaya, Devletin bağımsızlığını zayıflatmaya, birliğini bozmaya veya egemenliği altındaki toprakların bir bölümünü Devlet yönetiminden ayırmaya yönelik bir eylem yapan kişiye ağırlaştırılmış müebbet hapis cezası verilir.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Dört amaç ve ağırlaştırılmış müebbet cezası korunuyor.
+Tur 1 — Devlet topraklarının tümünü veya bir bölümünü yabancı bir devletin egemenliğine sokmaya, Devletin bağımsızlığını zayıflatmaya, birliğini bozmaya veya Devletin egemenliği altındaki toprakların bir bölümünü Devlet yönetiminden ayırmaya yönelik bir fiil işleyen kişiye ağırlaştırılmış müebbet hapis cezası verilir.
+Uyarı — yok
+NLI ileri/geri 0.451044 / 0.312802 | Çelişki 0.021334 / 0.010567 | Ateşman farkı 7.906 | Kopya 0.7222
+Eğitime alınan hedef — Devlet topraklarının tümünü veya bir bölümünü yabancı bir devletin egemenliğine sokmaya, Devletin bağımsızlığını zayıflatmaya, birliğini bozmaya veya Devletin egemenliği altındaki toprakların bir bölümünü Devlet yönetiminden ayırmaya yönelik bir fiil işleyen kişiye ağırlaştırılmış müebbet hapis cezası verilir.
+
+M1103 | 93 | düzeltildi
+Kaynak — Aleyhine tanıklıkta bulunulan kişi ile ilgili olarak gözaltına alma ve tutuklama dışında başka bir koruma tedbiri uygulanmışsa, yüklenen fiili işlemediğinden dolayı hakkında beraat kararı veya kovuşturmaya yer olmadığına dair karar verilmiş olması koşuluyla, yukarıdaki fıkralara göre verilecek ceza yarı oranında artırılır.
+Eski hedef — Aleyhine tanıklık yapılan kişiye gözaltı ve tutuklama dışında bir koruma tedbiri uygulanmışsa, yüklenen fiili işlemediği için hakkında beraat veya kovuşturmaya yer olmadığı kararı verilmesi şartıyla yukarıdaki fıkralara göre verilecek ceza yarı oranında artırılır.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Tedbir istisnaları, beraat gerekçesi ve yarı artırım doğru.
+Tur 1 — Aleyhine tanıklık yapılan kişiye gözaltına alma ve tutuklama dışında bir koruma tedbiri uygulanmışsa, yüklenen fiili işlemediği için hakkında beraat kararı veya kovuşturmaya yer olmadığı kararı verilmiş olması koşuluyla yukarıdaki fıkralara göre verilecek ceza yarı oranında artırılır.
+Uyarı — yok
+NLI ileri/geri 0.623048 / 0.270417 | Çelişki 0.004497 / 0.008234 | Ateşman farkı 12.37 | Kopya 0.8286
+Eğitime alınan hedef — Aleyhine tanıklık yapılan kişiye gözaltına alma ve tutuklama dışında bir koruma tedbiri uygulanmışsa, yüklenen fiili işlemediği için hakkında beraat kararı veya kovuşturmaya yer olmadığı kararı verilmiş olması koşuluyla yukarıdaki fıkralara göre verilecek ceza yarı oranında artırılır.
+
+M1140 | 96 | çıkarıldı
+Kaynak — Taşıyıcı, sözleşme uyarınca eşyayı sıcağa, soğuğa, ısı değişikliklerine, neme, sarsıntılara ya da benzer etkilere karşı özel olarak koruma yükümlülüğü altında ise, birinci fıkranın (d) bendine ancak, hâl ve şartlara göre, özellikle de gerekli donanımın seçimi, bakımı ve kullanımına ilişkin kendisine düşen tüm önlemleri almış ve özel talimatlara uygun davranmış bulunması hâlinde dayanabilir.
+Eski hedef — Taşıyıcı sözleşmeyle malı sıcağa, soğuğa, ısı değişimlerine, neme, sarsıntıya veya benzer etkilere karşı özel koruma borcu üstlenmişse, birinci fıkranın (d) bendine ancak belli koşullarda dayanabilir. Bunun için duruma göre, özellikle de gerekli donanımın seçimi, bakımı ve kullanımında kendine düşen tüm önlemleri almış ve özel talimatlara uymuş olması şarttır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Özel koruma, tüm önlemler ve özel talimat şartları korunuyor.
+Tur 1 — Taşıyıcı sözleşme gereği eşyayı sıcağa, soğuğa, ısı değişimlerine, neme, sarsıntılara veya benzer etkilere karşı özel olarak korumak zorundaysa birinci fıkranın (d) bendine ancak duruma göre özellikle gerekli donanımın seçimi, bakımı ve kullanımı için kendine düşen tüm önlemleri alıp özel talimatlara uymuşsa dayanabilir.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.214585 / 0.202284 | Çelişki 0.006450 / 0.005930 | Ateşman farkı 21.832 | Kopya 0.7105
+Tur 3 — Taşıyıcı sözleşme gereği eşyayı sıcağa, soğuğa, ısı değişimlerine, neme, sarsıntıya veya benzer etkilere karşı özel olarak korumakla yükümlüyse, birinci fıkranın (d) bendine ancak belli koşullarda dayanabilir. Bunun için koşullara göre, özellikle de gerekli donanımın seçimi, bakımı ve kullanımında kendine düşen tüm önlemleri almış ve özel talimatlara uymuş olması şarttır.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.289737 / 0.284109 | Çelişki 0.094172 / 0.212389 | Ateşman farkı 71.334 | Kopya 0.6444
+Tur 4 — Taşıyıcı sözleşme gereği eşyayı sıcağa, soğuğa, ısı değişimlerine, neme, sarsıntıya veya benzer etkilere karşı özel olarak korumak zorundaysa, birinci fıkranın (d) bendine ancak belli koşullarda dayanabilir. Bunun için duruma göre, özellikle de gerekli donanımın seçimi, bakımı ve kullanımında kendine düşen tüm önlemleri almış ve özel talimatlara uymuş olması şarttır.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.351768 / 0.174543 | Çelişki 0.005869 / 0.002758 | Ateşman farkı 72.973 | Kopya 0.6444
+Eğitime alınan hedef — yok
+
+M1149 | 98 | düzeltildi
+Kaynak — Su yollarını düzeltme, sulama, bataklık yerlerini kurutma, yol açma, orman yetiştirme, arazileri toplulaştırma gibi iyileştirme işleri, ancak ilgili maliklerin ortak girişimleriyle yapılabilecekse, arazinin yarısından fazlasına sahip bulunmak koşuluyla maliklerin üçte ikisinin bu yolda karar vermeleri gerekir.
+Eski hedef — Su yolu düzeltme, sulama, bataklık kurutma, yol açma, orman kurma ve arazi toplulaştırma gibi iyileştirme işleri ancak ilgili sahiplerin ortak çalışmasıyla yapılabilecekse, bu konuda ortak karar alınması gerekir. Karar için sahiplerin üçte ikisinin oyu ve bu kişilerin arazinin yarısından çoğuna sahip olması şarttır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Maliklerin üçte ikisi ve arazinin yarısından fazlası birlikte mevcut.
+Tur 1 — Su yollarını düzeltme, sulama, bataklıkları kurutma, yol açma, orman yetiştirme ve arazi toplulaştırma gibi iyileştirmeler ancak ilgili maliklerin ortak girişimiyle yapılabilecekse maliklerin üçte ikisinin bu yönde karar vermesi ve bu kişilerin arazinin yarısından fazlasına sahip olması gerekir.
+Uyarı — yok
+NLI ileri/geri 0.361856 / 0.548521 | Çelişki 0.007300 / 0.010788 | Ateşman farkı 6.348 | Kopya 0.7297
+Eğitime alınan hedef — Su yollarını düzeltme, sulama, bataklıkları kurutma, yol açma, orman yetiştirme ve arazi toplulaştırma gibi iyileştirmeler ancak ilgili maliklerin ortak girişimiyle yapılabilecekse maliklerin üçte ikisinin bu yönde karar vermesi ve bu kişilerin arazinin yarısından fazlasına sahip olması gerekir.
+
+M1157 | 100 | düzeltildi
+Kaynak — Üst sınır belirlenmeksizin verilmiş olan kredi mektubunda mektuptan yararlanacak kişi, bu mektupla ilgili olanlar arasındaki ilişkiye açıkça uygun olmayan fazla bir istemde bulunursa mektup gönderilen, durumu gönderene bildirmek ve cevap alıncaya kadar ödemeyi ertelemek zorundadır.
+Eski hedef — Üst sınır konmadan verilen kredi mektubunda yararlanacak kişi, taraflar arasındaki ilişkiye açıkça uymayan yüksek bir istekte bulunursa, mektubu alan kişi durumu gönderene haber vermek zorundadır. Ayrıca yanıt gelene kadar ödemeyi ertelemek zorundadır.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Üst sınır yokluğu, açık uyumsuzluk, bildirim ve yanıt bekleme korunmuş.
+Tur 1 — Üst sınırı olmayan kredi mektubundan yararlanacak kişi, mektupla ilgili kişiler arasındaki ilişkiye açıkça uymayan aşırı bir talepte bulunursa mektubu alan kişi durumu gönderene bildirmek ve yanıt alana kadar ödemeyi ertelemek zorundadır.
+Uyarı — yok
+NLI ileri/geri 0.855538 / 0.832391 | Çelişki 0.002132 / 0.001989 | Ateşman farkı 10.588 | Kopya 0.6774
+Eğitime alınan hedef — Üst sınırı olmayan kredi mektubundan yararlanacak kişi, mektupla ilgili kişiler arasındaki ilişkiye açıkça uymayan aşırı bir talepte bulunursa mektubu alan kişi durumu gönderene bildirmek ve yanıt alana kadar ödemeyi ertelemek zorundadır.
+
+M1169 | 102 | düzeltildi
+Kaynak — Cumhuriyet savcısı, ihbar veya başka bir suretle bir suçun işlendiği izlenimini veren bir hâli öğrenir öğrenmez kamu davasını açmaya yer olup olmadığına karar vermek üzere hemen işin gerçeğini araştırmaya başlar.
+Eski hedef — Cumhuriyet savcısı ihbarla veya başka bir yolla bir suç işlendiği izlenimi veren bir durumu öğrenir öğrenmez hemen işin gerçeğini araştırmaya başlar. Bu araştırma kamu davası açmaya yer olup olmadığına karar vermek için yapılır.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Araştırmanın hemen başlaması ve kamu davası açma amacı korunuyor.
+Tur 2 — Cumhuriyet savcısı, ihbar veya başka bir yolla bir suç işlendiği izlenimi veren bir durumu öğrenir öğrenmez kamu davası açmaya yer olup olmadığına karar vermek için hemen işin gerçeğini araştırmaya başlar.
+Uyarı — yok
+NLI ileri/geri 0.920280 / 0.905782 | Çelişki 0.001913 / 0.003260 | Ateşman farkı 5.357 | Kopya 0.8
+Eğitime alınan hedef — Cumhuriyet savcısı, ihbar veya başka bir yolla bir suç işlendiği izlenimi veren bir durumu öğrenir öğrenmez kamu davası açmaya yer olup olmadığına karar vermek için hemen işin gerçeğini araştırmaya başlar.
+
+M1193 | 104 | çıkarıldı
+Kaynak — 24/7/2001 tarihli ve 24472 sayılı Resmî Gazetede yayımlanan 27/11/1992 tarihli Petrol Kirliliğinden Doğan Zararın Hukuki Sorumluluğu ile İlgili Uluslararası Sözleşmenin 1 inci maddesinin altıncı paragrafında tanımlanan “kirlenme zararı” hakkında bu Sözleşme ve 18/7/2001 tarihli ve 24466 sayılı Resmî Gazetede yayımlanan 27/11/1992 tarihli Petrol Kirliliği Zararının Tazmini İçin Bir Uluslararası Fonun Kurulması ile İlgili Uluslararası Sözleşme hükümleri uygulanır.
+Eski hedef — 24/7/2001 günlü ve 24472 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliğinden Doğan Zararın Hukuki Sorumluluğu ile İlgili Uluslararası Sözleşmenin 1 inci maddesinin altıncı paragrafındaki "kirlenme zararı" için bu Sözleşme kuralları uygulanır. Ayrıca 18/7/2001 günlü ve 24466 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliği Zararının Tazmini İçin Bir Uluslararası Fonun Kurulması ile İlgili Uluslararası Sözleşme kuralları geçerli olur.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — İki sözleşmenin adları, tarihler ve paragraf atfı tam.
+Tur 2 — 24/7/2001 günlü ve 24472 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliğinden Doğan Zararın Hukuki Sorumluluğu ile İlgili Uluslararası Sözleşmenin 1 inci maddesinin altıncı paragrafında tanımlanan "kirlenme zararı" için bu Sözleşme kuralları uygulanır. Ayrıca 18/7/2001 günlü ve 24466 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliği Zararının Tazmini İçin Bir Uluslararası Fonun Kurulması ile İlgili Uluslararası Sözleşme hükümleri de uygulanır.
+Uyarı — yüksek örtüşme | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.002983 / 0.009999 | Çelişki 0.000570 / 0.002382 | Ateşman farkı 65.443 | Kopya 0.86
+Tur 3 — 24/7/2001 günlü ve 24472 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliğinden Doğan Zararın Hukuki Sorumluluğu ile İlgili Uluslararası Sözleşmenin 1 inci maddesinin altıncı paragrafında tanımlanan "kirlenme zararı" için bu Sözleşme kuralları uygulanır. Ayrıca 18/7/2001 günlü ve 24466 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliği Zararının Tazmini İçin Bir Uluslararası Fonun Kurulması ile İlgili Uluslararası Sözleşme hükümleri de geçerlidir.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.010125 / 0.056362 | Çelişki 0.002741 / 0.010934 | Ateşman farkı 65.443 | Kopya 0.84
+Tur 4 — 24/7/2001 günlü ve 24472 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliğinden Doğan Zararın Hukuki Sorumluluğu ile İlgili Uluslararası Sözleşmenin 1 inci maddesinin altıncı paragrafında tanımlanan "kirlenme zararı" için bu Sözleşme hükümleri uygulanır. Aynı zarar için 18/7/2001 günlü ve 24466 sayılı Resmî Gazetede çıkan 27/11/1992 tarihli Petrol Kirliliği Zararının Tazmini İçin Bir Uluslararası Fonun Kurulması ile İlgili Uluslararası Sözleşme kuralları da uygulanır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.194421 / 0.318415 | Çelişki 0.015683 / 0.103598 | Ateşman farkı 65.08 | Kopya 0.8462
+Eğitime alınan hedef — yok
+
+M1279 | 107 | düzeltildi
+Kaynak — Yazılı şekil şartının yerine getirilmiş sayılması için, tahkim sözleşmesinin taraflarca imzalanmış yazılı bir belgeye veya taraflar arasında teati edilen mektup, telgraf, teleks, faks gibi bir iletişim aracına veya elektronik ortama geçirilmiş olması ya da dava dilekçesinde yazılı bir tahkim sözleşmesinin varlığının iddia edilmesine davalının verdiği cevap dilekçesinde itiraz edilmemiş olması yeterlidir.
+Eski hedef — Tahkim sözleşmesinin yazılı şekil şartını sağlaması için tarafların imzaladığı yazılı bir belgeye ya da aralarında gidip gelen mektup, telgraf, teleks, faks gibi bir iletişim aracına veya elektronik ortama geçirilmesi yeterlidir. Dava dilekçesinde yazılı bir tahkim sözleşmesi öne sürüldüğünde davalının yanıt dilekçesinde buna itiraz etmemiş olması aynı şekilde yeterlidir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Yazılılık için belge, iletişim, elektronik ortam ve itiraz etmeme yolları tam.
+Tur 2 — Tahkim sözleşmesinin yazılı şekil şartını sağlaması için tarafların imzaladığı yazılı bir belgeye ya da birbirlerine gönderdikleri mektup, telgraf, teleks, faks gibi bir iletişim aracına veya elektronik ortama geçirilmesi yeterlidir. Dava dilekçesinde yazılı bir tahkim sözleşmesinin varlığı ileri sürülürse davalının cevap dilekçesinde buna itiraz etmemiş olması aynı şekilde yeterlidir.
+Uyarı — yok
+NLI ileri/geri 0.397706 / 0.270263 | Çelişki 0.005332 / 0.002923 | Ateşman farkı 69.682 | Kopya 0.7083
+Eğitime alınan hedef — Tahkim sözleşmesinin yazılı şekil şartını sağlaması için tarafların imzaladığı yazılı bir belgeye ya da birbirlerine gönderdikleri mektup, telgraf, teleks, faks gibi bir iletişim aracına veya elektronik ortama geçirilmesi yeterlidir. Dava dilekçesinde yazılı bir tahkim sözleşmesinin varlığı ileri sürülürse davalının cevap dilekçesinde buna itiraz etmemiş olması aynı şekilde yeterlidir.
+
+M1335 | 112 | çıkarıldı
+Kaynak — Ancak, bu dava, yeni dönemin başlangıcından en geç otuz gün önceki bir tarihte açıldığı ya da kiraya veren tarafından bu süre içinde kira bedelinin artırılacağına ilişkin olarak kiracıya yazılı bildirimde bulunulmuş olması koşuluyla, izleyen yeni kira dönemi sonuna kadar açıldığı takdirde, mahkemece belirlenecek kira bedeli, bu yeni kira döneminin başlangıcından itibaren kiracıyı bağlar.
+Eski hedef — Ancak dava yeni dönem başlamadan en geç otuz gün önce açılırsa mahkemenin belirleyeceği kira bedeli yeni dönemin başından itibaren kiracıyı bağlar. Kiraya veren bu süre içinde kiracıya kira bedelinin artırılacağını yazılı olarak bildirmişse dava izleyen yeni kira dönemi sonuna kadar açıldığında da aynı kural uygulanır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Dava ve ön bildirim alternatifleri, otuz gün ve dönem sonu mevcut.
+Tur 2 — Ancak dava yeni dönemin başlangıcından en geç otuz gün önce açılırsa mahkemenin belirleyeceği kira bedeli yeni dönemin başından itibaren kiracıyı bağlar. Kiraya veren bu süre içinde kiracıya kira bedelinin artırılacağına ilişkin yazılı bildirimde bulunmuşsa dava izleyen yeni kira dönemi sonuna kadar açıldığında da aynı kural uygulanır.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.063822 / 0.118188 | Çelişki 0.004084 / 0.002180 | Ateşman farkı 76.833 | Kopya 0.7826
+Tur 3 — Ancak bu dava yeni dönemin başlangıcından en geç otuz gün önce açılırsa ya da kiraya veren bu süre içinde kiracıya kira bedelinin artacağını yazılı olarak bildirmişse izleyen yeni kira dönemi sonuna kadar açılırsa mahkemenin belirlediği kira bedeli yeni kira döneminin başından itibaren kiracıyı bağlar.
+Uyarı — Dava ve bildirim koşullarının kapsamı belirsiz
+NLI ileri/geri 0.939558 / 0.943926 | Çelişki 0.001652 / 0.001300 | Ateşman farkı 28.693 | Kopya 0.8182
+Tur 4 — Ancak bu dava yeni dönemin başlangıcından en geç otuz gün önce açılırsa mahkemenin belirleyeceği kira bedeli kiracıyı yeni kira döneminin başından itibaren bağlar. Kiraya veren aynı süre içinde kiracıya kira bedelinin artacağını yazılı olarak bildirmişse izleyen yeni kira dönemi sonuna kadar açılan dava için de aynı kural geçerlidir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.021771 / 0.377065 | Çelişki 0.001728 / 0.001947 | Ateşman farkı 79.828 | Kopya 0.7083
+Eğitime alınan hedef — yok
+
+M1346 | 113 | düzeltildi
+Kaynak — Cari hesabın tasfiyesine, kabul edilen veya mahkeme kararıyla saptanan artan tutara ya da faiz alacaklarına, hesap hata ve yanılmalarına, cari hesabın dışında tutulması gereken veya haksız olarak cari hesaba geçirilmiş olan kalemlere veya tekrarlanan kayıtlara ilişkin bulunan davalar, cari hesap sözleşmesinin sona ermesinden itibaren beş yıl geçmekle zamanaşımına uğrarlar.
+Eski hedef — Cari hesap sözleşmesi sona erdikten beş yıl sonra şu davalar zamanaşımına uğrar. Bunlar cari hesabın tasfiyesi, kabul edilen veya mahkemenin belirlediği artan tutar, faiz alacakları, hesap hataları ve yanılmaları, cari hesap dışında tutulması gereken veya haksız yere hesaba geçirilen kalemler ya da tekrarlanan kayıtlarla ilgili davalardır.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Tasfiye ve diğer dava kalemlerinde sözleşme bitiminden beş yıl doğru.
+Tur 2 — Cari hesabın tasfiyesi, kabul edilen veya mahkemece belirlenen artan tutar, faiz alacakları, hesap hataları ve yanılmaları, cari hesap dışında tutulması gereken veya haksız yere hesaba alınmış kalemler ya da tekrarlanan kayıtlarla ilgili davalar cari hesap sözleşmesinin sona ermesinden itibaren beş yıl geçince zamanaşımına uğrar.
+Uyarı — yok
+NLI ileri/geri 0.382874 / 0.557720 | Çelişki 0.011223 / 0.011464 | Ateşman farkı 16.255 | Kopya 0.6818
+Eğitime alınan hedef — Cari hesabın tasfiyesi, kabul edilen veya mahkemece belirlenen artan tutar, faiz alacakları, hesap hataları ve yanılmaları, cari hesap dışında tutulması gereken veya haksız yere hesaba alınmış kalemler ya da tekrarlanan kayıtlarla ilgili davalar cari hesap sözleşmesinin sona ermesinden itibaren beş yıl geçince zamanaşımına uğrar.
+
+M1367 | 114 | düzeltildi
+Kaynak — Zamanaşımı sebebiyle veya poliçeden doğan hakların korunması için gerekli olan işlemlerin yapılmasının ihmal edilmiş olması dolayısıyla, düzenleyenin veya kabul edenin poliçeden doğan yükümlülükleri düşmüş bile olsa, bunlar poliçenin hamiline karşı, onun zararına zenginleşmiş olabilecekleri kadar borçlu kalırlar.
+Eski hedef — Zamanaşımı yüzünden veya poliçe haklarını korumak için gerekli işlerin aksatılmasıyla düzenleyen ya da kabul edenin poliçe borcu düşmüş bile olsa, bu kişiler poliçenin hamiline karşı borçlu kalır. Bu borç, hamilin zararına zenginleşmiş olabilecekleri tutar kadardır.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Hamil zararına zenginleşme kalan borcun sınırını belirliyor.
+Tur 2 — Zamanaşımı veya poliçeden doğan hakları korumak için gerekli işlemlerin ihmal edilmesi nedeniyle düzenleyenin veya kabul edenin poliçeden doğan yükümlülükleri düşse bile bu kişiler hamile karşı onun zararına zenginleşmiş olabilecekleri tutar kadar borçlu kalır.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.545493 / 0.694127 | Çelişki 0.172043 / 0.069531 | Ateşman farkı 17.909 | Kopya 0.697
+Tur 3 — Zamanaşımı yüzünden veya poliçeden doğan hakları korumak için gereken işlemlerin ihmal edilmesi nedeniyle düzenleyen ya da kabul edenin poliçe yükümlülükleri düşmüş bile olsa, bu kişiler poliçenin hamiline karşı borçlu kalır. Bu borç, hamilin zararına zenginleşmiş olabilecekleri tutar kadardır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.034881 / 0.943047 | Çelişki 0.001289 / 0.001105 | Ateşman farkı 59.895 | Kopya 0.5263
+Tur 4 — Düzenleyenin veya kabul edenin poliçeden doğan yükümlülükleri zamanaşımı ya da poliçeden doğan hakları korumak için gerekli işlemlerin ihmal edilmesi yüzünden düşmüş olsa bile bu kişiler poliçe hamiline karşı onun zararına zenginleşmiş olabilecekleri kadar borçlu kalır.
+Uyarı — yok
+NLI ileri/geri 0.949355 / 0.957751 | Çelişki 0.001146 / 0.001097 | Ateşman farkı 16.202 | Kopya 0.7143
+Eğitime alınan hedef — Düzenleyenin veya kabul edenin poliçeden doğan yükümlülükleri zamanaşımı ya da poliçeden doğan hakları korumak için gerekli işlemlerin ihmal edilmesi yüzünden düşmüş olsa bile bu kişiler poliçe hamiline karşı onun zararına zenginleşmiş olabilecekleri kadar borçlu kalır.
+
+M1430 | 119 | düzeltildi
+Kaynak — Esas hakkında dava açıldıktan sonra, itiraz hakkında, bu davaya bakan mahkemece karar verilir.
+Eski hedef — Asıl dava açıldıktan sonra itiraza o davayı gören mahkeme karar verir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Esas davaya bakan mahkeme itirazı da karara bağlıyor.
+Tur 2 — Esas dava açıldıktan sonra itirazı bu davaya bakan mahkeme karara bağlar.
+Uyarı — yok
+NLI ileri/geri 0.963217 / 0.919091 | Çelişki 0.002947 / 0.005109 | Ateşman farkı 8.029 | Kopya 0.6364
+Eğitime alınan hedef — Esas dava açıldıktan sonra itirazı bu davaya bakan mahkeme karara bağlar.
+
+M1432 | 120 | düzeltildi
+Kaynak — Yönetim organı her takvim yılının ilk üç ayı içinde vakfın bir önceki yıla ait malvarlığı durumunu ve çalışmalarını bir rapor hâlinde denetim makamına bildirir ve durumun uygun araçlarla yayımlanmasını sağlar.
+Eski hedef — Yönetim organı her takvim yılının ilk üç ayında vakfın önceki yıla ait malvarlığı durumunu ve çalışmalarını bir raporla denetim makamına bildirir. Ayrıca durumun uygun araçlarla yayımlanmasını sağlar.
+İlk uyarı — yüksek örtüşme | NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Önceki yıla ait rapor, ilk üç ay ve yayımlama yükümlülüğü doğru.
+Tur 2 — Yönetim organı her takvim yılının ilk üç ayında vakfın geçen yıla ait malvarlığı durumunu ve çalışmalarını raporla denetim makamına bildirir ve durumun uygun yollarla yayımlanmasını sağlar.
+Uyarı — yok
+NLI ileri/geri 0.775176 / 0.541006 | Çelişki 0.011722 / 0.012498 | Ateşman farkı 6.732 | Kopya 0.8462
+Eğitime alınan hedef — Yönetim organı her takvim yılının ilk üç ayında vakfın geçen yıla ait malvarlığı durumunu ve çalışmalarını raporla denetim makamına bildirir ve durumun uygun yollarla yayımlanmasını sağlar.
+
+M1463 | 121 | çıkarıldı
+Kaynak — Bu Kanunun kapsamına giren nitelikte bir işyerini kuran, her ne suretle olursa olsun devralan, çalışma konusunu kısmen veya tamamen değiştiren veya herhangi bir sebeple faaliyetine son veren ve işyerini kapatan işveren, işyerinin unvan ve adresini, çalıştırılan işçi sayısını, çalışma konusunu, işin başlama veya bitme gününü, kendi adını ve soyadını yahut unvanını, adresini, varsa işveren vekili veya vekillerinin adı, soyadı ve adreslerini bir ay içinde bölge müdürlüğüne bildirmek zorundadır.
+Eski hedef — Bu Kanuna giren bir işyerini kuran, hangi yolla olursa olsun devralan, çalışma konusunu kısmen ya da tamamen değiştiren veya herhangi bir nedenle işini bitirip işyerini kapatan işveren, durumu bir ay içinde bölge müdürlüğüne bildirmek zorundadır. Bu bildirimde işyerinin unvanı ve adresi, işçi sayısı, çalışma konusu, başlama veya bitme günü, işverenin adı, soyadı ya da unvanı ile adresi, varsa işveren vekilinin veya vekillerinin adı, soyadı ve adresleri yer alır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İşverenin bildireceği bilgiler, kapsam ve bir aylık süre tam.
+Tur 2 — Bu Kanunun kapsamına giren bir işyerini kuran, hangi yolla olursa olsun devralan, çalışma konusunu kısmen ya da tamamen değiştiren veya herhangi bir nedenle faaliyetine son verip işyerini kapatan işveren, durumu bir ay içinde bölge müdürlüğüne bildirmek zorundadır. Bu bildirimde işyerinin unvanı ve adresi, işçi sayısı, çalışma konusu, işin başlama veya bitme günü, işverenin adı, soyadı ya da unvanı ile adresi, varsa işveren vekilinin veya vekillerinin adı, soyadı ve adresleri yer alır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.036161 / 0.264666 | Çelişki 0.003114 / 0.002362 | Ateşman farkı 91.757 | Kopya 0.6761
+Tur 3 — Bu Kanuna giren bir işyerini kuran, hangi yolla olursa olsun devralan, çalışma konusunu kısmen ya da tamamen değiştiren veya herhangi bir nedenle faaliyetine son verip işyerini kapatan işveren, durumu bir ay içinde bölge müdürlüğüne bildirmek zorundadır. Bu bildirimde işyerinin unvanı ve adresi, çalıştırılan işçi sayısı, çalışma konusu, başlama veya bitme günü, işverenin adı, soyadı ya da unvanı ile adresi, varsa işveren vekilinin veya vekillerinin adı, soyadı ve adresleri yer alır.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.077010 / 0.247470 | Çelişki 0.002463 / 0.002310 | Ateşman farkı 92.156 | Kopya 0.6571
+Tur 4 — Bu Kanunun kapsamındaki bir işyerini kuran, hangi yolla olursa olsun devralan, çalışma konusunu kısmen ya da tamamen değiştiren veya herhangi bir nedenle faaliyetine son verip işyerini kapatan işveren, durumu bir ay içinde bölge müdürlüğüne bildirmek zorundadır. Bu bildirimde işyerinin unvanı ve adresi, işçi sayısı, çalışma konusu, işin başlama veya bitme günü, işverenin adı, soyadı ya da unvanı ile adresi, varsa işveren vekilinin veya vekillerinin adı, soyadı ve adresleri yer alır.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.200688 / 0.258915 | Çelişki 0.005015 / 0.008027 | Ateşman farkı 92.156 | Kopya 0.6571
+Eğitime alınan hedef — yok
+
+M1466 | 122 | düzeltildi
+Kaynak — Hüküm fıkrasında, 223 üncü maddeye göre verilen kararın ne olduğunun, uygulanan kanun maddelerinin, verilen ceza miktarının, kanun yollarına başvurma ve tazminat isteme olanağının bulunup bulunmadığının, başvuru olanağı varsa süresi ve merciinin tereddüde yer vermeyecek şekilde açıkça gösterilmesi gerekir.
+Eski hedef — Hüküm fıkrasında 223 üncü maddeye göre verilen karar, uygulanan kanun maddeleri ve ceza miktarı kuşkuya yer bırakmadan açıkça belirtilmelidir. Kanun yollarına başvurma ve tazminat isteme olanağı olup olmadığı, başvuru olanağı varsa süresi ve mercii de aynı açıklıkla gösterilmelidir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Başvuru olanağının varlığı ve yokluğu, süre ve merci doğru.
+Tur 2 — Hüküm fıkrasında 223 üncü maddeye göre verilen karar, uygulanan kanun maddeleri ve ceza miktarı tereddüde yer vermeyecek şekilde açıkça belirtilmelidir. Kanun yollarına başvurma ve tazminat isteme olanağının bulunup bulunmadığı, başvuru olanağı varsa süresi ve mercii de aynı açıklıkla gösterilmelidir.
+Uyarı — yok
+NLI ileri/geri 0.351080 / 0.312720 | Çelişki 0.019909 / 0.028560 | Ateşman farkı 51.295 | Kopya 0.7353
+Eğitime alınan hedef — Hüküm fıkrasında 223 üncü maddeye göre verilen karar, uygulanan kanun maddeleri ve ceza miktarı tereddüde yer vermeyecek şekilde açıkça belirtilmelidir. Kanun yollarına başvurma ve tazminat isteme olanağının bulunup bulunmadığı, başvuru olanağı varsa süresi ve mercii de aynı açıklıkla gösterilmelidir.
+
+M1506 | 126 | düzeltildi
+Kaynak — Bir sözleşme şartının haksızlığı; sözleşme konusu olan mal veya hizmetin niteliği, sözleşmenin kuruluşunda var olan şartlar ve sözleşmenin diğer hükümleri veya haksız şartın ilgili olduğu diğer bir sözleşmenin hükümleri dikkate alınmak suretiyle sözleşmenin kuruluş anına göre belirlenir.
+Eski hedef — Bir sözleşme koşulunun haksızlığı sözleşmenin kurulduğu ana göre belirlenir. Bu değerlendirmede mal veya hizmetin niteliği, sözleşme kurulurken var olan şartlar, sözleşmenin öteki maddeleri ya da haksız şartın bağlı olduğu başka bir sözleşmenin maddeleri gözetilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Kuruluş anı ve ilgili diğer sözleşmeyi de kapsayan ölçütler doğru.
+Tur 2 — Bir sözleşme şartının haksız olup olmadığı sözleşmenin kurulduğu ana göre belirlenir. Mal veya hizmetin niteliği, o andaki şartlar ve sözleşmenin diğer hükümleri veya haksız şartın ilgili olduğu başka bir sözleşmenin hükümleri dikkate alınır.
+Uyarı — olumsuzluk
+NLI ileri/geri 0.892381 / 0.663533 | Çelişki 0.002339 / 0.002867 | Ateşman farkı 11.143 | Kopya 0.7576
+Tur 3 — Sözleşme şartının haksızlığı, sözleşme kurulurken mal veya hizmetin niteliği, o sıradaki koşullar ve sözleşmenin diğer hükümleri veya haksız şartla ilgili başka bir sözleşmenin hükümleri dikkate alınarak sözleşmenin kurulduğu ana göre belirlenir.
+Uyarı — Ateşman artışı yok | NLI çelişki riski
+NLI ileri/geri 0.411019 / 0.655526 | Çelişki 0.169252 / 0.113961 | Ateşman farkı -36.128 | Kopya 0.7097
+Tur 4 — Bir sözleşme şartının haksızlığı sözleşmenin kurulduğu ana göre belirlenir. Bunun için sözleşme konusu mal veya hizmetin niteliği, kuruluş anındaki şartlar ve sözleşmenin diğer hükümleri veya haksız şartın ilgili olduğu başka bir sözleşmenin hükümleri dikkate alınır.
+Uyarı — yok
+NLI ileri/geri 0.399607 / 0.290134 | Çelişki 0.132753 / 0.111493 | Ateşman farkı 4.254 | Kopya 0.8
+Eğitime alınan hedef — Bir sözleşme şartının haksızlığı sözleşmenin kurulduğu ana göre belirlenir. Bunun için sözleşme konusu mal veya hizmetin niteliği, kuruluş anındaki şartlar ve sözleşmenin diğer hükümleri veya haksız şartın ilgili olduğu başka bir sözleşmenin hükümleri dikkate alınır.
+
+M1617 | 133 | düzeltildi
+Kaynak — Tevdi eden temsilcisi, kendisine tevdi edilmiş bulunan pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanma yetkisini haizse, nasıl hareket etmesi gerektiği konusunda talimat almak için, her genel kurul toplantısından önce, tevdi edene başvurmak zorundadır.
+Eski hedef — Tevdi eden temsilcisi, kendine tevdi edilen pay ve pay senetlerinin katılma ile oy haklarını tevdi eden adına kullanmaya yetkiliyse, her genel kurul toplantısından önce tevdi edene başvurmak zorundadır. Bu başvuru nasıl davranması gerektiği konusunda talimat almak için yapılır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Talimat için her toplantı öncesi başvuru zorunlu.
+Tur 2 — Tevdi eden temsilcisi kendisine verilen pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanmaya yetkiliyse nasıl davranacağına ilişkin talimat almak için her genel kurul toplantısından önce tevdi edene başvurmak zorundadır.
+Uyarı — yüksek örtüşme | NLI çelişki riski
+NLI ileri/geri 0.309273 / 0.299234 | Çelişki 0.180411 / 0.200548 | Ateşman farkı 11.626 | Kopya 0.8529
+Tur 3 — Tevdi eden temsilcisi, kendisine bırakılan pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanmaya yetkiliyse, her genel kurul toplantısından önce tevdi edene başvurmak zorundadır. Bu başvuru nasıl davranması gerektiği konusunda talimat almak için yapılır.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.321107 / 0.437821 | Çelişki 0.089653 / 0.157118 | Ateşman farkı 50.465 | Kopya 0.8158
+Tur 4 — Tevdi eden temsilcisi, kendisine tevdi edilen pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanmaya yetkiliyse her genel kurul toplantısından önce nasıl davranacağı konusunda talimat almak için tevdi edene başvurmalıdır.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.403144 / 0.617441 | Çelişki 0.005226 / 0.004053 | Ateşman farkı 11.626 | Kopya 0.8529
+Tur 5 — Tevdi eden temsilcisi, kendisine verilen pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanmaya yetkiliyse her genel kurul toplantısı öncesinde tevdi edene başvurmak ve nasıl davranacağı konusunda talimat istemek zorundadır.
+Uyarı — yok
+NLI ileri/geri 0.856472 / 0.443469 | Çelişki 0.004611 / 0.010784 | Ateşman farkı 10.444 | Kopya 0.7941
+Eğitime alınan hedef — Tevdi eden temsilcisi, kendisine verilen pay ve pay senetlerinden doğan katılma ve oy haklarını tevdi eden adına kullanmaya yetkiliyse her genel kurul toplantısı öncesinde tevdi edene başvurmak ve nasıl davranacağı konusunda talimat istemek zorundadır.
+
+M1689 | 139 | çıkarıldı
+Kaynak — Pay sahibi kendisi, eşi, alt ve üstsoyu veya bunların ortağı oldukları şahıs şirketleri ya da hâkimiyetleri altındaki sermaye şirketleri ile şirket arasındaki kişisel nitelikte bir işe veya işleme veya herhangi bir yargı kurumu ya da hakemdeki davaya ilişkin olan müzakerelerde oy kullanamaz.
+Eski hedef — Pay sahibi, kendisi, eşi, alt ve üstsoyu veya bunların ortağı olduğu şahıs şirketleri ya da bunların hâkimiyeti altındaki sermaye şirketleriyle şirket arasındaki kişisel bir iş, işlem veya herhangi bir yargı kurumu ya da hakemdeki davaya dair görüşmelerde oy kullanamaz.
+İlk uyarı — NLI kayıp riski | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Kişiler, şirket türleri ve oy yasağının konusu korunuyor.
+Tur 2 — Pay sahibi, kendisi, eşi, alt ve üstsoyu veya bu kişilerin ortak oldukları şahıs şirketleri ya da bunların hâkimiyeti altındaki sermaye şirketleriyle şirket arasındaki kişisel nitelikteki bir iş veya işlem veya herhangi bir yargı kurumu ya da hakemdeki davayla ilgili görüşmelerde oy kullanamaz.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.123051 / 0.393294 | Çelişki 0.004841 / 0.007960 | Ateşman farkı 1.913 | Kopya 0.7381
+Tur 3 — Pay sahibi, kendisi, eşi, alt ve üstsoyu veya bu kişilerin ortak olduğu şahıs şirketleri ya da bunların hâkimiyeti altındaki sermaye şirketleriyle şirket arasındaki kişisel bir iş, işlem veya herhangi bir yargı kurumu ya da hakemdeki davayla ilgili görüşmelerde oy kullanamaz.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.080017 / 0.078059 | Çelişki 0.004093 / 0.005429 | Ateşman farkı 9.955 | Kopya 0.725
+Tur 4 — Pay sahibi, kendisi, eşi, alt ve üstsoyu veya bu kişilerin ortak olduğu şahıs şirketleri ya da hâkimiyetleri altındaki sermaye şirketleriyle şirket arasındaki kişisel bir iş, işlem veya herhangi bir yargı kurumu ya da hakemdeki davayla ilgili görüşmelerde oy kullanamaz.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.446743 / 0.128353 | Çelişki 0.006546 / 0.010023 | Ateşman farkı 12.024 | Kopya 0.7436
+Eğitime alınan hedef — yok
+
+M1701 | 141 | düzeltildi
+Kaynak — Bir taşınırı edinme amacıyla yapılan ödünç sözleşmelerinde satıcının, mülkiyeti saklı tutma kaydı ile birlikte veya bundan bağımsız olarak satış bedeli alacağını ödünç verene devretmesi veya satıcı ile ödünç verenin başka surette anlaşarak, alıcının satış bedelini daha sonra taksitler hâlinde ödemek üzere malın teslimini sağlamaları durumunda, taksitle satışa ilişkin hükümler kıyas yoluyla uygulanır.
+Eski hedef — Bir taşınırı edinmek için yapılan ödünç sözleşmelerinde şu durumlardan birinde taksitle satış kuralları kıyasen uygulanır. Satıcı, mülkiyeti saklı tutma kaydıyla birlikte veya bu kayıttan bağımsız olarak satış bedeli alacağını ödünç verene devreder. Ya da satıcı ile ödünç veren başka bir yolla anlaşıp alıcının satış bedelini daha sonra taksitler hâlinde ödemesi için malın teslimini sağlar.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Alacak devri ve anlaşmalı teslim alternatifleri kıyasla uygulanıyor.
+Tur 2 — Taşınır edinmek için yapılan ödünç sözleşmelerinde satıcı, mülkiyeti saklı tutma kaydıyla birlikte veya bu kayıttan bağımsız olarak satış bedeli alacağını ödünç verene devrederse taksitle satış kuralları kıyas yoluyla uygulanır. Satıcı ile ödünç veren başka şekilde anlaşıp alıcının bedeli sonra taksitlerle ödemesi için malın teslimini sağlarsa da aynı kurallar kıyas yoluyla uygulanır.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.902858 / 0.103212 | Çelişki 0.003628 / 0.005131 | Ateşman farkı 73.922 | Kopya 0.6471
+Tur 3 — Bir taşınırı edinmek için yapılan ödünç sözleşmelerinde şu durumlardan birinde taksitle satış kuralları kıyas yoluyla uygulanır. Satıcı, mülkiyeti saklı tutma kaydıyla birlikte veya bu kayıttan bağımsız olarak satış bedeli alacağını ödünç verene devreder. Veya satıcı ile ödünç veren başka bir yolla anlaşıp alıcının satış bedelini daha sonra taksitlerle ödemesi için malın teslimini sağlar.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.085711 / 0.011184 | Çelişki 0.004378 / 0.002806 | Ateşman farkı 98.677 | Kopya 0.6792
+Tur 4 — Bir taşınırı edinmek için yapılan ödünç sözleşmelerinde satıcı mülkiyeti saklı tutma kaydıyla birlikte veya bundan bağımsız olarak satış bedeli alacağını ödünç verene devrederse veya satıcıyla ödünç veren başka bir şekilde anlaşıp alıcının bedeli daha sonra taksitlerle ödemesi için malın teslimini sağlarsa taksitle satış kuralları kıyas yoluyla uygulanır.
+Uyarı — yok
+NLI ileri/geri 0.581581 / 0.421028 | Çelişki 0.004522 / 0.005132 | Ateşman farkı 17.488 | Kopya 0.7234
+Eğitime alınan hedef — Bir taşınırı edinmek için yapılan ödünç sözleşmelerinde satıcı mülkiyeti saklı tutma kaydıyla birlikte veya bundan bağımsız olarak satış bedeli alacağını ödünç verene devrederse veya satıcıyla ödünç veren başka bir şekilde anlaşıp alıcının bedeli daha sonra taksitlerle ödemesi için malın teslimini sağlarsa taksitle satış kuralları kıyas yoluyla uygulanır.
+
+M1770 | 147 | düzeltildi
+Kaynak — Mal değişim sözleşmesi, taraflardan birinin diğer tarafa bir veya birden çok şeyin zilyetlik ve mülkiyetini, diğer tarafın da karşı edim olarak başka bir veya birden çok şeyin zilyetlik ve mülkiyetini devretmeyi üstlendiği sözleşmedir.
+Eski hedef — Mal değişim sözleşmesinde taraflardan biri ötekine bir veya birden çok malın zilyetlik ve mülkiyetini vermeyi üstlenir. Öteki taraf da buna karşılık başka bir veya birden çok malın zilyetlik ve mülkiyetini vermeyi üstlenir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İki tarafın da zilyetlik ve mülkiyet devri üstlenmesi mevcut.
+Tur 2 — Mal değişim sözleşmesinde bir taraf diğerine bir veya birden çok malın zilyetlik ve mülkiyetini, diğer taraf da karşılık olarak başka bir veya birden çok malın zilyetlik ve mülkiyetini devretmeyi üstlenir.
+Uyarı — yok
+NLI ileri/geri 0.432262 / 0.356845 | Çelişki 0.140680 / 0.129878 | Ateşman farkı 12.7 | Kopya 0.7333
+Eğitime alınan hedef — Mal değişim sözleşmesinde bir taraf diğerine bir veya birden çok malın zilyetlik ve mülkiyetini, diğer taraf da karşılık olarak başka bir veya birden çok malın zilyetlik ve mülkiyetini devretmeyi üstlenir.
+
+M1797 | 149 | düzeltildi
+Kaynak — Çalıştırılanlara ve işçilere yardım vakıflarında yararlananların yönetime katılmaları ve vakıftan yararlanma koşulları ile ilgili hükümlerde yapılacak değişiklikler, vakıf senedine göre buna yetkili organın istemi üzerine, denetim makamının yazılı görüşü alındıktan sonra yerleşim yeri mahkemesince karara bağlanır.
+Eski hedef — Çalışan ve işçi yardım vakıflarında yararlananların yönetime katılımı ve yararlanma şartlarına dair kuralları değiştirme kararını yerleşim yeri mahkemesi verir. Mahkeme bu kararı, vakıf senedine göre yetkili organın isteğiyle ve denetim kurumunun yazılı görüşünü aldıktan sonra verir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Yetkili organın istemi, yazılı görüş ve karar makamı doğru.
+Tur 2 — Çalışanlara ve işçilere yardım vakıflarında yararlananların yönetime katılması ve vakıftan yararlanma şartlarıyla ilgili değişiklikleri, vakıf senedine göre yetkili organın isteği üzerine denetim makamının yazılı görüşünü aldıktan sonra yerleşim yeri mahkemesi karara bağlar.
+Uyarı — Değiştirilecek hükümlerin kapsamı ve görüşü alan merci belirsiz
+NLI ileri/geri 0.784567 / 0.567970 | Çelişki 0.008676 / 0.010151 | Ateşman farkı 13.509 | Kopya 0.7188
+Tur 5 — Çalıştırılanlara ve işçilere yardım vakıflarında yararlananların yönetime katılması ve vakıftan yararlanma şartlarıyla ilgili hükümleri değiştirme konusunda yerleşim yeri mahkemesi karar verir. Karar, vakıf senedine göre yetkili organın istemi üzerine denetim makamının yazılı görüşü alındıktan sonra verilir.
+Uyarı — yok
+NLI ileri/geri 0.901568 / 0.578321 | Çelişki 0.004840 / 0.079992 | Ateşman farkı 51.444 | Kopya 0.7222
+Eğitime alınan hedef — Çalıştırılanlara ve işçilere yardım vakıflarında yararlananların yönetime katılması ve vakıftan yararlanma şartlarıyla ilgili hükümleri değiştirme konusunda yerleşim yeri mahkemesi karar verir. Karar, vakıf senedine göre yetkili organın istemi üzerine denetim makamının yazılı görüşü alındıktan sonra verilir.
+
+M1863 | 156 | düzeltildi
+Kaynak — Reklam politikalarının oluşturulması ve uygulanması ile ilgili olarak çağdaş iletişim uygulamalarını takip etmek, reklam sektörünün ve reklam denetim işlevinin geliştirilmesine yönelik araştırma ve çalışmalar yapmak, bu alanda görüş ve önerilerde bulunmak ve bu görüş ve önerileri ilgili mercilere iletmek amacıyla yılda en az bir kez Bakanlığın koordinatörlüğünde Reklam Konseyi toplanır.
+Eski hedef — Reklam Konseyi Bakanlığın koordinasyonunda yılda en az bir kez toplanır. Amaç reklam politikalarının oluşturulması ve uygulanmasıyla ilgili çağdaş iletişim uygulamalarını izlemek, reklam sektörünü ve reklam denetimini geliştirmek için araştırma ve çalışmalar yapmak, görüş ve öneriler sunup bunları ilgili mercilere iletmektir.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Yıllık asgari toplantı, koordinasyon ve amaç listesi tam.
+Tur 2 — Reklam Konseyi Bakanlığın koordinasyonunda yılda en az bir kez toplanır. Amaç, reklam politikalarının oluşturulması ve uygulanmasıyla ilgili çağdaş iletişim uygulamalarını izlemek, reklam sektörünü ve reklam denetimini geliştirmek için araştırma ve çalışmalar yapmak, bu alanda görüş ve öneriler sunup bunları ilgili mercilere iletmektir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.812731 / 0.126379 | Çelişki 0.001691 / 0.003902 | Ateşman farkı 74.083 | Kopya 0.7143
+Tur 3 — Reklam Konseyi, reklam politikalarının oluşturulması ve uygulanmasıyla ilgili çağdaş iletişim uygulamalarını izlemek, reklam sektörünü ve reklam denetimini geliştirecek araştırma ve çalışmalar yapmak, bu alanda görüş ve öneriler geliştirip ilgili makamlara iletmek için Bakanlığın koordinasyonunda yılda en az bir kez toplanır.
+Uyarı — yok
+NLI ileri/geri 0.769686 / 0.682543 | Çelişki 0.004806 / 0.004195 | Ateşman farkı 21.48 | Kopya 0.75
+Eğitime alınan hedef — Reklam Konseyi, reklam politikalarının oluşturulması ve uygulanmasıyla ilgili çağdaş iletişim uygulamalarını izlemek, reklam sektörünü ve reklam denetimini geliştirecek araştırma ve çalışmalar yapmak, bu alanda görüş ve öneriler geliştirip ilgili makamlara iletmek için Bakanlığın koordinasyonunda yılda en az bir kez toplanır.
+
+M1889 | 159 | düzeltildi
+Kaynak — Bununla beraber, sigortacının ipotekli alacaklıya geçersizliği bildirmesinden veya alacaklının bunu herhangi bir şekilde öğrenmesinden itibaren iki hafta geçmekle sigorta ilişkisi ipotekli alacaklıya karşı da sona ermiş olur.
+Eski hedef — Sigortacı ipotekli alacaklıya geçersizliği bildirdikten veya alacaklı bunu herhangi bir yolla öğrendikten iki hafta sonra sigorta ilişkisi ipotekli alacaklıya karşı da biter.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Bildirim veya öğrenmeden iki hafta sonra alacaklıya karşı sona erme doğru.
+Tur 2 — Ancak sigortacının ipotekli alacaklıya geçersizliği bildirmesinden veya alacaklının bunu herhangi bir yolla öğrenmesinden itibaren iki hafta geçince sigorta ilişkisi ipotekli alacaklıya karşı da sona erer.
+Uyarı — yok
+NLI ileri/geri 0.818509 / 0.957733 | Çelişki 0.002072 / 0.001287 | Ateşman farkı 6.113 | Kopya 0.84
+Eğitime alınan hedef — Ancak sigortacının ipotekli alacaklıya geçersizliği bildirmesinden veya alacaklının bunu herhangi bir yolla öğrenmesinden itibaren iki hafta geçince sigorta ilişkisi ipotekli alacaklıya karşı da sona erer.
+
+M1901 | 160 | çıkarıldı
+Kaynak — İşyerleri, işverenler, işveren vekilleri ve işçiler, 3 üncü maddedeki bildirim gününe bakılmaksızın bu Kanun hükümleri ile bağlı olurlar.
+Eski hedef — 3 üncü maddedeki bildirim gününe bakmadan işyerleri, işverenler, işveren vekilleri ve işçiler bu Kanuna bağlı olur.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Bildirim gününden bağımsız bağlanan gruplar tam.
+Tur 2 — İşyerleri, işverenler, işveren vekilleri ve işçiler 3 üncü maddede belirtilen bildirim günü ne olursa olsun bu Kanunun kurallarıyla bağlıdır.
+Uyarı — olumsuzluk
+NLI ileri/geri 0.433156 / 0.586068 | Çelişki 0.042798 / 0.041406 | Ateşman farkı 1.723 | Kopya 0.5
+Tur 3 — İşyerleri, işverenler, işveren vekilleri ve işçiler 3 üncü maddede belirtilen bildirim gününe bakılmaksızın bu Kanunun kurallarına tabidir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.785882 / 0.664710 | Çelişki 0.004771 / 0.004691 | Ateşman farkı -7.286 | Kopya 0.7143
+Tur 4 — İşyerleri, işverenler, işveren vekilleri ve işçiler, 3 üncü maddedeki bildirim gününe bakılmaksızın bu Kanuna uymak zorundadır.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.223547 / 0.172122 | Çelişki 0.042035 / 0.117630 | Ateşman farkı 0.178 | Kopya 0.7692
+Eğitime alınan hedef — yok
+
+M1907 | 161 | düzeltildi
+Kaynak — Erkek ve kadından her biri, nüfus cüzdanı ve nüfus kayıt örneğini, önceki evliliği sona ermiş ise buna ilişkin belgeyi, küçük veya kısıtlı ise ayrıca yasal temsilcisinin imzası onaylanmış yazılı izin belgesini ve evlenmeye engel hastalığının bulunmadığını gösteren sağlık raporunu evlendirme memurluğuna vermek zorundadır.
+Eski hedef — Erkek ve kadından her biri nüfus cüzdanı, nüfus kayıt örneği, evlenmeye engel hastalığının bulunmadığını gösteren sağlık raporu ve önceki evliliği bitmişse buna dair belgeyi evlendirme memurluğuna vermek zorundadır. Kişi küçük veya kısıtlıysa ayrıca yasal temsilcisinin onaylı imzasını taşıyan yazılı izin belgesini sunar.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Belgeler, önceki evlilik ve imzası onaylanmış izin şartları eksiksiz.
+Tur 2 — Erkek ve kadından her biri nüfus cüzdanı, nüfus kayıt örneği, evlenmeye engel hastalığının bulunmadığını gösteren sağlık raporu ve önceki evliliği sona ermişse buna dair belgeyi evlendirme memurluğuna vermek zorundadır. Kişi küçük veya kısıtlıysa ayrıca yasal temsilcisinin imzası onaylanmış yazılı izin belgesini de vermek zorundadır.
+Uyarı — NLI kayıp riski | NLI çelişki riski
+NLI ileri/geri 0.334587 / 0.237206 | Çelişki 0.178534 / 0.286231 | Ateşman farkı 54.64 | Kopya 0.8409
+Tur 3 — Erkek ve kadından her biri nüfus cüzdanı, nüfus kayıt örneği, evlenmeye engel hastalığının bulunmadığını gösteren sağlık raporu ve önceki evliliği sona ermişse buna dair belgeyi evlendirme memurluğuna vermek zorundadır. Kişi küçük veya kısıtlıysa ayrıca yasal temsilcisinin onaylı imzasını taşıyan yazılı izin belgesini de evlendirme memurluğuna verir.
+Uyarı — yok
+NLI ileri/geri 0.313351 / 0.321948 | Çelişki 0.007133 / 0.004224 | Ateşman farkı 49.966 | Kopya 0.7609
+Eğitime alınan hedef — Erkek ve kadından her biri nüfus cüzdanı, nüfus kayıt örneği, evlenmeye engel hastalığının bulunmadığını gösteren sağlık raporu ve önceki evliliği sona ermişse buna dair belgeyi evlendirme memurluğuna vermek zorundadır. Kişi küçük veya kısıtlıysa ayrıca yasal temsilcisinin onaylı imzasını taşıyan yazılı izin belgesini de evlendirme memurluğuna verir.
+
+M1926 | 164 | düzeltildi
+Kaynak — Daha önce hapis cezasına mahkûm edilmemiş olmak koşuluyla, mahkûm olunan otuz gün ve daha az süreli hapis cezası ile fiili işlediği tarihte onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş bulunanların mahkûm edildiği bir yıl veya daha az süreli hapis cezası, birinci fıkrada yazılı seçenek yaptırımlardan birine çevrilir.
+Eski hedef — Daha önce hapis cezasına mahkûm edilmemiş olmak şartıyla şu hapis cezaları birinci fıkradaki seçenek yaptırımlardan birine çevrilir: Otuz gün veya daha kısa hapis cezaları ile fiili işlediği tarihte on sekiz yaşını doldurmamış veya altmış beş yaşını bitirmiş kişilere verilen bir yıl veya daha kısa hapis cezaları.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Önceki mahkûmiyet şartı, yaşlar ve iki süre sınırı tam.
+Tur 2 — Daha önce hapis cezasına mahkûm edilmemiş olmak şartıyla otuz gün veya daha kısa hapis cezası ile fiili işlediği gün on sekiz yaşını doldurmamış ya da altmış beş yaşını bitirmiş kişilere verilen bir yıl veya daha kısa hapis cezası birinci fıkradaki seçenek yaptırımlardan birine çevrilir.
+Uyarı — yok
+NLI ileri/geri 0.331138 / 0.400912 | Çelişki 0.019866 / 0.012292 | Ateşman farkı 16.125 | Kopya 0.7381
+Eğitime alınan hedef — Daha önce hapis cezasına mahkûm edilmemiş olmak şartıyla otuz gün veya daha kısa hapis cezası ile fiili işlediği gün on sekiz yaşını doldurmamış ya da altmış beş yaşını bitirmiş kişilere verilen bir yıl veya daha kısa hapis cezası birinci fıkradaki seçenek yaptırımlardan birine çevrilir.
+
+M1960 | 167 | düzeltildi
+Kaynak — Bu tür kazandırmalara ilişkin uyuşmazlıklarda mahkeme kararı, davanın kendisine ihbar edilmiş olması koşuluyla, kazandırmadan yararlanan üçüncü kişilere karşı da ileri sürülebilir.
+Eski hedef — Bu tür kazandırmalarla ilgili uyuşmazlıklarda mahkeme kararı, davanın kendisine ihbar edilmiş olması şartıyla kazandırmadan yararlanan üçüncü kişilere karşı da ileri sürülebilir.
+İlk uyarı — yüksek örtüşme | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — İhbar şartı ve yararlanan üçüncü kişilere karşı ileri sürme tam.
+Tur 2 — Bu tür kazandırmalarla ilgili uyuşmazlıklarda mahkeme kararı, dava kendilerine ihbar edilmişse kazandırmadan yararlanan üçüncü kişilere karşı da ileri sürülebilir.
+Uyarı — yok
+NLI ileri/geri 0.456490 / 0.538198 | Çelişki 0.132419 / 0.027954 | Ateşman farkı 4.012 | Kopya 0.7222
+Eğitime alınan hedef — Bu tür kazandırmalarla ilgili uyuşmazlıklarda mahkeme kararı, dava kendilerine ihbar edilmişse kazandırmadan yararlanan üçüncü kişilere karşı da ileri sürülebilir.
+
+M1976 | 169 | çıkarıldı
+Kaynak — Fiziki ortamda veya elektronik ortamda tutulan ticari defterlerin nasıl tutulacağı, defterlere kayıt zamanı, onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığınca müştereken çıkarılan tebliğle belirlenir.
+Eski hedef — Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığının ortak tebliği, fiziksel veya elektronik ticari defterlerin nasıl tutulacağını ve kayıt zamanını belirler. Onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları da bu tebliğle belirlenir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Ortak tebliğ, defter biçimleri ve onay işlemleri tam.
+Tur 2 — Fiziki veya elektronik ticari defterlerin nasıl tutulacağı, kayıt zamanı, onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığının ortaklaşa çıkardığı tebliğle belirlenir.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.376814 / 0.301064 | Çelişki 0.018739 / 0.033403 | Ateşman farkı 11.622 | Kopya 0.9
+Tur 3 — Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığının ortak tebliği, fiziki ya da elektronik ortamda tutulan ticari defterlerin nasıl tutulacağını ve ne zaman kayıt yapılacağını belirler. Onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları da bu tebliğle belirlenir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.732486 / 0.185942 | Çelişki 0.001746 / 0.003921 | Ateşman farkı 50.358 | Kopya 0.6923
+Tur 4 — Ticari defterlerin fiziki veya elektronik ortamda nasıl tutulacağı, kayıt zamanı, onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığının birlikte çıkardığı tebliğle belirlenir.
+Uyarı — yüksek örtüşme | NLI kayıp riski
+NLI ileri/geri 0.578117 / 0.191274 | Çelişki 0.013849 / 0.005168 | Ateşman farkı 10.308 | Kopya 0.9032
+Tur 5 — Gümrük ve Ticaret Bakanlığı ile Maliye Bakanlığının ortak tebliği, fiziki veya elektronik ortamdaki ticari defterlerin nasıl tutulacağını ve kayıt zamanını belirler. Onay yenileme ile açılış ve kapanış onaylarının şekli ve esasları da bu tebliğle belirlenir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.165746 / 0.401183 | Çelişki 0.005819 / 0.005247 | Ateşman farkı 51.134 | Kopya 0.7429
+Eğitime alınan hedef — yok
+
+M2023 | 173 | çıkarıldı
+Kaynak — Acentelik ilişkisinin bitmesinden sonra kurulan işlemler için acente; a) İşleme aracılık etmişse veya işlemin yapılmasının kendi çabasına bağlanabileceği ölçüde işlemi hazırlamış ve işlem de acentelik ilişkisinin bitmesinden sonra uygun bir süre içinde kurulmuşsa, b) Birinci veya ikinci fıkraların birinci cümleleri uyarınca ücret istenebilecek bir işleme ilişkin olarak üçüncü kişinin icabı, acentelik ilişkisinin sona ermesinden önce acenteye veya müvekkile ulaşmışsa, ücret isteyebilir.
+Eski hedef — Acente, acentelik ilişkisi bittikten sonra kurulan işlemler için şu durumlarda ücret isteyebilir: a) İşleme aracılık etmişse veya işlemi, yapılması kendi çabasına bağlanabilecek ölçüde hazırlamış ve işlem de acentelik ilişkisi bittikten sonra uygun bir süre içinde kurulmuşsa, b) Birinci veya ikinci fıkraların birinci cümlelerine göre ücret istenebilecek bir işlem için üçüncü kişinin önerisi, acentelik ilişkisi bitmeden acenteye veya müvekkile ulaşmışsa.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Aracılık ve hazırlama, uygun süre ve sona ermeden önce icap ayrımı tam.
+Tur 2 — Acente, acentelik ilişkisi bittikten sonra kurulan işlemler için şu durumlarda ücret isteyebilir: a) İşleme aracılık etmişse veya işlemin yapılması kendi çabasına bağlanabilecek ölçüde işlemi hazırlamış ve işlem de acentelik ilişkisi bittikten sonra uygun bir süre içinde kurulmuşsa, b) Birinci veya ikinci fıkraların birinci cümlelerine göre ücret istenebilecek bir işlem için üçüncü kişinin icabı, acentelik ilişkisi bitmeden acenteye veya müvekkile ulaşmışsa.
+Uyarı — olumsuzluk
+NLI ileri/geri 0.384465 / 0.354421 | Çelişki 0.007095 / 0.006737 | Ateşman farkı 7.924 | Kopya 0.7736
+Tur 3 — Acente, acentelik ilişkisi bittikten sonra kurulan işlemler için şu durumlarda ücret isteyebilir: a) İşleme aracılık etmişse veya işlemi, yapılması kendi çabasına bağlanabilecek ölçüde hazırlamış ve işlem de acentelik ilişkisi bittikten sonra uygun bir süre içinde kurulmuşsa, b) Birinci veya ikinci fıkraların birinci cümlelerine göre ücret istenebilecek bir işlem için üçüncü kişinin icabı, acentelik ilişkisinin sona ermesinden önce acenteye veya müvekkile ulaşmışsa.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.226894 / 0.035827 | Çelişki 0.001533 / 0.004454 | Ateşman farkı 6.586 | Kopya 0.8148
+Tur 4 — Acente, acentelik ilişkisi bittikten sonra kurulan işlemler için şu durumlarda ücret isteyebilir: a) İşleme aracılık etmişse veya işlemi, yapılması kendi çabasına bağlanabilecek ölçüde hazırlamış ve işlem de acentelik ilişkisi bittikten sonra uygun bir süre içinde kurulmuşsa, b) Birinci veya ikinci fıkraların birinci cümlelerine göre ücret istenebilecek bir işlem için üçüncü kişinin icabı, acentelik ilişkisinin sona ermesinden önce acenteye veya müvekkile ulaşmışsa.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.226894 / 0.035827 | Çelişki 0.001533 / 0.004454 | Ateşman farkı 6.586 | Kopya 0.8148
+Eğitime alınan hedef — yok
+
+M2035 | 175 | düzeltildi
+Kaynak — Mirasbırakan, tasarruf edebileceği kısmı aştığında, saklı payı zedelenen mirasçı, iflâsı hâlinde iflâs dairesinin veya mirasın geçtiği tarihte kendisine karşı ellerinde ödemeden aciz belgesi bulunan alacaklıların ihtarına rağmen tenkis davası açmazsa, iflâs idaresi veya bu alacaklılar, alacaklarının elde edilmesi için gerekli olan oranda ve mirasçıya tanınan süre içinde tenkis davası açabilirler.
+Eski hedef — Mirasbırakan tasarruf edebileceği kısmı aşarsa ve saklı payı zedelenen mirasçı, iflası hâlinde iflas dairesinin veya mirasın geçtiği tarihte kendisine karşı elinde ödemeden aciz belgesi bulunan alacaklıların ihtarına rağmen tenkis davası açmazsa iflas idaresi veya bu alacaklılar tenkis davası açabilir. Bu dava alacakları elde etmek için gereken oranda ve mirasçıya tanınan süre içinde açılabilir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — İhtar edenler ile dava açabilenler ve süre ile miktar sınırları korunuyor.
+Tur 2 — Mirasbırakan tasarruf edebileceği kısmı aşarsa ve saklı payı zedelenen mirasçı, iflası hâlinde iflas dairesinin veya mirasın geçtiği tarihte bu mirasçıya karşı ellerinde ödemeden aciz belgesi bulunan alacaklıların ihtarına rağmen tenkis davası açmazsa iflas idaresi veya bu alacaklılar tenkis davası açabilir. Bu dava alacaklarını tahsil etmek için gereken oranda ve mirasçıya tanınan süre içinde açılabilir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.245353 / 0.338726 | Çelişki 0.009150 / 0.007740 | Ateşman farkı 66.339 | Kopya 0.7963
+Tur 3 — Mirasbırakan tasarruf edebileceği kısmı aşarsa ve saklı payı zedelenen mirasçı, iflası hâlinde iflas dairesinin veya mirasın geçtiği tarihte bu mirasçıya karşı ellerinde ödemeden aciz belgesi bulunan alacaklıların ihtarına rağmen tenkis davası açmazsa iflas idaresi veya bu alacaklılar alacaklarını elde etmek için gereken oranda ve mirasçıya tanınan süre içinde tenkis davası açabilir.
+Uyarı — yok
+NLI ileri/geri 0.262547 / 0.615706 | Çelişki 0.008655 / 0.008006 | Ateşman farkı 2.999 | Kopya 0.8431
+Eğitime alınan hedef — Mirasbırakan tasarruf edebileceği kısmı aşarsa ve saklı payı zedelenen mirasçı, iflası hâlinde iflas dairesinin veya mirasın geçtiği tarihte bu mirasçıya karşı ellerinde ödemeden aciz belgesi bulunan alacaklıların ihtarına rağmen tenkis davası açmazsa iflas idaresi veya bu alacaklılar alacaklarını elde etmek için gereken oranda ve mirasçıya tanınan süre içinde tenkis davası açabilir.
+
+M2085 | 176 | düzeltildi
+Kaynak — Tapu memuru, re'sen hâkime başvurarak aynî hakkın sona erdiğinin belirlenmesine ilişkin karar verilmesini istemeye ve hâkimin vereceği karara dayanarak terkin işlemini yapmaya yetkilidir.
+Eski hedef — Tapu memuru resen hâkime başvurup aynî hakkın sona erdiğinin belirlenmesi için karar verilmesini isteyebilir. Hâkimin kararına dayanarak terkin işlemini yapabilir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Resen başvurma yetkisi ve karara dayanarak terkin doğru.
+Tur 2 — Tapu memuru kendiliğinden hâkime başvurup aynî hakkın sona erdiğini belirleyen bir karar isteyebilir ve hâkimin kararına dayanarak terkin işlemini yapabilir.
+Uyarı — yok
+NLI ileri/geri 0.769588 / 0.601371 | Çelişki 0.006757 / 0.013231 | Ateşman farkı 10.44 | Kopya 0.6
+Eğitime alınan hedef — Tapu memuru kendiliğinden hâkime başvurup aynî hakkın sona erdiğini belirleyen bir karar isteyebilir ve hâkimin kararına dayanarak terkin işlemini yapabilir.
+
+M2114 | 179 | düzeltildi
+Kaynak — Zıyaa, hasara veya teslimdeki gecikmeye yol açan olayın, taşımanın hangi kısmında meydana geldiği belli ise, taşıyıcının sorumluluğu, bu Kitabın Birinci ve İkinci Kısım hükümlerinin yerine, taşımanın bu kısmı için ayrı bir taşıma sözleşmesi yapılmış olsaydı, o sözleşmenin bağlı olacağı hükümlere göre belirlenir.
+Eski hedef — Zıyaa, hasara veya geç teslime yol açan olayın taşımanın hangi bölümünde olduğu belliyse, taşıyıcının sorumluluğu bu Kitabın Birinci ve İkinci Kısım kuralları yerine, o bölüm için ayrı bir taşıma sözleşmesi yapılsaydı geçerli olacak kurallara göre belirlenir.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Taşıma bölümüne özgü varsayımsal sözleşme ve uygulanmayacak kısımlar doğru.
+Tur 2 — Zıyaa, hasara veya teslimdeki gecikmeye yol açan olayın taşımanın hangi bölümünde gerçekleştiği belliyse, taşıyıcının sorumluluğu bu Kitabın Birinci ve İkinci Kısım kuralları yerine, o bölüm için ayrı bir taşıma sözleşmesi yapılsaydı o sözleşmeye uygulanacak kurallara göre belirlenir.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.466899 / 0.329746 | Çelişki 0.162130 / 0.171838 | Ateşman farkı 7.569 | Kopya 0.7429
+Tur 3 — Zıyaa, hasara veya teslimdeki gecikmeye yol açan olayın taşımanın hangi bölümünde olduğu belliyse, taşıyıcının sorumluluğu bu Kitabın Birinci ve İkinci Kısım kuralları yerine, o bölüm için ayrı bir taşıma sözleşmesi yapılmış olsaydı geçerli olacak kurallara göre belirlenir.
+Uyarı — yok
+NLI ileri/geri 0.598625 / 0.616259 | Çelişki 0.004198 / 0.005844 | Ateşman farkı 11.912 | Kopya 0.7714
+Eğitime alınan hedef — Zıyaa, hasara veya teslimdeki gecikmeye yol açan olayın taşımanın hangi bölümünde olduğu belliyse, taşıyıcının sorumluluğu bu Kitabın Birinci ve İkinci Kısım kuralları yerine, o bölüm için ayrı bir taşıma sözleşmesi yapılmış olsaydı geçerli olacak kurallara göre belirlenir.
+
+M2139 | 181 | çıkarıldı
+Kaynak — Etkin pişmanlığın; a) Mağdur hakkında hükümden önce gerçekleşmesi halinde, verilecek cezanın üçte ikisi, b) Mağdurun mahkûmiyetinden sonra gerçekleşmesi halinde, verilecek cezanın yarısı, c) Hükmolunan cezanın infazına başlanması halinde, verilecek cezanın üçte biri, İndirilebilir.
+Eski hedef — Etkin pişmanlık hâlinde ceza şu şekilde indirilebilir: a) Etkin pişmanlık mağdur hakkında hüküm verilmeden önce gerçekleşirse verilecek cezanın üçte ikisi, b) Mağdurun mahkûmiyetinden sonra gerçekleşirse verilecek cezanın yarısı, c) Hükmolunan cezanın infazına başlanmışsa verilecek cezanın üçte biri.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Üç indirim oranı, zamanları ve takdir yetkisi doğru.
+Tur 2 — Etkin pişmanlık hâlinde verilecek cezadan şu oranlarda indirim yapılabilir: a) Etkin pişmanlık mağdur hakkında hüküm verilmeden önce gerçekleşirse verilecek cezanın üçte ikisi, b) Mağdur mahkûm olduktan sonra gerçekleşirse verilecek cezanın yarısı, c) Hükmolunan cezanın infazına başlanmışsa verilecek cezanın üçte biri.
+Uyarı — olumsuzluk | Ateşman artışı yok
+NLI ileri/geri 0.498855 / 0.309126 | Çelişki 0.050136 / 0.042942 | Ateşman farkı -0.248 | Kopya 0.5946
+Tur 3 — Etkin pişmanlıkta ceza şu oranlarda indirilebilir: a) Etkin pişmanlık mağdur hakkında hüküm verilmeden önce gerçekleşirse verilecek cezanın üçte ikisi, b) Mağdurun mahkûmiyetinden sonra gerçekleşirse verilecek cezanın yarısı, c) Verilen cezanın infazına başlanmışsa verilecek cezanın üçte biri.
+Uyarı — olumsuzluk | NLI ekleme riski
+NLI ileri/geri 0.091104 / 0.798817 | Çelişki 0.010293 / 0.008362 | Ateşman farkı 0.955 | Kopya 0.6667
+Tur 4 — Etkin pişmanlık durumunda şu indirimler yapılabilir: a) Etkin pişmanlık mağdur hakkında hükümden önce gerçekleşirse verilecek cezanın üçte ikisi, b) Mağdurun mahkûmiyetinden sonra gerçekleşirse verilecek cezanın yarısı, c) Hükmolunan cezanın infazına başlanmışsa verilecek cezanın üçte biri.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.119277 / 0.358911 | Çelişki 0.008266 / 0.016893 | Ateşman farkı 1.112 | Kopya 0.7188
+Eğitime alınan hedef — yok
+
+M2213 | 185 | düzeltildi
+Kaynak — Duruşma tutanağının başlığında; a) Duruşmanın yapıldığı mahkemenin adı, b) Oturum tarihleri, c) Hâkimin, Cumhuriyet savcısının ve zabıt kâtibinin adı ve soyadı, belirtilir.
+Eski hedef — Duruşma tutanağının başlığında şu bilgiler yer alır: a) Duruşmanın yapıldığı mahkemenin adı, b) Oturum tarihleri, c) Hâkimin, Cumhuriyet savcısının ve zabıt kâtibinin adı ve soyadı.
+İlk uyarı — NLI ekleme riski | NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Tutanak başlığındaki mahkeme, tarihler ve görevliler eksiksiz.
+Tur 2 — Duruşma tutanağının başlığında şunlar yazılır: a) Duruşmayı yapan mahkemenin adı, b) Oturum tarihleri, c) Hâkimin, Cumhuriyet savcısının ve zabıt kâtibinin adı ve soyadı.
+Uyarı — yok
+NLI ileri/geri 0.364634 / 0.525658 | Çelişki 0.018392 / 0.025973 | Ateşman farkı 5.523 | Kopya 0.8
+Eğitime alınan hedef — Duruşma tutanağının başlığında şunlar yazılır: a) Duruşmayı yapan mahkemenin adı, b) Oturum tarihleri, c) Hâkimin, Cumhuriyet savcısının ve zabıt kâtibinin adı ve soyadı.
+
+M2219 | 186 | düzeltildi
+Kaynak — Arta kalan miktarı isteme hakkı, rehnedilen taşınırın paraya çevrilmesinin üzerinden beş yıl geçmekle zamanaşımına uğrar.
+Eski hedef — Kalan parayı isteme hakkı, rehinli taşınır paraya çevrildikten beş yıl sonra zamanaşımına uğrar.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Paraya çevirmeden itibaren beş yıl ve kalan miktar aynı.
+Tur 2 — Kalan tutarı isteme hakkı, rehinli taşınırın paraya çevrilmesinden beş yıl sonra zamanaşımına uğrar.
+Uyarı — süre, birim veya zaman sınırı değişti
+NLI ileri/geri 0.886861 / 0.709981 | Çelişki 0.007550 / 0.008039 | Ateşman farkı 11.401 | Kopya 0.6923
+Tur 3 — Rehinli taşınırın paraya çevrilmesinin üzerinden beş yıl geçince kalan tutarı isteme hakkı zamanaşımına uğrar.
+Uyarı — yok
+NLI ileri/geri 0.959979 / 0.799235 | Çelişki 0.002199 / 0.006689 | Ateşman farkı 2.61 | Kopya 0.7857
+Eğitime alınan hedef — Rehinli taşınırın paraya çevrilmesinin üzerinden beş yıl geçince kalan tutarı isteme hakkı zamanaşımına uğrar.
+
+M2324 | 193 | çıkarıldı
+Kaynak — Kamu görevlisinin rüşvet talebinde bulunması ve fakat bunun kişi tarafından kabul edilmemesi ya da kişinin kamu görevlisine menfaat temini konusunda teklif veya vaatte bulunması ve fakat bunun kamu görevlisi tarafından kabul edilmemesi hâllerinde fail hakkında, birinci ve ikinci fıkra hükümlerine göre verilecek ceza yarı oranında indirilir.
+Eski hedef — Kamu görevlisi rüşvet ister fakat kişi kabul etmezse ya da kişi kamu görevlisine çıkar önerir veya vaat eder fakat görevli kabul etmezse, faile birinci ve ikinci fıkralardan verilecek ceza yarı oranında indirilir.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Talep ve teklif yönleri, ret ve yarı indirim doğru.
+Tur 2 — Kamu görevlisi rüşvet ister fakat kişi kabul etmezse ya da kişi kamu görevlisine menfaat sağlamayı teklif veya vaat eder fakat görevli kabul etmezse, faile birinci ve ikinci fıkralara göre verilecek ceza yarı oranında indirilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.962517 / 0.852796 | Çelişki 0.002647 / 0.004750 | Ateşman farkı 42.931 | Kopya 0.7419
+Tur 3 — Kamu görevlisi rüşvet talep eder ve kişi bunu kabul etmezse ya da kişi kamu görevlisine menfaat sağlamayı teklif veya vaat eder ve görevli bunu kabul etmezse birinci ve ikinci fıkralara göre faile verilecek ceza yarı oranında indirilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.894526 / 0.511640 | Çelişki 0.006554 / 0.011551 | Ateşman farkı 39.093 | Kopya 0.6765
+Tur 4 — Kamu görevlisi rüşvet ister fakat kişi kabul etmediği takdirde ya da kişi kamu görevlisine menfaat sağlamayı teklif veya vaat eder fakat görevli kabul etmezse, faile birinci ve ikinci fıkralara göre verilecek ceza yarı oranında indirilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.817385 / 0.696179 | Çelişki 0.005902 / 0.011152 | Ateşman farkı 38.666 | Kopya 0.7188
+Tur 5 — Kamu görevlisinin rüşvet talebinin kişi tarafından kabul edilmemesi ya da kişinin menfaat sağlama teklif veya vaadinin kamu görevlisi tarafından kabul edilmemesi hâlinde, faile birinci ve ikinci fıkralara göre verilecek ceza yarı oranında indirilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.848878 / 0.466651 | Çelişki 0.011175 / 0.018142 | Ateşman farkı 30.251 | Kopya 0.8333
+Eğitime alınan hedef — yok
+
+M2347 | 194 | düzeltildi
+Kaynak — Alacaklı, rehinli taşınırın kaybolması, yok olması veya değerinin azalması yüzünden meydana gelen zararlardan, bunların kendi kusuru olmaksızın doğduğunu ispat etmedikçe sorumludur.
+Eski hedef — Alacaklı, rehinli taşınırın kaybolması, yok olması veya değer kaybından doğan zararlardan, kendi kusuru olmadan oluştuğunu kanıtlamadıkça sorumludur.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Alacaklının kusursuzluğunu ispat yükü korunuyor.
+Tur 2 — Alacaklı, rehinli taşınırın kaybolması, yok olması veya değerinin düşmesiyle oluşan zararların kendi kusuru olmadan doğduğunu kanıtlamadıkça bu zararlardan sorumludur.
+Uyarı — yok
+NLI ileri/geri 0.456731 / 0.707680 | Çelişki 0.004828 / 0.005043 | Ateşman farkı 0.186 | Kopya 0.6842
+Eğitime alınan hedef — Alacaklı, rehinli taşınırın kaybolması, yok olması veya değerinin düşmesiyle oluşan zararların kendi kusuru olmadan doğduğunu kanıtlamadıkça bu zararlardan sorumludur.
+
+M2396 | 198 | düzeltildi
+Kaynak — Sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter.
+Eski hedef — Sürenin son günü resmî tatile denk gelirse, süre tatilden sonraki ilk iş gününün mesai bitiminde dolar.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — İlk iş günü mesai bitimi doğru.
+Tur 2 — Son gün resmî tatile rastlarsa süre tatilden sonraki ilk iş günü çalışma saatinin sonunda biter.
+Uyarı — yok
+NLI ileri/geri 0.899985 / 0.904529 | Çelişki 0.005988 / 0.007623 | Ateşman farkı 14.528 | Kopya 0.6
+Eğitime alınan hedef — Son gün resmî tatile rastlarsa süre tatilden sonraki ilk iş günü çalışma saatinin sonunda biter.
+
+M2407 | 200 | çıkarıldı
+Kaynak — Yönetim kurulu üyesi, kendisinin şirket dışı kişisel menfaatiyle veya alt ve üst soyundan birinin ya da eşinin yahut üçüncü derece dâhil üçüncü dereceye kadar kan ve kayın hısımlarından birinin, kişisel ve şirket dışı menfaatiyle şirketin menfaatinin çatıştığı konulara ilişkin müzakerelere katılamaz.
+Eski hedef — Yönetim kurulu üyesi, şirketin menfaatiyle kendisinin, altsoy veya üstsoyundan birinin, eşinin ya da üçüncü derece dahil üçüncü dereceye kadar kan ve kayın hısımlarından birinin şirket dışı kişisel menfaatinin çatıştığı konuların görüşülmesine katılamaz.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Üçüncü derece dahil yakınlar, şirket dışı menfaat ve katılım yasağı tam.
+Tur 2 — Yönetim kurulu üyesi, şirketin menfaatiyle kendisinin, alt veya üstsoyundan birinin, eşinin ya da üçüncü derece dahil üçüncü dereceye kadar kan ve kayın hısımlarından birinin şirket dışındaki kişisel çıkarının çatıştığı konularla ilgili görüşmelere katılamaz.
+Uyarı — istisna veya koşul ifadesi değişti (dışlama) | NLI çelişki riski
+NLI ileri/geri 0.440560 / 0.430096 | Çelişki 0.168743 / 0.109717 | Ateşman farkı 13.279 | Kopya 0.7742
+Tur 3 — Yönetim kurulu üyesi, şirketin çıkarıyla kendisinin, altsoy veya üstsoyundan birinin, eşinin ya da üçüncü derece dahil üçüncü dereceye kadar kan ve kayın hısımlarından birinin şirket dışı kişisel çıkarının çatıştığı konulara ilişkin görüşmelere katılamaz.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.506102 / 0.103471 | Çelişki 0.004846 / 0.004341 | Ateşman farkı 15.713 | Kopya 0.8065
+Tur 4 — Yönetim kurulu üyesi, şirketin çıkarıyla kendisinin, alt veya üstsoyundan birinin, eşinin ya da üçüncü derece dahil üçüncü dereceye kadar kan ve kayın hısımlarından birinin şirket dışı kişisel menfaatinin çatıştığı konuların müzakerelerine katılamaz.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.231916 / 0.271448 | Çelişki 0.009889 / 0.008136 | Ateşman farkı 15.927 | Kopya 0.8333
+Eğitime alınan hedef — yok
+
+M2421 | 201 | düzeltildi
+Kaynak — Yıllık ücretli izine hak kazanmak için gerekli sürenin hesabında işçilerin, aynı işverenin bir veya çeşitli işyerlerinde çalıştıkları süreler birleştirilerek göz önüne alınır.
+Eski hedef — Yıllık ücretli izin için gerekli süre hesaplanırken, işçinin aynı işverenin bir veya farklı işyerlerindeki çalışma süreleri toplanır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Aynı işverenin farklı işyerlerindeki süreler birlikte sayılıyor.
+Tur 2 — Yıllık ücretli izne hak kazanmak için gereken süre hesaplanırken işçinin aynı işverene ait bir veya birkaç işyerinde çalıştığı süreler birleştirilir.
+Uyarı — yok
+NLI ileri/geri 0.935768 / 0.330476 | Çelişki 0.002218 / 0.014509 | Ateşman farkı 15.264 | Kopya 0.45
+Eğitime alınan hedef — Yıllık ücretli izne hak kazanmak için gereken süre hesaplanırken işçinin aynı işverene ait bir veya birkaç işyerinde çalıştığı süreler birleştirilir.
+
+M2447 | 204 | düzeltildi
+Kaynak — Beş yıl, tereke mallarının tesliminden; onbeş yıl, son haber tarihinden başlayarak hesaplanır.
+Eski hedef — Beş yıl tereke malları verilince başlar. Onbeş yıl ise son haber günü başlar.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Beş yıl teslimden, on beş yıl son haberden başlıyor.
+Tur 2 — Beş yıllık süre tereke mallarının tesliminden, on beş yıllık süre ise son haber tarihinden başlar.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.757901 / 0.916694 | Çelişki 0.011822 / 0.008362 | Ateşman farkı -8.09 | Kopya 0.5333
+Tur 3 — Beş yıl tereke mallarının teslimiyle başlar. On beş yıl ise son haber tarihinden başlar.
+Uyarı — yok
+NLI ileri/geri 0.915708 / 0.925108 | Çelişki 0.007252 / 0.007125 | Ateşman farkı 17.956 | Kopya 0.6429
+Eğitime alınan hedef — Beş yıl tereke mallarının teslimiyle başlar. On beş yıl ise son haber tarihinden başlar.
+
+M2457 | 205 | düzeltildi
+Kaynak — Bu maddeyi ihdas eden Kanunla; a) 102 nci maddede yapılan düzenleme, bu maddenin yayımlandığı tarihten itibaren üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarında yapılan düzenleme uyarınca kurulması gereken merkezler, en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Eski hedef — Bu maddeyi getiren Kanunla ilgili düzenlemeler şöyledir: a) 102 nci maddedeki düzenleme bu maddenin yayım tarihinden itibaren üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+İlk uyarı — NLI ekleme riski
+Kaynakta denetlenen nokta (önceki not) — Üç ay ve 1/9/2020 son tarihi doğru hükümlere bağlanmış.
+Tur 2 — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Uyarı — yok
+NLI ileri/geri 0.725674 / 0.514929 | Çelişki 0.050889 / 0.102400 | Ateşman farkı 9.925 | Kopya 0.7727
+Eğitime alınan hedef — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+
+M2464 | 206 | düzeltildi
+Kaynak — Komisyoncu, kendisinin doğrudan doğruya alıcı veya satıcı olabildiği durumlarda, sözleşmenin diğer tarafını göstermeksizin vekâletin yerine getirildiğini vekâlet verene bildirirse, işlemi kendisiyle yapmış sayılır.
+Eski hedef — Komisyoncu doğrudan alıcı veya satıcı olabildiği durumlarda sözleşmenin diğer tarafını belirtmeden vekâletin yerine getirildiğini vekâlet verene bildirirse işlemi kendisiyle yapmış sayılır.
+İlk uyarı — yüksek örtüşme | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Karşı tarafı belirtmeme ve kendisiyle işlem yapmış sayılma tam.
+Tur 2 — Komisyoncu doğrudan alıcı veya satıcı olabiliyorsa ve sözleşmenin öteki tarafını göstermeden vekâleti yerine getirdiğini vekâlet verene bildirirse işlemi kendisiyle yapmış sayılır.
+Uyarı — yok
+NLI ileri/geri 0.832765 / 0.333466 | Çelişki 0.002964 / 0.005341 | Ateşman farkı 10.876 | Kopya 0.7143
+Eğitime alınan hedef — Komisyoncu doğrudan alıcı veya satıcı olabiliyorsa ve sözleşmenin öteki tarafını göstermeden vekâleti yerine getirdiğini vekâlet verene bildirirse işlemi kendisiyle yapmış sayılır.
+
+M2485 | 209 | düzeltildi
+Kaynak — Miras sebebiyle istihkak davası, davacının kendisinin mirasçı olduğunu ve iyiniyetli davalının terekeyi veya tereke malını elinde bulundurduğunu öğrendiği tarihten başlayarak bir yıl ve her hâlde mirasbırakanın ölümünün veya vasiyetnamenin açılmasının üzerinden on yıl geçmekle zamanaşımına uğrar.
+Eski hedef — Miras sebebiyle istihkak davası, davacının mirasçı olduğunu ve iyiniyetli davalının terekeyi veya tereke malını elinde tuttuğunu öğrendiği tarihten itibaren bir yıl geçince zamanaşımına uğrar. Her durumda mirasbırakanın ölümünden veya vasiyetnamenin açılmasından itibaren on yıl geçince zamanaşımına uğrar.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Öğrenilen iki olgu ve ölüm ya da açılmadan on yıl doğru.
+Tur 2 — Miras sebebiyle istihkak davası, davacının kendisinin mirasçı olduğunu ve iyiniyetli davalının terekeyi veya tereke malını elinde tuttuğunu öğrendiği tarihten itibaren bir yıl ve her durumda mirasbırakanın ölümünden veya vasiyetnamenin açılmasından itibaren on yıl geçince zamanaşımına uğrar.
+Uyarı — yok
+NLI ileri/geri 0.285428 / 0.379436 | Çelişki 0.012264 / 0.005422 | Ateşman farkı 1.116 | Kopya 0.8056
+Eğitime alınan hedef — Miras sebebiyle istihkak davası, davacının kendisinin mirasçı olduğunu ve iyiniyetli davalının terekeyi veya tereke malını elinde tuttuğunu öğrendiği tarihten itibaren bir yıl ve her durumda mirasbırakanın ölümünden veya vasiyetnamenin açılmasından itibaren on yıl geçince zamanaşımına uğrar.
+
+M2553 | 211 | düzeltildi
+Kaynak — Bu günler, tescilin ilanı tarihinden itibaren işlemeye başlayacak olan sürelere de başlangıç olur.
+Eski hedef — Bu günler, tescil ilanından başlayacak sürelerin de başlangıcı sayılır.
+İlk uyarı — NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Tescilin ilanından işleyecek sürelere atıf aynı.
+Tur 2 — Bu günler, tescilin ilan edildiği tarihten başlayacak süreler için de başlangıç olur.
+Uyarı — yok
+NLI ileri/geri 0.979964 / 0.787451 | Çelişki 0.000951 / 0.004129 | Ateşman farkı 16.517 | Kopya 0.5833
+Eğitime alınan hedef — Bu günler, tescilin ilan edildiği tarihten başlayacak süreler için de başlangıç olur.
+
+M2664 | 224 | çıkarıldı
+Kaynak — Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer.
+Eski hedef — Kanunda başka türlü belirtilen durumlar dışında kamu davası şu süreler geçince düşer: a) Ağırlaştırılmış müebbet hapis cezası gerektiren suçlarda otuz yıl, b) Müebbet hapis cezası gerektiren suçlarda yirmi beş yıl, c) Yirmi yıldan az olmamak üzere hapis cezası gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezası gerektiren suçlarda on beş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezası gerektiren suçlarda sekiz yıl.
+İlk uyarı — NLI çelişki riski
+Kaynakta denetlenen nokta (önceki not) — Beş ceza dilimi, açık ve kapalı sınırlar ile süreler doğru.
+Tur 2 — Kanunda aksi yazılı olan hâller dışında kamu davası aşağıdaki süreler dolunca düşer: a) Ağırlaştırılmış müebbet hapis cezası gerektiren suçlarda otuz yıl, b) Müebbet hapis cezası gerektiren suçlarda yirmi beş yıl, c) Yirmi yıldan az olmamak üzere hapis cezası gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezası gerektiren suçlarda on beş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezası gerektiren suçlarda sekiz yıl.
+Uyarı — istisna veya koşul ifadesi değişti (aksi) | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.129801 / 0.217735 | Çelişki 0.007503 / 0.011468 | Ateşman farkı 1.252 | Kopya 0.8209
+Tur 3 — Kanunda başka türlü yazılı hâller dışında kamu davası aşağıdaki süreler dolunca düşer: a) Ağırlaştırılmış müebbet hapis cezası gerektiren suçlarda otuz yıl, b) Müebbet hapis cezası gerektiren suçlarda yirmi beş yıl, c) Yirmi yıldan az olmamak üzere hapis cezası gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezası gerektiren suçlarda on beş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezası gerektiren suçlarda sekiz yıl.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.050039 / 0.326837 | Çelişki 0.009620 / 0.007301 | Ateşman farkı 1.252 | Kopya 0.8358
+Tur 4 — Kanunda başka türlü belirtilmiş hâller dışında kamu davası şu sürelerin geçmesiyle düşer: a) Ağırlaştırılmış müebbet hapis cezası gerektiren suçlarda otuz yıl, b) Müebbet hapis cezası gerektiren suçlarda yirmi beş yıl, c) Yirmi yıldan az olmamak üzere hapis cezası gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezası gerektiren suçlarda on beş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezası gerektiren suçlarda sekiz yıl.
+Uyarı — yüksek örtüşme | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.240445 / 0.044655 | Çelişki 0.005151 / 0.004860 | Ateşman farkı 1.81 | Kopya 0.8507
+Eğitime alınan hedef — yok
+
+M2670 | 225 | çıkarıldı
+Kaynak — Bir suç dolayısıyla yapılan soruşturma ve kovuşturmada, suç işlendiğine ilişkin somut delillere dayanan kuvvetli şüphe sebeplerinin varlığı ve başka suretle delil elde edilmesi imkânının bulunmaması durumunda, hâkim veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının kararıyla şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir.
+Eski hedef — Bir suçla ilgili soruşturma ve kovuşturmada, suç işlendiğine dair somut delillere dayanan kuvvetli şüphe nedenleri varsa ve başka yolla delil elde edilemiyorsa şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir. Bunun için hâkim kararı veya gecikmesinde sakınca varsa Cumhuriyet savcısının kararı gerekir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+Kaynakta denetlenen nokta (önceki not) — Somut delil, başka yol yokluğu, hâkim ve gecikmede savcı şartları tam.
+Tur 2 — Bir suçla ilgili soruşturma ve kovuşturmada, suç işlendiğine dair somut delillere dayanan kuvvetli şüphe sebepleri varsa ve başka şekilde delil elde etme imkânı yoksa hâkim veya gecikmesinde sakınca olan hâllerde Cumhuriyet savcısının kararıyla şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.561312 / 0.357510 | Çelişki 0.032467 / 0.031505 | Ateşman farkı 15.191 | Kopya 0.7826
+Tur 3 — Bir suçla ilgili soruşturma ve kovuşturmada, suç işlendiğine dair somut delillere dayanan kuvvetli şüphe sebeplerinin bulunması ve başka yolla delil elde etme imkânının bulunmaması hâlinde hâkim veya gecikmesinde sakınca varsa Cumhuriyet savcısının kararıyla şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI ileri/geri 0.663165 / 0.354472 | Çelişki 0.007046 / 0.014716 | Ateşman farkı 9.951 | Kopya 0.8261
+Tur 4 — Bir suçla ilgili soruşturma ve kovuşturmada, suç işlendiğine dair somut delillere dayanan kuvvetli şüphe nedenleri varsa ve başka yolla delil elde edilmesi imkânı bulunmuyorsa şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir. Bunun için hâkim kararı veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının kararı gerekir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul) | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.047243 / 0.089194 | Çelişki 0.003567 / 0.002691 | Ateşman farkı 68.534 | Kopya 0.74
+Tur 5 — Bir suçla ilgili soruşturma ve kovuşturmada somut delillere dayanan kuvvetli suç şüphesi sebeplerinin varlığı ve başka yolla delil elde etme imkânının bulunmaması durumunda şu işlemler yapılabilir. Hâkim veya gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının kararıyla şüpheli veya sanığın telekomünikasyon yoluyla iletişimi dinlenebilir, kayda alınabilir ve sinyal bilgileri değerlendirilebilir.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.083508 / 0.417159 | Çelişki 0.008691 / 0.021081 | Ateşman farkı 66.825 | Kopya 0.8333
+Eğitime alınan hedef — yok

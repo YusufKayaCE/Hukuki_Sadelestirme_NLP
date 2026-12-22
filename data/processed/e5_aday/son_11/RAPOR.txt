@@ -1,0 +1,10 @@
+﻿E5 | Son 11 kaydın denetimi
+8 düzeltme kabul edildi. 3 çift eğitimden çıkarıldı.
+v7 adayı 2989 kayıt. Eğitim 2988 kayıt. M0181 önceki kararla eğitim dışında.
+Doğrulama değişmedi. Modern 300, eski-yeni 136. Eğitim başlatılmadı.
+Kaynakla karşılaştırma ve proje filtreleri birlikte kullanıldı. Hukukçu doğrulaması yapılmadı.
+İki yönde destek en az 0,25 ve çelişki 0,15 altında olmalı. Kural ve okunabilirlik uyarıları da incelendi.
+Ayrılan öneriler hata kanıtı sayılmadı. Eski hedefleri de eğitimde tutulmadı.
+v6 b6799dee069941a31cf21dc9ec7ef7812dd89314b8cbc04ca3512d0debc0cb8c
+v7 d08373eac1099f36a8d8d01c46794b2cbd2fc75a7abc62be1307c2dfca5d1bcc
+Eğitim edaf538f8e548fa8e6e260a15257213a92fc09f23ef73d161f1b983dbc46b3b0

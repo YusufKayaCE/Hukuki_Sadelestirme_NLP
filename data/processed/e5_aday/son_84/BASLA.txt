@@ -1,0 +1,4 @@
+﻿# E5 • Modern hukuk dilini sadeleştirme
+GPU çalışma zamanı seçin. E5_hazirlik.zip içindeki e5_veri klasörünü MyDrive/hukuki_sadelestirme altına aynen kopyalayın. Bu defteri Colab'da açın. İlk altı hücre hazırlık ve denetim yapar. Eğitim yalnız 7. hücrede başlar. Son hücre en iyi modeli Drive'a kaydeder.
+
+2.973 eğitim çifti, 300 modern doğrulama, 136 eski-yeni izleme çifti kullanılır. Test verisi yüklenmez. Ana seçim ölçütü önceki deneydeki sayı ve olumsuzluk cezalı modern SARI puanıdır. E3 aktif kalır. Geçici kontrol noktaları Colab diski sıfırlanırsa kaybolur.

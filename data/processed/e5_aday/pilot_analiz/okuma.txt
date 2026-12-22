@@ -1,0 +1,126 @@
+137 kapsam Öncelikle ele alma ve tedbir bağlantısı düşmüş.
+139 bent Karara geçirme ve Devlet aleyhine dava bölümü kayıp.
+141 eksiltme Dosya üzerinden karar seçeneği yok.
+142 kapsam İş birliği içinde ifadesi iş birliği için olmuş.
+144 dil Sürekli sözcüğünün bağlandığı öge belirsizleşmiş.
+146 koşul Taksir şartı silinmiş.
+148 yaptırım Ceza aralığı ve takdir kayıp.
+152 terim Sulh ceza yerine Suç ceza, ret ve giderler bölümü eksik.
+154 eksiltme Görüşme, raporlama ve izleyen fıkra düşmüş.
+158 terim Dinleme ile duruşma karışmış.
+159 atıf 202–205 arasındaki saklı hükümler yok.
+161 yaptırım İndirim seçeneği yok.
+162 istisna Kanuni istisnalar düşmüş.
+163 liste Mal ve hakların yazımı yok.
+169 kapsam Geçici iş sözleşmesi kaydı yok.
+171 eksiltme Yeni senetlerin satılması adımı düşmüş.
+173 koşul İspat koşulu çıkarılmış.
+174 bent c ve d kayıp, ceza yerine kural kullanılmış.
+175 yaptırım Zaman şartı ve cezasızlık sonucu kayıp.
+179 kapsam Geçici işçi çalıştıran nitelemesi düşmüş.
+182 yakın Yalnız virgül değişiyor. Az sadeleşme.
+183 süre Teslim mümkün değilse uygulanacak alternatif başlangıç eksik.
+184 özne Adalet Bakanlığı ve yazılı bildirim unsuru silinmiş.
+186 dil Şirketin bitmesi ifadesi doğal değil.
+187 eksiltme Boş yerleri duyurma yükümlülüğü yok.
+191 kapsam Rahatsızlık verme unsuru açık değil.
+196 incele İşletme konusunun gerçekleştirilmesi kısalmış, amaç bağlantısını kontrol et.
+197 yakın Çalışmaması hâlinde yerine çalışmaması durumunda kullanılmış.
+199 yakın Rıza, haklılık ve alternatif bağlaçlar korunuyor.
+201 yakın Gelecekteki nafaka güvencesi ve diğer önlemler var.
+205 dil Mahkeme hakem seçimi yapılır özne ve yüklem uyumsuz.
+206 dil Bu Kanun yürürlüğe yapısının eklerini kontrol et.
+208 yakın Yalnız virgül çıkarılmış.
+211 yakın Sorgunun yapılamaması aynı koşulla ifade edilmiş.
+213 tekrar Bentler karışmış, eğitim kurumu ifadesi tekrarlanmış ve çıktı kesilmiş.
+219 bent Çalışılmayan döneme ait haklar ve f bendi eksik.
+222 yakın İlişkin yerine dair kullanılmış.
+224 tekrar Ayıp sonradan ortaya çıksa bile ifadesi yerine önceki bölüm tekrarlanmış.
+231 terim Sulh yerine Suh.
+233 yakın Zaman, fiil ve yaptırımda belirgin kayıp görünmüyor.
+236 süre Başlangıç tarihi kayıp.
+237 koşul İddia fiilî koşula dönüşmüş.
+241 koşul Girmiyorsa giriyorsa olmuş ve olağan işlemler istisnası ters dönmüş.
+242 liste Alım hakkı ve diğer şerh edilebilir haklar silinmiş.
+243 atıf 1264 kayıp, birinci fıkra bağlantısı değişmiş.
+249 bent Başkanlık cümlesinden sonraki şartlar yok.
+251 koşul Aksinin ispat edilmemesi olumlu koşula dönüşmüş.
+262 özne Talep ve mahkemenin dosya üzerinden tespiti yok.
+264 özne Başkan olan müdür yerine başkanı olan müdür yazılmış.
+266 koşul Sicile yazma koşulu yok.
+267 yakın Oran ve onay gerekmemesi korunuyor.
+269 liste Başka düzen getirme alternatifi silinmiş.
+294 yakın İstem ve karar mercii korunmuş.
+295 eksiltme Göz önünde tutulmama şartı ve dönme hakkı silinmiş.
+299 bent Yasaklanan fiillerin tümü düşmüş.
+302 özne İşverenlerin yerini iş müfettişleri almış görünüyor.
+303 dil İznin kime ait olduğu zayıflamış.
+305 yakın Kapsam sıralaması büyük ölçüde korunuyor.
+308 terim Taksitle satış ve ön ödemeli taksitle satış ifadeleri bozulmuş.
+309 yakın Amacıyla yerine için kullanılmış.
+316 liste Yurt içindeki gazete seçeneği ve dünya çapı kaydı yok.
+318 bent Tanık dinleme şartları karışmış, sonuç yüklemi yok.
+319 yaptırım Üç ay ile bir yıl arasındaki ceza süresi silinmiş.
+325 kapsam İktisap eden kişi ve hüküm doğurma şartı belirsiz.
+327 süre Bulunacağı yer mevcut yer gibi aktarılmış.
+337 incele Nitelikte bulunma ve tanıkla ispat anlatımını kontrol et.
+341 kapsam Diğer nedenlerle el konulan mal yok.
+345 dil Mahkemece ifadesinin dönüştürülmesi özne bağlantısını bozuyor.
+346 eksiltme Tutanak ve imza yükümlülükleri yok.
+347 yaptırım Öncelik şartı ve cezasızlık sonucu kayıp.
+348 terim İlk derece ikinci dereceye dönmüş.
+349 eksiltme Piramit satış tanımının katılımcı bulma parçası yok.
+351 eksiltme Mal koruması ve dosya iletimi yok.
+352 kapsam Tasarruf yetkisinin dayanağı kısalmış.
+355 kapsam Dâhil yerine için kullanılmış.
+359 yakın Atıf yapılan fıkralar korunmuş.
+361 dil Mirası reddeden ifadesinde belirtme eki kaybolmuş.
+366 kip Tehdidin içeriği ve fiilin kime yöneleceği değişmiş.
+369 tekrar İşverenleri kötü duruma düşürme ifadesi tekrarlanmış, yasak kesilmiş.
+370 özne Rücu eden Devlet yerine işveren olmuş.
+371 yakın Biyolojik yaşam ifadesinde küçük dil dönüşümü.
+372 bent Sözleşmeden dönme ve alternatif tur hakları kayıp.
+376 yakın Kaptanın bilgisizliği ve kusur aranmaması korunmuş.
+377 istisna Anormal tehlikeler hariç kaydı ve ölçütler silinmiş.
+378 bent Hakem seçimi için anlaşamama ve üçüncü kişi koşulları yok.
+380 istisna Avukatlar hariç ve derhâl kayıtları yok.
+382 terim Kesin hüküm yerine kural, taraf sınırı kayıp.
+384 özne Suça konu eylem ve fail silinmiş, sadece ceza kalmış.
+386 yakın Tespitinde sonrasındaki virgül düşmüş.
+394 dil Olumsuz koşul sürüyor, tamlama bozulmuş.
+404 liste Senetle ilgili alternatif fiiller kayıp.
+405 yakın Şikâyet koşulu korunmuş.
+413 yakın Hapis ve süre anlamı korunmuş.
+415 eksiltme Hukuki değerlendirme yasağı kayıp.
+417 yakın Borçlunun ardından virgül kaldırılmış.
+420 yakın İtiraz bağlantısı korunmuş.
+421 koşul Şerh verme şartı kayıp.
+424 yakın Yüklem tekil olmuş.
+428 tekrar Farklı bentler aynı gerekçeye dönüşmüş.
+430 tekrar Son bent tekrar etmiş, son yüklem kesilmiş.
+170 koşul Olsa bile yerine ise gelmiş, koşulsuz yükümlülük koşullu okunabilir.
+176 koşul Öngörülmüş işlem gerçekleşmiş işlem olmuş.
+180 özne Sorumlu geçici işçi metinden çıkmış.
+194 dil Âdetdeki biçiminde yazım hatası.
+195 dil Azaltma yerine Ayaltma.
+218 kapsam Özel belge nitelemesi kayıp.
+228 dil Geçici yerine Geici.
+230 terim Söz konusu yerine İş konusu.
+235 terim Deniz alacakları belirsiz alacaklara dönüşmüş.
+238 kapsam Aynı işveren şartı kayıp, Geçici yerine Gelici.
+239 terim Dava yerine duruşma.
+244 dil Geçici yerine Gelici.
+260 özne Hâkim, istem hâlinde yerine Hâkim istemiyle yazılmış.
+291 koşul Taksir unsuru silinmiş.
+297 dil Geçici yerine Gelici.
+301 koşul Avukat hakkında kovuşturma şartı kaybolmuş.
+311 dil Yazılı yerine Yazlı.
+330 terim Sulh yerine Suh.
+332 terim Müsteşarlık yerine Müteşarlık.
+342 terim İlamlar yerine İamlar ve ispat yerine saptama.
+357 süre Derhâl iade gereği silinmiş.
+360 dil Geçerli yerine Gelerli.
+374 terim Davanın konusuz kalması yerine durumun konusuz kalması.
+379 koşul Başvurulmuş olsa dahi ifadesi başvurulmuşsa olmuş.
+390 terim Belgenin yerine Belenin.
+432 terim Sulh yerine Suç, sözleşmeyi yapan taraflar belirsizleşmiş.

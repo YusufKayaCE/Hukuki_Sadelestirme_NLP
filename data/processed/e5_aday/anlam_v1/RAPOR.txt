@@ -1,0 +1,71 @@
+E5 · 5. adım · Hukuki anlam koruma kontrolleri · 20.12.2026
+
+Çalışma kapsamı
+Uygulama ve E5 model seçimi güncellendi. Önceki pilotun 300 modern tahmini
+ve aynı kaynaklara ait 300 referans sadeleştirme yeniden değerlendirildi.
+Metinler sabit tutuldu. Eğitim ve test verileri kullanılmadı. NLI yeniden
+çalıştırılmadı. İki ölçümde aynı kayıtlı NLI puanları kullanıldı.
+
+Ölçüt                                      Önce       Sonra
+Pilot, kritik kural uyarısı                39/300     62/300
+Pilot, kritik veya NLI                     100/300    114/300
+Pilot, NLI                                 92/300     92/300
+Referans, kritik kural uyarısı             20/300     11/300
+Referans, kritik veya NLI                  56/300     48/300
+Referans, NLI                              37/300     37/300
+
+Pilot için 25 yeni kritik uyarı geldi. 197 ve 394 numaralı kayıtlarda
+olumsuz koşulun farklı ifade edilmesi nedeniyle verilen uyarı kalktı.
+Yeni 25 uyarıdan 15'ini eski NLI ve kritik denetimlerin ikisi de kaçırmıştı.
+Referanslarda 9 kritik uyarı kalktı, yeni kritik uyarı eklenmedi.
+Kritik veya NLI dışında ayrıca 12 pilot ve 8 referans için inceleme notu var.
+Sayı ve süre kuralından pilotta 286, referansta 298 örnek geçti.
+Önceki pilotta 39 olan kritik uyarı sayısı yeni kurallarla 62'ye çıktı.
+Bu, model çıktılarının kötüleştiği anlamına gelmez. Seçim sınırı hâlâ %8.
+Mevcut koşu bu sınırı geçmiyor. V3 ve v4 puanları ancak her iki çıktıyı
+aynı denetim sürümüyle yeniden ölçtükten sonra karşılaştırılabilir.
+
+Örnekler
+* 432. Sulh yerine Suç yazılması ve 291. taksirle ifadesinin düşmesi kritik.
+* 260. Hâkim istem hâlinde ifadesinin Hâkim istemiyle biçimine çevrilmesi kritik.
+* 357. Derhâl şartının kaybı kritik. Hemen ve gecikmeden karşılıkları tanınıyor.
+* 161. Cezada indirim seçeneği düştüğü için yaptırım uyarısı verildi.
+* 311. Yazılı / Yazlı eşleşmesi incelemeye bırakıldı.
+* 197. Çalışmaması hâlinde ile çalışmaması durumunda aynı koşul olarak tanındı.
+
+İnceleme örneklemi
+Eski denetimlerin sessiz kaldığı ve önceki incelemede elle seçilen 26 kayıt
+içinde 12 kritik uyarı, 12 inceleme notu ve 2 sessiz kayıt var. 194'te âdetdeki
+yazımı, 230'da söz konusu / iş konusu farkı hâlâ işaretlenmiyor. 26 kayıt
+sorun aramak için seçildi ve kuralların geliştirilmesinde görüldü. Bu dağılım
+bağımsız test veya hukuki doğruluk oranı olarak yorumlanamaz. Pilot sırası
+önceki aşamada arşivden yeniden kuruldu. Özgün Colab etiketleri yok.
+
+Nasıl kullanılır
+Uygulama belirgin riskte özgün metne dönüyor. Daha belirsiz değişikliklerde
+karşılaştırma uyarısı veriyor. Önceden yalnız uyarı veren kip, kapsam ve terim
+kontrolleri bu davranışı sürdürüyor. E5 doğrulamasında ham tahmin puanlanır.
+kritik_neden seçimde sayılan kural uyarılarını, inceleme ek gözlemleri gösterir.
+NLI ayrı bir sütunda izlenir. Gözlem tek başına puanı düşürmez.
+Bunlar biçim ve metin eşleşmesi kurallarıdır. Özne çözümlemesi, yan cümle
+bağlantısı ve eş anlam denetimi sınırlıdır. Yeni bir değerlendirme grubunda
+hukukçu incelemesi yapılmalıdır.
+
+Tekrarlama
+Proje kökünde python -X utf8 -B -m scripts.e5_anlam_karsilastir
+once.zip önceki sürümün özeti doğrulanan paketidir. Eski karşılaştırma
+girdisi özeti doğrulanan pilot_analiz/esleme.csv dosyasıdır.
+Referans NLI verisi deney_v1/val_nli.csv dosyasından
+alındı. V1 ve v2 doğrulama CSV'lerinin aynı olduğu sınandı.
+karsilastirma.csv içindeki no alanı önceki pilotun kaynak numarasıdır.
+tip=pilot satırları model çıktısı, tip=referans satırları referans metindir.
+once/sonra alanlarında 1 kritik uyarı, 0 uyarı bulunmadığı anlamına gelir.
+ozet.json iki grup için sayıları ve değişen kayıtların numaralarını verir.
+
+Terim örnekleri için başvurulan TBMM kabul metinleri
+TCK 21–22, kast ve taksir
+https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc088/kanuntbmmc088/kanuntbmmc08805237.pdf#page=8
+HMK 313, sulh
+https://cdn.tbmm.gov.tr/KKBSPublicFile/D23/Y2/T1/KanunMetni/4f31a7dc-5457-494d-81e2-266e2518a374.html
+Kaynaklar yalnız örnek terimlerin kullanımını kontrol etmek için incelendi.
+Yürürlükteki mevzuat veya gerçek bir uyuşmazlık hakkında görüş verilmedi.

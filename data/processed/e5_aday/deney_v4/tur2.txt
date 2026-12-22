@@ -1,0 +1,39 @@
+E5N_FBF391AC7EC7|zorunluluk|Malı korumak için daha önemli işler yapmak veya önlemler almak gerekiyorsa intifa hakkı sahibi bunu malike bildirmek zorundadır. Bu işlerin yapılmasına ve önlemlerin alınmasına da izin vermek zorundadır.
+E5N_34C084818D19|süre|Sürenin sona erdiği ayda başlangıç gününe karşılık gelen gün yoksa süre o ayın son günü tatil saatinde biter.
+E5N_86F6FE88EB74|kapsam|Ömür boyu gelir sözleşmesinde gelir borçlusu, gelir alacaklısına belirli aralıklarla edimlerde bulunmayı üstlenir. Bu edimler ikisinden birinin veya üçüncü bir kişinin ömrü boyunca sürer.
+E5N_89624FFB1115|yetki|Şirket sözleşmesi, esas sermaye payı üzerinde rehin hakkı kurmayı genel kurulun onayına bağlayabilir.
+E5N_F56F4C5A31DB|yaptırım|Rüşvet ilişkisinde dolaylı olarak menfaat sağlanan üçüncü kişi veya tüzel kişinin menfaati kabul eden yetkilisi müşterek fail olarak cezalandırılır. Kamu görevlisi olup olmaması sonucu değiştirmez.
+E5N_F951317C783B|yetki|Yapıyı yaptıran arazi maliki iyiniyetli değilse hâkim malzeme sahibinin tüm zararının tazminine karar verebilir.
+E5N_2B75F225F57E|kapsam|Ana ve babaya getirilen sınırlamalar üçüncü kişilere kıyas yoluyla uygulanır.
+E5N_F0B061691EC5|yetki|Önceki zilyet, taşınırın zilyetliğini iyiniyetle edinmemiş kişiye karşı her zaman taşınır davası açabilir.
+E5N_79263F16D98A|istisna|Borcu ödeyen kefil, diğer kefillere kendi paylarını daha önce ödemedikleri ölçüde rücu edebilir. Aksine anlaşmalar saklıdır.
+E5N_799AAB485A83|süre|Mirasçılardan veya ilgililerden biri ölüm tarihinden itibaren bir ay içinde talep ederse defter tutma işlemi gecikmeksizin bitirilir.
+E5N_5984F0AE42E6|istisna|Mahkemenin butlanına karar verdiği evlilikten doğan çocuklar evlilik içinde doğmuş sayılır. Ana ve baba iyiniyetli olmasalar bile bu kural geçerlidir.
+E5N_59FEAC61567C|olumsuzluk|Komisyoncu ardiye ve taşıma bedellerini vekâlet verenin hesabına yazabilir. Ancak kendi çalışanlarının ücretlerini bu hesaba yazamaz.
+E5N_C73DD07D5908|kapsam|Kanun veya yetkili makamların verdiği izinle hizmet sunan kişi ve kuruluşların hazırladığı sözleşmelere de genel işlem koşullarıyla ilgili hükümler uygulanır. Sözleşmelerin niteliğine bakılmaz.
+E5N_B1B576D1779C|yetki|Kamusal bir sakınca yoksa Devlet bu araziyi öncelikle arazisi kayba uğrayan kişiye veya bitişik arazi malikine devredebilir.
+E5N_B06E6DA5EF5D|taraf|Sanığın davranışları yüzünden duruşmada bulunmasının duruşma düzenini tehlikeye sokacağı anlaşılırsa sanık salondan çıkarılır.
+E5N_E4DFE1372FC4|taraf|Kurul olarak çalışan kamu görevlilerine görevleri nedeniyle hakaret edilirse suç kurulun üyelerine karşı işlenmiş sayılır.
+E5N_4F34DE49C9B4|koşul|Birden fazla borçlunun her biri borcun tümünden sorumlu olmayı kabul ettiğini alacaklıya bildirirse müteselsil borçluluk doğar.
+E5N_5416597BFD54|kapsam|Kanun yollarına başvuruyla ilgili genel hükümler yargılamanın yenilenmesi talebine de uygulanır.
+E5N_571FDC893850|sonuç|Paylaşma sırasında mirasbırakanın mirasçıdan olan alacağı o mirasçının payından düşülür.
+E5N_BE5D0D4AE4AB|yetki|Zenginleşen kişi iyiniyetliyse yaptığı zorunlu ve yararlı giderleri geri vermeyi talep eden kişiden isteyebilir.
+E5N_99453E16904A|taraf|Yapı, malikinin veya kanuni ipotek hakkını tescil ettirmek isteyen tersane sahibinin dilekçesiyle yapı hâlindeki gemiler için tutulan sicile kaydedilir.
+E5N_CD8BCC50C69B|koşul|Tarafların sulh olup olmadıkları tutanağa yazılır. Sulh olmadılarsa anlaşamadıkları konular da yazılır. Hazır bulunan taraflar tutanağın altını imzalar.
+E5N_A918D20523C8|sonuç|Şarta bağlı sermaye artırımıyla ilgili esas sözleşme hükmü tescil edilmeden önce tanınan değiştirme ve alım hakları batıldır.
+E5N_3259BE1BE4A7|istisna|Şirkete yeni giren kişi, şirketin borç ve taahhütlerinden diğer ortaklarla birlikte müteselsilen ve tüm malvarlığıyla sorumludur. Borç ve taahhütler şirkete girmeden önce doğmuş olsa bile bu sorumluluk geçerlidir.
+E5N_90A9651BE81D|koşul|Aralarında çelişki varsa sanığın hâkim veya mahkeme önündeki açıklamaları ile Cumhuriyet savcısının aldığı veya müdafiinin hazır bulunduğu kolluk ifadesine ait tutanaklar duruşmada okunabilir.
+E5N_D8BC4D5526A2|sonuç|Ücret gününde ödenmezse bu ücrete mevduata uygulanan en yüksek faiz oranı uygulanır.
+E5N_334540440104|süre|Bu süre, tescili gereken işlem veya olgunun gerçekleştiği tarihte başlar. Tamamlanması bir senet veya belgenin düzenlenmesine bağlıysa süre o senet veya belgenin düzenlendiği tarihte başlar.
+E5N_8D35DC91F50E|taraf|Bir kişiye karşı delil olarak kullanılabilecek belgeler o kişinin halefleri aleyhine de delil sayılır.
+E5N_FD1EA9F0E389|olumsuzluk|Taşınmaz satışı koşula bağlıysa koşul gerçekleşmedikçe tapu siciline tescil yapılamaz.
+E5N_93AB54421C47|zorunluluk|Kaptan eşya üzerinde 1116 ncı maddede belirtilen şekilde tasarruf ederse donatan bundan zarar gören yükle ilgili kişilerin zararını tazmin etmekle yükümlüdür.
+E5N_3F6DB0DE372A|koşul|Tazminat davası dilekçesinde dayanılan sorumluluk sebebi ve deliller açıkça gösterilir. Belgeler varsa dilekçeye eklenir.
+E5N_EDAA12F4B911|yaptırım|Zimmet suçuna konu malın değeri azsa verilecek ceza üçte birden yarıya kadar indirilir.
+E5N_CD75ED4D382A|yetki|Eşler mal rejimi sözleşmesiyle yalnızca edinilmiş malları kapsayan bir ortaklığı kabul edebilirler.
+E5N_813D7F865654|zorunluluk|Ceza verilmesine yer olmadığına dair kararın gerekçesi, 223 üncü maddenin üçüncü ve dördüncü fıkralarında sayılan hallerden hangisine dayanıldığını göstermelidir.
+E5N_C670AD99627E|olumsuzluk|1243 üncü madde, konişmentoya müşterek avaryayla ilgili kayıtlar konmasını engellemez.
+E5N_AC5165033729|kapsam|Tazminat aynı zarardan sorumlu müteselsil borçlular arasında paylaştırılırken tüm durum ve koşullar dikkate alınır. Özellikle her birine yüklenebilecek kusurun ağırlığı ve yarattıkları tehlikenin yoğunluğu gözetilir.
+E5N_D0926D7C9202|taraf|Mahkeme önce duruşmada bulunan tarafları dinler. Ardından tanıklıktan çekinmenin haklı olup olmadığına karar verir.
+E5N_F8C95AC99EE1|yaptırım|Uyuşturucu veya uyarıcı madde imal ve ticareti suçları bir tüzel kişinin faaliyeti kapsamında işlenirse tüzel kişi hakkında tüzel kişilere özgü güvenlik tedbirlerine hükmolunur.
+E5N_E537C892CE5D|yetki|Devletin vesayet dairelerinde görevli kişilere karşı açtığı rücu davasında yetkili mahkeme, vesayet dairelerinin bulunduğu yere en yakın asliye mahkemesidir.

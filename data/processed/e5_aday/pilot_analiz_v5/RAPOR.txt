@@ -1,0 +1,224 @@
+E5 | V5 pilotu ve önceki iki koşu | 21.12.2026
+Karar ve doğrulama raporu
+
+KARAR
+Mevcut ayarlarla sekiz turluk tam eğitimi şimdilik erteleyin. V5 ağırlıkları
+okunabiliyor ve doğrulama hattı çalışıyor. Tek turluk sürüm dört seçim
+koşulunda sınırın dışında. Aynı pilotu yeniden eğitmeye gerek yok.
+Öncelikli deney, kayıtlı V5 üzerinde uzun ve bentli girdilerin kapsamını
+korumak. Ardından eğitim süresinin etkisini kontrollü ölçmek gerekiyor.
+
+Bu rapor, verilen kaynaklar ve sadeleştirmeler arasındaki farkları inceler.
+Mevzuatın güncelliği veya hukukçu onayı değerlendirilmedi. Test kümesi açılmadı.
+Tüm sayılar doğrulama kümesine aittir. Uyarılar kesin hata sayısı değildir.
+
+1. Hangi dosyalar karşılaştırıldı?
+
+V2  e5_pilot/E5_pilot_sonuc_20261220_195108_837539.zip
+V3  e5_pilot/E5_pilot_sonuc_20261220_211120_607024.zip
+V5  e5_pilot_v5/E5_pilot_sonuc_20261220_213300_149626.zip
+V5  e5_pilot_v5/E5_model_20261220_212256_1bc26e96
+
+V3 ilk gelen yeni koşuydu ve ağırlık kaydetmedi. Ardından ağırlıklı V5'in
+sonuçları geldi. V5 defterinin son hücresi aynı klasör ve ZIP adını veriyor.
+Drive defterinin hücre kaynakları, yerel ağırlıklı defterle eşleşti.
+
+V2'de orijinal çıktı-kaynak sırası hatalıydı. Modern SARI 24,57 değeri
+karşılaştırılabilir değil. Önceki analizde elde edilen sıra, örnekleyicinin
+yeniden kurulması ve kaynak benzerliğiyle 436/436 doğrulandı. V2'de doğrudan
+etiket kaydı bulunmadığı için yeniden kurma belirsizliği sürer. V3 ve V5'te
+436 benzersiz kimlik, kaynak, referans, etiket tokenları, tahmin sırası ve veri
+özeti uyuşuyor. Eğitim ve doğrulama girdileri bu üç koşuda aynı. Eğitim ve
+modern doğrulama arasında aynı kanun ve madde ikilisi bulunmadı.
+
+2. Ağırlıkların durumu
+
+Model        mT5-base, 12 kodlayıcı ve 12 çözücü katmanı
+Dosya        model.safetensors, 2.329.638.768 bayt
+SHA-256      4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047
+Sonuç ZIP    b10c704f4f1bbd1fcb3c5f268df73cfdd2635ea69fa29b8e2dd90dd02f623577
+Tarama       282 FP32 tensör, 582.401.280 parametre, NaN ve sonsuz değer yok
+Bağlama      Kodlayıcı ve çözücü ortak girdi matrisi kullanıyor. Çıktı başlığı
+             bağımsız. Bu yapı tie_word_embeddings=false ayarıyla eşleşiyor.
+
+Model, tokenizer ve yapılandırmaların özetleri kayit.json ile uyuşuyor.
+Model özeti ayrıca pilot_rapor.json ile eşleşti. Diskten yerel ve çevrimdışı
+yüklemede eksik veya beklenmeyen ağırlık bulunmadı. İlk iki pilotta ağırlık
+bulunmadığı için katman bazında değişim karşılaştırılmadı. Tensörlerin sonlu
+olması tek başına anlamın korunduğunu göstermez.
+
+Tokenizer yüklenirken düzenli ifade uyarısı geldi. Paket tokenizer'ı ile
+yeniden yüklenen tokenizer'ın sözlüğü ve toplam 6.812 girdi ve hedef dizisi
+karşılaştırıldı. Fark sıfır. Girişlerin en uzunu eğitimde 153, doğrulamada
+152 token. Hedefler en fazla 148 ve 165 token. Bu verilerde 256 tokenlık
+ön işleme sınırı eksilme bulgularını açıklamıyor. Ayar değiştirilmedi.
+
+3. Eğitim ve karşılaştırma
+
+                                    V2 düzeltilmiş         V3         V5
+Eğitim kaybı                             3,0150        3,1989     3,1990
+Doğrulama kaybı                          1,4425        1,4797     1,4788
+Modern SARI                               43,68         40,44      41,14
+Eski-yeni SARI (136)                      37,40         38,33      39,09
+40+ sözcük SARI                           42,73         43,08      44,43
+Ortalama Ateşman artışı                   +6,25         +2,63      +4,69
+Kaynakta bulunan çıktı sözcükleri        %92,19        %93,34     %93,10
+Birebir aynı modern metin                    22            24         24
+İfade tekrarı                                 6             8          4
+Kesik görünen çıktı                           3             3          0
+Olası eksik bölüm                            29            22         21
+Bent değişikliği                             11            12         12
+En az bir üretim uyarısı                     36            30         26
+Kritik kural uyarısı                         69            62         58
+Yerel NLI uyarısı                            92            93         88
+Kritik veya yerel NLI                       114           113        108
+Olumsuzluk uyarısı                           21            13         13
+Sayı ve süre korunan                        286           287        287
+
+Eski-yeni satırı ve eğitim kayıpları dışında tablo 300 modern örnek üzerindedir.
+V2 ve V3 metinlerine bugünkü kurallar sonradan uygulandı. Bu iki koşunun özgün
+çıktı tokenları saklanmadığı için EOS bilinmiyor. V5'te 436/436 EOS görüldü.
+Ham ilk tahminler esas alındı. Uygulamanın ikinci denemesi veya özgün metni
+geri göstermesi model başarısına eklenmedi.
+
+L4 üzerinde V5 eğitimi 267,62 saniye, doğrulaması 568,97 saniye sürdü.
+Bellek zirvesi 6,45 GiB. 186 güncelleme ve bir tur tamamlandı. V3 ile V5'in
+ara eğitim kayıpları 160. adıma kadar aynı. 170 ve 180'de ayrışıyorlar.
+İki deney ayrı eğitim koşuları. Aradaki tüm farkı tekrar sınırına atfetmeyin.
+V3 ile V5'te 34 modern ve 16 eski-yeni çıktı değişmiş. Modern 266 metin aynı.
+
+V3'e göre modern SARI artışı yuvarlama öncesinde +0,706. 172 kanun-madde
+grubunu birlikte örnekleyen 10.000 tekrarlı eşleştirilmiş bootstrap ile
+%95 aralık +0,26 ile +1,25. V2'ye göre fark −2,54 ve aralık −4,02 ile −1,12.
+V3'e göre kritik veya NLI oranı farkı −1,67 yüzde puan. Aralık −4,10 ile
++0,97 puan olduğundan genel risk düşüşü için güçlü kanıt yok. Aralıklar
+doğrulama grubunun değişkenliğini yansıtır. Farklı eğitim tohumlarını veya
+aynı veride ayar seçmiş olmanın etkisini kapsamaz. Bağımsız test sonucu yok.
+
+4. Seçim sınırları
+
+Ölçüt                       V5 Colab       Kabul             Net gereksinim
+Kritik uyarı                 58/300        En fazla 24          34 azalma
+NLI uyarısı                  88/300        En fazla 42          46 azalma
+Olumsuzluk değişimi          13/300        En fazla 3           10 azalma
+Sayı ve süre koruma         287/300        En az 294             7 artış
+Boş çıktı                     0/300        0                     Geçti
+Aynı çıktı                   24/300        150'den az            Geçti
+
+Ölçütler kesişir. Gereksinimler toplanamaz. Sayı koruma %96,3 yalnız eski
+sayı ölçütüdür. Seçim işlevinde sayı ve süre birlikte %95,67 kullanılır.
+Colab ham puanı 61,1493. Eşik ihlalinde 101 puan düşülünce −39,8507 ve
+uygun=0 çıkıyor. Negatif değer başarı oranı değildir.
+
+V5'te hem kritik hem NLI 38, yalnız kritik 20, yalnız NLI 50, ikisi de
+olmayan 192 örnek var. Bunlar ortak yerel ölçüm sayıları. 13 ek inceleme
+notuyla liste 121 satır. 13 olumsuzluk ile 13 sayı/süre uyarısı 24 farklı
+örneğe ait. Önce bu 24 örneği kontrol edin.
+
+V3 Colab özgün kurallarıyla kritik 38, NLI 92. V3 yerel güncel kurallarla
+kritik 62, NLI 93. Dolayısıyla 38 ile 58 doğrudan karşılaştırılamaz.
+V5'te Colab ve yerel NLI toplamı 88. Buna rağmen 20 uyarı her iki yönde
+yer değiştirmiş, 40 satır farklı. V3'te de 35 karar değişmiş. NLI modeli ve
+dosya özetleri kontrol edildi. Yürütme ortamının etkisi olası, farkın nedeni
+kanıtlanmadı. Karşılaştırma için aynı yerel ONNX ölçümü kullanıldı. Aynı
+örnekte aynı metin daha önce hesaplanmışsa sonucu yeniden kullanıldı.
+Referanslarda 37 NLI, 11 kritik ve 48 birleşik uyarı bulundu. Uyarıları
+insan değerlendirmesiyle kalibre etmeden hata oranı olarak yorumlamayın.
+
+5. Hataların yoğunlaştığı yerler
+
+Kaynak uzunluğu         n    V5 SARI   Kritik veya NLI    Üretim uyarısı
+1–19                   107     35,61         19                 1
+20–39                  156     44,16         60                10
+40 ve üzeri             37     44,43         29                15
+
+Uzun grupta 29/37 (%78,4) ve kısa grupta 19/107 (%17,8) uyarı var. Uzun ve
+bentli ya da birden fazla cümleli grupta 13/13 uyarı, 12/13 kritik var.
+Bu yapı eğitimde 30/2.970 (%1,01), modern doğrulamada 13/300 (%4,33).
+Aradaki fark bir örnekleme sorunu olabileceğini düşündürüyor. Tek başına
+nedensellik göstermez. 300 modern kaynakta referanslar 33 kez cümle sayısını
+artırırken V5 hiç artırmamış. Cümle sayımı noktalama temelli yaklaşık ölçüm.
+Üç pilotun da uyarı vermediği 157 satırda V5'in Ateşman artışı yalnız +2,03.
+Bazı kısa çıktılar içeriği atlayarak daha kolay okunur hale geliyor.
+
+Kanun numarası       n    V3 SARI   V5 SARI    V5 kritik veya yerel NLI
+4721                39     41,34     41,63             14
+4857                35     37,24     37,33             14
+5237                45     48,66     49,38             19
+5271                24     40,15     40,80             11
+6098                30     35,70     35,70             10
+6100                68     38,04     38,90             19
+6102                33     41,78     44,53             14
+6502                26     39,47     39,47              7
+
+6102'de SARI artışı en yüksek. 6100'de SARI artarken birleşik uyarı sayısı
+17'den 19'a yükselmiş. Küçük gruplar için sıralamayı kesin kabul etmeyin.
+
+6. Doğrudan ağırlık deneyi ve örnek incelemesi
+
+Kaydedilen V5 ağırlıklarıyla CPU'da altı seçilmiş kaynak üzerinde, aynı
+üretim ayarlarıyla tekrar sınırı açık ve kapalı 12 üretim yapıldı. 148, 187,
+249, 326 ve 348'de iki ayar aynı sonucu verdi ve Colab V5 ile eşleşti.
+428'de sınırsız üretim 255 tokenda EOS olmadan kaldı. Sınır açıkken 201
+tokenda sonlandı. Colab 240 tokenda sonlandırdı. Her iki korumalı sonuçta
+bent sorunu sürdü. Bu altı örnek seçilmiş bir tanı kümesidir.
+
+175   Cezasızlık cezaya dönüştü.
+223   Borçlunun sorumlu olmadığı ifadesi sorumlu olduğu biçimine dönüştü.
+249   15 tokenda EOS geldi. Hakem seçimi ve deneyim koşulları kayıp.
+291   Deniz ulaşımı, “İş” sözcüğüne dönüştü. İki ana denetim de kaçırdı.
+326   66 ncı atıf “Bir ncı” oldu.
+348   İlk derece mahkemesi ikinci dereceye dönüştü.
+369   Tekrar bitti. Model kaynağı olduğu gibi kopyaladı.
+379   V3'te korunan “dahi” V5'te düşmüş, istisna koşula dönüşmüş.
+430   Tekrar alarmı kalktı. Metinde aynı izin şartı farklı sözcüklerle
+      tekrarlandı ve iki bent düştü. Sıfır kesinti, eksiksiz hüküm demek değil.
+
+V3 ve V5 arasında değişen 34 modern metnin tamamına ve 16 ek örneğe
+inceleme notu yazıldı. Vaka numaraları doğrulama tablosunda birden başlar.
+Bu notlar otomatik ölçümün sınırlarını göstermek içindir.
+
+7. Sıradaki deney
+
+1) Yeni eğitim başlatmadan V5'i sabitleyin. 24 olumsuzluk veya sayı/süre
+   örneğini ve 13 uzun bileşik kaynağı önceliklendirin. Dokuzu iki grupta da
+   yer alıyor. 160 ve 291'deki sessiz hatalarla birlikte 30 örnek seçildi.
+   230 gibi olası yanlış alarmları ayırın. Koşul, taraf, atıf ve her bendin
+   çıktıda karşılığını denetleyin.
+2) Aynı ağırlıkla bütün hüküm üretimini, ana cümleyi bentlere bağlayan ve
+   eksik bentte kaynağı koruyan yöntemle karşılaştırın. Ham çıktı, yeniden
+   deneme, kaynağa dönüş ve gerçek sadeleştirme oranlarını ayrı ölçün.
+   Modelin EOS üretmesi veya daha uzun bir çıktı vermesi yeterli sayılmamalı.
+3) NLI için aynı ortamda iki yönlü olasılıkları saklayın. Ortamlar arasında
+   farklı karar verilen 40 örneği ve rastgele seçilmiş uyarısız kontrolleri
+   kör inceleyin. Eşikleri sonuca uydurmayın. Doğrulama metinlerini eğitime
+   taşımayın. Veri genişletme bu çalışmada yapılmadı.
+4) Ardından gerekirse tek değişkenli, en fazla iki turluk kontrollü bir
+   deney yapın. Sekiz turluk planın öğrenme oranı çizelgesini koruyarak
+   93, 186, 279 ve 372. adımlarda aynı göstergeleri kaydedin. Tek turluk
+   pilotun 9 ısınma adımı ve tur sonuna doğru sıfırlanan oranı, tam plandaki
+   74 ısınma adımıyla aynı değildir. Bir pilotun uygun=0 çıkması ilerideki
+   bütün kontrol noktalarının başarısız olacağını kanıtlamaz. Mevcut model
+   seçim ölçütlerini sağlayan ve ağır anlam tersinmeleri için insan
+   incelemesinden geçen aday görülmeden uzun koşuyu otomatik sürdürmeyin.
+
+8. Dosya rehberi
+
+KARSILASTIRMA.html       Çevrimdışı tarayıcıda 436 kaynak, referans, üç çıktı
+                         ve filtrelenebilir notlar. Örneğin #175 ile arayın.
+vaka_notlari.txt         50 örnek hakkında metin incelemesi
+oncelikli.csv            30 benzersiz örnek ve seçilme gerekçeleri
+eslesmis_436.csv         Eşleşmiş kaynak, hedef, üç çıktı ve ölçüler
+v3_v5_farklar.csv        Değişen 34 modern ve 16 tarihî çıktı
+v5_inceleme.csv          108 uyarı ve ayrıca inceleme notlu 13 kayıt
+dagilim.csv              Eğitim ve doğrulamada yapıların sıklığı
+gruplar.csv              Kanun ve uzunluk kırılımları
+eslesmis_fark.csv        Eşleştirilmiş farklar ve bootstrap aralıkları
+nli.csv, referans.csv    İki yönlü NLI sonuçları
+cpu_uretim.csv           Aynı V5 üzerinde tekrar denetimi açık ve kapalı
+tensorler.csv            Her tensörün boyutu ve sayısal istatistikleri
+agirlik_ozet.json        Ağırlık tarama özeti
+kayit.json               Drive model kayıt bilgisinin kopyası
+saglama.json             Tokenizer eşitliği, hücre ve dosya denetimi
+egitim.csv               V3 ve V5 adım günlükleri
+ozet.json                Yerel ve Colab sonuçları ile uyuşmazlık numaraları

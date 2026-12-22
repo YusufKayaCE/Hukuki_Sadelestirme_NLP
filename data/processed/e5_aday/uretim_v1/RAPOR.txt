@@ -1,0 +1,106 @@
+E5 • 6. adım • Üretim denetimi ve uygulama testi • 20.12.2026
+
+Karar
+Kaynakta gerekli olan tekrarları gözeten 10 tokenlık sınır ilk üretime eklendi.
+Uygulama, üretim denetimi risk bulursa aynı kaynaktan bir kez daha aday üretir.
+İkinci aday da riskliyse özgün cümleyi gösterir. E5 defterleri ham ilk üretimi
+puanlar. Uygulamanın kaynağa döndüğü örnekler model başarısı gibi sunulmaz.
+
+1. Arşiv taraması
+Önceki pilotun sırası yeniden kurulmuş 300 modern çıktısı ve 300 referans için
+metin denetimleri tekrarlandı. Önceki arşivde orijinal üretim tokenları yok.
+Dolayısıyla bu bölümde EOS kaydı bilinmiyor. Kesik işareti metinden tahmindir.
+
+Denetim                         Eski pilot      Referans
+İfade tekrarı                       6                0
+Kesik görünüm                       3                0
+Olası hüküm eksilmesi              29                0
+Bent değişikliği                   11                2
+En az bir işaret                   36                2
+
+Kümeler kesişir. Kaynağı 40 veya daha çok sözcükten oluşan 37 örneğin
+20’sinde risk bulundu. Önceden not edilen 213, 224, 369, 428 ve 430'daki
+tekrarların tamamı ve ayrıca 301 işaretlendi. 213, 369 ve 430 tamamlanmamış
+görünüyor. 141'de dosya üzerinden yargılama seçeneği, 187'de duyuru bölümü,
+351'de mal koruması ve dosya iletimi gibi düşen kısımlar risk tetikledi.
+V4 kritik denetimine ek 7 kayıt var (141, 171, 187, 242, 262, 351, 352).
+Bu yedi kayıt eski NLI tarafından da işaretlenmişti. NLI kullanmayan arayüzde
+metin denetimi bağımsız koruma sağlar. Referanslarda 318 ve 430 bent
+işaretlerinin kaldırılması nedeniyle uyarı aldı. Biçim değişikliği tek başına
+hukuki anlam kaybını kanıtlamaz.
+
+2. Tekrar sınırı seçimi
+Aynı arşiv metinlerini paket tokenizer'ıyla yeniden kodlayarak hangi
+satırlarda kuralın en az bir sonraki tokenı engelleyeceği hesaplandı.
+
+Ayar                      Eski pilot     Referans
+Sabit 4 token                 30            27
+Sabit 6 token                 16             8
+Kaynak sayımlı 8 token         7             1
+Kaynak sayımlı 10 token        7             0
+
+10 tokenlık sınır 213, 224, 301, 318, 369, 428 ve 430'a müdahale ederdi.
+Token düzeyi ile sözcük düzeyi sayımları farklıdır. Kaynakta tekrarlanan
+aynı token dizisine kaynakta geçtiği sayı kadar izin verilir. Kaynakta
+yoksa bir kez üretilebilir. Sadece uçtaki son parçayı kesme veya tekrarı
+sonradan metinden silme yapılmaz. Bu karşılaştırma sabit metinlerin yeniden
+kodlanmasıdır. Üretim yolu değişince hangi ifadenin seçileceğini göstermez.
+Ayar doğrulama sonuçları görülerek seçildi. Bağımsız test sonucu değildir.
+
+3. Uygulama
+Metin dolgu yapılmadan ve kırpılmadan kodlanır. Önek dahil 512 tokenı aşan
+tek cümle modele kısmen verilmez. Özgün cümle korunur. Partideki diğer
+cümleler normal işlenir. Her cümleye varsayılan 256 toplam üretim bütçesi
+tanınır. EOS, kapanmayan parantez, eksik son, bağlaçta kalma, kaynakta
+olmayan tekrar, bent ve bölüm kaybı birlikte denetlenir. Kaynağın büyük
+kısmını aynen alan ama uzun bir kısmını atlayan metinlerde dört harflik
+başlangıçlar kullanılır. Bu yaklaşık eşleme anlam çözümlemesi yapmaz.
+Çok serbest bir yeniden yazımda hüküm kaybını kaçırabilir.
+
+Yalnız riskli kayıtlar ikinci aramaya girer. Kaynak sayımlı 8 token, dört
+ışınlı varsayılan aramada early_stopping=False ve length_penalty=1,25
+kullanılır. Asgari uzunluk dayatılmaz. Yeni aday üretim ve anlam kontrollerini
+geçmezse özgün cümle korunur. Bir metin farklı bağımsız cümleler içeriyorsa
+uygulamada cümleler ayrı işlenir. Bağlantılı bir hüküm virgüllerden bölünmez.
+
+4. Gerçek E3 denemesi
+E5 pilot ağırlıkları saklanmadığı için beş seçilmiş doğrulama kaynağı üzerinde
+yerel E3, CPU ve Transformers 5.19.0 ile çalıştırıldı. 369, 428, 224, 141 ve
+187 için serbest, sabit 4, sabit 6 ve kaynak sayımlı 8 ayarlarında toplam 20
+ilk üretim alındı. Hepsi EOS ile bitti. Sabit 4, 428 ve 187'yi değiştirdi.
+428'de c bendindeki Şirket sözcüğünü çıkardı. Diğer iki ayar serbest üretimle
+aynı metinleri verdi. Bu beş örnek E5'in tüm tekrarlarını E3'te üretmedi.
+
+Son 10 tokenlık ayar gerçek uygulamadan aynı beş örnekle sınandı. Dördü ilk
+çıktıyla sunuldu. 187'de yön değişikliği yerine aynı çalışma biçiminin
+tekrarlanması ikinci üretimde de sürdü ve kaynak korundu. Dört çıktının
+kontrolü geçmesi, hukukçu tarafından doğrulandığı anlamına gelmez.
+Örneğin 141'de “sözlü sözler” gibi anlatım bozuklukları halen görülebiliyor.
+
+İlk iki teknik denemenin geçersiz çıktıları e3_4573_gecersiz.csv ve
+e3_yukleme_tani.csv içindedir. E3 yapılandırması bağlı ağırlık bildiriyor,
+kayıtta ise giriş ve çıkış matrisleri farklı. 4.57.3 altında yerel mT5
+matrislerinin farklı olduğu denetlenerek yükleme ayarı düzeltildi. 5.19.0
+bu ayrımı kendi yaptığı için bu sürüme elle ayar verilmez. İki sürümde de
+Türkçe üretim doğrulandı. Modelin diskteki yapılandırması ve ağırlıkları
+değiştirilmedi. Geçersiz denemeler ölçümlere katılmadı.
+
+5. Dosyalar ve tekrar
+arsiv.csv                  600 satırda metin ve token denetimleri
+ozet.json                  arşiv sayımları ve E3 ilk üretim karşılaştırması
+e3_uretim.csv              20 E3 ilk üretimi, süre ve EOS
+e3_karsilastirma.csv       aynı çıktıların son kurallarla denetimi
+e3_uygulama.csv            10 token ayarıyla ilk, varsa ikinci ve sunulan metin
+
+Proje kökünde, yerel E3 modeliyle ve ağsız çalıştırılabilir
+python -X utf8 -B -m scripts.e5_uretim_deneyi
+python -X utf8 -B -m scripts.e5_uretim_denetle
+python -X utf8 -B -m scripts.e5_uretim_uygulama
+
+6. E5 ölçümü
+V5 defterleri gerçek model girdisini kullanan aynı tekrar denetimini
+uygular. Çıktı tablosunda uretim_token, eos, uretim_riski, uretim_tekrar,
+uretim_kesik, uretim_eksik ve uretim_bent alanları bulunur. Modern grupta
+riskli ham çıktı kritik sayılır. Eski-yeni örneklerde izleme sürer.
+Eğitim verisi, doğrulama kümesi ve seçim eşikleri değişmedi. Bu aşamada
+E5 eğitimi yapılmadı. E5 üzerindeki ölçülebilir etki yeni pilotta görülebilir.

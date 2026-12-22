@@ -1,0 +1,21 @@
+32. AŞAMA — 22.12.2026 — V5 kavram koruması
+
+Beş kaydın ayrı incelemesi
+159 — İkinci cümlede “202 ilâ 205” önüne “Bir ilâ” geldi. Önceki sayı kontrolü tek “bir”i atladığı için geçerli son aralık hatayı gizledi. Madde, fıkra ve bent atıflarında birbirine eklenen sınırlar denetleniyor. İki aday da reddedildi. İlk cümlenin sadeleştirmesi kaldı.
+160 — “Sözlü” sözcüğü “özlü” oldu. Ayrıca “gerekli görmesi üzerine” koşulu “gerekli görmesi için” biçiminde amaca dönüştü. İki ayrı kontrol eklendi. İkinci adayda da sözlü biçim kayıptı. Kaynak korundu.
+219 — İlk cümlede “geçici işçiler” tüm işçileri kapsayacak biçimde genişledi. Sonraki bentlerdeki “geçici” sözcüğü kaybı gizleyebiliyordu. Nitelikli ve genel kullanımlar karşılaştırılıyor. İkinci aday “Bir Geçici işçiler” diye başladı. Yeni sayı kontrolü bu adayı da reddetti. İlk cümle ve f bendi kaynak biçiminde kaldı. e bendinde “ilişkin” yerine “dair”, “yükümlüdür” yerine “zorundadır” kullanıldı. Birleşik metin NLI uyarısı aldı. Bu kayıt ayrıca insan incelemesine ayrılmalı.
+223 — “Yanılma” iki üretimde de “Ayılma” oldu. İlk adayda olumsuzluk kontrolü devreye girmişti. İkinci aday bu kontrolü geçiyordu. Yanılma kavramının korunması artık ayrıca aranıyor. Kaynak korundu.
+291 — Ulaşım türleri listesinde “Deniz” yerine “İş” geldi. Birden çok tür içeren ulaşım metinlerinde tür kümeleri karşılaştırılıyor. Sıra değişimi ve demir yolu yazım çeşitleri kabul ediliyor. İkinci aday da denizi kaybetti. Kaynak korundu.
+
+Aynı kurallarla bulunan yedi ek kayıt
+130 — Sözlü emir yazılı emre dönüştü.
+228, 244, 297 — Sırasıyla geçici işçi sağlama sözleşmesinin kapsamı, geçici işçi ifadesinin yazımı ve geçici işçi çalıştıran işverenin rolü bozuldu.
+391, 415, 427 — Sözlü ifade biçimi “özlü” oldu.
+Yedi kayıtta da kaynak korundu.
+
+Yöntem ve sonuçlar
+436 V5 uygulama izindeki mevcut adaylar yeniden değerlendirildi. Eksik 11 ikinci aday kayıtlı V5 ağırlıklarıyla CPU üzerinde üretildi. 223 için önceki ikinci aday vardı. ek_uretim.json üretim anındaki gerekçeyi, izler.json son kuralların kararını tutar. 219 için son karar izler.json dosyasındadır. Drive tokenizer yükleyicisi regex uyarısı verdi. Karşılaştırılabilirlik için V5 paketindeki tokenizer ayarları korundu.
+denetim_436.csv bütün kayıtları, degisen.csv değişen 12 kaydı içerir. Diğer 424 çıktı aynı kaldı. Yeni kavram uyarısı eski çıktılarda 12, güncel çıktılarda 0. Bu örnekler kural geliştirmede kullanıldığı için sonuç bağımsız başarı ölçümü değildir.
+Kaynağın tamamını aynen döndürme 96/436 → 106/436 (%22,02 → %24,31). Modern grupta 69 → 78, eski-yeni grubunda 27 → 28. Modern 300 metinde değişen çıktılara NLI yeniden uygulandı. Diğerlerinde arşiv puanları kullanıldı. 228 ve 297 kaynakla aynı olunca uyarı kalktı, 219 eklendi. Net 54 → 53. Eski-yeni grubuna NLI uygulanmadı. Önceden kritik olan 111, 292, 325 ve 355 değişmedi.
+2.970 eğitim ve 436 doğrulama referans çiftinde yeni kurallar uyarı üretmedi. Bu tarama tüm anlam kayıplarını dışlamaz. Örneğin türlerin aynı metinde farklı koşullara bağlanmasını küme karşılaştırması tek başına denetleyemez.
+588 test geçti. anyio kaynaklı tek kullanımdan kaldırma uyarısı var. Yerel pilot kuru denemesi ve üç paketteki 15 dosya özeti karşılaştırması geçti. Model eğitilmedi. Sonuçlar kaynak korumasındaki değişimi ölçüyor.

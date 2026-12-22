@@ -1,0 +1,41 @@
+36. AŞAMA — E5 kalan 153 kaynağın değerlendirilmesi — 22.12.2026
+Yerel sürüm data/processed/e5_aday/deney_v5. Deney kimliği 4ac1069bdfa1. Codex'in 98 kararı devralındı, kalan 55 kaynak ve yeniden yazımlar Claude ile tamamlandı.
+
+Tamamlanan iş listesi
+[x] Havuz 64 kabulden ayrıldı. Önceki 62 uyarı ve 91 ek kaynak kimlikle doğrulandı. scripts/e5_devir.py eksik kaynak göstermiyor.
+[x] 153 kaynağın her biri için koruma notu ve hedef ya da ayırma gerekçesi kaydedildi. Kaynağı bozuk, belirsiz veya formül niteliğinde olan 15 kayıt için hedef yazılmadı. 138 kaynak için beş dosyada 216 farklı deneme saklandı. Aynı kimlik için son kayıt geçerlidir.
+[x] Biçim, sayı, süre, kip, kapsam, taraf, olumsuzluk, terim, uzunluk, kopya oranı, Ateşman, sızıntı ve iki yönlü NLI denetimleri V4 ile aynı kural ve eşiklerle çalıştırıldı. Uyarı veren hiçbir son deneme eklenmedi.
+[x] 56 çift kabul edildi, 97 kaynak ayrıldı. Kabullerin 25'i önceki 62, 31'i ek 91 grubundan. V4'teki 3.034 satır aynı içerik ve sırada. Yeni toplam 3.090. Doğrulama satırları ve seçim eşikleri bayt düzeyinde değişmedi.
+[x] Eğitimdeki kanun-madde çifti 1.864'ten 1.896'ya çıktı. Yeni çiftler 56 farklı maddeye ait, 32 madde ilk kez yer aldı.
+[x] Yeni hedeflerin 42'si kaynaktan fazla cümle içeriyor. 23 kaynak en az 40 kelime. Medyan Ateşman artışı 31,72, ortalama 36,73. Ortalama kopya oranı 0,738. En uzun girdi 168, hedef 162 belirteç. Sınır 256.
+[x] tests/test_e5_kalan153.py ile 5 test eklendi. 643 test geçti. Testler üç paralel grupta çalıştırıldı, her grupta aynı anyio uyarısı var. Transformers 4.57.3 ile kuru deneme başarılı. Kopya girdisi beklenildiği gibi uygun bulunmadı. Bu deneme model performansını ölçmez.
+
+Kabul edilenlerin kanun dağılımı
+4721 için 9, 4857 için 6, 5237 için 6, 5271 için 3, 6098 için 5, 6100 için 4, 6102 için 18, 6502 için 5.
+
+Son okuma
+Kabul edilen çiftler kaynakla karşılaştırılarak okundu. Otomatik denetimden geçen iki hedef bu okumada geri çekildi. 194'te “sebebe dayanmak” yükümlülüğü “sebep göstermek” olmuştu. 178'de hedefin dil bilgisi bozuktu. Düzeltilmiş biçimleri denetimden geçmediği için ikisi de ayrıldı. Bu, otomatik denetimin anlam kaymasını tek başına yakalayamadığını gösterir.
+
+Hukukçunun öncelikle okuması önerilen kabuller — denetim.csv indeksleri
+51, 60, 61, 86, 147 — NLI değeri eşiğe yakın.
+67 — Şirketlerin tescil kayıtları ifadesi şirketlerin tescili biçiminde yazıldı.
+190 — Ücret alacağına ayrılan kısım için “işçilerin payı” kullanıldı.
+211 — Rücu davası yetki kuralı, dava açılabileceğini belirten ayrı bir cümleyle yazıldı.
+Bu okuma hukukçu onayı değildir. Kaynak metinler güncel mevzuat görüşü olarak sunulmaz.
+
+Sınırlamalar
+Uyarı alan hedefler sonucu görülerek yeniden yazıldı. Bu nedenle kabul oranı denetimin bağımsız başarı ölçüsü değildir. En sık ayırma nedenleri NLI kayıp riski 45, NLI ekleme riski 32 ve yüksek örtüşme 30. Bir kayıtta birden çok neden olabilir. Bazı uyarılar yanlış alarm olabilir, yine de eşik gevşetilmedi ve elle kabul yapılmadı. Yakın benzerlik taraması sezgiseldir.
+
+Dosyalar ve tekrar çalıştırma
+inceleme_153.csv bütün kararları, ayrilan.csv 97 ayrılan kaynağı, denetim.csv 138 hedefin ölçümlerini, yeni.csv yeni kabulleri içerir. egitim.csv tüm eğitim kümesidir. onceki klasörü V4 betiklerinin yedeğidir.
+python -X utf8 -B -m scripts.e5_devir
+python -X utf8 -B -m scripts.e5_kalan153
+Transformers 4.57.3 ortamında python -X utf8 -B -c "from scripts.e5_kalan153 import OUT; from scripts.e5_deney_kuru import main; main(OUT)"
+python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+
+Kalan ve sonraki işler
+[ ] Yukarıdaki sekiz kabulü, V4'ün yedi sınır örneğini ve 297 numaralı doğrulama referansını bağımsız hukukçuya okut.
+[ ] 217 kaynaklık havuz tükendi. Daha fazla çift gerekiyorsa yeni kaynak seç. Ayrılan 97 kaydı aynı eşikler için tekrar tekrar yazma.
+[ ] Eğitimden önce paketteki e5_veri klasörünü MyDrive/hukuki_sadelestirme/e5_deney_v8 altında hazırla. Eşleşen E5_deney.ipynb dosyasını tek GPU ile kullan. Eski sürüm kontrol noktasını kullanma.
+[ ] Önce kısa pilotla veri etkisini ölç, sonra tam eğitim kararını ver.
+Bu aşamada Drive'a yazılmadı. Eğitim, pilot ve ağırlık güncellemesi yapılmadı.

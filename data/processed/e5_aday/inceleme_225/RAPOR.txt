@@ -1,0 +1,15 @@
+﻿E5 | 225 uyarılı çiftin kaynak-hedef incelemesi
+İlk dosya 2992 çift, SHA-256 7d3a07f683d6ed73781e603c2a5f6c6e27fdfa512e86a5fcb02051df4813db38
+v6 adayı 2992 çift, SHA-256 b6799dee069941a31cf21dc9ec7ef7812dd89314b8cbc04ca3512d0debc0cb8c
+Colab eğitimi 2991 çift, SHA-256 5af840bf41a21df593ade441825415bf1ad5c07ca2fcbea987219da9edbf477b
+59 hedef değişti. 166 hedef gerekçesiyle korundu.
+Bütün kaynaklar, sıra ve kimlikler korundu. Değişenlerde duzeltildi alanı 1 yapıldı.
+M0181 önceki kararla yalnız eğitim kopyasının dışında. Doğrulama 300 modern ve 136 eski-yeni.
+Eğitim ile korunan kümelerde tam metin, madde veya 0,80 ve üzeri sözcük üçlüsü Jaccard eşleşmesi yok.
+İki eski eğitim içi yakın çift korundu. Test örnekleri eğitim paketine konmadı.
+Her kaynak ve hedef birlikte okundu. İnceleme kaynak cümleyle sınırlı, hukukçu doğrulaması değildir.
+Karar kaynakla karşılaştırmaya dayanır. Otomatik uyarılar tek başına ret gerekçesi yapılmadı.
+Çift yönlü NLI yeniden ölçüldü. 95 kayıtta destek 0,25 altında veya çelişki 0,15 ve üzerinde.
+Bunların 11 tanesi düzenlenen hedeflerdir.
+Ek kurallar önceki genişletme betiğinden gelir. Uyarı kapsamı ilk taramadan daha geniştir.
+dagilim.csv eğitim kopyasını özetler. Eğitim başlatılmadı.

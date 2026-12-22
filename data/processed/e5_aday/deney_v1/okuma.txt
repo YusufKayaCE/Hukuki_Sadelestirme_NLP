@@ -1,0 +1,200 @@
+T konut finansmanı kuruluşu ve konut terimlerini sabit tut
+T hizmet sözleşmesi değişmiş ve muaccel açıklanmamış
++ kusursuzluk ve üç ay sınırı açık
++ tedbir ve kurum niteliği korunmuş
+R taşıma amacı silinmiş
++ uyarıdan sonraki iki koşul birlikte
++ yazılı başvuru ve iki yükümlülük açık
+R kararlaştırılmış gider koşulu yeni bir izin gibi okunuyor
++ yalnız yetkili kişiler korunmuş
++ araştırmanın kapsamı ve gereklilik açık
+R ihtar bildirim olmuş, bildirmek vermeye dönüşmüş
++ engelin kalkması ve iki hafta doğru
++ her işten önce birim ücret açık
+T dizi pusulası yerine belirsiz dizi listesi
+D hep kullanılan ifadesi yapay
+D terim yoğunluğu yüksek ve kazanım az
++ gelmeme ve çekinme ayrılıyor
+D yaptırım aynı, cümle çok az değişmiş
++ aynı işkolundaki toplam doğru
++ iki koşul ve hâkim takdiri korunmuş
+R birlikte ev düzeni aynı adreste yaşamaya indirgenmiş
+T cebrî icra kavramını koru
++ kabul için süre verme yetkisi aynı
++ iki yıllık süre ve olumsuz koşul doğru
+D uzun sıralama hâlâ yorucu
++ asıl ve yedek istek daha açık
+D öne sürülebilmesinde yapısı hâlâ ağır
++ kısmi satış ve üçüncü kişi korunmuş
+D özel hakeme de araya giren koşulla kopmuş
++ istisna ayrı cümlede
++ ispat yükünün yönü doğru
+D kapsam tekrarları sürüyor
++ mirasın açılması ve gecikmeme açık
+R yokluğunda karar verilmesi tutuklamaya dönüşmüş
+D isterlerse öznesi geç anlaşılır
++ iki alternatif merci doğru
+R mecbur kalma zorla alınmaya daralabilir
++ tutar sınırı açık
++ yalnız hâkim veya heyet
+D rehin ve muaccel açıklanmıyor
++ pişmanlık ve haber verme sırası doğru
++ yıllık izinden düşme yasağı açık
++ tebliğin iki işlevi ayrılmış
++ iki haftalık alt sınır açık
+D son bentte sıralama ve ek uyumu zor
+D sağlararası edim açıklanmıyor
+T çalıştırma yükümlülüğü işe almaya dönüşüyor
+R aksi hâlde ifadesinin bildirimle bağı kopmuş
+R ve veya bağının kişi kapsamı daralabilir
+R ana sermaye nitelemesi eklenmiş
++ karşı dava bağımsızlığı net
++ iki seçim yolu ayrı
++ kabul kararının okunması korunmuş
+D süreler ilk cümlede belirsiz
+D küçüğün yararı zarar görmek doğal değil
++ üçüncü ilan ve iki ay açık
+D özgürlüklerini bırakamaz yapay
++ tüm taşınmaz ve sıra koşulu korunmuş
++ bağlılık ve özen birlikte
+R toplayıp alma yetkisinde alma düşmüş
++ süre eşitliği ve kısmi uygulama doğru
++ giderlerin paydan önce ayrıldığı açık
+D resen ve uzun kalıp duruyor
+D hesaplama tek karmaşık cümle
++ özel hükümler ve aralık korunmuş
++ iki yasak ve ilişki süresi açık
+D yükleme açıklanmıyor
+D özne çok geç ve muaccel kapalı
++ aksi irade ve paylaşım kuralı açık
+D takdir ile zorunluluk aynı uzun cümlede
+D formül ağır, sayı bitişik
+T ithal ve bulundurma gündelik ifadelerde belirsiz
++ tarih, başvuru ve kurum doğru
+D bayrak tekrarı yoğun
+T devir kavramı alınmaya indirgenmiş
++ pay eşikleri ile süre ayrılmış
+T yargılamanın iadesi terimi kaybolmuş
+D karine ve bitişik gün sayıları zor
+R o yer sınırlaması eksik
+R maddi çıkar parasal yarara daralmış
+T hukuki işlem yerine iş denmiş
++ iki ispat anlaşması ayrılmış
++ kopya adedi korunmuş
+D imza ve tescil şartları hâlâ iç içe
+D sözü edilir kalıbı doğal değil
+R haksızlığın anlaşılması ile başvuru anı karışıyor
++ iki grup ve ceza aralığı aynı
++ kurumların rolleri ayrılmış
++ yazılı başvuru yokluğu ve takdir açık
++ istem veya resen ve uzmanlık korunmuş
+R düzenlenen konular geçen işlere dönmüş
++ velayet ve vasi seçenekleri açık
++ tazminat ve kazanç talepleri ayrılmış
+T önödeme işlemi ile ödeme karışabilir
++ iki başlangıç ve iki hafta doğru
+D soruşturma şartı uzun arada
+R elverişli bilgi yerine sonucu sağlayacak bilgi
+D olamayacağı zamir bağlantısı zayıf
++ değer kaybı için ayrı kural açık
++ mahkemeler arası yön doğru
+D talep edebilir daha sade değil
++ iki ayrı ispat yolu net
+D sözcük düzeyinde sınırlı değişim
+T kazandırma yerine verilen mal denmiş
+D kapsam listesi hâlâ tek uzun cümle
+T tespit ile sayılma ayrımı zayıf
++ devir sonrası dönme ve iade doğru
+R uygunluk koşulu yalnız ikinci kanuna bağlanmış
++ ağırlaştırıcı hâl ve delil korunmuş
++ iki kesilme sebebi açık
++ dürüstlüğe aykırılık ve sonuç doğru
++ tanınma ve koşullara uyma açık
++ mahkeme ve kişi bilgileri ayrılmış
++ ilgisizlik ile yeni suç şüphesi korunmuş
+R üye hâkim ifadesi heyetin tamamını karşılamayabilir
+R süre diğer bentlerden kopmuş, satın alma belirsiz
++ yenileme ve takipsizlik sırası açık
+T yabancı devlet yetkilisi daha genel olmuş
+D hüküm tekrarı ve sınırlı sadeleşme
+D istinabe ve tahkikat hâlâ kapalı
++ kanuni istisna ve tescil doğru
++ tek karar ve farklı zamanlar açık
++ Yargıtay inceleme yapmadan gönderiyor
++ kişi grubu ve cezasızlık doğru
+D kıyasen hâlâ kapalı
++ başlık ve üç bent doğru
++ zarar eşiği ve gider yükü korunmuş
++ erken iade ile koruma ayrılıyor
+R ekonomik birlik tanımın koşulu olmaktan çıkabilir
+T infaz ve hüküm genelleşmiş
+D koşul dizimi çok az değişmiş
++ sözleşme faizi ve yeniden belirleme açık
+T işlem yerine iş kapsamı belirsiz
++ yazılı taahhüt ve yarı sınırı doğru
+D iki bent de hâlâ uzun
++ tazmin yükü ve tüm haklar korunmuş
++ şekil ve kısmi ibra doğru
++ şikâyet ve seçimlik ceza açık
++ atıf sırası doğru
++ devam koşulu ve yetki doğru
+T ilâm ile önceki karar ayrımı silik
+T hizmetin ifası işe başlamaya dönüşmüş
+T yerel âdet alışkanlıkla karışıyor
+R ödenmiş gider gelecekteki ödemeyle karışıyor
+D tespit ve olasılık zinciri ağır
+R ilişki ters kurulmuş ve egemenlik kayıp
+D nitelik ve durumun nesnesi kapalı
+T işlem işler olmuş, yüzünden değer yüklü
+D örgütün işi doğal değil
+T adamları çalışanlarla sınırlanabilir
+T simsar genel aracıya dönüşmüş
+D uzun liste tek cümlede
++ sicil ve listeler ile takdir açık
+D karar tekrarı fazla
+D red yazımı ve başlayıp yapısı sorunlu
+T cebir yerine zor muğlak
++ öngörüye rağmen eylem net
++ dört delil başlığı korunmuş
+D işlemlerin tamlaması hatalı, için tekrarı
+T işlem işi ve kayıt yazmayı karşılamayabilir
++ araçla uyum korunmuş
+R isteme hakkının yokluğu istememeye dönmüş
+D fer’î müdahil açıklanmıyor
++ iki madde ve uyarı sonrası ısrar doğru
++ oybirliği ve üç konu doğru
++ iki alternatif ve güvence açık
+T görevlendirme atama olmuş
++ kullanma ve açıklamama birlikte
+D hak karinesi ve zilyetlik ağır
++ iki grup ve altı ay süresi ayrılmış
+D uzun kurum listesi tek cümlede
++ veresiye istisnası ve sorumsuzluk doğru
++ kasıt ve erteleme süresi net
+D bakacağı şeyler ve listesi yapısı zayıf
+D giderler listesi çok uzun
++ hemen bildirim ve makam açık
++ temsil edilen iki taraf korunmuş
+R isteyebileceği tutar alabileceği tutara dönüşmüş
+T ihtar ve açıklama ayrımı zayıflamış
+T sigorta adı kısaltılmış
++ iki yasak ve kısa süre şartı açık
+R acı ve eziyet şeklinde ek koşul izlenimi
+T isnat suçlamaya daralabilir
++ devir ve üstlenme açık
+D hukuki ile fiili yapay
++ sigorta, kıdem ve iki hafta açık
++ tutuklama yerine takdir doğru
+R tasarruf işlemi tüm işlemlere genişlemiş
++ iki ayrı çoğunluk net
+D eşyalar listesi hâlâ yoğun
+D kaynak kesik bentlerle başlıyor
++ aynen teslim ve zaman doğru
+T konut terimi ev olmuş
++ iki ay ve yazılı bildirim net
++ yer seçimi ve taraflar açık
++ özel taşıma kuralı ayrılmış
+R ağırlık miktarı parasal tutarla karışıyor
++ ek ceza kuralı korunmuş
++ iki alternatif neden açık
++ örnek nedenler ve izin korunmuş

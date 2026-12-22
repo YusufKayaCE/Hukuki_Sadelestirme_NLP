@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Model ağırlıkları (büyük; Drive'da ya da yerelde durur)
+/hukuki_model*/
+
+# Yeniden indirilebilen ya da çok büyük veriler
+/data/external/kanunlar/*.jsonl
+/data/external/yargitay_ozet.jsonl
+/data/raw/backups/
+/data/processed/asama2/hakem_ayar_gelistirme.csv
+
+# Uygulamanın yazdığı kişisel kayıtlar
+/data/human_eval_results*.csv
+/data/human_eval_results*.jsonl
+
+# Projeyle ilgisiz dosyalar
+/mv/
+/audio_in/
+/rap_video_*.mp4

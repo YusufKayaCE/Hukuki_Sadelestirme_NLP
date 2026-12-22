@@ -1,0 +1,559 @@
+PROJE İNCELEMESİ: DEĞİŞMESİ GEREKEN YERLER
+Tarih: 22.12.2026
+
+Bu dosya yalnızca bulguları içerir. Projede başka hiçbir dosya değiştirilmedi.
+Yapılmasını istediğiniz maddeleri numarasıyla söylemeniz yeterli. Örnek: "1-9, 18 ve 28".
+
+Her maddede bulgunun nasıl elde edildiği yazılı:
+  [DENENDİ]   Kodu çalıştırıp sorunu gördüm ya da ölçtüm.
+  [KODDAN]    Kodu okuyarak buldum, çalıştırarak denemedim.
+  [NOTLARDAN] Projenin kendi notlarında yazıyor, yeniden ölçmedim.
+
+"İş" satırı değişikliğin büyüklüğünü gösterir: küçük, orta, büyük.
+
+
+======================================================================
+KISA ÖZET
+======================================================================
+
+Mevcut testlerin tamamı geçiyor: 643 test, 0 hata. Aşağıdaki sorunlar testlerin bakmadığı yerlerde.
+
+En önemli beş bulgu:
+  - Arayüzde belge yükleme hiç çalışmıyor (madde 1).
+  - Anlam koruması "uygulanmayacaktır" cümlesinin "uygulanacaktır" olmasını yakalamıyor (madde 3).
+  - Uygulama kullanıcının metnini izinsiz değiştiriyor: "TBK." çıktıda "tbk." oluyor, paragraflar siliniyor
+    (madde 4 ve 5).
+  - İki komut, geri alınamayacak biçimde veri siliyor. Proje sürüm denetiminde de değil (madde 7, 8, 9).
+  - Etkin model E3, insan değerlendirmesinde üç hedeften ikisini tutturamadı (madde 14).
+
+Önerdiğim sıra: önce 1-9, sonra 10-13, sonra 18, 19, 26-29. E5 eğitimi (14) bunlardan bağımsız yürüyebilir.
+
+
+======================================================================
+A. ÖNCE YAPILMASI GEREKENLER
+======================================================================
+
+1. Belge yükleme çalışmıyor  [DENENDİ]
+   Yer    : app.py:754, src/preprocessor.py:560
+   Sorun  : Arayüz, yüklenen dosyayı nesne olarak veriyor. read_document ise dosya yolu bekliyor.
+   Kanıt  : Gerçek Streamlit dosya nesnesiyle TXT ve PDF denendi. İkisi de şu hatayı verdi:
+            "TypeError: expected str, bytes or os.PathLike object, not UploadedFile".
+            Kullanıcı bunu "Dosya okunurken hata oluştu" olarak görür. Bu yolu sınayan test yok.
+   Öneri  : read_document hem dosya yolunu hem dosya nesnesini kabul etsin. TXT, PDF ve DOCX için test eklensin.
+   İş     : küçük
+
+2. Kurulu olmayan paketler  [DENENDİ]
+   Yer    : requirements.txt, bu bilgisayardaki Python 3.11
+   Sorun  : requirements.txt içindeki python-docx ve bert-score bu bilgisayarda kurulu değil.
+   Etki   : Madde 1 düzelse bile DOCX okunamaz. "Anlam korunumunu ölç" seçeneği de çalışmaz.
+   Öneri  : Paketler kurulsun (indirme için onayınız gerekir). calistir_arayuz.bat başlarken eksik paketleri söylesin.
+   İş     : küçük
+
+3. Olumsuzluğun ters dönmesi yakalanmıyor  [DENENDİ]
+   Yer    : scripts/sade_filtreler.py:24-33, src/anlam_koruma.py:446
+   Sorun  : Olumsuzluk kuralı -mayacak, -mayacağı, -mayıp ve -mayınca eklerini tanımıyor.
+   Kanıt  : Şu değişikliklerin hepsi denetimden geçti ve uyarı da çıkmadı:
+              "uygulanmayacaktır"        -> "uygulanacaktır"
+              "uygulanmayacağı kabul..." -> "uygulanacağı kabul..."
+              "ödemeyip kaçarsa"         -> "ödeyip kaçarsa"
+              "anlaşamayınca"            -> "anlaşınca"
+            7.001 cümlelik kanun havuzunda bu türden 177 sözcük var.
+   Öneri  : Ekler tamamlansın, her biri için test eklensin. Eğitim verisi yeni kuralla yeniden taransın.
+   Not    : Eğitim verisini ayrı bir taramayla denetledim. Olumsuzluk sayısı farklı 73 çift çıktı. Bunların NLI'ye
+            göre de şüpheli 13'ünden 12'sini okudum, ters dönmüş anlam görmedim.
+   İş     : orta
+
+4. Kullanıcının metni sessizce değiştiriliyor  [DENENDİ]
+   Yer    : src/preprocessor.py:114, 218-221, 546-551
+   Kanıt  : "Av."     -> "av."        "TBK. m. 315" -> "tbk. m. 315"      "Dr." -> "dr."
+            "madde 5" -> "Madde 5"    (cümle ortasında)
+            "100 m²"  -> "100 m2"     "½" -> "1⁄2"
+            E3 modeliyle yapılan denemede de "tbk. m. 315" son çıktıda kaldı.
+   Etki   : "Özgün haliyle bırakıldı" denen cümle de aslında özgün metin olmuyor.
+   Öneri  : Kısaltmanın yazımı korunsun. Bölme için kullanılan metin ile gösterilen özgün metin ayrılsın.
+   İş     : orta
+
+5. Paragraflar ve maddeler tek satıra dönüyor  [DENENDİ]
+   Yer    : src/preprocessor.py:554-555, src/model.py:811, app.py:756 ve 823
+   Kanıt  : Boş satırla ayrılmış iki fıkra ve numaralı liste tek paragraf olarak döndü.
+   Etki   : Uzun belgede çıktı okunmaz bir blok oluyor. İndirilen .txt dosyası da öyle.
+   Öneri  : Metin paragraf paragraf işlensin, aynı satır düzeniyle birleştirilsin.
+   İş     : orta
+
+6. Eski sonuç yeni metnin yanında kalıyor  [DENENDİ]
+   Yer    : app.py:807-858
+   Kanıt  : Metin değiştirildiğinde önceki sadeleştirme ve puanlar ekranda kaldı.
+            Sadeleştirme hata verdiğinde de eski sonuç silinmedi.
+   Etki   : Kullanıcı başka bir metnin sonucunu kendi metninin sonucu sanabilir.
+   Öneri  : İşlem başlarken eski sonuç silinsin. Metin sonradan değişirse "bu sonuç önceki metne ait" uyarısı çıksın.
+   İş     : küçük
+
+7. veri_topla.bat eski verileri siliyor  [KODDAN]
+   Yer    : src/data_collector.py:45, 75-82, 471-479
+   Sorun  : Çift tıklamak, data/raw içindeki training_pairs.csv ve hukuki_veri_tamami.json dosyalarını yedeksiz
+            değiştiriyor. İlk yedeklemede data/raw/backups içindeki 119 dosyadan en yeni 3'ü dışında hepsi siliniyor.
+   Etki   : sade_veri_hazirla.py, 17 altın çifti bu CSV'den alıyor. Ayrıca bu araç artık kullanılmayan eski
+            kural tabanlı veriyi üretiyor.
+   Öneri  : Araç devre dışı bırakılsın ya da çıktıyı tarihli yeni bir klasöre yazsın.
+   İş     : küçük
+
+8. Tek kanun seçeneği tüm veri dosyasını eziyor  [KODDAN]
+   Yer    : scripts/kanun_paralel_veri_indir.py, main() sonu (--sadece seçeneği)
+   Sorun  : "--sadece 818-6098" ile çalıştırılınca 2.194 çiftlik kanun_paralel_ciftler.csv dosyasının yerine
+            yalnız o kanunun çiftleri yazılıyor. İnceleme dosyası da aynı şekilde değişiyor.
+   Öneri  : Tek kanun seçildiğinde ayrı dosyaya yazsın. Var olan dosya için önce yedek alsın.
+   İş     : küçük
+
+9. Proje sürüm denetiminde değil  [DENENDİ]
+   Sorun  : Git deposu ve .gitignore yok. Yanlış bir değişiklik ya da silme geri alınamaz.
+            Bunun yerine "_yedek", "onceki" gibi elle alınmış kopyalar birikmiş.
+   Öneri  : Yerel git deposu kurulsun. Modeller, videolar ve büyük veri dosyaları dışarıda bırakılsın.
+            Hiçbir yere gönderilmesi gerekmez.
+   İş     : küçük
+
+
+======================================================================
+B. ANLAM KORUMASI VE MODEL
+======================================================================
+
+10. Uygulama, insanların bulduğu ağır hataları göstermiyor  [DENENDİ]
+    Yer    : src/model.py (anlam_denetimi, anlam_uyarilari), src/son_koruma.py
+    Kanıt  : İnsan değerlendirmesinde en az bir kişinin anlam için 0 verdiği 41 satır güncel kurallarla yeniden
+             denetlendi (E1 ve E3 çıktıları, kaynağın aynısı olanlar hariç).
+               Kurallar        : 41'in 2'sini reddetti, 41'in hiçbirinde uyarı göstermedi
+               Yalnız NLI      : 41'in 6'sını yakaladı
+               Kurallar + NLI  : 41'in 7'sini yakaladı
+             İki değerlendiricinin de tam puan verdiği 97 satırda boşa ret: kurallar 2, NLI 4, ikisi birlikte 6.
+             Bu metinler önceki kurallardan zaten geçmişti, bu yüzden geriye zor hatalar kaldı.
+    Öneri  : NLI, model çıktılarında ret için değil uyarı için kullanılsın. Çift başına süresi yaklaşık 0,1 saniye.
+             Yakalama oranı düşük, bu yüzden arayüzde "uyarı yoksa doğrudur" izlenimi verilmesin.
+    İş     : orta
+
+11. Kuralların kaçırdığı diğer anlam değişiklikleri  [DENENDİ]
+    Kanıt  : Elle yazdığım 20 hatalı örnekten 15'i geçti (madde 3'teki 4 örnek dahil). Örnekler hataları göstermek
+             için seçildi, genel hata oranı sayılmaz. Diğer 11 örnek:
+               "Davanın reddine"            -> "Davanın kabulüne"
+               "ayın sonunda"               -> "ayın başında"
+               "müteselsilen sorumlu"       -> "payları oranında sorumlu"
+               "feshedilir"                 -> "iptal edilir"
+               "kurulduğu tarihte"          -> "kurulduktan sonra"
+               "teslim edilinceye kadar"    -> "teslim edildikten sonra"
+               "öğrenildiği tarihten"       -> "doğduğu tarihten"
+               "Hâkim dinler"               -> "Savcı dinler"
+               "kişi ve tüzel kişiler"      -> "kişi veya tüzel kişiler"
+               Vasi ile vesayet altındaki kişinin yer değiştirmesi
+               Yönetim kurulu ile genel kurulun yer değiştirmesi
+             İlk dördünü NLI yakalıyor, kalan yedisini NLI de kaçırıyor.
+    Öneri  : Karşıt terim listesi (ret/kabul, başı/sonu, fesih/iptal, önce/sonra) ve kurum/kişi adı denetimi
+             eklensin. Her kural doğrulama kümesinde boşa ret sayısıyla ölçülsün.
+    İş     : orta
+
+12. Doğru sadeleştirmeler boşa reddediliyor  [DENENDİ]
+    Yer    : scripts/sade_filtreler.py:24-33, src/anlam_koruma.py
+    Sorun  : "medeni", "yoksul", "yoksun", "mezat", "tamama", "yoklama" sözcükleri olumsuz sayılıyor.
+             Cümle havuzunda "yoksul/yoksun" geçen 37 cümle var.
+    Kanıt  : Şunlar reddedildi:
+               "Türk Medeni Kanunu" -> "TMK"
+               "Yoksulluğa düşecek" -> "Geçim sıkıntısına düşecek"
+               "yazılı yapılmadıkça geçerli olmaz" -> "yalnızca yazılı yapılırsa geçerli olur"
+             Notlara göre 436 doğrulama cümlesinin 127'si (%29,1) aynen bırakılıyor. Önceki oran %20,6 idi.
+             Notlarda bilinen başka boşa retler de var: "sağlayıcı", "eklenerek/ekleyerek", "tutanağın altını".
+    Öneri  : İstisna listesi eklensin, eşdeğer kalıplar tanınsın. Madde 3 ile birlikte yapılması uygun.
+    İş     : orta
+
+13. Bozuk Türkçe denetlenmiyor  [DENENDİ]
+    Kanıt  : E3, "Bu hükmün kiracıya uygulanmayacağı kabul edilir." cümlesini
+             "Bu kural kiracıya uygulanmayacağı kabul edilir." yaptı. Doğrusu "Bu kuralın". Çıktı uyarısız sunuldu.
+    Öneri  : Sık görülen ek uyumsuzlukları için dar kapsamlı bir uyarı eklensin. Asıl çözüm E5 eğitimi.
+    İş     : orta
+
+14. Etkin model hedefin altında  [NOTLARDAN]
+    Kaynak : data/processed/degerlendirme_v3/SONUC_OZETI.md
+    Durum  :   Anlamı bozulan aday : %20     (hedef en fazla %10)   geçmedi
+               Sadelik             : 2,50/5  (hedef en az 3)        geçmedi
+               Dil                 : 2,58/3  (hedef en az 2,5)      geçti
+    Öneri  : Hazır olan E5 paketi (data/processed/e5_aday/deney_v5, 3.090 çift) önce küçük denemeyle, sonra tam
+             eğitimle Colab'da çalıştırılsın. Paket henüz Drive'da değil. Yükleme ve eğitim onayınızı gerektirir.
+             Sonuç yeni ve daha önce görülmemiş kaynaklarla insanlara puanlatılmalı. v3 testi E3 için kullanıldı.
+    İş     : büyük
+
+15. Alternatif cümle üretimi çoğu metinde devreye girmiyor  [KODDAN]
+    Yer    : src/alternatif.py:26-40, 137-139
+    Sorun  : Çıktı cümleleri boşlukla birleştiriliyor ve kaynakla birebir eşitlik aranıyor. Satır sonu olan
+             metinde bu eşitlik sağlanamıyor. Ayrıca metindeki tek bir cümle sadeleşmişse hiçbir cümleye bakılmıyor.
+             "ilişkin" -> "dair" değişikliği de metni sadeleştirmiyor.
+    Öneri  : Karar cümle bazında verilsin. Yararsız eşlemeler çıkarılsın.
+    İş     : orta
+
+16. NLI modeli proje dışında gizli bir klasörde  [DENENDİ]
+    Yer    : src/alternatif.py:99, scripts/e5_ciftler.py:22
+    Sorun  : Model C:\Users\Casper\.cache\hukuk_e5_nli içinde (339 MB). Başka bilgisayarda ya da önbellek
+             temizlenince özellik kapanıyor ve kullanıcıya bilgi verilmiyor.
+    Öneri  : Konum ayardan okunsun, kurulum adımı README'ye yazılsın, eksikse arayüz bunu söylesin.
+    İş     : küçük
+
+17. Koruma katmanları içe aktarma biçimine göre kapanıyor  [DENENDİ + KODDAN]
+    Yer    : src/model.py:158-175, 796, 805
+    Sorun  : model.py paket dışından içe aktarılırsa son_koruma ve alternatif çalışmıyor, uyarı da çıkmıyor.
+             Uygulama paket olarak içe aktardığı için bugün etkilenmiyor. scripts klasörü yoksa _koruma ve _uretim
+             tanımsız kalıyor.
+    Öneri  : Tek içe aktarma yolu kalsın. Koruma yüklenemezse program açık bir hatayla dursun.
+             Filtreler scripts klasöründen src klasörüne taşınsın.
+    İş     : orta
+
+
+======================================================================
+C. ARAYÜZ (app.py)
+======================================================================
+
+18. Uzun metinde ilerleme ve iptal yok  [DENENDİ]
+    Yer    : app.py:813-832
+    Kanıt  : 24 kanun cümlesi bu bilgisayarda 91 saniye sürdü, cümle başına yaklaşık 3,8 saniye. Aynı anda küçük
+             bir betik daha çalışıyordu. Aynı hızla 100 cümlelik belge 6 dakikayı geçer.
+    Sorun  : Kullanıcı yalnız dönen bir simge görüyor. Uzunluk sınırı ve süre tahmini yok.
+    Öneri  : Kaçıncı cümlede olduğu gösterilsin, bitenler ekrana gelsin, iptal düğmesi eklensin.
+    İş     : orta
+
+19. İnsan değerlendirme kaydı güvenilir değil  [KODDAN]
+    Yer    : app.py:1131-1201
+    Sorun  : - Sadeleştirilen metin değil, o anda kutuda duran metin kaydediliyor. Madde 6 ile birleşince yanlış
+               çift kaydedilebilir.
+             - Sonucu üreten model değil, o anda seçili model yazılıyor. Sözlük moduna düşülse de model adı kalıyor.
+             - Metinlerin yalnız ilk 120 karakteri saklanıyor. Hangi cümlenin puanlandığı sonradan bilinemiyor.
+             - Kaydırıcılar 4'ten başlıyor. Dokunmadan kaydeden kişi 4 vermiş oluyor.
+             - "=" ile başlayan bir yorum Excel'de formül olarak çalışabilir.
+    Durum  : Henüz kayıt dosyası yok, bu yüzden kaybedilecek veri de yok.
+    Öneri  : Metnin tamamı, üreten model ve sürümü sonuçla birlikte saklansın. Puan seçilmeden kayıt yapılmasın.
+    İş     : küçük
+
+20. Başarısız model yüklemesi hatırlanıyor  [KODDAN]
+    Yer    : app.py:605-640
+    Sorun  : Model bir kez yüklenemezse sonuç önbellekte kalıyor. Sorun giderilse de uygulama yeniden başlatılana
+             kadar sözlük modu sürüyor.
+    Öneri  : Yalnız başarılı yükleme önbelleğe alınsın.
+    İş     : küçük
+
+21. İkinci bir uygulama app.py içinde saklı  [KODDAN]
+    Yer    : app.py:47-360
+    Sorun  : src yüklenemezse eski yedek sınıflar devreye giriyor. Asıl hata gizleniyor, anlam koruması da olmuyor.
+             Yedek belge okuyucu, hata mesajını belge metni olarak döndürüyor.
+    Öneri  : Yedek sınıflar kaldırılsın. src yüklenemezse arayüz nedenini göstersin.
+    İş     : küçük
+
+22. Yanıltıcı yazılar  [DENENDİ + KODDAN]
+    Yer    : app.py:641, 706, 864-869, 1015, 1233
+    Sorun  : - Hiçbir şey çalışmadan "Sinirsel Model + Sözlük" rozeti görünüyor.
+             - Puan değişmediğinde "+0.0 Puan Artış" yazıyor.
+             - Yorumda "5 farklı hukuk dalı" yazıyor, örnekler bu tanıma uymuyor.
+             - "Açık Kaynak" yazıyor ama projede lisans dosyası yok.
+             - BERTScore kutusu işaretlenince bir şey olmuyor. Yeniden sadeleştirmek gerektiği söylenmiyor.
+    İş     : küçük
+
+23. Türkçe büyük/küçük harf hataları  [KODDAN]
+    Yer    : app.py:564, 976 ve src/model.py:251, 747-748
+    Sorun  : Python'un hazır .upper() ve .lower() işlevleri i/İ ve ı/I harflerini yanlış çeviriyor.
+             "ipotek" başlıkta "IPOTEK" oluyor. "İcra" ile "icra" farklı sözcük sayılabiliyor.
+             976. satırda çevirme HTML kaçışından sonra yapılıyor, özel karakterler bozulabilir.
+    Öneri  : src/preprocessor.py içindeki turkish_upper ve turkish_lower kullanılsın.
+    İş     : küçük
+
+24. Çıktı kutusu özel karakterlerde bozulabilir  [KODDAN]
+    Yer    : app.py:876-880
+    Sorun  : Metin, Markdown işleyicisinin içine yazılıyor. Boş satır, * ve _ biçimi bozabilir. Madde 5 yapılınca
+             bu daha görünür olur, birlikte ele alınmalı.
+    İş     : küçük
+
+25. Uygulama yerel ağa açık başlayabilir  [KODDAN]
+    Yer    : calistir_arayuz.bat, .streamlit/config.toml yok
+    Sorun  : Adres belirtilmediğinde Streamlit varsayılan olarak bütün ağ arayüzlerini dinler. Aynı ağdaki biri
+             uygulamaya erişebilir. Bu bilgisayarda ağdan erişimi denemedim.
+    Öneri  : Adres "localhost" yapılsın, yükleme boyutu sınırlansın.
+    İş     : küçük
+
+
+======================================================================
+D. METİN İŞLEME, SÖZLÜK VE ÖLÇÜTLER
+======================================================================
+
+26. Cümle bölücü bazı cümleleri ayırmıyor  [DENENDİ]
+    Yer    : src/preprocessor.py:209-240
+    Kanıt  : Bunlar tek cümle sayıldı:
+               "Karar tarihi 2020. Mahkeme davayı reddetti."
+               "Uygulanacak hüküm madde 5. Taraflar itiraz edebilir."
+               "Bu bir söz. Taraflar anlaştı."
+    Öneri  : Satır başındaki madde numarası ile cümle sonundaki sayı ayrılsın.
+    İş     : küçük
+
+27. Belge okuma eksikleri  [DENENDİ + KODDAN]
+    Yer    : src/preprocessor.py:597-695
+    Sorun  : - Taranmış ya da boş PDF, "pypdf kurulu olmalıdır" hatası veriyor. Oysa pypdf kurulu. [DENENDİ]
+             - UTF-16 kayıtlı TXT bozuk karakterlerle okunuyor, hata verilmiyor. [DENENDİ]
+             - Sayfa sonunda bölünen cümle ikiye ayrılıyor. [KODDAN]
+             - DOCX tabloları bulundukları yerden çıkıp belgenin sonuna gidiyor. [KODDAN]
+             - PDF okuma hataları gizleniyor. [KODDAN]
+    Öneri  : "Bu PDF'te metin yok, taranmış olabilir" gibi açık iletiler. Sayfa ve tablo sırası korunsun.
+    İş     : orta
+
+28. Sözlük ilgisiz sözcükleri hukuk terimi sanıyor  [DENENDİ]
+    Yer    : src/dictionary_helper.py (ek eşleştirme)
+    Kanıt  : "ifade"  -> ifa    : "borcu ödeme"        "Rehine" -> rehin : "taşınır teminatı"
+             "Defin"  -> defi   : "ödemeden kaçınma"   "Cariye" -> cari,  "Kabile" -> kabil
+             Yalnız "ifade", 7.001 cümlelik havuzda 54 kez "ifa" sanıldı.
+             "hapis hakkı" bir teminat hakkıdır ama 28 cümlede "cezaevine konulma" diye açıklanıyor.
+             Sözlük modunda metne de yazılıyor: "Tanık ... ifade [borcu ödeme] verdi."
+    Öneri  : İstisna listesi ve "hapis hakkı" gibi çok sözcüklü terimler eklensin. Havuzdaki bütün eşleşmeler
+             bir kez gözden geçirilsin.
+    İş     : orta
+
+29. Sözlükteki bazı açıklamalar hukuken hatalı ya da eksik görünüyor  [KODDAN]
+    Yer    : data/legal_dictionary.json (166 terim)
+    Örnek  : kamulaştırma = "devletleştirme" (ayrı kavramlar)
+             tereke = "miras kalan mallar" (borçlar da dahildir)
+             rehin = "taşınır teminatı" (taşınmaz rehni de vardır)
+             edinilmiş mallara katılma = "kazanılanları eşit paylaşma" (borçlar düşülür, artık değer paylaşılır)
+             kast ve bililtizam aynı karşılıkla açıklanıyor
+    Öneri  : Liste bir hukukçuya gösterilsin. Düzeltmeyi hukukçu onayı olmadan kesinleştirmemek gerekir.
+    İş     : orta
+
+30. Okunabilirlik puanı dosyadan dosyaya değişiyor  [DENENDİ]
+    Yer    : src/metrics.py, scripts/sade_filtreler.py, src/model.py, app.py, eğitim defteri
+    Kanıt  : Aynı cümlenin üç hesaptaki puanı:
+               "Kiracı, kira bedelini öder; aksi hâlde..."      67,5    77,9    72,5
+               "2020/123 sayılı karar 15.03.2021 tarihinde..."  37,0    64,8   117,3
+               "TCK ve CMK hükümleri uygulanır."                65,3    97,4   113,5
+    Etki   : Arayüzdeki puan, veri seçiminde kullanılan puan ve eğitimdeki puan karşılaştırılamıyor.
+    Öneri  : Tek hesap kalsın. Eski raporlar yeniden hesaplanmadan yeni puanlarla karşılaştırılmasın. Dondurulmuş
+             veri dosyalarındaki puanlara dokunulmasın.
+    İş     : orta
+
+31. Kullanılmayan cümle basitleştirici metni bozuyor  [DENENDİ]
+    Yer    : src/preprocessor.py:273-289, kullanan: src/data_collector.py:195
+    Kanıt  : "ilgili kişi" -> "Ilgili kişi". Dört sözcükten kısa parçayı da sildi.
+    Öneri  : Madde 7'deki eski veri aracıyla birlikte kaldırılsın.
+    İş     : küçük
+
+
+======================================================================
+E. MODEL KODU (src/model.py)
+======================================================================
+
+32. Yükleme hatasında başka modele sessizce geçiliyor  [KODDAN]
+    Yer    : src/model.py:369-371, 386-391
+    Sorun  : Belirteçleyici yüklenemezse internetten google/mt5-base indirilmeye çalışılıyor. LoRA modeli
+             seçilir ve peft kurulu olmazsa eğitilmemiş temel model "yüklendi" sayılıyor. peft şu an kurulu değil.
+    Öneri  : İkisi de açık hatayla dursun.
+    İş     : küçük
+
+33. Bir hata bütün cümle grubunu düşürüyor  [KODDAN]
+    Yer    : src/model.py:518-521
+    Sorun  : Sekizli grupta bir cümle hata verirse sekizi de "üretim hatası" olarak kaynakta bırakılıyor.
+    Öneri  : Hatalı grup tek tek yeniden denensin.
+    İş     : küçük
+
+34. Çıktı ve girdi sınırları uyumsuz  [DENENDİ + KODDAN]
+    Yer    : app.py:700, src/uretim_koruma.py (GIRIS_SINIRI = 512)
+    Sorun  : Model 256 parçayla eğitildi, girdi sınırı 512. Aradaki cümleler iki kez üretilip yarım kaldığı için
+             reddedilebilir.
+    Durum  : İncelenen kanun cümlelerinin en uzunu 172 parça, 256'yı geçen yok. Yalnız çok uzun mahkeme kararı
+             cümlelerinde önemli olur.
+    Öneri  : 256'yı aşan cümle önceden bildirilsin.
+    İş     : küçük
+
+35. Kullanılmayan kod ve ayarlar  [KODDAN]
+    Yer    : src/model.py:81 (_DefaultDictionaryHelper), 559 (simplify_with_dictionary), 840 (load_model),
+             src/preprocessor.py:291 ve 436, src/metrics.py:762, etkisiz temperature ayarı,
+             data/external/hukuk_terimleri_sozlugu.csv (2.702 terim, uygulama kullanmıyor)
+    Ek     : 17 dosyada kullanılmayan import var.
+    Öneri  : Yeni testler yazıldıktan sonra temizlensin.
+    İş     : küçük
+
+
+======================================================================
+F. VERİ VE DEĞERLENDİRME
+======================================================================
+
+36. 17 "altın standart" çiftin bazıları anlamı değiştiriyor  [DENENDİ]
+    Yer    : src/data_collector.py, data/processed/test_gercek.csv (altin_modern)
+    Kanıt  : Projenin kendi anlam denetimi 17 çiftin 10'unu reddediyor. Bir kısmı boşa ret. Okuyunca gördüklerim:
+               Haksız tahrik : bütün ceza süreleri silinmiş
+               Hakaret       : kaynakta olmayan "asılsız" eklenmiş, "somut fiil veya olgu" düşmüş
+               Taksirle ölüm : "ölümü ile birlikte yaralanması" yerine "ölümü veya yaralanması" yazılmış
+               Konut kirası  : kaynakta olmayan "yazılı" şartı eklenmiş
+               Sözleşme      : "açık veya örtülü olabilir" hükmü sonuç gibi yazılmış
+    Etki   : altin_modern puanı, anlamı koruyan modeli cezalandırabilir.
+    Öneri  : Çiftler hukukçuyla düzeltilsin ve yeni sürüm adıyla saklansın. Eski puanlar yeni kümeyle
+             karşılaştırılmasın.
+    İş     : orta
+
+37. Doğrulama kümesinin üçte biri sadeleştirme değil, kanun değişikliği  [DENENDİ]
+    Yer    : data/processed/e5_aday/deney_v5/dogrulama.csv (436 satırın 136'sı eski-yeni kanun)
+    Kanıt  : Bazı çiftlerde hükmün kendisi değişmiş. Örnek: "muhakemede hazır bulunulmamış addolunur" karşısında
+             "dava usulden reddedilir".
+    Etki   : Bu satırlardaki puan, modelin anlamı koruyup korumadığını göstermez.
+    Öneri  : Model seçimi yalnız 300 modern çiftle yapılsın, 136 çift ayrı raporlansın. Eğitim başlamadan karar verin.
+    İş     : küçük
+
+38. Zayıf onaylı eğitim çiftleri  [NOTLARDAN]
+    Yer    : scripts/harici_zincir.py
+    Sorun  : 1.030 eğitim çifti yalnız tek yedek hakemin (G5) onayıyla kabul edilmiş. Bu, 13.12.2026'da sizin
+             kararınızdı.
+    Öneri  : Rastgele 100 çift elle denetlensin. Hata oranı %5'i aşarsa bu grup ayrılsın.
+    İş     : orta
+
+39. Hukukçu incelemesi bekleyen kararlar  [NOTLARDAN]
+    Kabul edilmiş ama tartışmalı eğitim çiftleri:
+      V5 idx : 51, 60, 61, 67, 86, 147, 190, 211
+      V4 idx : 10, 20, 115, 137, 172, 187, 191
+    Doğrulama satırı 297: "geçici işçi çalıştıran işveren" yalnız "işveren" olmuş, kapsam genişlemiş.
+    İnsan testi v2 satır 35: referansa "iki durumda" ifadesi eklenmiş.
+    İş     : küçük (karar hukukçuya ait)
+
+40. Değerlendirme betiği yanlış modeli ölçüyor  [DENENDİ + KODDAN]
+    Yer    : scripts/modeli_degerlendir.py:67, 104
+    Sorun  : Varsayılan arama listesinde hukuki_model_e3 yok. Bilgisayarda listedekilerden yalnız eski kural tabanlı
+             hukuki_model bulunduğu için onu ölçüyor. Arayüz de kullanıcıyı bu komuta yönlendiriyor (app.py:1071).
+             Ayrıca anlam koruması olmadan ve yalnız v1 testiyle çalışıyor. Bu betiğin testi yok.
+    Öneri  : Varsayılan model app.py ile aynı yerden okunsun. İnsan testleri ve korumalı çıktı eklensin.
+    İş     : küçük
+
+41. Test cümleleri eğitime sızabilir  [KODDAN]
+    Yer    : scripts/sentetik_birlestir.py:106, scripts/modern_cumle_havuzu.py (main)
+    Sorun  : Yeniden çalıştırılırlarsa yalnız v1 test maddeleri dışarıda bırakılıyor. v2 ve v3 insan testleri ile
+             test_eski_yeni_v2 listede yok. Havuz yeniden üretilirse kaynak kimlikleri de kayar.
+    Durum  : Şu anki V5 eğitim verisinde sızıntı yok. Aynı cümle ve kanun/madde bilgisi olan testlerde aynı madde
+             bulunmadı.
+    Öneri  : Korunan testler tek listede tutulsun, bütün betikler o listeyi kullansın.
+    İş     : küçük
+
+42. Ayrılmış hakem kümesi hiç ölçülmedi  [NOTLARDAN]
+    Yer    : data/processed/hakem_etiketli.csv (bolum = ayrilmis, 199 çift)
+    Sorun  : Hakem zincirinin gerçek hata oranı bilinmiyor. Kurala göre bu küme yalnız bir kez ölçülebilir.
+    Öneri  : Zincir kesinleştiyse ölçüm kararı sizin. Kesinleşmediyse dokunulmasın.
+    İş     : orta
+
+
+======================================================================
+G. BETİKLER, TESTLER VE ORTAM
+======================================================================
+
+43. Yeniden çalıştırınca eski sonucu ezen betikler  [KODDAN]
+    Sorun  : Otomatik tarama, dosya yazan ama var olan dosyayı denetlemeyen yaklaşık 25 betik buldu.
+             Örnek: e5_son_kontrol, e5_inceleme_225, e5_atif_27, e5_v5_olc, e5_alternatif, gercek_veri_indir.
+             sade_veri_hazirla da eğitim, doğrulama ve test dosyalarını yedeksiz yazıyor.
+             Tarama kaba, her birine tek tek bakmak gerekir.
+    Öneri  : Ortak bir "dosya varsa dur" işlevi kullanılsın.
+    İş     : orta
+
+44. Tek kullanımlık E5 betikleri birikmiş  [DENENDİ]
+    Yer    : scripts/ (70 dosya, çoğu e5_ ile başlıyor)
+    Sorun  : Hangisinin güncel olduğu adından anlaşılmıyor. Bazıları başka aşama betiklerinden kod alıyor.
+    Öneri  : Önce bağımlılık listesi çıkarılsın. Bitmiş aşamalar arşiv klasörüne taşınsın, güncel akış README'de
+             anlatılsın. Testler içe aktarma yollarına bağlı olduğundan git kurulmadan yapılmamalı.
+    İş     : büyük
+
+45. Kök klasörde "pytest" çalışmıyor  [DENENDİ]
+    Kanıt  : 2 toplama hatası veriyor. tests/test_temel.py, _yedek_20261117 içindeki kopyayla çakışıyor.
+             data/processed/e5_aday/pilot_analiz/sira_test.py de test sanılıyor.
+             "pytest tests" sorunsuz.
+    Öneri  : pytest.ini eklensin ve yalnız tests klasörü taransın.
+    İş     : küçük
+
+46. Paket sürümleri sabit değil  [DENENDİ + KODDAN]
+    Sorun  : - E5 eğitimi transformers 4.57.3 istiyor, bilgisayarda 5.19.0 var. Kuru denemede kullanılan 4.57.3
+               kopyası Windows Temp klasöründe, silinebilir.
+             - requirements.txt streamlit>=1.35 diyor. app.py'deki width="stretch" daha yeni sürüm ister.
+               Eski sürümle denemedim.
+             - tokenizers ve numpy doğrudan kullanılıyor ama listede yok.
+    Öneri  : Çalıştığı bilinen sürümler kilit dosyasına yazılsın. Eğitim için ayrı liste tutulsun.
+    İş     : küçük
+
+47. Testlerin bakmadığı alanlar  [DENENDİ]
+    Sorun  : Arayüzde belge yükleme, read_document, metin değişince sonucun durumu ve modeli_degerlendir için test
+             yok. Hiçbir testte adı geçmeyen 27 betik var, çoğu tek kullanımlık E5 betiği.
+    Öneri  : 1-6. maddeler yapılırken testleri de eklensin. Eski betikler için ayrıca test yazmaya gerek yok.
+    İş     : orta
+
+48. Eski Colab defterleri  [KODDAN]
+    Yer    : notebooks/ (colab_training, colab_egitim_gercek_veri, 3tur_yedek)
+    Sorun  : Bunlar artık kullanılmayan eğitim yollarına ait. colab_egitim_sade_v2 içinde DENEY = "E4" kalmış ve
+             kaldırılmış "eski_yeni >= 50" koşulu hâlâ yazdırılıyor. Defterlerin .py ve .ipynb kopyaları elle eş
+             tutuluyor. HANDOFF'ta anılan py2nb.py projede yok.
+    Durum  : 8 defterde .py ve .ipynb kodu şu an aynı. Defterlerde erişim anahtarı bulunmadı.
+    Öneri  : Eskiler arşive alınsın. Kopyaları karşılaştıran bir test eklensin.
+    İş     : küçük
+
+49. Projeyle ilgisiz ya da çok büyük dosyalar  [DENENDİ]
+    Boyut  : hukuki_model               16 GB    eski model ve iki ara kayıt
+             mv                         422 MB   ilgisiz görünüyor
+             rap_video_0053-0116.mp4    134 MB   ilgisiz görünüyor
+             audio_in                   11 MB    ilgisiz görünüyor
+             _yedek_20261117            1,5 MB   eski kod kopyası
+    Öneri  : İlgisiz dosyalar proje dışına taşınsın. hukuki_model ara kayıtlarının gerekli olup olmadığına siz
+             karar verin. Onayınız olmadan hiçbirini silmem ya da taşımam.
+    İş     : küçük
+
+
+======================================================================
+H. BELGELER
+======================================================================
+
+50. README eski  [DENENDİ]
+    Yer    : README.md:3-45
+    Sorun  : "Hiçbir hedef metin LLM ile üretilmez" diyor. Oysa eğitim verisi yapay zekâ üretimi çiftlerden oluşuyor.
+             Arayüzün hukuki_model_v2 kullandığını yazıyor, gerçekte hukuki_model_e3 kullanılıyor.
+             E3, E5, anlam koruması ve insan değerlendirmesi hiç anlatılmıyor.
+    İş     : küçük
+
+51. HANDOFF.md eski  [DENENDİ]
+    Sorun  : 17.12.2026 tarihli. 212 test diyor, şu an 643 test var. E5 çalışması yok.
+             Projede bulunmayan hukuki_model_v3 klasörüne yönlendiriyor.
+    İş     : küçük
+
+52. Diğer belgeler  [DENENDİ]
+    - .scratch/modern-sadelestirme-deneyi/spec.md başlığında "uygulama başlamadı" yazıyor, oysa E3 seçildi.
+    - CLAUDE.md, GLOSSARY.md ve docs/adr'yi gösteriyor, ikisi de yok. Belgeler bunun sorun olmadığını söylüyor.
+    - DEGISIKLIK_NOTLARI.txt tek dosyada 189 KB. 35. ve 36. aşamanın baştaki listeleri işaretsiz kalmış.
+    Öneri  : Başa kısa bir "güncel durum" bölümü konsun, geçmiş aynen korunsun.
+    İş     : küçük
+
+53. Lisans belirsiz  [KODDAN]
+    Sorun  : Projenin lisansı yok. README'de anılan Yargıtay özet verisinin lisansı da belirtilmemiş.
+    Öneri  : Proje paylaşılacaksa önce veri ve model lisansları listelensin.
+    İş     : küçük
+
+
+======================================================================
+SORUN BULUNMAYAN YERLER
+======================================================================
+
+  - Eğitim, doğrulama ve test CSV'lerinde boş satır ya da bozuk Türkçe karakter yok.
+  - Mührü olan üç dondurulmuş testin SHA-256 değerleri doğru (insan v1, insan v2, eski-yeni v2).
+  - V5 eğitiminde yinelenen kaynak yok, hiçbir hedef kaynağıyla aynı değil.
+  - E3 modeli internetsiz yükleniyor, yaklaşık 6 saniyede açılıyor.
+  - İnsan değerlendirme formlarının ikisi de dolu.
+
+
+======================================================================
+DOKUNULMAMASI GEREKENLER (projenin kendi kuralları)
+======================================================================
+
+  - kalite_denetimi.csv ve kalite_denetimi_v3.csv üzerine yazılmaz.
+  - 199 çiftlik ayrılmış hakem kümesi yalnız bir kez ölçülür.
+  - dis_hakem_kaydet.py içindeki "rapor" ve "onayla" komutlarını yalnız siz çalıştırırsınız.
+  - İndirme, Drive erişimi ve eğitim onayınız olmadan başlamaz.
+
+
+======================================================================
+İNCELEMENİN KAPSAMI
+======================================================================
+
+Satır satır okunanlar:
+  app.py, src klasörünün tamamı, .bat dosyaları, README, HANDOFF, spec ve veri hazırlama, değerlendirme, güncel E5
+  paketi gibi ana betikler ile E5 öncesi eğitim defteri.
+
+Yalnız otomatik taramadan geçenler:
+  Yaklaşık 45 eski E5 aşama betiği, diğer Colab defterleri ve testlerin çoğu. Bunlarda kullanılmayan kod, sabit yol,
+  gizlenen hata ve korumasız yazma arandı. İçlerinde bu taramanın göremeyeceği mantık hataları kalmış olabilir.
+
+Denenmeyenler:
+  Colab eğitimi, GPU, gerçek tarayıcıda elle kullanım ve internet indirmeleri.

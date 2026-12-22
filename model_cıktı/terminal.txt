@@ -1,0 +1,65 @@
+=== 1. DOĞRULAMA TARAMASI (encoder_no_repeat_ngram_size) ===
+ enc_ngram  SARI  kopyalama_%  olumsuzluk_eklenen
+         0 60.86         74.8                   7
+        12 57.34         69.9                   9
+        10 54.24         67.4                  11
+         8 50.92         64.3                  11
+         6 45.53         55.1                  15
+Seçilen encoder_no_repeat_ngram_size: kapalı (hiçbir değer anlamlı kazanç vermedi)
+
+=== 2. TEST SETİ KARŞILAŞTIRMA TABLOSU ===
+           test                   sistem  SARI  Atesman  kopyalama_%  uzunluk_orani
+           TÜMÜ    kopya (taban çizgisi) 15.17     27.1        100.0           1.00
+           TÜMÜ     referans (üst sınır) 95.18     27.4         60.2           0.94
+           TÜMÜ          hukuki_model_v3 54.91     30.0         79.2           0.93
+           TÜMÜ hukuki_model_v2 (2. tur) 51.68     29.6         85.7           0.95
+   altin_modern    kopya (taban çizgisi)  6.24     26.5        100.0           1.00
+   altin_modern     referans (üst sınır) 88.80     43.9         37.8           0.79
+   altin_modern          hukuki_model_v3 25.10     28.8         95.7           0.96
+   altin_modern hukuki_model_v2 (2. tur) 20.18     29.4         96.4           0.93
+eski_yeni_kanun    kopya (taban çizgisi) 15.89     27.2        100.0           1.00
+eski_yeni_kanun     referans (üst sınır) 95.68     26.1         62.0           0.96
+eski_yeni_kanun          hukuki_model_v3 57.29     30.1         77.9           0.93
+eski_yeni_kanun hukuki_model_v2 (2. tur) 54.19     29.6         84.9           0.95
+
+BERTScore F1 – referansla: 82.8 | kaynakla (anlam korunumu): 88.6
+
+=== 3. ÖRNEK MODEL ÇIKTILARI ===
+ORİJİNAL : Zorla çalıştırmak veya hizmet ettirmek, esarete veya benzeri uygulamalara tabi kılmak, vücut organlarının verilmesini sağlamak maksadıyla, tehdit, baskı, cebir veya şiddet uygulamak, nüfuzu kötüye kullanmak, kandırmak veya kişiler üzerindeki denetim olanaklarından veya çaresizliklerinden yararlanarak rızalarını elde etmek suretiyle kişileri tedarik eden, kaçıran, bir yerden başka bir yere götüren veya sevk eden, barındıran kimseye beş yıldan on yıla kadar ağır hapis ve bir milyar liradan az olmamak üzere ağır para cezası verilir.
+REFERANS : Zorla çalıştırmak, hizmet ettirmek, fuhuş yaptırmak veya esarete tâbi kılmak ya da vücut organlarının verilmesini sağlamak maksadıyla tehdit, baskı, cebir veya şiddet uygulamak, nüfuzu kötüye kullanmak, kandırmak veya kişiler üzerindeki denetim olanaklarından veya çaresizliklerinden yararlanarak rızalarını elde etmek suretiyle kişileri ülkeye sokan, ülke dışına çıkaran, tedarik eden, kaçıran, bir yerden başka bir yere götüren veya sevk eden ya da barındıran kimseye sekiz yıldan oniki yıla kadar hapis ve onbin güne kadar adlî para cezası verilir.
+MODEL    : Zorla çalıştırmak veya hizmet ettirmek, esarete veya benzeri uygulamalara tabi kılmak, vücut organlarının verilmesini sağlamak amacıyla, tehdit, baskı, cebir veya şiddet uygulamak, nüfusu kötüye kullanmak, kandırmak veya kişiler üzerindeki denetim olanaklarından veya çaresizliklerinden yararlanarak rızalarını elde etmek suretiyle kişileri teslim eden, kaçıran, bir yerden başka bir yere götüren veya sevk eden, barındıran kişiye beş yıldan on yıla kadar hapis cezası verilir.
+
+ORİJİNAL : Alacaklının hakkının yerine getirilmesi karşılığında malik, gemi sicilinin tadili veya gemi ipoteğinin terkini için lüzumlu vesikaların kendisine verilmesini istiyebilir.
+REFERANS : Alacaklının hakkının yerine getirilmesi karşılığında malik, gemi sicilinin değiştirilmesi veya gemi ipoteğinin silinmesi için gerekli belgelerin kendisine verilmesini isteyebilir.
+MODEL    : Alacaklının hakkının yerine getirilmesi karşılığında, gemi sicilinin değiştirilmesi veya gemi ipoteğinin silinmesi için gerekli belgelerin kendisine verilmesini isteyebilir.
+
+ORİJİNAL : Zarar gören, zararını ve zarar verenin kusurunu ispat etmekle yükümlüdür. Uğranılan zararın miktarı tam olarak ispat edilemiyorsa hâkim, olayların olağan akışını ve zarar görenin aldığı önlemleri göz önünde tutarak, zararın miktarını hakkaniyete uygun olarak belirler.
+REFERANS : Zarara uğrayan kişi, hem uğradığı zararı hem de karşı tarafın kusurlu olduğunu kanıtlamak zorundadır. Zararın tam tutarı kanıtlanamıyorsa hâkim, durumun gidişatına göre adil bir tazminat miktarı belirler.
+MODEL    : Zarar gören, zararını ve zarar verenin kusurunu ispat etmekle yükümlüdür. Uğranılan zararın miktarı tam olarak ispat edilememişse, hâkim, olayların olağan akışını ve zarar görenin aldığı önlemleri göz önünde tutarak, zararnın miktarını hakkaniyete uygun bir şekilde belirler.
+
+ORİJİNAL : Fiili takdirde mahkeme, iddia ve müdafaalarla bağlı değildir.
+REFERANS : Mahkeme, fiilin nitelendirilmesinde iddia ve savunmalarla bağlı değildir.
+MODEL    : Fiilî takdirde mahkeme, iddia ve müdafaalarla bağlı değildir.
+
+ORİJİNAL : Kötü niyet sahibi davalı veya hiçbir hakkı olmadığı halde dava açan tarafa ayrıca mahkemece beş yüz Türk Lirasından beş bin Türk Lirasına kadar idari para cezası verilir.
+REFERANS : Kötüniyet sahibi davalı veya hiçbir hakkı olmadığı hâlde dava açan taraf, bundan başka beşyüz Türk Lirasından beşbin Türk Lirasına kadar disiplin para cezası ile mahkûm edilebilir.
+MODEL    : Kötüniyet sahibi davalı veya hiçbir hakkı bulunmadığı hâlde dava açan tarafa ayrıca mahkemece beş yüz Türk Lirasından beşbin Türk Lirasına kadar idari para cezasına hükmolunur.
+
+=== 4. EPOCH BAZLI EĞİTİM TABLOSU (582M Parametre) ===
+Epoch | Training Loss | Validation Loss | Sari  | Atesman | Kopyalama
+1     | 5.664653      | 1.542587        | 47.85 | 23.24   | 87.70
+2     | 4.357463      | 1.432195        | 53.86 | 30.67   | 80.90
+3     | 3.548973      | 1.265747        | 58.00 | 32.64   | 79.40
+4     | 2.997606      | 1.252759        | 60.36 | 28.74   | 78.30
+5     | 2.532099      | 1.301001        | 59.96 | 29.74   | 76.70
+6     | 2.238280      | 1.384110        | 61.36 | 33.32   | 76.40
+7     | 1.931067      | 1.429409        | 60.88 | 32.65   | 75.70
+8     | 1.737433      | 1.485918        | 61.17 | 32.71   | 75.60
+9     | 1.572684      | 1.576383        | 61.51 | 31.11   | 75.00
+10    | 1.487471      | 1.630296        | 60.56 | 31.81   | 74.00
+11    | 1.176374      | 1.675413        | 61.79 | 32.04   | 74.70
+12    | 1.090801      | 1.747725        | 60.89 | 32.08   | 74.90
+13    | 1.079328      | 1.795990        | 61.17 | 31.60   | 75.40
+14    | 0.807066      | 1.824837        | 61.30 | 31.97   | 74.80
+
+TrainOutput(global_step=2436, training_loss=2.711313715905, metrics={'train_runtime': 3751.1908, 'train_samples_per_second': 10.353, 'train_steps_per_second': 0.649, 'total_flos': 4.327047423512986e+16, 'train_loss': 2.711313715905, 'epoch': 14.0})

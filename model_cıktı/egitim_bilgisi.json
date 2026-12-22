@@ -1,0 +1,25 @@
+{
+  "config": {
+    "MODEL_NAME": "google/mt5-base",
+    "TASK_PREFIX": "sadeleştir: ",
+    "SUMMARY_PREFIX": "özetle: ",
+    "USE_YARGITAY_SUMMARY": true,
+    "MAX_SUMMARY_PAIRS": 800,
+    "MAX_INPUT_LENGTH": 256,
+    "MAX_SUMMARY_INPUT": 512,
+    "MAX_TARGET_LENGTH": 256,
+    "BATCH_SIZE": 8,
+    "GRAD_ACCUM": 2,
+    "LEARNING_RATE": 0.0005,
+    "NUM_EPOCHS": 15,
+    "EARLY_STOP_PATIENCE": 3,
+    "SEED": 42,
+    "DRIVE_DIR": "/content/drive/MyDrive/hukuki_sadelestirme",
+    "OUTPUT_DIR": "/content/checkpoints_v2",
+    "FINAL_DIR": "/content/drive/MyDrive/hukuki_sadelestirme/hukuki_model_v3",
+    "ONCEKI_DIR": "/content/drive/MyDrive/hukuki_sadelestirme/hukuki_model_v2"
+  },
+  "best_metric_sari": 61.79,
+  "train_size": 2774,
+  "val_size": 137
+}

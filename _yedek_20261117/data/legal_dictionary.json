@@ -1,0 +1,682 @@
+{
+  "terms": [
+    {
+      "term": "müddeabih",
+      "plain": "davanın konusu",
+      "definition": "Bir davanın üzerinde tartışılan ve hüküm verilmesi talep edilen şey veya alacak tutarı.",
+      "category": "genel"
+    },
+    {
+      "term": "deruhte etmek",
+      "plain": "üstlenmek",
+      "definition": "Bir işi, görevi veya hukuki sorumluluğu kendi üzerine almak.",
+      "category": "genel"
+    },
+    {
+      "term": "tenkis",
+      "plain": "indirim / miras payı kesintisi",
+      "definition": "Saklı payı zedelenen mirasçıların haklarını korumak amacıyla yapılan kanuni miras payı indirimi.",
+      "category": "genel"
+    },
+    {
+      "term": "istinaf",
+      "plain": "bölge adliye mahkemesine başvuru",
+      "definition": "İlk derece mahkemesinin kararına karşı hem hukuki hem maddi inceleme yapılmak üzere bölge adliye mahkemesine başvurma yolu.",
+      "category": "genel"
+    },
+    {
+      "term": "temyiz",
+      "plain": "yüksek mahkemeye başvuru",
+      "definition": "Bölge adliye veya ilk derece mahkemesi kararlarının hukuka uygunluğunu denetletmek üzere Yargıtay veya Danıştay'a başvurulması.",
+      "category": "genel"
+    },
+    {
+      "term": "icra",
+      "plain": "zorla tahsil etme / yerine getirme",
+      "definition": "Mahkeme kararlarının veya borçların devlet gücü kullanılarak borçludan zorla tahsil edilmesi veya ifa ettirilmesi süreci.",
+      "category": "genel"
+    },
+    {
+      "term": "ihtiyati tedbir",
+      "plain": "geçici koruma kararı",
+      "definition": "Dava konusu hakkın elde edilmesinin zorlaşmasını veya gecikmesini önlemek amacıyla dava öncesinde veya sırasında verilen geçici hukuki koruma.",
+      "category": "genel"
+    },
+    {
+      "term": "ilam",
+      "plain": "mahkeme karar belgesi",
+      "definition": "Yargılama sonucunda mahkemece verilen ve kesinleşmiş hükmü içeren onaylı resmi karar belgesi.",
+      "category": "genel"
+    },
+    {
+      "term": "kesinleşme",
+      "plain": "değiştirilemez hale gelme",
+      "definition": "Bir mahkeme kararına karşı artık olağan kanun yollarına başvurulamayacak duruma gelinmesi.",
+      "category": "genel"
+    },
+    {
+      "term": "infaz",
+      "plain": "hükmün yerine getirilmesi",
+      "definition": "Kesinleşmiş mahkeme kararının veya cezanın fiilen yerine getirilmesi ve uygulanması süreci.",
+      "category": "genel"
+    },
+    {
+      "term": "haciz",
+      "plain": "mala el koyma",
+      "definition": "Borcun ödenmesini temin etmek amacıyla borçlunun mal, alacak veya diğer haklarına icra dairesince el konulması işlemi.",
+      "category": "genel"
+    },
+    {
+      "term": "rücu",
+      "plain": "geri isteme / dönüp talep etme",
+      "definition": "Bir kimsenin başkası adına veya borcu sebebiyle ödediği meblağı asıl borçludan geri isteme hakkı.",
+      "category": "genel"
+    },
+    {
+      "term": "sulh",
+      "plain": "anlaşma / barışma",
+      "definition": "Tarafların aralarındaki uyuşmazlığı karşılıklı fedakarlıklarla anlaşarak sona erdirmesi.",
+      "category": "genel"
+    },
+    {
+      "term": "tahkim",
+      "plain": "hakem yoluyla çözüm",
+      "definition": "Taraflar arasındaki uyuşmazlığın devlet mahkemeleri yerine özel hakemler vasıtasıyla çözümlenmesi usulü.",
+      "category": "genel"
+    },
+    {
+      "term": "yargılama",
+      "plain": "mahkeme süreci",
+      "definition": "Hukuki bir uyuşmazlığın çözümü için mahkeme huzurunda delillerin incelenmesi ve karara varılması süreci.",
+      "category": "genel"
+    },
+    {
+      "term": "hüküm",
+      "plain": "mahkemenin nihai kararı",
+      "definition": "Yargılama sonunda hakimin uyuşmazlığı esastan çözen ve sonuçlandıran nihai kararı.",
+      "category": "genel"
+    },
+    {
+      "term": "karar",
+      "plain": "yargı kararı",
+      "definition": "Hakimin veya mahkeme heyetinin yargılama sürecinde veya sonucunda verdiği hukuki değerlendirme ve sonuç.",
+      "category": "genel"
+    },
+    {
+      "term": "müdahil",
+      "plain": "davaya katılan",
+      "definition": "Kendi hukuki yararını korumak amacıyla başkaları arasında görülmekte olan bir davaya katılan üçüncü kişi.",
+      "category": "genel"
+    },
+    {
+      "term": "müştaki",
+      "plain": "şikayetçi",
+      "definition": "Bir suç fiilinden zarar gördüğünü veya mağdur olduğunu iddia ederek resmi mercilere şikayette bulunan kimse.",
+      "category": "genel"
+    },
+    {
+      "term": "sanık",
+      "plain": "yargılanan kişi",
+      "definition": "Hakkında suç işlediği şüphesiyle yetkili mahkemede kamu davası açılmış olan kişi.",
+      "category": "genel"
+    },
+    {
+      "term": "mağdur",
+      "plain": "zarar gören kişi",
+      "definition": "İşlenen suç fiilinden veya haksız fiilden doğrudan doğruya haksızlığa veya zarara uğrayan kimse.",
+      "category": "genel"
+    },
+    {
+      "term": "tanık",
+      "plain": "şahit",
+      "definition": "Uyuşmazlık konusu olay veya suçla ilgili bildiklerini ve gördüklerini mahkemede beyan eden üçüncü kişi.",
+      "category": "genel"
+    },
+    {
+      "term": "bilirkişi",
+      "plain": "uzman danışman",
+      "definition": "Çözümü özel veya teknik bilgiyi gerektiren konularda oy ve görüşüne başvurulan uzman kişi.",
+      "category": "genel"
+    },
+    {
+      "term": "vekil",
+      "plain": "temsilci / avukat",
+      "definition": "Bir başkası adına hukuki işlem yapma veya mahkemede temsil etme yetkisine sahip kimse.",
+      "category": "genel"
+    },
+    {
+      "term": "vekalet",
+      "plain": "temsil yetkisi",
+      "definition": "Bir kimsenin başka bir kişiyi kendi adına hukuki işlem yapmaya veya davada temsil etmeye yetkili kılması ilişkisi.",
+      "category": "genel"
+    },
+    {
+      "term": "vekaletname",
+      "plain": "temsil belgesi",
+      "definition": "Bir kişiye hukuki temsil veya dava takip yetkisi verildiğini gösteren resmi noter belgesi.",
+      "category": "genel"
+    },
+    {
+      "term": "eda davası",
+      "plain": "yapma veya verme istemli dava",
+      "definition": "Davalının bir şeyi yapmaya, vermeye veya yapmamaya mahkum edilmesinin talep edildiği dava türü.",
+      "category": "genel"
+    },
+    {
+      "term": "tespit davası",
+      "plain": "durum belirleme davası",
+      "definition": "Bir hakkın veya hukuki ilişkinin var olup olmadığının veya bir belgenin sahte olup olmadığının belirlenmesi amacıyla açılan dava.",
+      "category": "genel"
+    },
+    {
+      "term": "inşai dava",
+      "plain": "durum değiştirme davası",
+      "definition": "Yeni bir hukuki durum doğuran veya var olanı değiştiren ya da ortadan kaldıran dava türü.",
+      "category": "genel"
+    },
+    {
+      "term": "mücbir sebep",
+      "plain": "zorunlu ve önlenemez durum",
+      "definition": "Tarafların iradesi dışında gerçekleşen, önceden öngörülemeyen ve borcun yerine getirilmesini engelleyen doğal afet, savaş gibi olağanüstü olay.",
+      "category": "genel"
+    },
+    {
+      "term": "gıyap",
+      "plain": "bulunmama / yokluk",
+      "definition": "Dava taraflarından birinin duruşmaya gelmemesi veya yargılama sırasında hazır bulunmaması hali.",
+      "category": "genel"
+    },
+    {
+      "term": "tebligat",
+      "plain": "resmi bildirim",
+      "definition": "Hukuki işlemlerin, kararların veya davetlerin ilgilisine usulüne uygun şekilde yazılı olarak bildirilmesi işlemi.",
+      "category": "genel"
+    },
+    {
+      "term": "zamanaşımı",
+      "plain": "süre aşımı",
+      "definition": "Bir hakkın ileri sürülmesinin veya cezanın infaz edilmesinin kanunda belirtilen sürenin geçmesi nedeniyle engellenmesi durumu.",
+      "category": "genel"
+    },
+    {
+      "term": "hak düşürücü süre",
+      "plain": "hakkı bitiren kesin süre",
+      "definition": "Kanunun belirlediği ve geçmesi durumunda hakkın kendiliğinden tamamen sona erdiği kesin süre.",
+      "category": "genel"
+    },
+    {
+      "term": "resen",
+      "plain": "kendiliğinden (başvuru olmaksızın)",
+      "definition": "Bir mahkemenin veya kamu görevlisinin herhangi bir tarafın talebi veya başvurusu olmaksızın doğrudan harekete geçmesi.",
+      "category": "genel"
+    },
+    {
+      "term": "tevkil",
+      "plain": "yetki devri",
+      "definition": "Bir avukatın veya vekilin kendisine verilen temsil yetkisini başka bir vekile aktarması veya devretmesi.",
+      "category": "genel"
+    },
+    {
+      "term": "ihbar",
+      "plain": "bildirim / haber verme",
+      "definition": "Bir hukuki durumun, hakkın veya suç şüphesinin yetkili makamlara ya da ilgili kişiye resmi olarak bildirilmesi.",
+      "category": "genel"
+    },
+    {
+      "term": "keşif",
+      "plain": "yerinde inceleme",
+      "definition": "Hakimin uyuşmazlık konusu olay veya taşınmazı bizzat yerinde görerek ve duyularıyla inceleyerek delil toplaması.",
+      "category": "genel"
+    },
+    {
+      "term": "derdestlik",
+      "plain": "davanın devam ediyor olması",
+      "definition": "Aynı taraflar, aynı konu ve aynı sebebe dayanan bir davanın daha önce açılmış ve halen görülmekte olması durumu.",
+      "category": "genel"
+    },
+    {
+      "term": "ihtilaf",
+      "plain": "uyuşmazlık / anlaşmazlık",
+      "definition": "Taraflar arasındaki hukuki görüş ayrılığı veya hak iddiası çatışması.",
+      "category": "genel"
+    },
+    {
+      "term": "fer'i",
+      "plain": "bağlı / yan",
+      "definition": "Asıl hak veya borca bağlı olan, onunla birlikte doğup onunla birlikte sona eren ikincil hak veya talep.",
+      "category": "genel"
+    },
+    {
+      "term": "salahiyet",
+      "plain": "yetki",
+      "definition": "Bir makama veya kişiye kanun ya da sözleşme ile tanınan karar alma ve işlem yapma gücü.",
+      "category": "genel"
+    },
+    {
+      "term": "akdi",
+      "plain": "sözleşmesel / sözleşmeye dayalı",
+      "definition": "Taraflar arasındaki sözleşmeden kaynaklanan veya sözleşmeye bağlı olan hak ve borçlar.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "cari",
+      "plain": "yürürlükte olan / işleyen",
+      "definition": "Halen uygulanmakta olan veya işlemeye devam eden hesap veya hukuki ilişki.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "feragat",
+      "plain": "haktan vazgeçme",
+      "definition": "Bir kimsenin sahip olduğu bir haktan veya dava talebinden kendi isteğiyle kesin olarak vazgeçmesi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "fesih",
+      "plain": "sözleşmeyi sonlandırma",
+      "definition": "Sürekli borç ilişkisi doğuran bir sözleşmenin tek taraflı irade beyanıyla ileriye etkili olarak sona erdirilmesi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "gabin",
+      "plain": "aşırı yararlanma (sömürü)",
+      "definition": "Bir sözleşmede taraflardan birinin diğerinin zor durumundan veya tecrübesizliğinden yararlanarak edimler arasında açık bir oransızlık yaratması.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "hile",
+      "plain": "aldatma",
+      "definition": "Bir kimseyi yanıltarak veya gerçek durumu saklayarak iradesine uymayan bir sözleşme yapmaya yöneltme davranışı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "ikrah",
+      "plain": "korkutma / baskı",
+      "definition": "Bir kimseye iradesi dışında sözleşme yaptırmak amacıyla haksız bir tehlike veya kötülükle gözdağı verilmesi durumu.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "irade fesadı",
+      "plain": "iradenin sakatlanması",
+      "definition": "Yanılma, aldatma veya korkutma sebebiyle bir kimsenin gerçek iradesi ile açıkladığı iradesi arasındaki uyumsuzluk durumu.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "muvazaa",
+      "plain": "danışıklı işlem",
+      "definition": "Tarafların üçüncü kişileri aldatmak amacıyla gerçekte istemedikleri bir hukuki işlemi görünüşte yapmış gibi göstermeleri.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "rıza",
+      "plain": "onay / kabul",
+      "definition": "Bir hukuki işlemin geçerli olması veya sonuç doğurması için kişinin serbestçe açıkladığı kabul iradesi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "tazmin",
+      "plain": "zararın karşılanması",
+      "definition": "Hukuka aykırı bir fiil veya sözleşmeye aykırılık nedeniyle meydana gelen zararın nakden veya aynen giderilmesi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "temerrüt",
+      "plain": "borcu geciktirme / direnme",
+      "definition": "Borçlunun vadesi gelmiş ve ifası mümkün borcunu haklı bir sebep olmaksızın zamanında yerine getirmemesi hali.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "cayma hakkı",
+      "plain": "vazgeçme hakkı",
+      "definition": "Tüketicinin veya sözleşme tarafının herhangi bir gerekçe göstermeksizin ve ceza ödemeksizin sözleşmeden dönme hakkı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "cezai şart",
+      "plain": "sözleşme ceza bedeli",
+      "definition": "Borcun hiç veya gereği gibi yerine getirilmemesi halinde borçlunun ödemeyi önceden taahhüt ettiği parasal yaptırım.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "edim",
+      "plain": "yerine getirilecek borç",
+      "definition": "Borçlunun alacaklıya karşı yerine getirmekle yükümlü olduğu verme, yapma veya yapmama davranışı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "karşı edim",
+      "plain": "karşılık borç",
+      "definition": "İki tarafa borç yükleyen sözleşmelerde, bir tarafın edimine karşılık diğer tarafın üstlendiği yükümlülük.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "borçlu",
+      "plain": "borcu ödemekle yükümlü kişi",
+      "definition": "Hukuki bir ilişki kapsamında alacaklıya karşı belirli bir edimi yerine getirmek zorunda olan kişi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "alacaklı",
+      "plain": "hakkını talep yetkisi olan kişi",
+      "definition": "Borç ilişkisinde borçludan belirli bir edimi yerine getirmesini isteme hakkına sahip olan taraf.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "kefil",
+      "plain": "borcun güvencesi olan kişi",
+      "definition": "Asıl borçlunun borcunu ödememesi halinde alacaklıya karşı kişisel olarak sorumlu olmayı üstlenen üçüncü kişi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "garanti",
+      "plain": "güvence taahhüdü",
+      "definition": "Belirli bir sonucun gerçekleşmemesi veya zararın doğması halinde zararı gidermeyi üstlenme taahhüdü.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "ipotek",
+      "plain": "taşınmaz teminatı",
+      "definition": "Bir borcun ödenmesini temin etmek amacıyla bir taşınmaz üzerinde alacaklı lehine kurulan rehin hakkı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "rehin",
+      "plain": "taşınır teminatı",
+      "definition": "Bir alacağı güvence altına almak için taşınır mal veya hak üzerinde alacaklıya tanınan teminat hakkı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "ifa",
+      "plain": "borcu ödeme / yerine getirme",
+      "definition": "Borçlanılan edimin alacaklıya tam ve eksiksiz şekilde yerine getirilmesi suretiyle borcun sonlandırılması.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "ibra",
+      "plain": "borçtan kurtarma / aklama",
+      "definition": "Alacaklının borçluyla anlaşarak alacağından vazgeçmesi ve borçluyu borcundan kurtarması işlemi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "defi",
+      "plain": "ödemeden kaçınma hakkı",
+      "definition": "Borçlunun var olan bir borcunu ödemekten haklı bir kanuni gerekçe ileri sürerek kaçınmasını sağlayan savunma hakkı.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "alacağın temliki",
+      "plain": "alacağın başkasına devri",
+      "definition": "Alacaklının borçlunun rızasına gerek olmaksızın alacağını yazılı sözleşmeyle üçüncü bir kişiye devretmesi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "borcun nakli",
+      "plain": "borcun başkasına devri",
+      "definition": "Mevcut bir borcun borçlunun yerine geçecek yeni bir borçlu tarafından üstlenilmesi işlemi.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "ayıplı mal",
+      "plain": "kusurlu mal",
+      "definition": "Sözleşmeye, ambalajına veya tanıtımlarına uygun olmayan, değerini veya yararını azaltan eksiklikleri bulunan ürün.",
+      "category": "sözleşme"
+    },
+    {
+      "term": "beraat",
+      "plain": "aklanma / suçsuz bulunma",
+      "definition": "Sanığın yargılama sonucunda isnat edilen suçtan dolayı suçsuz bulunarak ceza verilmemesi kararı.",
+      "category": "ceza"
+    },
+    {
+      "term": "mahkumiyet",
+      "plain": "suçlu bulunup ceza alma",
+      "definition": "Yargılama neticesinde sanığın suçu işlediğinin sabit görülerek hakkında hapis veya adli para cezasına hükmedilmesi.",
+      "category": "ceza"
+    },
+    {
+      "term": "hapis",
+      "plain": "cezaevine konulma",
+      "definition": "Suç işleyen kimsenin ceza infaz kurumunda belirli bir süre hürriyetinden yoksun bırakılması yaptırımı.",
+      "category": "ceza"
+    },
+    {
+      "term": "adli para cezası",
+      "plain": "mahkemenin kestiği para cezası",
+      "definition": "Hükümlünün kanunda belirtilen esaslara göre devlet hazinesine belirli bir miktar para ödemesine yönelik ceza türü.",
+      "category": "ceza"
+    },
+    {
+      "term": "erteleme",
+      "plain": "cezanın ertelenmesi",
+      "definition": "Hükmolunan hapis cezasının belirli şartlar altında ve deneme süresi içinde infaz edilmeyerek geri bırakılması.",
+      "category": "ceza"
+    },
+    {
+      "term": "denetimli serbestlik",
+      "plain": "dışarıda gözetim altında tutulma",
+      "definition": "Hükümlünün veya şüphelinin cezaevi dışındayken belirli kurallara tabi tutularak toplum içinde denetlenmesi ve rehabilite edilmesi.",
+      "category": "ceza"
+    },
+    {
+      "term": "tutuklama",
+      "plain": "geçici olarak hapse koyma",
+      "definition": "Kuvvetli suç şüphesi ve kaçma tehlikesi bulunan şüphelinin yargılama bitene kadar geçici olarak hürriyetinin kısıtlanması tedbiri.",
+      "category": "ceza"
+    },
+    {
+      "term": "gözaltı",
+      "plain": "kollukta geçici tutulma",
+      "definition": "Suç şüphesi altındaki kişinin soruşturma işlemlerinin tamamlanabilmesi için polis veya jandarma nezaretinde tutulması.",
+      "category": "ceza"
+    },
+    {
+      "term": "iddianame",
+      "plain": "savcının suçlama belgesi",
+      "definition": "Cumhuriyet savcısının soruşturma sonucunda kamu davası açılması talebiyle mahkemeye sunduğu resmi suçlama belgesi.",
+      "category": "ceza"
+    },
+    {
+      "term": "esas hakkında mütalaa",
+      "plain": "savcının nihai görüşü",
+      "definition": "Duruşmaların sonunda savcının toplanan tüm delillere göre sanığın cezalandırılması veya aklanması yönündeki nihai görüşü.",
+      "category": "ceza"
+    },
+    {
+      "term": "savunma",
+      "plain": "kendini savunma beyanı",
+      "definition": "Sanığın veya avukatının isnat edilen suçlamalara karşı ileri sürdüğü haklı gerekçeler ve açıklamalar.",
+      "category": "ceza"
+    },
+    {
+      "term": "müdafi",
+      "plain": "ceza avukatı / savunman",
+      "definition": "Ceza muhakemesinde şüpheli veya sanığın haklarını koruyan ve savunmasını yürüten yetkili avukat.",
+      "category": "ceza"
+    },
+    {
+      "term": "takipsizlik",
+      "plain": "dava açmama kararı",
+      "definition": "Cumhuriyet savcısının soruşturma sonucunda kovuşturmaya yer olmadığına ve kamu davası açılmayacağına karar vermesi.",
+      "category": "ceza"
+    },
+    {
+      "term": "kovuşturma",
+      "plain": "mahkemede yargılama evresi",
+      "definition": "İddianamenin mahkemece kabulüyle başlayıp hükmün kesinleşmesine kadar devam eden yargılama aşaması.",
+      "category": "ceza"
+    },
+    {
+      "term": "soruşturma",
+      "plain": "savcılık araştırma evresi",
+      "definition": "Suç şüphesinin öğrenilmesinden iddianamenin kabulüne kadar savcılıkça yürütülen araştırma ve delil toplama süreci.",
+      "category": "ceza"
+    },
+    {
+      "term": "suç duyurusu",
+      "plain": "suç ihbarı / şikayet",
+      "definition": "İşlenen bir suçun soruşturulması için savcılığa veya emniyete yapılan resmi şikayet veya bildirim.",
+      "category": "ceza"
+    },
+    {
+      "term": "kast",
+      "plain": "bilerek ve isteyerek yapma",
+      "definition": "Suçun kanuni tanımındaki fiilin ve sonucunun fail tarafından bilerek ve istenerek gerçekleştirilmesi hali.",
+      "category": "ceza"
+    },
+    {
+      "term": "taksir",
+      "plain": "dikkatsizlik ve özensizlik",
+      "definition": "Dikkat ve özen yükümlülüğüne aykırı davranılarak suç neticesinin öngörülmeyerek veya istenmeyerek gerçekleştirilmesi hali.",
+      "category": "ceza"
+    },
+    {
+      "term": "meşru müdafaa",
+      "plain": "yasal kendini savunma",
+      "definition": "Kendisine veya başkasına yönelik haksız bir saldırıyı o anda orantılı güç kullanarak savuşturma durumu.",
+      "category": "ceza"
+    },
+    {
+      "term": "tekerrür",
+      "plain": "suçun tekrarlanması",
+      "definition": "Daha önce işlediği suçtan ötürü cezası kesinleşen kimsenin kanuni süre içinde yeniden suç işlemesi hali.",
+      "category": "ceza"
+    },
+    {
+      "term": "adli kontrol",
+      "plain": "hapis yerine denetim tedbiri",
+      "definition": "Şüpheli veya sanığın tutuklanması yerine imza verme veya yurt dışına çıkamama gibi yükümlülüklere tabi tutulması.",
+      "category": "ceza"
+    },
+    {
+      "term": "iptal davası",
+      "plain": "idari kararı iptal ettirme davası",
+      "definition": "İdari işlemlerin hukuka aykırı oldukları gerekçesiyle geçmişe etkili olarak ortadan kaldırılmaları istemiyle açılan dava.",
+      "category": "idare"
+    },
+    {
+      "term": "tam yargı davası",
+      "plain": "idareye karşı tazminat davası",
+      "definition": "İdarenin işlem veya eylemleri sebebiyle hakkı ihlal edilen kişilerin uğradıkları zararın tazmini için açtıkları dava.",
+      "category": "idare"
+    },
+    {
+      "term": "yürütmenin durdurulması",
+      "plain": "işlemin uygulanmasını askıya alma",
+      "definition": "İdari işlemin uygulanması halinde telafisi güç zararlar doğacaksa ve işlem açıkça hukuka aykırıysa verilen tedbir kararı.",
+      "category": "idare"
+    },
+    {
+      "term": "idari işlem",
+      "plain": "resmi kamu kararı",
+      "definition": "İdare makamlarının kamu gücünü kullanarak tek taraflı irade açıklamasıyla tesis ettikleri bağlayıcı hukuki karar.",
+      "category": "idare"
+    },
+    {
+      "term": "idari eylem",
+      "plain": "kamu kurumunun fiili davranışı",
+      "definition": "İdarenin kamu hizmetini yürütürken fiilen gerçekleştirdiği maddi hareketler, icraatlar veya ihmaller.",
+      "category": "idare"
+    },
+    {
+      "term": "kamulaştırma",
+      "plain": "devletleştirme / mülkü bedeliyle alma",
+      "definition": "Kamu yararı amacıyla özel mülkiyete ait taşınmazın bedeli peşin ödenerek idarenin mülkiyetine geçirilmesi.",
+      "category": "idare"
+    },
+    {
+      "term": "yetki tecavüzü",
+      "plain": "yetki sınırını aşma",
+      "definition": "Bir kamu görevlisinin veya idarenin başka bir makamın görev alanına giren konuda hukuka aykırı işlem yapması hali.",
+      "category": "idare"
+    },
+    {
+      "term": "sebep unsuru",
+      "plain": "kararın dayandığı gerekçe",
+      "definition": "İdareyi belirli bir işlemi yapmaya sevk eden hukuki veya fiili gerekçe ve olay.",
+      "category": "idare"
+    },
+    {
+      "term": "amaç unsuru",
+      "plain": "kamu yararı hedefi",
+      "definition": "İdari işlemlerin kanunen gerçekleştirmeyi hedeflediği nihai kamu yararı gayesi.",
+      "category": "idare"
+    },
+    {
+      "term": "idari vesayet",
+      "plain": "merkezin yerel yönetimi denetlemesi",
+      "definition": "Merkezi idarenin yerel yönetimlerin kararları üzerinde kanunla sınırlı olarak sahip olduğu denetleme yetkisi.",
+      "category": "idare"
+    },
+    {
+      "term": "nafaka",
+      "plain": "geçim parası desteği",
+      "definition": "Boşanma, ayrılık veya yoksulluk durumunda bir kimsenin eşine, çocuğuna veya muhtaç yakınına ödediği düzenli maddi yardım.",
+      "category": "aile"
+    },
+    {
+      "term": "velayet",
+      "plain": "çocuğun bakım ve temsil hakkı",
+      "definition": "Ergin olmayan çocuğun korunması, eğitimi ve temsil edilmesi hususunda anne ve babaya tanınan yasal yetki ve sorumluluk.",
+      "category": "aile"
+    },
+    {
+      "term": "vesayet",
+      "plain": "vasi koruması altına alma",
+      "definition": "Velayet altında bulunmayan küçüklerin veya kısıtlı kişilerin haklarını korumak üzere atanan vasi eliyle temsil edilmesi kurumu.",
+      "category": "aile"
+    },
+    {
+      "term": "boşanma",
+      "plain": "evliliğin mahkemece bitirilmesi",
+      "definition": "Eşlerin talebi üzerine kanundaki sebepler çerçevesinde evlilik birliğinin mahkeme kararıyla sona erdirilmesi.",
+      "category": "aile"
+    },
+    {
+      "term": "mal rejimi",
+      "plain": "eşler arası mal paylaşım kuralı",
+      "definition": "Eşlerin evlilik süresince sahip oldukları ve edindikleri malların yönetimi ve paylaşımına ilişkin yasal esaslar.",
+      "category": "aile"
+    },
+    {
+      "term": "edinilmiş mallara katılma",
+      "plain": "evlilikte kazanılanları eşit paylaşma",
+      "definition": "Eşlerin evlilik süresince karşılığını vererek edindikleri mal varlığı değerlerini boşanma durumunda yarı yarıya paylaştıkları rejim.",
+      "category": "aile"
+    },
+    {
+      "term": "soybağı",
+      "plain": "çocuk ile ana-baba bağı",
+      "definition": "Çocuk ile anne ve baba arasında doğum, tanıma veya evlat edinme ile kurulan hukuki akrabalık ilişkisi.",
+      "category": "aile"
+    },
+    {
+      "term": "iddet müddeti",
+      "plain": "kadının yeniden evlenme bekleme süresi",
+      "definition": "Boşanan veya eşi ölen kadının hamilelik şüphesinin kalkması için yeniden evlenmeden önce beklemesi gereken kanuni süre.",
+      "category": "aile"
+    },
+    {
+      "term": "tedbir nafakası",
+      "plain": "dava sürerken verilen geçici geçim parası",
+      "definition": "Boşanma davası devam ederken eşin ve çocukların geçimini sağlamak amacıyla hakimin dava sonuna kadar bağladığı geçici para.",
+      "category": "aile"
+    },
+    {
+      "term": "iştirak nafakası",
+      "plain": "çocuğun bakım ve eğitim gideri",
+      "definition": "Boşanma sonrası velayet verilmeyen eşin ortak çocuğun bakım ve eğitim masraflarına gücü oranında yaptığı aylık katkı.",
+      "category": "aile"
+    },
+    {
+      "term": "yoksulluk nafakası",
+      "plain": "boşanma sonrası yoksulluk yardımı",
+      "definition": "Boşanma nedeniyle yoksulluğa düşecek olan tarafa, kusuru daha ağır olmamak şartıyla diğer eşin ödediği geçim parası.",
+      "category": "aile"
+    },
+    {
+      "term": "evlat edinme",
+      "plain": "başkası çocuğunu evlat yapma",
+      "definition": "Kanuni koşulları taşıyan kimselerin bir çocuğu kendi evladı olarak kabul edip mahkemece aralarında soybağı kurması işlemi.",
+      "category": "aile"
+    }
+  ]
+}

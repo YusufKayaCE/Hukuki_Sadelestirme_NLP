@@ -1,0 +1,40 @@
+{
+  "durum": {
+    "aday": 2010,
+    "modern_inceleme": 380,
+    "tekrar": 151,
+    "korunan_kume": 105,
+    "tarihi_inceleme": 1224
+  },
+  "degisen": {
+    "aday": 111,
+    "modern_inceleme": 32,
+    "tarihi_inceleme": 30,
+    "korunan_kume": 3
+  },
+  "rev": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "sha256": {
+    "data/processed/test_modern_insan.csv": "8334c0158df378100cad827ff0d348b6eec56eabce175e37ac4b633b8dfd891c",
+    "data/processed/test_modern_insan_v2.csv": "c5982969e56a5f839f9ceef6d7efc8c0d8b38e625c175bf1eaf8bd16ff01eee2",
+    "data/processed/test_modern_kaynak_v2.csv": "84022f845be61131f447915c15c855213fe1e874962593ba5a46859f3d032630",
+    "data/processed/test_modern_kaynak_v3.csv": "53eae554cea637757478a4d0c1d2f14b97f6c644b92086c09737d73b91eb363b",
+    "data/processed/test_gercek.csv": "e39c725f110acb71a6d8fee5450d82b5ef7c98a4235271c54fdd7698315e382a",
+    "data/processed/test_eski_yeni_v2.csv": "6fc4c077e8d1a35a5bba7cfda9052e1a905848be9c30ddf6ec5b68a15d83cfd6",
+    "data/processed/dogrulama_gercek.csv": "29550d6cb7b51a027cf208e4daaeb16733a338b7a82d957227193c0a7ca49569",
+    "data/processed/sentetik_modern_sade.csv": "cc44b22d2fa462e879438205bedb7392196387ce26e1dad8cacc568604034094",
+    "data/processed/egitim_gercek.csv": "e998ff1e908e1249ffc7e4d3af3819573564d5b972fbffcd4e098c21e8112214",
+    "data/processed/egitim_gercek_v2.csv": "3d5e6c9c55591bee3366fdaf53c952dc3e271d1e247cf52d6e312c488f6558cc",
+    "data/processed/e5_aday/nli.csv": "4af68d52aef99d1b39eabf93dfe228f3dd5d8f71486dc2e0483493c730604f5d",
+    "data/processed/e5_aday/nli_ek.csv": "86386bcd7320decbbea957ad595f01a056f75d7a2e7f4bc2321ff1e93faa7332",
+    "data/processed/e5_aday/nli_duzeltilmis.csv": "e09fa96da0d131fea9317f31c0e73789f7e1edb0dfb7fcb97ac6abdd43d3ba02",
+    "data/processed/e5_aday/duzeltmeler.json": "833d7c9401d081c2f0c73ef35067a142ba71c37a0b2865698d72a5319ad929ae",
+    "hukuki_model_e3/tokenizer.json": "8cf2a14a94ce0311130a99a8664ee11c6d8c1d313d53f29c6b06f8fddfa5638a",
+    "data/processed/e5_aday/DEGISIKLIKLER.txt": "abacd8494bb6371dc5ba0688a51c3e9f6b590683cb166bb58ec631eae0f073cc",
+    "data/processed/e5_aday/egitim_e5_aday.csv": "c3a4666bb4eb69eb97cc0274d7a212aff11a9a6e8a4145034ad4022bf0f19816",
+    "data/processed/e5_aday/inceleme.csv": "c2bcc8c96139ca54d79d2426d5ba1c538a219d3fb21041a1db4ba7f58371a8d1",
+    "data/processed/e5_aday/satir_denetimi.csv": "5d353697c0d936059542b273de22bc3179107c084a4a3a439cacc71f80a08909",
+    "scripts/e5_ciftler.py": "2cbfbdefde241589d64cf223a0bd28f99eb44415f1a0f06ec6ebc4dadc353a2b",
+    "scripts/e5_incele.py": "2754a17b6bf8a4981717dcf8cdc9a8e2c2be6e7a63b248e85c68a3fcd70112e4",
+    "hukuki_model_e3/egitim_bilgisi.json": "2a828b5630d1bc2fdf91f3a8e8142516bcc138d496a3ffbf6def5e79a1d41b2b"
+  }
+}

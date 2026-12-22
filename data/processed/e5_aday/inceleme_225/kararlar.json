@@ -1,0 +1,1127 @@
+{
+  "M0012": [
+    1,
+    "Yazılı anlaşma istisnası ve yalnız aracılık sınırı korunuyor.",
+    ""
+  ],
+  "M0017": [
+    2,
+    "Hâkimin resen alacağı geçici önlemler ve dava süresi tam.",
+    ""
+  ],
+  "M0029": [
+    3,
+    "Saklı hükümler ve edimin iki alternatif dayanağı korunuyor.",
+    ""
+  ],
+  "M0033": [
+    4,
+    "İki gider türü ve ödeme yapılana dek geri vermeme yetkisi var.",
+    ""
+  ],
+  "M0036": [
+    5,
+    "İrade dışı alım ile iki alternatif yetersizlik aynı cezasızlık sonucuna bağlı.",
+    ""
+  ],
+  "M0041": [
+    6,
+    "Tanımın yönü geri kuruldu. Şirketin hangi şartlarla komandit sayıldığı açıklandı.",
+    "Ticari bir işletmeyi bir ticaret unvanı altında işletmek için kurulan şirket, alacaklılarına karşı bir veya birkaç ortağının sorumluluğu sınırsız, diğer ortak veya ortaklarının sorumluluğu ise belirli bir sermaye ile sınırlıysa komandit şirkettir."
+  ],
+  "M0043": [
+    7,
+    "Ödenecek sayılır ifadesi ödeme şartını belirsizleştirmişti. İki yön de korundu.",
+    "Bu açıdan Avrupa'daki bir ülkede düzenlenip Akdeniz'e kıyısı olan bir ülkede ödenecek çekler ile Akdeniz'e kıyısı olan bir ülkede düzenlenip Avrupa'daki bir ülkede ödenecek çekler aynı kıtada düzenlenmiş ve aynı kıtada ödenmeleri şart koşulmuş sayılır."
+  ],
+  "M0052": [
+    8,
+    "Başka türlü karar vermedikçe ifadesi aksi kararı karşılıyor.",
+    ""
+  ],
+  "M0053": [
+    9,
+    "Öğrenmeden iki ve zenginleşmeden on yıl ayrı ayrı mevcut.",
+    ""
+  ],
+  "M0056": [
+    10,
+    "İkinci eşya grubuna da bilgi şartı taşınmasın diye öncelik açıkça tekrarlandı.",
+    "Kiraya veren bir eşyanın kiracıya ait olmadığını biliyor veya bilmesi gerekiyorsa üçüncü kişilerin bu eşya üzerindeki hakları kiraya verenin hapis hakkından önce gelir. Üçüncü kişilerin çalınmış, kaybolmuş ya da başka bir yolla malikinin elinden iradesi dışında çıkmış eşya üzerindeki hakları da kiraya verenin hapis hakkından önce gelir."
+  ],
+  "M0066": [
+    11,
+    "Rapor örneklerinin alıcıları ve iki iletim yolu korunuyor.",
+    ""
+  ],
+  "M0073": [
+    12,
+    "Şartın doğması ile gerçekleşmesi ayrıldı.",
+    "Taraflardan biri dürüstlük kurallarına aykırı davranarak koşulun gerçekleşmesini sağlarsa o koşul gerçekleşmemiş sayılır."
+  ],
+  "M0089": [
+    13,
+    "Maddeler, kiracı grupları, başlangıç ve sekiz yıllık süre tam.",
+    ""
+  ],
+  "M0101": [
+    14,
+    "Talep, ihtiyati tedbir dayanağı ve bent atıfları korunuyor.",
+    ""
+  ],
+  "M0113": [
+    15,
+    "Özen yükümlülüğünün malzemeyle sınırlı okunmasını önledim.",
+    "İşçi işverene ait makineleri, araç ve gereçleri, teknik sistemleri, tesisleri ve taşıtları usulüne uygun kullanmalıdır. Hem bunlara hem de işi yapmak için kendisine teslim edilen malzemeye özen göstermek zorundadır."
+  ],
+  "M0115": [
+    16,
+    "Yeterli delil yokluğu ile kovuşturma imkânsızlığı alternatif.",
+    ""
+  ],
+  "M0130": [
+    17,
+    "Ortaklık ilişkisi sınırı ve kesin yetki korunuyor.",
+    ""
+  ],
+  "M0139": [
+    18,
+    "Ağır ihlalle çekilmezlik arasındaki neden bağı ve mahkeme kararı var.",
+    ""
+  ],
+  "M0155": [
+    19,
+    "Fesih bildirimi dışında ifadesi istisnayı koruyor.",
+    ""
+  ],
+  "M0162": [
+    20,
+    "Belge listesi ve toplantıdan en az on beş gün önce şartı tam.",
+    ""
+  ],
+  "M0173": [
+    21,
+    "İnandırıcı kanıt ve mali ihtiyaç birlikte, talep şartı da var.",
+    ""
+  ],
+  "M0199": [
+    22,
+    "İki sicil ve kuruluşu izleyen on beş gün korunmuş.",
+    ""
+  ],
+  "M0204": [
+    23,
+    "Sicile göre taşınmaz ve taşınır satışı ayrılmış.",
+    ""
+  ],
+  "M0205": [
+    24,
+    "Değer farkı koşulu ve seçimlik iki hak tam.",
+    ""
+  ],
+  "M0212": [
+    25,
+    "Tescilsiz yapılar ve paylar için mülkiyetin kazanılması ve kaybı korunuyor.",
+    ""
+  ],
+  "M0221": [
+    26,
+    "On yıl ve bu sürede faiz istenmemesi birlikte aranıyor.",
+    ""
+  ],
+  "M0235": [
+    27,
+    "Nüfuzun kötüye kullanılması, kişi listesi ve yarı oranı korunuyor.",
+    ""
+  ],
+  "M0244": [
+    28,
+    "O andaki şartlar ilk olasılığa da bağlandı.",
+    "Maluliyet nedeniyle işten ayrılmak zorunda kalan işçiler maluliyetleri kalkınca eski işyerlerinde yeniden işe alınmak isterlerse işveren onları o andaki şartlarla işe almak zorundadır. Eski veya benzer işlerde boş yer varsa hemen, yoksa diğer isteklilere tercih ederek boşalacak ilk işe alır."
+  ],
+  "M0276": [
+    29,
+    "Payı aşan kısım ve mirasçının ispat yükü korunuyor.",
+    ""
+  ],
+  "M0303": [
+    30,
+    "Resen ve talep üzerine karar seçenekleri ile oy ve görüş mevcut.",
+    ""
+  ],
+  "M0315": [
+    31,
+    "Anlatımın muhatapları engelli sanık ve mağdur olarak kalmış.",
+    ""
+  ],
+  "M0316": [
+    32,
+    "Kaynak cümlede adı geçmeyen işveren çıkarıldı.",
+    "İş sözleşmesi iki ay dolmadan biterse bu bilgiler işçiye en geç sözleşmenin bittiği gün yazılı olarak verilmelidir."
+  ],
+  "M0348": [
+    33,
+    "Bir ve on yıllık süreler ayrı başlangıçlarla korunuyor.",
+    ""
+  ],
+  "M0352": [
+    34,
+    "İki geçiş hükmü ve 1/6/2024 günü dahil uygulama tam.",
+    ""
+  ],
+  "M0369": [
+    35,
+    "Belge tesliminden altı ay ve şart eksikliği alternatif.",
+    ""
+  ],
+  "M0384": [
+    36,
+    "Borçluya karşı takip ile kefile başvuru yönleri doğru.",
+    ""
+  ],
+  "M0393": [
+    37,
+    "Zararı ve yükümlüyü öğrenme ile fiil tarihi ayrılıyor.",
+    ""
+  ],
+  "M0399": [
+    38,
+    "Kadro ihdası boş kadro açılmasıyla karışmasın diye oluşturma fiili seçildi.",
+    "Ekli listedeki kadrolar oluşturuldu ve 13/12/1983 tarihli ve 190 sayılı Genel Kadro ve Usulü Hakkında Kanun Hükmünde Kararnamenin eki (I) sayılı cetvelin Gümrük ve Ticaret Bakanlığına ait bölümüne eklendi."
+  ],
+  "M0408": [
+    39,
+    "Mahkemede bulunamama ve kayyım atanana dek erteleme korunuyor.",
+    ""
+  ],
+  "M0420": [
+    40,
+    "Müfettişin gerekli görmesi ve istemesi birlikte aranıyor.",
+    ""
+  ],
+  "M0430": [
+    41,
+    "Tespit dayanağı, gebelik, altı ay ve tutuklama yerine kontrol yetkisi tam.",
+    ""
+  ],
+  "M0433": [
+    42,
+    "Kişilerin yokluğunda Bakanın da istemde bulunabilmesi korunmuş.",
+    ""
+  ],
+  "M0504": [
+    43,
+    "Durdurma geçici anlaşılabildiğinden sona erdirme geri kondu.",
+    "135 inci maddeye göre verilen karar uygulanırken şüpheli hakkında kovuşturmaya yer olmadığına karar verilir veya aynı maddenin birinci fıkrasına göre hâkim onayı alınamazsa, Cumhuriyet savcısı uygulamaya hemen son verir."
+  ],
+  "M0522": [
+    44,
+    "İtiraz edilmese de aynı koşullarla tenkis yolu açık.",
+    ""
+  ],
+  "M0540": [
+    45,
+    "Özel hükme tabi kuruluşa yaptırmak sorumluluğu azaltmıyor.",
+    ""
+  ],
+  "M0541": [
+    46,
+    "Verilmeden önce zaman bildiriyor. Yazılı bildirim yokluğu korunuyor.",
+    ""
+  ],
+  "M0552": [
+    47,
+    "İstek anı, prim şartı, isteyen ve ödünç alan ayrılmış.",
+    ""
+  ],
+  "M0559": [
+    48,
+    "İki olumsuz koşul veya ile bağlı ve dönüşüm yönü doğru.",
+    ""
+  ],
+  "M0583": [
+    49,
+    "Çek sayılmama istisnaları ikinci cümlede eksiksiz.",
+    ""
+  ],
+  "M0594": [
+    50,
+    "Yukarıdaki istemlere açık atıf ve birlikte yaşamaktan kaçınma geri kondu.",
+    "Eşlerden biri, diğer eş haklı bir neden olmadan birlikte yaşamaktan kaçınırsa veya ortak hayat başka bir nedenle imkânsız hâle gelirse de yukarıdaki istemlerde bulunabilir."
+  ],
+  "M0610": [
+    51,
+    "İstinaf veya temyiz, UYAP incelemesi ve ilk derece yetkisi tam.",
+    ""
+  ],
+  "M0613": [
+    52,
+    "Vekâletname ile kabul bildirimi koşulları ve sayılma sonuçları doğru.",
+    ""
+  ],
+  "M0622": [
+    53,
+    "Yurt dışında ifadesi istisna eklemiyor, kaçaklık amacı mevcut.",
+    ""
+  ],
+  "M0632": [
+    54,
+    "Hazırlık bildirimi ve bekleme alanında kalmayı gerektiren engeller korunuyor.",
+    ""
+  ],
+  "M0644": [
+    55,
+    "Birinci fıkra istisnası, ticaret kapsamı ve birlikte verilen iki ceza korunmuş.",
+    ""
+  ],
+  "M0662": [
+    56,
+    "Feragatin hükümden düşmesi açıklaştırıldı.",
+    "Belli bir kişi yararına yapılmamış mirastan feragat sözleşmesi, en yakın ortak kökün altsoyu yararına yapılmış sayılır. Bunlar herhangi bir nedenle mirasçı olamazsa feragat yine hükümden düşer."
+  ],
+  "M0671": [
+    57,
+    "Hem alacağın hem hakkın tespit edilmesi şartı ve belge türleri tam.",
+    ""
+  ],
+  "M0685": [
+    58,
+    "Zorunluluk değerlendirmesi ve eşzamanlı ses ve görüntü korunuyor.",
+    ""
+  ],
+  "M0691": [
+    59,
+    "Posta görevlileri önünde mühürleme ve derhal teslim sırası tam.",
+    ""
+  ],
+  "M0692": [
+    60,
+    "Aynı yirmi dört saat ve en yakın adliye alternatifi doğru.",
+    ""
+  ],
+  "M0719": [
+    61,
+    "Tedavi isteğinin makama iletilmesi açıklaştırıldı.",
+    "Uyuşturucu veya uyarıcı madde kullanan kişi, kullanmak için bu maddeyi satın alma, kabul etme ya da bulundurma suçundan hakkında soruşturma başlamadan önce resmî makamlara veya sağlık kurumlarına başvurup tedavi edilmesini talep ederse kendisine ceza verilmez."
+  ],
+  "M0720": [
+    62,
+    "Ücret alacağı ayrıldıktan sonra yalnız kalana işlem yapılması korunuyor.",
+    ""
+  ],
+  "M0725": [
+    63,
+    "İşe başlama ve başlatma ayrımı ile eksik nesne düzeltildi.",
+    "Arabuluculuk sonunda taraflar işçinin işe başlatılması konusunda anlaşırsa şu noktaları belirlemek zorundadır: a) işe başlatma tarihi, b) üçüncü fıkradaki ücret ve öteki hakların tutarı, c) işçi işe başlatılmazsa ikinci fıkradaki tazminat tutarı."
+  ],
+  "M0755": [
+    64,
+    "Kusur ve kullanılmaz olduğu gündeki piyasa değeri korunuyor.",
+    ""
+  ],
+  "M0760": [
+    65,
+    "Evreye göre teslim makamları ve hemen iade koşulu doğru.",
+    ""
+  ],
+  "M0762": [
+    66,
+    "1 Haziran günü dahil ve öncesi farklı kanun yolları korunuyor.",
+    ""
+  ],
+  "M0777": [
+    67,
+    "Hazır bulunma, yemin ve süresinde oy ve görüş tam.",
+    ""
+  ],
+  "M0784": [
+    68,
+    "Hâllerin yokluğu, izin ve yazılı sözleşme seçenekleri doğru.",
+    ""
+  ],
+  "M0816": [
+    69,
+    "Yetkilerden birini seçme zorunluluğu izlenimi kaldırıldı.",
+    "Aile meclisi görevini yapmazsa veya vesayet altındaki kişinin yararı gerektirirse, denetim makamı her zaman aile meclisini değiştirebileceği gibi özel vesayeti de sona erdirebilir."
+  ],
+  "M0850": [
+    70,
+    "Ortaklar, nitelikli mirasçılar ve birlikte oturanlar için uyma şartı tam.",
+    ""
+  ],
+  "M0855": [
+    71,
+    "Alacakların karşılanması ve bunun bilançodan anlaşılması açıklandı.",
+    "Bilançodan şirketin varlıklarının şirket alacaklılarının alacaklarını karşılamaya yetmediği anlaşılırsa yönetim kurulu bunu şirket merkezinin bulunduğu yerdeki asliye ticaret mahkemesine bildirir ve şirketin iflasını ister."
+  ],
+  "M0872": [
+    72,
+    "Pay türleri, liste koşulu, temsil ve 13 üncü madde atfı mevcut.",
+    ""
+  ],
+  "M0877": [
+    73,
+    "Aciz hâli, mirasın açılması ve gecikmeden önlem isteme yetkisi tam.",
+    ""
+  ],
+  "M0884": [
+    74,
+    "Savcıya yargılama yapma rolü yüklenmesi giderildi. Hakları koruma yükümlülüğü geri kondu.",
+    "Cumhuriyet savcısı, maddi gerçeğin araştırılması ve adil bir yargılama yapılabilmesi için emrindeki adlî kolluk görevlileri aracılığıyla şüphelinin lehine ve aleyhine olan delilleri toplayıp muhafaza altına almak ve şüphelinin haklarını korumak zorundadır."
+  ],
+  "M0898": [
+    75,
+    "Babanın yazılı başvuru ve belgeyle beyan yolları korunuyor.",
+    ""
+  ],
+  "M0907": [
+    76,
+    "Vakfın işverenden alacağı için yeterli güvence şartı doğru.",
+    ""
+  ],
+  "M0909": [
+    77,
+    "İspata elverişlilik ve elektronik veriler dahil belge kapsamı tam.",
+    ""
+  ],
+  "M0948": [
+    78,
+    "Tahkim sözleşmesi ile esas sözleşme ayrıldı, bozuk tamlama giderildi.",
+    "Tarafların kararlaştırdığı veya hakemin belirleyeceği sürede davacı, tahkim şartını veya tahkim sözleşmesini, varsa esas sözleşmeyi, iddiasını dayandırdığı olayları ve talebini dilekçeyle hakem veya hakem kuruluna sunar. Davalı da aynı sürede savunmasını ve dayandığı olayları dilekçeyle hakem veya hakem kuruluna sunar."
+  ],
+  "M0967": [
+    79,
+    "Aidat ödeyenler ve iade alacaklar ayrı, faiz başlangıcı doğru.",
+    ""
+  ],
+  "M0975": [
+    80,
+    "Malikin çıkarmadığı senette çift taraflı temsil kaydı korunuyor.",
+    ""
+  ],
+  "M0998": [
+    81,
+    "Yer altı maden işçisi için iki madde istisnası tam.",
+    ""
+  ],
+  "M0999": [
+    82,
+    "Yargılamanın işleyişi ve verildiği anda kesin olma doğal ifadeyle düzeltildi.",
+    "Bu Kanuna göre disiplin para cezası, yargılamanın düzenli yürütülmesini sağlamak ve kamu düzenini korumak için verilen para cezasıdır. Verildiği anda kesindir ve hemen uygulanması gerekir."
+  ],
+  "M1007": [
+    83,
+    "Saat aralığı ve aylık en az on beş dakika aynen mevcut.",
+    ""
+  ],
+  "M1008": [
+    84,
+    "Her defasında bir gün sınırı ve üç gün aynı cümlede birleştirildi.",
+    "Toplu olarak işlenen suçlarda delil toplamak güçse veya şüpheli sayısı fazlaysa Cumhuriyet savcısı gözaltı süresinin her defasında bir günü aşmamak üzere üç gün uzatılmasına yazılı emir verebilir."
+  ],
+  "M1033": [
+    85,
+    "Rücu hakkını korur ifadesi hakkın saklı olduğunu anlatıyor.",
+    ""
+  ],
+  "M1034": [
+    86,
+    "Belirli yedek akçe ayrımı, pay sahibi ve kâr yazımı düzeltildi.",
+    "Yönetim kurulu üyelerine yalnızca net kârdan kazanç payı verilebilir. Bunun için önce kanuni yedek akçeye belirlenen tutar ayrılmalı ve pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede belirtilen daha yüksek oranda kâr payı dağıtılmalıdır."
+  ],
+  "M1035": [
+    87,
+    "Sözleşmenin şekli, en erken bir yıl önce ve en çok on yıl tam.",
+    ""
+  ],
+  "M1049": [
+    88,
+    "Öğrenen karşı taraf, altı iş günü ve bir yıllık sınır doğru.",
+    ""
+  ],
+  "M1054": [
+    89,
+    "Ortalama bir saat ifadesinin dinlenme süresi sanılması önlendi.",
+    "İşçilere günlük çalışma süresinin ortalarına denk gelecek şekilde, yerel geleneklere ve işin gereğine göre ayarlanan ara dinlenmesi verilir. Bu süre a) dört saat veya daha kısa işlerde on beş dakika, b) dört saatten fazla ve yedi buçuk saate kadar olan işlerde yedi buçuk saat dahil yarım saat, c) yedi buçuk saatten uzun işlerde bir saattir."
+  ],
+  "M1072": [
+    90,
+    "Üstlenme ve edim terimleri ile anlaşma olanağı korundu.",
+    "Belirli süreli bir üstlenmede, süre bitene kadar üstlenene edimini yerine getirmesi için yazılı başvuru yapılmazsa sorumluluğunun sona ereceği kararlaştırılabilir."
+  ],
+  "M1083": [
+    91,
+    "Yabancı hakkında yeniden yargılama halleri ve Bakanın istemi tam.",
+    ""
+  ],
+  "M1102": [
+    92,
+    "Dört amaç ve ağırlaştırılmış müebbet cezası korunuyor.",
+    ""
+  ],
+  "M1103": [
+    93,
+    "Tedbir istisnaları, beraat gerekçesi ve yarı artırım doğru.",
+    ""
+  ],
+  "M1114": [
+    94,
+    "Yetkili makam kuruma daraltılmadı, kesin hükümsüzlük terimi korundu.",
+    "Uzmanlık gerektiren bir hizmet, meslek veya sanat ancak yasa ya da yetkili makamların izniyle yürütülebiliyorsa, borçlunun hafif kusurundan sorumlu olmayacağına dair önceden yapılan anlaşma kesin olarak hükümsüzdür."
+  ],
+  "M1131": [
+    95,
+    "İki başlangıç olayı, bir ay ve dava açılmaması birlikte var.",
+    ""
+  ],
+  "M1140": [
+    96,
+    "Özel koruma, tüm önlemler ve özel talimat şartları korunuyor.",
+    ""
+  ],
+  "M1143": [
+    97,
+    "Zarar oranı, iki karar seçeneği ve kendiliğinden sona erme doğru.",
+    ""
+  ],
+  "M1149": [
+    98,
+    "Maliklerin üçte ikisi ve arazinin yarısından fazlası birlikte mevcut.",
+    ""
+  ],
+  "M1153": [
+    99,
+    "Vasiyete uymama ile bağdaşmayan tasarruf arasındaki ayrım korundu.",
+    "Vasiyetnamede aksi belirtilmedikçe mirasbırakan sonradan o mal üzerinde vasiyetle bağdaşmayan başka bir tasarrufta bulunursa belirli mal bırakma vasiyeti de ortadan kalkar."
+  ],
+  "M1157": [
+    100,
+    "Üst sınır yokluğu, açık uyumsuzluk, bildirim ve yanıt bekleme korunmuş.",
+    ""
+  ],
+  "M1165": [
+    101,
+    "Araya girme yoluyla kabulü reddeden ile protestoyu yaptıran hamil ayrıldı.",
+    "Poliçede gerektiğinde ödeme yerinde poliçeyi kabul edecek veya ödeyecek kişi gösterilmişse hamil, poliçeyi bu kişiye ibraz etmedikçe ve bu kişi araya girme yoluyla kabulü reddederse bu reddi protestoyla tespit ettirmedikçe vadeden önce başvurma hakkını kullanamaz. Bu sınırlama o kişiyi gösterene ve onu gösterenden sonra gelen borçlulara karşı geçerlidir."
+  ],
+  "M1169": [
+    102,
+    "Araştırmanın hemen başlaması ve kamu davası açma amacı korunuyor.",
+    ""
+  ],
+  "M1189": [
+    103,
+    "Başvurmama, geçerli sayılma ve sınırlı sorumluluk tam.",
+    ""
+  ],
+  "M1193": [
+    104,
+    "İki sözleşmenin adları, tarihler ve paragraf atfı tam.",
+    ""
+  ],
+  "M1255": [
+    105,
+    "Kendi hesabına ifadesi kendi adına ile karıştırılmış, rakip işletme yer olarak genellenmiş.",
+    "Fiil ehliyetine sahip işçi, sözleşme bittikten sonra işverenle herhangi bir biçimde rekabet etmekten kaçınmayı yazılı olarak üstlenebilir. Bu taahhüt özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında rakip işletmeyle başka tür bir çıkar ilişkisine girmekten kaçınmayı kapsar."
+  ],
+  "M1266": [
+    106,
+    "Her iki tarafın teslim istemi ve temerrütten altı ay korunuyor.",
+    ""
+  ],
+  "M1279": [
+    107,
+    "Yazılılık için belge, iletişim, elektronik ortam ve itiraz etmeme yolları tam.",
+    ""
+  ],
+  "M1289": [
+    108,
+    "İşçiye tam ücret ve çalışma halinde ek günlük ücret yönü doğru.",
+    ""
+  ],
+  "M1292": [
+    109,
+    "Yirmi yıl, Bakanlık bilgisi, ayni hak şartı, sicil memuru önerisi ve usul istisnası tam.",
+    ""
+  ],
+  "M1297": [
+    110,
+    "Geçerli kalır ifadesi özel hükümleri saklı tutuyor.",
+    ""
+  ],
+  "M1303": [
+    111,
+    "10 uncu madde saklı, bir ve üç yıllık alt sınırlar doğru.",
+    ""
+  ],
+  "M1335": [
+    112,
+    "Dava ve ön bildirim alternatifleri, otuz gün ve dönem sonu mevcut.",
+    ""
+  ],
+  "M1346": [
+    113,
+    "Tasfiye ve diğer dava kalemlerinde sözleşme bitiminden beş yıl doğru.",
+    ""
+  ],
+  "M1367": [
+    114,
+    "Hamil zararına zenginleşme kalan borcun sınırını belirliyor.",
+    ""
+  ],
+  "M1375": [
+    115,
+    "Varantın rehni, tutar ve muacceliyet kaydı doğru.",
+    ""
+  ],
+  "M1383": [
+    116,
+    "Her altı yıllık dönem, bir yıl önce bildirim ve bedel birlikte var.",
+    ""
+  ],
+  "M1409": [
+    117,
+    "Başvuracak organlar ve yazılı görüşteki işlem sırası kesinleştirildi.",
+    "Şartlar değiştiği için vakıf senedindeki amaca bağlı kalmak vakfedenin isteğine açıkça aykırı hâle gelirse mahkeme vakfın amacını değiştirebilir. Bunun için vakfın yönetim organı veya denetim makamı başvurmalı ve mahkeme karardan önce diğerinin yazılı görüşünü almalıdır."
+  ],
+  "M1419": [
+    118,
+    "Yöneticilerin yararlananlara bilgi verme yükümlülüğü ve üç konu tam.",
+    ""
+  ],
+  "M1430": [
+    119,
+    "Esas davaya bakan mahkeme itirazı da karara bağlıyor.",
+    ""
+  ],
+  "M1432": [
+    120,
+    "Önceki yıla ait rapor, ilk üç ay ve yayımlama yükümlülüğü doğru.",
+    ""
+  ],
+  "M1463": [
+    121,
+    "İşverenin bildireceği bilgiler, kapsam ve bir aylık süre tam.",
+    ""
+  ],
+  "M1466": [
+    122,
+    "Başvuru olanağının varlığı ve yokluğu, süre ve merci doğru.",
+    ""
+  ],
+  "M1473": [
+    123,
+    "İki başlangıçtan itibaren bir yıllık süre korunuyor.",
+    ""
+  ],
+  "M1477": [
+    124,
+    "Şirket ve üçüncü kişilere karşı hüküm doğurma genel geçerlilikten ayrıldı.",
+    "Hamiline yazılı pay senetlerinin devri, şirket ve üçüncü kişiler açısından ancak zilyetliği devralarak payı edinen kişinin Merkezi Kayıt Kuruluşuna bildirim yapmasıyla hüküm doğurur."
+  ],
+  "M1484": [
+    125,
+    "Duruşmayı tanık belirliyormuş gibi okunuyordu. Tarih ve rakam kapsamı da geri kondu.",
+    "Ancak tanık tarihleri ve rakamları belirlemek, bazı konuları açıklamak veya hatırlamak için yazılarına bakmak zorunda olduğunu hâkime bildirirse hâkim, tanığın hemen yazılarına bakmasına veya hâkimin belirleyeceği duruşmada yeniden dinlenmesine karar verebilir."
+  ],
+  "M1506": [
+    126,
+    "Kuruluş anı ve ilgili diğer sözleşmeyi de kapsayan ölçütler doğru.",
+    ""
+  ],
+  "M1527": [
+    127,
+    "Ölümü kesinleşmiş gibi okunmasını önlemek için varsayım pay sahiplerine bağlandı.",
+    "Miras açıldığında ortada olmayan kişinin sağ olmaması hâlinde onun payı kendilerine kalacak kişiler, gaiplikle ilgili sürelere ve usule uyarak o kişinin gaipliğine karar verilmesini ve payının kendilerine teslimini isteyebilir."
+  ],
+  "M1549": [
+    128,
+    "Hizmet ilişkisi süresi fiilen çalışılan zamana, açıklama da sözlü aktarıma daraltılmıştı.",
+    "İşçi çalışırken öğrendiği bilgileri, özellikle üretim ve iş sırlarını, hizmet ilişkisi sürdükçe kendi yararına kullanamaz veya başkalarına açıklayamaz."
+  ],
+  "M1558": [
+    129,
+    "Tersine özel kural yokluğu karşı davada da uygulanmayı koruyor.",
+    ""
+  ],
+  "M1579": [
+    130,
+    "Kapsam dışında kalma işyerine değil işçilerin geçirdiği sürelere bağlandı.",
+    "Ancak bu Kanun kapsamındaki bir işyerinde çalışan işçilerin aynı işverenin işyerlerinde bu Kanun kapsamına girmeden geçirdikleri süreler de hesaba katılır."
+  ],
+  "M1604": [
+    131,
+    "Kast ile olasılığın bilincinde olma ayrı unsurlar olarak korundu.",
+    "Taşıyanın adamlarının kasten veya pervasızca ve zarar ya da gecikme ihtimalinin bilincinde olarak yaptıkları bir eylem veya ihmalle zarara ya da teslimde gecikmeye neden oldukları kanıtlanırsa onlar da 1190 ıncı maddenin ikinci fıkrasına dayanarak 1186 ncı maddedeki sorumluluk sınırlarından yararlanamazlar."
+  ],
+  "M1605": [
+    132,
+    "Standart, ilgili düzenleme ve uluslararası ilkeler sıralı.",
+    ""
+  ],
+  "M1617": [
+    133,
+    "Talimat için her toplantı öncesi başvuru zorunlu.",
+    ""
+  ],
+  "M1643": [
+    134,
+    "Esasla birlikte karar yoksa resen veya talep üzerine iade doğru.",
+    ""
+  ],
+  "M1648": [
+    135,
+    "Onay verilmesini kesin sonuç gibi gösteren ikinci cümle düzeltildi.",
+    "Mülkiyetin, gemi ipoteğinin, ipotek üzerindeki bir hakkın veya intifa hakkının kazanılması şerh sahibine karşı geçersizse şerh sahibi bu hakkı kazanandan, şerhle güvence altına alınan istemin gerçekleşmesi için gereken tescile veya silinmeye onay vermesini isteyebilir."
+  ],
+  "M1656": [
+    136,
+    "Dördüncü ay, yönetim kurulu önerisi ve Bakanın yetkisi doğru.",
+    ""
+  ],
+  "M1669": [
+    137,
+    "Teslim durumuna göre iki başlangıç ve kredi tutarı sınırı tam.",
+    ""
+  ],
+  "M1671": [
+    138,
+    "Bir ya da birkaç şart eksik olsa da geçerlilik etkilenmiyor.",
+    ""
+  ],
+  "M1689": [
+    139,
+    "Kişiler, şirket türleri ve oy yasağının konusu korunuyor.",
+    ""
+  ],
+  "M1690": [
+    140,
+    "İzin süresi ücret kesintisiyle karışmasın diye hizmet yılı ve süre belirtildi.",
+    "İşçi bir hizmet yılı içinde kendi kusuru olmadan hastalık, kaza, yasal bir yükümlülüğü veya kamu görevini yerine getirme gibi kişisel nedenlerle en çok üç ay çalışamazsa işveren yıllık ücretli izin süresini kısaltamaz."
+  ],
+  "M1701": [
+    141,
+    "Alacak devri ve anlaşmalı teslim alternatifleri kıyasla uygulanıyor.",
+    ""
+  ],
+  "M1710": [
+    142,
+    "Diğer çalışma kuralları ifadesi iş görme şartlarını gösteren hükümlere daraltıldı.",
+    "Tasfiye memurları, atadıkları ve işe aldıkları kişilerin yasaya, şirket sözleşmesine veya iş görme şartlarını belirleyen diğer hükümlere aykırı davranışlarından dolayı da müteselsil sorumludur. Bu sorumluluk Türk Borçlar Kanununun 116 ncı maddesi gereği hem üçüncü kişilere hem ortaklara karşı geçerlidir."
+  ],
+  "M1717": [
+    143,
+    "13 üncü madde hariç, alt sınır, zarar ve Türkiye’de bulunma şartı tam.",
+    ""
+  ],
+  "M1746": [
+    144,
+    "İki ayrı saklı hüküm ilgili şartlara bağlanmış.",
+    ""
+  ],
+  "M1752": [
+    145,
+    "İrtifak kurulması ve örnek yararlanma amaçları tam.",
+    ""
+  ],
+  "M1765": [
+    146,
+    "Duruşmaya gelmeme ile takip etmeyeceğini bildirme alternatif.",
+    ""
+  ],
+  "M1770": [
+    147,
+    "İki tarafın da zilyetlik ve mülkiyet devri üstlenmesi mevcut.",
+    ""
+  ],
+  "M1771": [
+    148,
+    "Pay ödenerek çıkarma ile devam etme yetkisi ayrılmış.",
+    ""
+  ],
+  "M1797": [
+    149,
+    "Yetkili organın istemi, yazılı görüş ve karar makamı doğru.",
+    ""
+  ],
+  "M1809": [
+    150,
+    "Taşıyanın kastı ile olasılık bilgisi birbirine karıştırılmadı.",
+    "Taşıyanın kasten veya pervasızca ve zarar ya da gecikme ihtimalinin bilincinde olarak yaptığı bir eylem veya ihmalle zarara ya da teslimde gecikmeye neden olduğu kanıtlanırsa taşıyan 1186 ncı maddedeki sorumluluk sınırlarından yararlanamaz."
+  ],
+  "M1817": [
+    151,
+    "Son yıl ücreti fiilen çalışılan günlere bölünüyor.",
+    ""
+  ],
+  "M1836": [
+    152,
+    "Önceden bilgi yoksa sonradan çıkan durumlar da gecikmeden bildiriliyor.",
+    ""
+  ],
+  "M1840": [
+    153,
+    "Yerel âdete göre emek karşılığıyla sınırlama doğru.",
+    ""
+  ],
+  "M1844": [
+    154,
+    "Tefhim ve imza arasındaki olay ile yeni hâkimin bizzat yazması tam.",
+    ""
+  ],
+  "M1852": [
+    155,
+    "Yıllık edim istisnası ve iyiniyetli edinene karşı ileri sürme yasağı tam.",
+    ""
+  ],
+  "M1863": [
+    156,
+    "Yıllık asgari toplantı, koordinasyon ve amaç listesi tam.",
+    ""
+  ],
+  "M1874": [
+    157,
+    "Üç alternatif neden, çözüm ve kopyalama amacı ile takdir yetkisi korunuyor.",
+    ""
+  ],
+  "M1877": [
+    158,
+    "Görev alma yerine görevlendirme anı ve çoğul liste belirtildi.",
+    "Listelerde yer almayan bilirkişiler görevlendirildiklerinde kendilerini atayan makam önünde yukarıdaki fıkrada belirtilen şekilde yemin ederler."
+  ],
+  "M1889": [
+    159,
+    "Bildirim veya öğrenmeden iki hafta sonra alacaklıya karşı sona erme doğru.",
+    ""
+  ],
+  "M1901": [
+    160,
+    "Bildirim gününden bağımsız bağlanan gruplar tam.",
+    ""
+  ],
+  "M1907": [
+    161,
+    "Belgeler, önceki evlilik ve imzası onaylanmış izin şartları eksiksiz.",
+    ""
+  ],
+  "M1909": [
+    162,
+    "Saklama gereği ve müsadere alternatifleri ile karar mercileri doğru.",
+    ""
+  ],
+  "M1917": [
+    163,
+    "Örneklerin tüm finansal şirketlerle karıştırılması giderildi ve hüküm boşluğu koşulu korundu.",
+    "Bankalar ve diğer kredi kurumları, finansal kiralama ve faktöring gibi finansal şirketler, sigorta ve reasürans şirketleri ile Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ve konsolide finansal tabloları için şu kural geçerlidir. Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunun idari düzenlemelerinde hüküm yoksa bu alanları düzenlemek ve denetlemek için kurulan kurum, kurul ve kuruluşların özel kanunlarındaki hükümler uygulanır."
+  ],
+  "M1926": [
+    164,
+    "Önceki mahkûmiyet şartı, yaşlar ve iki süre sınırı tam.",
+    ""
+  ],
+  "M1937": [
+    165,
+    "Sözleşmede gösterilmemesi ile belirsiz olması ayrıldı.",
+    "Vekâletin kapsamı sözleşmede açıkça belirtilmemişse yapılacak işin niteliğine göre belirlenir."
+  ],
+  "M1956": [
+    166,
+    "Alacaklının rızasızlığı ile edimin bölünememesi alternatif.",
+    ""
+  ],
+  "M1960": [
+    167,
+    "İhbar şartı ve yararlanan üçüncü kişilere karşı ileri sürme tam.",
+    ""
+  ],
+  "M1975": [
+    168,
+    "Seri ihraca tabi iki senet türü açıkça adlandırıldı.",
+    "Aşağıdaki hükümler saklı kalmak üzere seri hâlinde çıkarılan ipotekli borç senetleri ve irat senetleri için bu iki senet türüne ilişkin genel kurallar uygulanır."
+  ],
+  "M1976": [
+    169,
+    "Ortak tebliğ, defter biçimleri ve onay işlemleri tam.",
+    ""
+  ],
+  "M1993": [
+    170,
+    "Son gün, başvuru mercii ve bildirim amacı doğru.",
+    ""
+  ],
+  "M1996": [
+    171,
+    "İsteyenlerin kimliği ile rıza verenler ayrıldı ve verme fiili ödeme ile sınırlanmadı.",
+    "Hâkim, mahkeme veya Cumhuriyet savcısı, şüpheli veya sanığın rızasıyla, mağdur veya nafaka alacaklıları isterse güvencenin mağdurun haklarını karşılayan veya nafaka borcuna ilişkin kısımlarının kendilerine verilmesini emredebilir."
+  ],
+  "M2020": [
+    172,
+    "Uzmanda anlaşamama halinde atama hâkimde.",
+    ""
+  ],
+  "M2023": [
+    173,
+    "Aracılık ve hazırlama, uygun süre ve sona ermeden önce icap ayrımı tam.",
+    ""
+  ],
+  "M2025": [
+    174,
+    "İfşa yaymayla daraltılmadı. Fail ve yaptırım doğal sıraya alındı.",
+    "Sıfatı, görevi, mesleği veya sanatı gereği öğrendiği ticari sır, bankacılık sırrı veya müşteri sırrı niteliğindeki bilgi veya belgeleri yetkisiz kişilere veren veya ifşa eden kişiye şikâyet üzerine bir yıldan üç yıla kadar hapis ve beş bin güne kadar adlî para cezası verilir."
+  ],
+  "M2035": [
+    175,
+    "İhtar edenler ile dava açabilenler ve süre ile miktar sınırları korunuyor.",
+    ""
+  ],
+  "M2085": [
+    176,
+    "Resen başvurma yetkisi ve karara dayanarak terkin doğru.",
+    ""
+  ],
+  "M2092": [
+    177,
+    "İnceleme süresinin asgari uzunluğu son başvuru tarihi gibi okunmamalı.",
+    "İlandaki süre dolunca defter tutma sona erer. O tarihten başlayarak ilgililere defteri incelemeleri için en az bir ay süre tanınır."
+  ],
+  "M2099": [
+    178,
+    "Aksine anlaşma ve çalışılan günlere eşit dağıtım doğru.",
+    ""
+  ],
+  "M2114": [
+    179,
+    "Taşıma bölümüne özgü varsayımsal sözleşme ve uygulanmayacak kısımlar doğru.",
+    ""
+  ],
+  "M2116": [
+    180,
+    "Bölünme ve naklin hangi borçlara ait olduğu açıklaştırıldı.",
+    "Alacaklının bölünmesine veya nakline açıkça ya da örtülü olarak rıza göstermediği tereke borçlarından mirasçılar paylaşmadan sonra da tüm malvarlıklarıyla müteselsilen sorumludur."
+  ],
+  "M2139": [
+    181,
+    "Üç indirim oranı, zamanları ve takdir yetkisi doğru.",
+    ""
+  ],
+  "M2147": [
+    182,
+    "Mahkeme kararı ve henüz bağlı olmama kaydı geri kondu.",
+    "Geminin onarım kabul etmez veya onarıma değmez bir durumda olduğu mahkeme kararıyla belirlenmedikçe satış, ancak gemi bağlama limanında veya bir Türk limanında olup da yerine getirmekle yükümlü olduğu bir navlun sözleşmesine henüz bağlı bulunmadığı bir anda yapılabilir."
+  ],
+  "M2174": [
+    183,
+    "Niteliğe aykırılık istisnası ve nihai karar kapsamı aynı.",
+    ""
+  ],
+  "M2205": [
+    184,
+    "Yeni hakemin seçileceği usulün önceki hakeme ait olduğu belirtildi.",
+    "Bir hakemin görevi herhangi bir nedenle biterse yerine yeni hakem, önceki hakemin seçiminde kullanılan yöntemle seçilir."
+  ],
+  "M2213": [
+    185,
+    "Tutanak başlığındaki mahkeme, tarihler ve görevliler eksiksiz.",
+    ""
+  ],
+  "M2219": [
+    186,
+    "Paraya çevirmeden itibaren beş yıl ve kalan miktar aynı.",
+    ""
+  ],
+  "M2225": [
+    187,
+    "Mahkûmiyet koşulu gerçekleşince tüm giderler sanığa ait.",
+    ""
+  ],
+  "M2230": [
+    188,
+    "Ölüme bağlı tasarruf ve pay oluşturma ayrı kavramlar olarak korundu.",
+    "Mirasbırakan ölüme bağlı tasarrufuyla mirasın nasıl paylaşılacağı ve payların nasıl oluşturulacağı konusunda kurallar koyabilir."
+  ],
+  "M2249": [
+    189,
+    "İptal sebebi ve evlenme tarihi açıkça adlandırıldı.",
+    "İptal davası açma hakkı, iptal sebebinin öğrenildiği veya korkunun etkisinin geçtiği tarihten itibaren altı ay ve her durumda evlenme tarihinden itibaren beş yıl geçince düşer."
+  ],
+  "M2271": [
+    190,
+    "Aksinin anlaşılması, vasiyet olmama ve yalnız paylaştırma kuralı tam.",
+    ""
+  ],
+  "M2299": [
+    191,
+    "Sonradan muacceliyet ile öğrenmeden on yıl ayrımı doğru.",
+    ""
+  ],
+  "M2311": [
+    192,
+    "Kısıtlama sebebiyle ilgili en az bir yıl şikâyete yol açmama korunuyor.",
+    ""
+  ],
+  "M2324": [
+    193,
+    "Talep ve teklif yönleri, ret ve yarı indirim doğru.",
+    ""
+  ],
+  "M2347": [
+    194,
+    "Alacaklının kusursuzluğunu ispat yükü korunuyor.",
+    ""
+  ],
+  "M2356": [
+    195,
+    "İki yıl için ödeme ve öğrenme, on yıl için tam ödeme başlangıcı doğru.",
+    ""
+  ],
+  "M2375": [
+    196,
+    "Uzun süre istisnası ve ifadan iki yıl doğru.",
+    ""
+  ],
+  "M2391": [
+    197,
+    "İpotek dışındaki rehin türlerinin yasağı doğru zamanla sınırlı.",
+    ""
+  ],
+  "M2396": [
+    198,
+    "İlk iş günü mesai bitimi doğru.",
+    ""
+  ],
+  "M2400": [
+    199,
+    "Aksinde anlaşmak yerine doğal koşul ifadesi kullanıldı.",
+    "Taraflar aksini kararlaştırmazsa dava yalnız sözleşmede belirlenen bu mahkemelerde açılır."
+  ],
+  "M2407": [
+    200,
+    "Üçüncü derece dahil yakınlar, şirket dışı menfaat ve katılım yasağı tam.",
+    ""
+  ],
+  "M2421": [
+    201,
+    "Aynı işverenin farklı işyerlerindeki süreler birlikte sayılıyor.",
+    ""
+  ],
+  "M2424": [
+    202,
+    "Giderleri ödeme ile sebebine karşı önlem alma yükümlülükleri netleştirildi.",
+    "Aksine sözleşme yoksa gemiciliğin olağan ve olağanüstü giderlerini ödemek ve bunlara yol açan nedenlere karşı önlem almak yalnız taşıyana düşer. Bu giderlere özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlerin resim ve ücretleri girer. Taşıyan navlun sözleşmesine göre yükümlü olmasa bile bu kural geçerlidir."
+  ],
+  "M2441": [
+    203,
+    "On beş günlük itiraz ve diğer koşullar dilbilgisel olarak ayrıldı.",
+    "Böyle bir irtifak hakkı yoksa ve zarar gören malik taşmayı öğrendiği tarihten itibaren on beş gün içinde itiraz etmemişse, durum ve koşullar da haklı gösteriyorsa taşkın yapıyı iyiniyetle yapan kişi uygun bir bedel karşılığında taşan kısım için irtifak hakkı kurulmasını veya o kısmın bulunduğu arazi parçasının mülkiyetinin kendisine devredilmesini isteyebilir."
+  ],
+  "M2447": [
+    204,
+    "Beş yıl teslimden, on beş yıl son haberden başlıyor.",
+    ""
+  ],
+  "M2457": [
+    205,
+    "Üç ay ve 1/9/2020 son tarihi doğru hükümlere bağlanmış.",
+    ""
+  ],
+  "M2464": [
+    206,
+    "Karşı tarafı belirtmeme ve kendisiyle işlem yapmış sayılma tam.",
+    ""
+  ],
+  "M2466": [
+    207,
+    "İşlemleri yapmaya görevli anlatımı düzeltildi. Tasarruf ve istisnalar korundu.",
+    "Mirasbırakan tasarrufunda aksini belirtmiş veya sınırlı bir görev vermiş olmadıkça vasiyeti yerine getirme görevlisi, mirasbırakanın son istekleri için gerekli bütün işlemleri yapmakla görevli ve yetkilidir."
+  ],
+  "M2474": [
+    208,
+    "Kanuna aykırılığın kullanım için de geçerli olduğu belirtildi.",
+    "Tüm mahkemeler, memurlar, ticaret ve sanayi odaları, noterler ve Türk Patent Enstitüsü görev başında bir ticaret unvanının tescil edilmediğini, kanuna aykırı tescil edildiğini veya kanuna aykırı kullanıldığını öğrenirse durumu yetkili makamlara bildirmek zorundadır."
+  ],
+  "M2485": [
+    209,
+    "Öğrenilen iki olgu ve ölüm ya da açılmadan on yıl doğru.",
+    ""
+  ],
+  "M2494": [
+    210,
+    "Temyiz edilmeme ve sayılı bentler ile aksi anlaşma istisnası tam.",
+    ""
+  ],
+  "M2553": [
+    211,
+    "Tescilin ilanından işleyecek sürelere atıf aynı.",
+    ""
+  ],
+  "M2556": [
+    212,
+    "Hazırlık bildirimi ve madde atfı her iki alternatife açıkça bağlandı.",
+    "1166 ncı maddenin ikinci fıkrasındaki hâllerde, hazırlık bildirimi üzerine gemiye boşaltma yeri gösterilmezse veya suyun derinliği, geminin güvenliği, yerel düzenlemeler ya da tesisler verilen talimata uymayı engellerse gemi bekleme alanında kalır."
+  ],
+  "M2564": [
+    213,
+    "Ona zamiri yerine hakların geçtiği komisyoncu belirtildi.",
+    "Sonraki taşıma işleri komisyoncusu, önceki taşıyıcı veya komisyoncunun alacağını öderse, önceki komisyoncu veya taşıyıcının istem ve hapis hakları sonraki taşıma işleri komisyoncusuna geçer."
+  ],
+  "M2583": [
+    214,
+    "Belirli delil zorunluluğu yoksa diğer deliller de kullanılabiliyor.",
+    ""
+  ],
+  "M2588": [
+    215,
+    "Yetkisizlikte gönderme ile istinafın ret nedenleri ayrı.",
+    ""
+  ],
+  "M2594": [
+    216,
+    "Tüketiciye teslimden iki yıl ve uzun süre istisnası doğru.",
+    ""
+  ],
+  "M2600": [
+    217,
+    "Üç makamın ortak belirleme yetkisinde usul ve esaslar geri kondu.",
+    "Maliye Bakanlığı, Çalışma ve Sosyal Güvenlik Bakanlığı ile Hazine Müsteşarlığı bu fıkranın uygulanmasına ilişkin usul ve esasları ortaklaşa belirler."
+  ],
+  "M2629": [
+    218,
+    "Delil tespiti terimi geri kondu.",
+    "Hakem veya hakem kurulu ya da tarafların görevlendireceği başka bir kişi zamanında veya etkin biçimde davranamayacaksa, taraflardan biri ihtiyati tedbir veya delil tespiti için mahkemeye başvurabilir."
+  ],
+  "M2631": [
+    219,
+    "Hükümlünün elinde olmayan sebep ve infaz hâkimliğinin görevi doğru.",
+    ""
+  ],
+  "M2637": [
+    220,
+    "Uluslararası sözleşme hükümlerini geçerli tutan saklı kayıt korunuyor.",
+    ""
+  ],
+  "M2649": [
+    221,
+    "55 inci madde istisnası, boşlukların eklenmesi ve gelecek yıla aktarım doğru.",
+    ""
+  ],
+  "M2658": [
+    222,
+    "Islah ve açık onay hükümleri yürürlükte tutuluyor.",
+    ""
+  ],
+  "M2661": [
+    223,
+    "Sıralama ile ana cümle arasındaki tamlama bozukluğu giderildi.",
+    "Yağma ve nitelikli yağma hariç, bu bölümdeki suçlar aşağıdaki kişilerden birinin zararına işlenirse ilgili akrabaya ceza verilmez. Bu kişiler a) haklarında ayrılık kararı verilmemiş eşler, b) üstsoy veya altsoy, aynı derecedeki kayın hısımları, evlat edinen veya evlatlık, c) aynı konutta birlikte yaşayan kardeşlerdir."
+  ],
+  "M2664": [
+    224,
+    "Beş ceza dilimi, açık ve kapalı sınırlar ile süreler doğru.",
+    ""
+  ],
+  "M2670": [
+    225,
+    "Somut delil, başka yol yokluğu, hâkim ve gecikmede savcı şartları tam.",
+    ""
+  ]
+}

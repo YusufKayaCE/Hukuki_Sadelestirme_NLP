@@ -1,0 +1,12 @@
+﻿E5 | 83 izleme ve 59 ayrılmış çift
+düzeltildi — 70
+korundu — 12
+çıkarıldı — 1
+düzeltilip eklendi — 57
+dışarıda kaldı — 2
+Eğitim 2914 → 2970. Doğrulama 436, değişmedi.
+Yeni metin ölçümü 189. Değişmeyenler için kayıtlı NLI kullanıldı.
+Kabul için son öneride tüm proje kontrolleri uyarısız olmalı. Otomatik ret tek başına hukuki hata kanıtı değildir.
+Hukukçu doğrulaması yapılmadı. Eğitim başlatılmadı. Test verisi pakete alınmadı.
+Önceki eğitim SHA-256 faaed59f6413ffbd365faaa6101bef1e0c682e3f1307c474326a9bf45da80d1a
+Yeni eğitim SHA-256 146c4e8f15edb8bd9a2388a00678d43c2df07827e89e3605c394212361dfadac

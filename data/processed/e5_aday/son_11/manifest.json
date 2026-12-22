@@ -1,0 +1,11 @@
+{
+  "e5_veri/egitim.csv": "edaf538f8e548fa8e6e260a15257213a92fc09f23ef73d161f1b983dbc46b3b0",
+  "e5_veri/dogrulama.csv": "6ab5af5af46d0067594929a144596568f56ae0115209e73d0588ed4f9c4131e9",
+  "e5_veri/sade_filtreler.py": "e9dec25e37cc4511ae050515041fdead734d42454a6f5c3e5be22d1831e9ede4",
+  "e5_veri/tokenizer_config.json": "593adc68372de4b7b48ee74432e303dfb6e12f142358427431472bf714b422d1",
+  "e5_veri/tokenizer.json": "8cf2a14a94ce0311130a99a8664ee11c6d8c1d313d53f29c6b06f8fddfa5638a",
+  "E5_egitim.ipynb": "0d45fc1ea69f31061eb355e646a1b5af84e80b49a441a5ca1566c8ef98325d73",
+  "BASLA.txt": "6a8d4c8018039be902f1e4b7d4ef62ae65f9933988462ed5a3a8ab1e6aa5e026",
+  "RAPOR.txt": "0e12a7f3c745f66a09df4fa1d1a711924899fadac919df6114d6b00cb3659576",
+  "dagilim.csv": "ffae2fa870ba20b5eee11d079a399511d17791ef2e9b414bede345114eb83f62"
+}

@@ -1,0 +1,22 @@
+{
+  "klasor": "E5_model_20261220_212256_1bc26e96",
+  "sha256": "4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047",
+  "bayt": 2329638768,
+  "parametre": 582401280,
+  "tensor": 282,
+  "turler": {
+    "torch.float32": 282
+  },
+  "sifir": 0,
+  "tumu_sifir": [],
+  "sonlu_olmayan": 0,
+  "rms": 6.978088686497933,
+  "mutlak_en_buyuk": 113.47020721435547,
+  "kodlayici": 12,
+  "cozucu": 12,
+  "ortak_giris": true,
+  "cikis_bagli": false,
+  "ayar_bagli": false,
+  "tokenizer": 250100,
+  "sozluk": 250112
+}

@@ -1,0 +1,74 @@
+E5 TÜRKÇE HUKUKİ METİN SADELEŞTİRME VERİ GENİŞLETME RAPORU (genisletme_v1)
+Tarih: 2026-12-18
+
+1. GENEL ÖZET
+- Başlangıç veri kümesi (egitim_e5_aday_v2.csv): 2.307 satır, 1.495 farklı kanun-madde çifti (SHA-256: 9d196892f52bc5f8e9f26cf3fcda586e11cf9fd29557ef6a9bfabc654d8519fd).
+- Taranan yeni aday havuzu (kaynak_adaylari.csv): 996 aday (1 pilot grup + 28 grup).
+- Doğrulama sonuçları:
+  * Kabul (kabul_yeni.csv): 705 yeni çift (689 farklı kanun-madde; 313 kayıt 2. tur düzeltmesiyle kabul edilmiştir).
+  * İnceleme (inceleme.csv): 217 aday (NLI kayıp/ekleme/çelişki uyarısı, terim incelemesi veya uzunluk oranı uyarısı nedeniyle dışarıda bırakıldı).
+  * Ret (reddedilen.csv): 74 aday (16 adedi yüklemsiz bent öğesi olduğu için ikinci okumada bilinçli reddedildi; kalanlar kural/Ateşman kapılarında elendi).
+- Birleşik veri kümesi (egitim_e5_aday_v3.csv): 3.012 satır, 1.855 farklı kanun-madde çifti.
+
+2. SIZINTI, TEKRAR VE KAYNAK SEÇİMİ
+- Kaynaklar: data/external/kanunlar/turkish_legislation_cleaned.jsonl içindeki 8 temel kanun (4721, 4857, 5237, 5271, 6098, 6100, 6102, 6502).
+- Çapraz sızıntı ve kopya kontrolü: egitim_e5_aday_v2.csv, dogrulama_e5_aday.csv, test_e5_aday.csv, kalibrasyon_altin_100.csv ile e3_gecici/ ve modern_380/ kümelerine karşı tam eşleşme, normalize edilmiş metin eşleşmesi, (kanun, madde, normalize metin) çakışması ve token Jaccard yakın kopya denetimi uygulanmıştır.
+- Elenen aday sayısı (reddedilen_kaynaklar.csv): 3.990 aday.
+- Uzun cümle ve bölme durumu (kabul_yeni.csv):
+  * 40–80 kelime arası kaynak cümle: 91 adet (%12,91).
+  * 50–80 kelime arası kaynak cümle: 15 adet (%2,13).
+  * Birden fazla cümleye bölünen hedef: 203 adet (%28,79).
+  * Yüksek örtüşme (>= 0,85) adedi: 0 (%0,00; ortalama kopya oranı: 0,6354).
+  * Ateşman okunabilirlik artışı: Medyan +11,36, ortalama +17,03 puan.
+  * E3 tokenizer uzunluğu: Ortalama kaynak 54,6 token, hedef 46,5 token (tümü <= 256 token).
+
+3. KANUN BAZLI DAĞILIM (v2 -> yeni_kabul -> v3_birlesik)
+- 4721 (Medeni hukuk):       368 (%15,95) -> +99  (%14,04) -> 467 (%15,50), 388 farklı madde
+- 4857 (İş hukuku):           144 (%6,24)  -> +36  (%5,11)  -> 180 (%5,98),  58 farklı madde
+- 5237 (Ceza hukuku):         325 (%14,09) -> +106 (%15,04) -> 431 (%14,31), 204 farklı madde
+- 5271 (Ceza muhakemesi):     346 (%15,00) -> +97  (%13,76) -> 443 (%14,71), 196 farklı madde
+- 6098 (Borçlar hukuku):      349 (%15,13) -> +99  (%14,04) -> 448 (%14,87), 323 farklı madde
+- 6100 (Hukuk muhakemesi):    323 (%14,00) -> +99  (%14,04) -> 422 (%14,01), 258 farklı madde
+- 6102 (Ticaret hukuku):      348 (%15,08) -> +132 (%18,72) -> 480 (%15,94), 381 farklı madde
+- 6502 (Tüketici hukuku):     104 (%4,51)  -> +37  (%5,25)  -> 141 (%4,68),  47 farklı madde
+- Toplam:                    2307 (%100,0) -> +705 (%100,0) -> 3012 (%100,0), 1855 farklı madde
+
+4. 4857 VE 6502 KAPASİTE NOTU
+- Sızıntı, tekrar, dipnot/başlık ve uzunluk filtrelerinden sonra mevcut mevzuat havuzunda 4857 sayılı İş Kanununda 54 uygun aday (35 farklı madde) ve 6502 sayılı Tüketicinin Korunması Hakkında Kanunda 52 uygun aday (34 farklı madde) bulunabilmiştir.
+- Doğrulama kapılarından geçerek kabul edilenlerle birlikte 4857'de 180, 6502'de 141 satıra ulaşılmıştır. Görev notundaki 180/200 tavanının tamamının doldurulamaması sentetik çoğaltma yapılmaması ve kaynak kanun havuzunun doğal kapasite sınırından kaynaklanmaktadır.
+
+5. GERÇEK DÜZELTME ÖRNEKLERİ (1. TUR -> 2. TUR KABUL)
+
+Örnek 1 — ID: E5N_250483289530 (4721 m.227)
+  Kaynak: Eşlerden biri diğerine ait bir malın edinilmesine, iyileştirilmesine veya korunmasına hiç ya da uygun bir karşılık almaksızın katkıda bulunmuşsa, tasfiye sırasında bu malda ortaya çıkan değer artışı için katkısı oranında alacak hakkına sahip olur ve bu alacak o malın tasfiye sırasındaki değerine göre hesaplanır; bir değer kaybı söz konusu olduğunda katkının başlangıçtaki değeri esas alınır.
+  1. Tur: Eşlerden biri, diğer eşe ait bir malın edinilmesine, iyileştirilmesine veya korunmasına hiç ya da uygun bir karşılık almadan katkıda bulunmuşsa, tasfiye sırasında bu maldaki değer artışı için katkısı oranında alacak hakkı kazanır. Bu alacak, malın tasfiye sırasındaki değerine göre hesaplanır. Değer kaybı varsa katkının başlangıçtaki değeri esas alınır.
+  Son (Kabul): Eşlerden biri öteki eşin bir malını almasına, iyileştirmesine veya korumasına hiç ya da uygun bir karşılık almaksızın katkı yapmışsa, tasfiyede değer artışından payı kadar alacak hakkı doğar. Bu alacak tasfiye anındaki değere göre hesaplanır; değer düşerse katkının başlangıçtaki değeri esas alınır.
+
+Örnek 2 — ID: E5N_77F3A848DE23 (4721 m.567)
+  Kaynak: Mirasbırakanın kendi ölümünde ödenmek üzere üçüncü kişi lehine hayat sigortası yaptığı veya böyle bir kişiyi lehdar olarak sonra belirlediği ya da sigortacıya karşı olan istem hakkını sağlararası veya ölüme bağlı tasarrufla karşılıksız olarak üçüncü kişiye devrettiği hâllerde, sigorta alacağının mirasbırakanın ölümü zamanındaki satınalma değeri tenkise tâbi olur.
+  1. Tur: Mirasbırakan, kendi ölümünde ödenmek üzere üçüncü kişi lehine hayat sigortası yaptırırsa, bu kişiyi sonradan lehtar olarak belirlerse ya da sigortacıdan isteme hakkını sağlığında veya ölüme bağlı işlemle karşılıksız olarak üçüncü kişiye devrederse, sigorta alacağının mirasbırakanın öldüğü sıradaki satın alma değeri tenkise tabi olur.
+  Son (Kabul): Mirasbırakan, kendi ölümü halinde ödenmek üzere üçüncü kişi lehine hayat sigortası yaptırırsa ya da böyle bir kişiyi sonradan lehtar seçerse, sigorta alacağının mirasbırakanın ölümü anındaki satın alma değeri tenkise tabi olur. Mirasbırakan, sigortacıya karşı sahip olduğu isteme hakkını sağlığında veya ölüme bağlı tasarrufla karşılıksız biçimde üçüncü kişiye devrederse de aynı kural uygulanır.
+
+Örnek 3 — ID: E5N_0213E7A4E0E6 (5237 m.285)
+  Kaynak: Ancak, bu suçun oluşması için, tanığın korunmasına ilişkin olarak alınan gizlilik kararına aykırılık açısından aleniyetin gerçekleşmesi aranmaz.
+  1. Tur: Ancak bu suçun oluşması için, tanığın korunmasına yönelik alınan gizlilik kararına aykırı davranışın herkesin görebileceği biçimde işlenmesi gerekmez.
+  Son (Kabul): Ancak bu suçun doğması için, tanığı korumak üzere alınan gizlilik kararına aykırılıkta aleniyetin gerçekleşmesi aranmaz.
+
+Örnek 4 — ID: E5N_D194BBAE9E21 (5271 m.234)
+  Kaynak: Soruşturma veya kovuşturma evresinde, dava nakli veya adlî tıp işlemleri nedeniyle yerleşim yeri dışında bir yere gitme zorunluluğu doğması hâlinde mağdurun yapmış olduğu konaklama, iaşe ve ulaşım giderleri, 10/2/1954 tarihli ve 6245 sayılı Harcırah Kanunu hükümlerine göre Adalet Bakanlığı bütçesinden karşılanır.
+  1. Tur: Soruşturma veya kovuşturma aşamasında, davanın başka yere alınması ya da adli tıp işlemleri nedeniyle yerleşim yeri dışına gitmek zorunda kalan mağdurun yaptığı konaklama, yeme içme ve ulaşım masrafları, 10/2/1954 tarihli ve 6245 sayılı Harcırah Kanunu kurallarına göre Adalet Bakanlığı bütçesinden ödenir.
+  Son (Kabul): Soruşturma veya kovuşturma aşamasında, davanın başka yere alınması ya da adli tıp işlemleri yüzünden yerleşim yeri dışında bir yere gitmek zorunda kalan mağdurun konaklama, yeme ve ulaşım giderleri, 10/2/1954 tarihli ve 6245 sayılı Harcırah Kanunu kurallarına göre Adalet Bakanlığı bütçesinden ödenir.
+
+Örnek 5 — ID: E5N_0E9A916C82F0 (6100 m.275)
+  Kaynak: Bilgisine başvurulan bilirkişi, kendisine tevdi olunan görevin, uzmanlık alanına girmediğini, inceleme konusu maddi vakıaların açıklığa kavuşturulması ve tespiti için, uzman kimliği bulunan başka bir bilirkişi ile işbirliğine ihtiyaç duyduğunu veya görevi kabulden kaçınmasını haklı kılacak mazeretini bir hafta içinde görevlendirmeyi yapan mahkemeye bildirir.
+  1. Tur: Bilgisine başvurulan bilirkişi, kendisine verilen görevin uzmanlık alanına girmediğini, incelenecek maddi olayların aydınlatılması ve belirlenmesi için uzman başka bir bilirkişiyle iş birliği yapması gerektiğini ya da görevi kabul etmemesini haklı gösteren özrünü bir hafta içinde kendisini görevlendiren mahkemeye bildirir.
+  Son (Kabul): Kendisine başvurulan bilirkişi, verilen görevin uzmanlık alanına girmediğini bir hafta içinde kendisini görevlendiren mahkemeye bildirir. İncelenecek maddi olayların açıklığa kavuşturulması ve tespiti için uzman kimliği olan başka bir bilirkişiyle iş birliğine ihtiyaç duyduğunu veya görevi kabulden kaçınmasını haklı kılacak özrünü de aynı sürede bildirir.
+
+Örnek 6 — ID: E5N_2F5D76148558 (6102 m.77)
+  Kaynak: Bono düzenlenmesi ile poliçe ve çek düzenlenmesinden, devrinden, poliçenin kabulünden, kefaletlerden, avalden, garanti sözleşmelerinden, akreditif teyitlerinden, üçüncü kişilerin borçları için verilen teminatlardan, üçüncü kişiler lehine taahhütlerden doğan sorumluluklar ile Türkiye Muhasebe Standartlarında öngörülen diğer sorumluluklar pasifte gösterilmemişlerse, bilançonun altında veya ekte Türkiye Muhasebe Standartlarına göre açıklanır.
+  1. Tur: Bono, poliçe ve çek düzenlenmesinden, bunların devrinden, poliçenin kabulünden, kefaletlerden, avalden, garanti sözleşmelerinden, akreditif teyitlerinden, üçüncü kişilerin borçları için verilen güvencelerden ve üçüncü kişiler lehine verilen sözlerden doğan sorumluluklar ile Türkiye Muhasebe Standartlarında öngörülen öteki sorumluluklar pasifte gösterilmemişse, bilançonun altında veya ekte Türkiye Muhasebe Standartlarına göre açıklanır.
+  Son (Kabul): Bono, poliçe ve çek kesilmesinden, devrinden, poliçe kabulünden, kefaletten, avalden, garanti anlaşmasından, akreditif onayından, başkalarının borcuna verilen güvencelerden ve üçüncü kişiler yararına verilen sözlerden doğan borçlar pasifte gösterilmemişlerse bilançonun altında veya ekte Türkiye Muhasebe Standartlarına göre yazılır.
+
+6. ÇIKTI DOSYALARI VE DOĞRULAMA NOTU
+- Tüm çıktılar data/processed/e5_aday/genisletme_v1/ altında üretilmiş ve SHA-256 özetleri manifest.json dosyasına kaydedilmiştir.
+- Bu aşamada yalnızca veri üretimi ve otomatik doğrulama yapılmıştır; E5 model eğitimi (fine-tuning), insan değerlendirmesi veya model performans ölçümü henüz başlatılmamıştır.

@@ -1,0 +1,64 @@
+﻿E5 | Eğitim öncesi inceleme | v5
+
+Kaynak 2992 çift, 8 kanun ve 1840 farklı kanun-madde çifti.
+Tek örnekli madde 1176. Bir maddeden en çok 12 kayıt.
+Tümü modern Türkçe ve sentetik hedeflidir. İki üretim grubunun ortak yanlılıkları olabilir.
+Alan, adet, yüzde, madde, en az 40 sözcük, cümle bölme, uyarılı kayıt
+alan / Borçlar hukuku | 446 | 14.91 | 321 | 26 | 74 | 32
+alan / Ceza hukuku | 430 | 14.37 | 203 | 49 | 45 | 15
+alan / Ceza muhakemesi | 442 | 14.77 | 196 | 27 | 76 | 30
+alan / Hukuk muhakemesi | 416 | 13.9 | 254 | 27 | 67 | 25
+alan / Medeni hukuk | 464 | 15.51 | 385 | 25 | 66 | 48
+alan / Ticaret hukuku | 475 | 15.88 | 376 | 111 | 122 | 47
+alan / Tüketici hukuku | 139 | 4.65 | 47 | 10 | 23 | 9
+alan / İş hukuku | 180 | 6.02 | 58 | 23 | 29 | 19
+
+Kaynak grupları, sözcük uzunluğu ve dönüşüm biçimi
+kaynak / genisletme_v1_llm | 685 (%22.89)
+kaynak / harici_v2 | 2307 (%77.11)
+boy / 01-19 | 1134 (%37.9)
+boy / 20-29 | 1033 (%34.53)
+boy / 30-39 | 527 (%17.61)
+boy / 40-49 | 226 (%7.55)
+boy / 50+ | 72 (%2.41)
+islem / benzer | 1611 (%53.84)
+islem / kısalma | 1298 (%43.38)
+islem / uzama | 83 (%2.77)
+bolme / 0 | 2490 (%83.22)
+bolme / 1 | 502 (%16.78)
+
+En az 40 sözcük 298. Cümle sayısı artan 502. Bölme noktalama tabanlı bir tahmindir.
+Kaynak ve hedef sözcük medyanı 22.0 ve 20.0.
+Medyan Ateşman farkı 12.053, artış olmayan 0.
+Medyan kopya oranı 0.6667, 0,85 ve üzeri 31.
+Sözcük sayısı, farklı yüzey biçimi, farklı sözcük üçlüsü (kök indirgeme yok)
+Kaynak [73202, 11779, 59392] | Hedef [66917, 11542, 55607]
+mT5 belirteçleri, önce ön ekli girdi sonra hedef (medyan, yüzde 95, en yüksek)
+Eğitim [(53.0, 99, 153), (44.0, 87, 148)] | İlk doğrulama [(51, 110, 152), (43, 97, 165)]. 256 sınırında kesilme yok.
+Tekil uyarılı kayıt 225. Kategoriler örtüşebilir. {'NLI': 131, 'yapı': 99, 'olumsuzluk': 13}
+NLI puanları kimlik ve iki metin eşleştirilerek önceki ölçümlerden alındı.
+İki yönden birinde destek 0,25 altında veya çelişki 0,15 ve üzerinde ise uyarı verildi.
+En yüksek çelişki 0.289695. Kurallar ve NLI hukukçu onayı sağlamaz.
+Olumsuzluk eki sayımı örneğin verilmesinden önce ile verilmeden önce arasında da uyarı üretir.
+Uyarılar kesin hata sayılmadı. Bu örnekler ayrıca ağırlıklandırılmadı.
+
+Sızıntı taraması ve eğitim kararı
+Tüm eğitim kaynak ve hedefleri normalize edilerek birbirleriyle ve korunan metinlerle karşılaştırıldı.
+Koruma kapsamı modern ve eski testler, taslaklar, v3 form kaynakları, hariç listesi ve doğrulama.
+Kanun-madde eşleştirmesi bilgisi bulunan satırlarda yapıldı. Eğitimden korunanlara tam eşleşme yok.
+Yakınlık eşiği sözcük üçlüleri Jaccard ≥ 0,80. Anlamsal benzerliklerin tümü yakalanmayabilir.
+M0181 Reklam Konseyi ve modern doğrulamadaki Tüketici Konseyi cümleleri aynı kalıpta (0,889).
+Modern doğrulamayı sabit tutmak için yalnız eğitim kopyasından M0181 çıkarıldı.
+M0138/M0989 tekil ve çoğul, M1118/M1658 arama ve el koyma farkı taşıyor. Eğitim içinde korundu.
+Eski-yeni doğrulamadaki 818/96 → 6098/112 hedefi gerçek test metniyle aynı. İzleme kopyasından ayrıldı.
+Test dosyaları pakette yok. İlk deneyde doğal dağılım ve tek görev kullanılır. V2 ağırlıkları taşınmaz.
+Çalışma kopyaları 2991 eğitim, 300 modern doğrulama ve 136 eski-yeni izleme kaydı içerir.
+Tüketici ve iş hukuku toplam 319/2992, modern doğrulamada 61/300. Genel puan alanlara eşit ağırlık vermez.
+Uzun kaynakların 111/298 kadarı ticaret hukukundan. Medeni hukuk ve borçlar hukukunda modern doğrulamada 50+ sözcüklü kayıt yok.
+Defter modern doğrulamada kanun bazlı SARI, alanların eşit ağırlıklı ortalaması ve 40+ sözcük SARI da kaydeder.
+Küçük gruplardaki bu ek ölçüler model seçiminde kullanılmaz. Hedefler en az %10 kısalmış veya uzamışsa ayrı gruplandı.
+E5 yalnız modern sadeleştirme deneyi için uygun. Eski dil aktarımı ve gerçek kullanıcı metinlerine genelleme belirsiz.
+Seçim yalnız modern doğrulamada. Eski-yeni doğrulama yalnız izleme içindir. Önceki 137 satırlık skor doğrudan kıyaslanmamalı.
+Eğitimden sonra E3 ve E5 aynı dondurulmuş örnekler ve üretim ayarlarıyla karşılaştırılmalı.
+SARI, sayı, olumsuzluk, kip, kapsam ve terim kaybı ile kör hukukçu değerlendirmesi birlikte raporlanmalı.
+Bu çalışma model performansı ölçmez. Eğitim başlatılmadı.

@@ -1,0 +1,180 @@
+﻿E5 | Son 11 kaydın denetimi
+8 düzeltme kabul edildi. 3 çift eğitimden çıkarıldı.
+v7 adayı 2989 kayıt. Eğitim 2988 kayıt. M0181 önceki kararla eğitim dışında.
+Doğrulama değişmedi. Modern 300, eski-yeni 136. Eğitim başlatılmadı.
+Kaynakla karşılaştırma ve proje filtreleri birlikte kullanıldı. Hukukçu doğrulaması yapılmadı.
+İki yönde destek en az 0,25 ve çelişki 0,15 altında olmalı. Kural ve okunabilirlik uyarıları da incelendi.
+Ayrılan öneriler hata kanıtı sayılmadı. Eski hedefleri de eğitimde tutulmadı.
+v6 b6799dee069941a31cf21dc9ec7ef7812dd89314b8cbc04ca3512d0debc0cb8c
+v7 d08373eac1099f36a8d8d01c46794b2cbd2fc75a7abc62be1307c2dfca5d1bcc
+Eğitim edaf538f8e548fa8e6e260a15257213a92fc09f23ef73d161f1b983dbc46b3b0
+
+M1034 | 86 | düzeltildi
+Kaynak — Yönetim kurulu üyelerine kazanç payları, sadece net kârdan ve ancak kanuni yedek akçe için belirli ayrım yapıldıktan ve pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede öngörülen daha yüksek bir oranda kâr payı dağıtıldıktan sonra verilebilir.
+Eski hedef — Yönetim kurulu üyelerine sadece net kârdan kazanç payı verilebilir. Bunun için önce kanuni yedek akçe için belirlenen tutar ayrılmalı ve pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede öngörülen daha yüksek bir oranda kâr payı dağıtılmalıdır.
+İlk uyarı — NLI kayıp riski
+İnceleme — Net kâr sınırı ile öncelikli iki şart ve daha yüksek oran alternatifi aynı cümlede.
+Tur 1 — Yönetim kurulu üyelerine kazanç payı yalnızca net kârdan ve ancak kanuni yedek akçe için gereken tutar ayrılıp pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede belirtilen daha yüksek oranda kâr payı dağıtıldıktan sonra verilebilir.
+Uyarı — yüksek örtüşme
+NLI ileri/geri 0.290009 / 0.407077 | Çelişki 0.002815 / 0.003133 | Ateşman farkı 3.81 | Kopya 0.8611
+Tur 2 — Yönetim kurulu üyelerine yalnızca net kârdan ve ancak kanuni yedek akçe için gerekli pay ayrılıp pay sahiplerine ödenmiş sermayenin yüzde beşi oranında ya da esas sözleşmedeki daha yüksek oranda kâr payı dağıtıldıktan sonra kazanç payı verilebilir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.637388 / 0.047708 | Çelişki 0.004334 / 0.002972 | Ateşman farkı 8.274 | Kopya 0.8333
+Tur 3 — Yönetim kurulu üyelerine kazanç payı sadece net kârdan ve ancak kanuni yedek akçe için gereken tutar ayrılıp pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede yazan daha yüksek oranda kâr payı dağıtıldıktan sonra verilebilir.
+Uyarı — yüksek örtüşme | NLI ekleme riski
+NLI ileri/geri 0.139399 / 0.447899 | Çelişki 0.004062 / 0.003860 | Ateşman farkı 6.042 | Kopya 0.8889
+Tur 4 — Yönetim kurulu üyelerine kazanç payı yalnız net kârdan verilebilir. Bu pay ancak kanuni yedek akçe için gerekli tutar ayrıldıktan ve pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede belirtilen daha yüksek oranda kâr payı dağıtıldıktan sonra verilebilir.
+Uyarı — yok
+NLI ileri/geri 0.490465 / 0.643196 | Çelişki 0.002118 / 0.007835 | Ateşman farkı 47.905 | Kopya 0.8462
+Eğitime alınan hedef — Yönetim kurulu üyelerine kazanç payı yalnız net kârdan verilebilir. Bu pay ancak kanuni yedek akçe için gerekli tutar ayrıldıktan ve pay sahiplerine ödenmiş sermayenin yüzde beşi oranında veya esas sözleşmede belirtilen daha yüksek oranda kâr payı dağıtıldıktan sonra verilebilir.
+
+M1165 | 101 | düzeltildi
+Kaynak — Poliçeyi gereğinde ödeme yerinde kabul edecek veya ödeyecek olan bir kişi poliçede gösterildiği takdirde, hamil, o kişiye poliçeyi ibraz etmiş ve araya girme suretiyle kabul etmeme hâlinde kabul etmemeyi bir protesto ile tespit ettirmiş olmadıkça, o kişiyi göstermiş olan kişiye ve o kişiden sonra gelen borçlulara karşı vadenin gelmesinden önce başvurma hakkını kullanamaz.
+Eski hedef — Poliçede gerektiğinde ödeme yerinde poliçeyi kabul edecek veya ödeyecek bir kişi gösterilmişse hamil, poliçeyi bu kişiye ibraz etmiş ve bu kişinin araya girme yoluyla kabul etmemesi hâlinde bunu bir protestoyla tespit ettirmiş olmadıkça vadeden önce başvurma hakkını kullanamaz. Bu sınırlama, o kişiyi gösterene ve onu gösterenden sonra gelen borçlulara karşı geçerlidir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+İnceleme — Vadeden önce başvurulamayacak kişiler, ibraz ve kabul etmeme protestosu birlikte korundu.
+Tur 1 — Poliçede gerektiğinde ödeme yerinde poliçeyi kabul edecek veya ödeyecek bir kişi belirtilmişse, hamil poliçeyi bu kişiye ibraz etmiş ve araya girme yoluyla kabul etmeme durumunda bunu protestoyla tespit ettirmiş olmadıkça bu kişiyi gösterene ve onu gösterenden sonra gelen borçlulara karşı vadeden önce başvurma hakkını kullanamaz.
+Uyarı — olumsuzluk
+NLI ileri/geri 0.845397 / 0.778678 | Çelişki 0.012380 / 0.006879 | Ateşman farkı 16.163 | Kopya 0.7333
+Tur 2 — Poliçede gerektiğinde ödeme yerinde poliçeyi kabul edecek veya ödeyecek bir kişi belirtilmişse hamil, poliçeyi bu kişiye ibraz etmiş ve araya girme yoluyla kabul etmeme hâlinde kabul etmemeyi protestoyla tespit ettirmiş olmadıkça bu kişiyi gösterene ve onu gösterenden sonra gelen borçlulara karşı vadeden önce başvurma hakkını kullanamaz.
+Uyarı — yok
+NLI ileri/geri 0.538696 / 0.864738 | Çelişki 0.007662 / 0.005790 | Ateşman farkı 13.359 | Kopya 0.7826
+Eğitime alınan hedef — Poliçede gerektiğinde ödeme yerinde poliçeyi kabul edecek veya ödeyecek bir kişi belirtilmişse hamil, poliçeyi bu kişiye ibraz etmiş ve araya girme yoluyla kabul etmeme hâlinde kabul etmemeyi protestoyla tespit ettirmiş olmadıkça bu kişiyi gösterene ve onu gösterenden sonra gelen borçlulara karşı vadeden önce başvurma hakkını kullanamaz.
+
+M1255 | 105 | düzeltildi
+Kaynak — Fiil ehliyetine sahip olan işçi, işverene karşı, sözleşmenin sona ermesinden sonra herhangi bir biçimde onunla rekabet etmekten, özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında, rakip işletmeyle başka türden bir menfaat ilişkisine girişmekten kaçınmayı yazılı olarak üstlenebilir.
+Eski hedef — Fiil ehliyetine sahip işçi, sözleşme bittikten sonra işverenle herhangi bir biçimde rekabet etmekten kaçınmayı yazılı olarak üstlenebilir. Bu taahhüt özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında rakip işletmeyle başka tür bir çıkar ilişkisine girmekten kaçınmayı kapsar.
+İlk uyarı — NLI kayıp riski
+İnceleme — Yazılı üstlenme zorunlu değil. Sözleşme sonrası kapsam ve kendi hesabına ibaresi korundu.
+Tur 1 — Fiil ehliyeti olan işçi, sözleşme bittikten sonra işverenle hiçbir şekilde rekabet etmemeyi, özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında rakip işletmeyle başka bir çıkar ilişkisine girmekten kaçınmayı işverene karşı yazılı olarak üstlenebilir.
+Uyarı — olumsuzluk | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.160774 / 0.218500 | Çelişki 0.055682 / 0.005392 | Ateşman farkı 10.075 | Kopya 0.775
+Tur 2 — Fiil ehliyeti olan işçi, sözleşme sona erdikten sonra işverenle herhangi bir şekilde rekabet etmekten, özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında rakip işletmeyle başka tür bir çıkar ilişkisine girmekten kaçınmayı işverene karşı yazılı olarak üstlenebilir.
+Uyarı — yok
+NLI ileri/geri 0.544646 / 0.531697 | Çelişki 0.006053 / 0.003918 | Ateşman farkı 6.496 | Kopya 0.814
+Eğitime alınan hedef — Fiil ehliyeti olan işçi, sözleşme sona erdikten sonra işverenle herhangi bir şekilde rekabet etmekten, özellikle kendi hesabına rakip bir işletme açmaktan, başka bir rakip işletmede çalışmaktan veya bunların dışında rakip işletmeyle başka tür bir çıkar ilişkisine girmekten kaçınmayı işverene karşı yazılı olarak üstlenebilir.
+
+M1484 | 125 | çıkarıldı
+Kaynak — Şu kadar ki, tanık tarihleri ve rakamları tespit etmek veya bazı hususları açıklamak ya da hatırlayabilmek için yazılarına bakmak zorunda olduğunu hâkime söylerse, hâkim derhâl yazılarına bakmasına veya belirleyeceği duruşmada yeniden dinlenmesine karar verebilir.
+Eski hedef — Ancak tanık tarihleri ve rakamları belirlemek, bazı konuları açıklamak veya hatırlamak için yazılarına bakmak zorunda olduğunu hâkime söylerse hâkim tanığın hemen yazılarına bakmasına karar verebilir. Hâkim bunun yerine tanığın hâkim tarafından belirlenen duruşmada yeniden dinlenmesine de karar verebilir.
+İlk uyarı — NLI ekleme riski
+İnceleme — Hâkimin seçim yetkisi ve duruşmayı kimin belirlediği açık.
+Tur 1 — Ancak tanık tarih ve rakamları belirlemek, bazı konuları açıklamak ya da hatırlamak için yazılarına bakmak zorunda olduğunu hâkime bildirirse hâkim, tanığın hemen yazılarına bakmasına veya hâkimin belirleyeceği duruşmada yeniden dinlenmesine karar verebilir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.513292 / 0.406336 | Çelişki 0.044050 / 0.025998 | Ateşman farkı -0.91 | Kopya 0.7188
+Tur 2 — Ancak tanık tarih ve rakamları belirlemek, bazı konuları açıklamak ya da hatırlamak için yazılarına bakması gerektiğini hâkime söylerse hâkim, tanığın hemen yazılarına bakmasına veya hâkimin seçeceği duruşmada yeniden dinlenmesine karar verebilir.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.429587 / 0.198049 | Çelişki 0.006393 / 0.004147 | Ateşman farkı 2.875 | Kopya 0.6452
+Tur 3 — Ancak tanık tarihleri ve rakamları belirlemek, bazı konuları açıklamak veya hatırlamak için yazılarına bakması gerektiğini hâkime söylerse hâkim, tanığın hemen yazılarına bakmasına ya da hâkimin belirleyeceği duruşmada yeniden dinlenmesine karar verebilir.
+Uyarı — Ateşman artışı yok | NLI ekleme riski
+NLI ileri/geri 0.231591 / 0.379699 | Çelişki 0.006642 / 0.005628 | Ateşman farkı -2.309 | Kopya 0.7097
+Tur 4 — Ancak tanık tarihleri ve rakamları belirlemek ya da bazı konuları açıklamak veya hatırlamak için yazılarına bakmak zorunda olduğunu hâkime söylerse hâkim, tanığın hemen yazılarına bakmasına veya kendisinin belirleyeceği duruşmada tanığı yeniden dinlemeye karar verebilir.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.459646 / 0.310820 | Çelişki 0.024609 / 0.069696 | Ateşman farkı -5.908 | Kopya 0.7353
+Eğitime alınan hedef — yok
+
+M1579 | 130 | çıkarıldı
+Kaynak — Şu kadar ki, bir işverenin bu Kanun kapsamına giren işyerinde çalışmakta olan işçilerin aynı işverenin işyerlerinde bu Kanun kapsamına girmeksizin geçirmiş bulundukları süreler de hesaba katılır.
+Eski hedef — Ancak bu Kanun kapsamındaki bir işyerinde çalışan işçilerin aynı işverenin işyerlerinde bu Kanun kapsamına girmeden geçirdikleri süreler de hesaba katılır.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+İnceleme — Kanun dışında kalan süre aynı işverenin işyerlerinde geçirilmiş olmalı.
+Tur 1 — Ancak bu Kanun kapsamına giren bir işyerinde çalışan işçilerin, aynı işverenin işyerlerinde Kanun kapsamına girmeksizin geçirdikleri süreler de hesaba katılır.
+Uyarı — yüksek örtüşme | NLI ekleme riski
+NLI ileri/geri 0.153507 / 0.389209 | Çelişki 0.019302 / 0.023938 | Ateşman farkı 8.398 | Kopya 0.85
+Tur 2 — Ancak bir işverenin bu Kanun kapsamındaki işyerinde çalışan işçilerin, aynı işverenin işyerlerinde bu Kanuna tabi olmadan geçirdikleri süreler de hesaba katılır.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.104908 / 0.194505 | Çelişki 0.006917 / 0.006304 | Ateşman farkı 7.605 | Kopya 0.6667
+Tur 3 — Ancak bir işverenin bu Kanun kapsamına giren işyerinde çalışan işçilerin, aynı işverenin işyerlerinde bu Kanun kapsamı dışında geçirdikleri süreler de hesaba katılır.
+Uyarı — olumsuzluk | istisna veya koşul ifadesi değişti (dışlama)
+NLI ileri/geri 0.301832 / 0.524386 | Çelişki 0.021879 / 0.012122 | Ateşman farkı 8.473 | Kopya 0.7727
+Tur 4 — Ancak işçinin bu Kanun kapsamındaki bir işyerinde çalışması hâlinde aynı işverenin işyerlerinde bu Kanun kapsamına girmeksizin geçirdiği süreler de hesaba katılır.
+Uyarı — NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.095255 / 0.166825 | Çelişki 0.019394 / 0.017697 | Ateşman farkı 7.605 | Kopya 0.7143
+Eğitime alınan hedef — yok
+
+M1710 | 142 | düzeltildi
+Kaynak — Tasfiye memurları, atadıkları ve hizmete aldıkları kimselerin kanuna, şirket sözleşmesine veya diğer iş görme şartlarını gösteren hükümlere aykırı hareketlerinden dolayı da Türk Borçlar Kanununun 116 ncı maddesi hükmünce, gerek üçüncü kişilere gerek ortaklara karşı müteselsil olarak sorumludurlar.
+Eski hedef — Tasfiye memurları, atadıkları ve işe aldıkları kişilerin yasaya, şirket sözleşmesine veya iş görme şartlarını belirleyen diğer hükümlere aykırı davranışlarından dolayı da müteselsil sorumludur. Bu sorumluluk Türk Borçlar Kanununun 116 ncı maddesi gereği hem üçüncü kişilere hem ortaklara karşı geçerlidir.
+İlk uyarı — NLI ekleme riski
+İnceleme — Sorumluluğun dayanağı, müteselsil niteliği ve iki muhatap birlikte kaldı.
+Tur 1 — Tasfiye memurları, atadıkları ve işe aldıkları kişilerin kanuna, şirket sözleşmesine veya diğer iş görme şartlarını gösteren hükümlere aykırı davranışlarından dolayı da Türk Borçlar Kanununun 116 ncı maddesine göre hem üçüncü kişilere hem de ortaklara karşı müteselsilen sorumludur.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.440655 / 0.440896 | Çelişki 0.033231 / 0.184177 | Ateşman farkı 5.58 | Kopya 0.7273
+Tur 2 — Tasfiye memurları, atadıkları ve hizmete aldıkları kişilerin kanuna, şirket sözleşmesine veya iş görme şartlarını gösteren diğer hükümlere aykırı davranışlarından da Türk Borçlar Kanununun 116 ncı maddesine göre hem üçüncü kişilere hem ortaklara karşı müteselsil olarak sorumludur.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.379432 / 0.629368 | Çelişki 0.240065 / 0.020143 | Ateşman farkı 6.054 | Kopya 0.8125
+Tur 3 — Türk Borçlar Kanununun 116 ncı maddesine göre tasfiye memurları, atadıkları ve işe aldıkları kişilerin kanuna, şirket sözleşmesine veya diğer iş görme şartlarını belirleyen hükümlere aykırı davranışlarından da hem üçüncü kişilere hem de ortaklara karşı müteselsil olarak sorumludur.
+Uyarı — yok
+NLI ileri/geri 0.469109 / 0.415141 | Çelişki 0.118230 / 0.107981 | Ateşman farkı 5.58 | Kopya 0.7273
+Eğitime alınan hedef — Türk Borçlar Kanununun 116 ncı maddesine göre tasfiye memurları, atadıkları ve işe aldıkları kişilerin kanuna, şirket sözleşmesine veya diğer iş görme şartlarını belirleyen hükümlere aykırı davranışlarından da hem üçüncü kişilere hem de ortaklara karşı müteselsil olarak sorumludur.
+
+M1809 | 150 | düzeltildi
+Kaynak — Zarara veya teslimdeki gecikmeye, kasten veya pervasızca bir davranışla ve böyle bir zararın veya gecikmenin meydana gelmesi ihtimalinin bilinciyle işlenmiş bir fiilinin veya ihmalinin sebebiyet verdiği ispat edildiği takdirde taşıyan, 1186 ncı maddede öngörülen sorumluluk sınırlarından yararlanamaz.
+Eski hedef — Taşıyanın kasten veya pervasızca ve zarar ya da gecikme ihtimalinin bilincinde olarak yaptığı bir eylem veya ihmalle zarara ya da teslimde gecikmeye neden olduğu kanıtlanırsa taşıyan 1186 ncı maddedeki sorumluluk sınırlarından yararlanamaz.
+İlk uyarı — NLI kayıp riski
+İnceleme — Kast veya pervasızlık ile zarar veya gecikme ihtimalini bilme ve ispat şartı korundu.
+Tur 1 — Zarara veya teslimde gecikmeye taşıyanın kasten veya pervasızca ve böyle bir zarar veya gecikme ihtimalinin bilincinde olarak yaptığı bir eylemin veya ihmalin yol açtığı kanıtlanırsa taşıyan 1186 ncı maddedeki sorumluluk sınırlarından yararlanamaz.
+Uyarı — yok
+NLI ileri/geri 0.479296 / 0.542471 | Çelişki 0.009500 / 0.005985 | Ateşman farkı 18.054 | Kopya 0.5862
+Eğitime alınan hedef — Zarara veya teslimde gecikmeye taşıyanın kasten veya pervasızca ve böyle bir zarar veya gecikme ihtimalinin bilincinde olarak yaptığı bir eylemin veya ihmalin yol açtığı kanıtlanırsa taşıyan 1186 ncı maddedeki sorumluluk sınırlarından yararlanamaz.
+
+M1917 | 163 | düzeltildi
+Kaynak — Bankalar ile diğer kredi kurumlarının, finansal kiralama ve faktöring gibi finansal şirketlerin, sigorta ve reasürans şirketlerinin, Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ile konsolide finansal tablolarına ilişkin olarak Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunca belirlenmiş idari düzenlemelerde hüküm bulunmayan hâllerde, söz konusu alanları düzenlemek ve denetlemek üzere kurulan kurum, kurul ve kuruluşların özel kanunlarında yer alan hükümler uygulanır.
+Eski hedef — Bankalar ve diğer kredi kurumları, finansal kiralama ve faktöring gibi finansal şirketler, sigorta ve reasürans şirketleri ve Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ile konsolide finansal tabloları için Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunun idari düzenlemelerinde hüküm yoksa bu alanları düzenlemek ve denetlemek için kurulan kurum, kurul ve kuruluşların özel kanunlarındaki hükümler uygulanır.
+İlk uyarı — NLI çelişki riski
+İnceleme — Finansal şirketler örneklerle sınırlandırılmadı. Özel kanunlar iki düzenlemede de hüküm bulunmadığında uygulanıyor.
+Tur 1 — Bankaların, diğer kredi kurumlarının, finansal kiralama ve faktöring gibi finansal şirketlerin, sigorta ve reasürans şirketlerinin ve Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ve konsolide finansal tabloları için Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunun idari düzenlemelerinde hüküm bulunmayan hâllerde bu alanları düzenlemek ve denetlemek için kurulan kurum, kurul ve kuruluşların özel kanunlarındaki kurallar uygulanır.
+Uyarı — yüksek örtüşme | NLI ekleme riski | NLI kayıp riski
+NLI ileri/geri 0.213109 / 0.240881 | Çelişki 0.013057 / 0.012705 | Ateşman farkı 12.741 | Kopya 0.8667
+Tur 2 — Bankalar ve diğer kredi kurumları, finansal kiralama ve faktöring gibi finansal şirketler, sigorta ve reasürans şirketleri ile Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ve konsolide finansal tabloları hakkında Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunun belirlediği idari düzenlemelerde hüküm bulunmayan durumlarda bu alanları düzenleyip denetlemek için kurulan kurum, kurul ve kuruluşların özel kanunlarındaki hükümler uygulanır.
+Uyarı — yok
+NLI ileri/geri 0.472575 / 0.430284 | Çelişki 0.032205 / 0.024371 | Ateşman farkı 10.197 | Kopya 0.8197
+Eğitime alınan hedef — Bankalar ve diğer kredi kurumları, finansal kiralama ve faktöring gibi finansal şirketler, sigorta ve reasürans şirketleri ile Sermaye Piyasası Kanunu kapsamındaki tüm kurumların finansal tabloları ve konsolide finansal tabloları hakkında Türkiye Muhasebe Standartlarında ve Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumunun belirlediği idari düzenlemelerde hüküm bulunmayan durumlarda bu alanları düzenleyip denetlemek için kurulan kurum, kurul ve kuruluşların özel kanunlarındaki hükümler uygulanır.
+
+M1996 | 171 | düzeltildi
+Kaynak — Hâkim, mahkeme veya Cumhuriyet savcısı, şüpheli veya sanığın rızasıyla güvencenin mağdurun haklarını karşılayan veya nafaka borcuna ilişkin bulunan kısımlarının, istedikleri takdirde, mağdura veya nafaka alacaklılarına verilmesini emredebilir.
+Eski hedef — Hâkim, mahkeme veya Cumhuriyet savcısı, şüpheli veya sanığın rızasıyla güvencenin mağdurun haklarını karşılayan veya nafaka borcuna ilişkin kısımlarının, mağdur veya nafaka alacaklıları isterse onlara verilmesini emredebilir.
+İlk uyarı — NLI kayıp riski
+İnceleme — Rıza gösteren kişi ile kendisine verilmesini isteyen hak sahibi ayrıldı.
+Tur 1 — Hâkim, mahkeme veya Cumhuriyet savcısı, şüpheli ya da sanığın rızasıyla, güvencenin mağdurun haklarını karşılayan veya nafaka borcuyla ilgili kısımlarının, istemeleri hâlinde mağdura veya nafaka alacaklılarına verilmesini emredebilir.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.442332 / 0.337659 | Çelişki 0.160867 / 0.237710 | Ateşman farkı 4.464 | Kopya 0.7778
+Tur 2 — Şüpheli veya sanığın rızasıyla hâkim, mahkeme veya Cumhuriyet savcısı, güvencenin mağdurun haklarını karşılayan ya da nafaka borcuna ilişkin bölümlerinin, talep etmeleri hâlinde mağdura veya nafaka alacaklılarına verilmesini emredebilir.
+Uyarı — yok
+NLI ileri/geri 0.337755 / 0.789870 | Çelişki 0.003204 / 0.004490 | Ateşman farkı 5.202 | Kopya 0.7857
+Eğitime alınan hedef — Şüpheli veya sanığın rızasıyla hâkim, mahkeme veya Cumhuriyet savcısı, güvencenin mağdurun haklarını karşılayan ya da nafaka borcuna ilişkin bölümlerinin, talep etmeleri hâlinde mağdura veya nafaka alacaklılarına verilmesini emredebilir.
+
+M2424 | 202 | düzeltildi
+Kaynak — Aksine sözleşme yoksa, gemiciliğin olağan ve olağanüstü giderleri, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve bunlara benzer hizmetlere ilişkin resim ile ücretleri ödemek ve bu giderleri doğuran sebeplere ilişkin önlemleri almak, navlun sözleşmesi hükümlerine göre yükümlü olmasa bile, yalnız taşıyana düşer.
+Eski hedef — Aksine sözleşme yoksa gemiciliğin olağan ve olağanüstü giderlerini, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlerin resim ve ücretlerini ödemek ve bu giderlere yol açan nedenlere karşı önlem almak yalnızca taşıyana düşer. Navlun sözleşmesine göre yükümlü olmasa bile bu kural geçerlidir.
+İlk uyarı — NLI kayıp riski
+İnceleme — Aksine sözleşme ve navlun sözleşmesi kayıtları hem giderlere hem önlemlere bağlandı.
+Tur 1 — Aksine sözleşme yoksa gemiciliğin olağan ve olağanüstü giderlerini, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlerin resim ve ücretlerini ödemek ve bu giderlerin nedenlerine karşı önlem almak, navlun sözleşmesine göre yükümlü olmasa bile yalnız taşıyana düşer.
+Uyarı — NLI çelişki riski
+NLI ileri/geri 0.339844 / 0.286006 | Çelişki 0.159918 / 0.183904 | Ateşman farkı 12.045 | Kopya 0.7692
+Tur 2 — Aksine sözleşme yoksa gemiciliğin olağan ve olağanüstü masraflarını, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlere ait resim ve ücretleri ödemek ve bu masraflara yol açan nedenlerle ilgili önlemleri almak, navlun sözleşmesine göre yükümlü olmasa bile yalnız taşıyana düşer.
+Uyarı — NLI kayıp riski
+NLI ileri/geri 0.283857 / 0.099526 | Çelişki 0.004532 / 0.003869 | Ateşman farkı 6.57 | Kopya 0.7857
+Tur 3 — Aksine sözleşme yoksa navlun sözleşmesine göre yükümlü olmasa bile yalnız taşıyan, gemiciliğin olağan ve olağanüstü giderlerini, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlerin resim ve ücretlerini ödemek ve bu giderlere yol açan nedenlere karşı önlem almak zorundadır.
+Uyarı — yok
+NLI ileri/geri 0.512901 / 0.276026 | Çelişki 0.131485 / 0.042052 | Ateşman farkı 9.413 | Kopya 0.6829
+Eğitime alınan hedef — Aksine sözleşme yoksa navlun sözleşmesine göre yükümlü olmasa bile yalnız taşıyan, gemiciliğin olağan ve olağanüstü giderlerini, özellikle kılavuz, liman, fener, römorkaj, karantina, buz kırdırma ve benzeri hizmetlerin resim ve ücretlerini ödemek ve bu giderlere yol açan nedenlere karşı önlem almak zorundadır.
+
+M2661 | 223 | çıkarıldı
+Kaynak — Yağma ve nitelikli yağma hariç, bu bölümde yer alan suçların; a) Haklarında ayrılık kararı verilmemiş eşlerden birinin, b) Üstsoy veya altsoyunun veya bu derecede kayın hısımlarından birinin veya evlat edinen veya evlatlığın, c) Aynı konutta beraber yaşayan kardeşlerden birinin, Zararına olarak işlenmesi halinde, ilgili akraba hakkında cezaya hükmolunmaz.
+Eski hedef — Yağma ve nitelikli yağma hariç, bu bölümdeki suçlar aşağıdaki kişilerden birinin zararına işlenirse ilgili akrabaya ceza verilmez. Bu kişiler a) haklarında ayrılık kararı verilmemiş eşler, b) üstsoy veya altsoy, aynı derecedeki kayın hısımları, evlat edinen veya evlatlık, c) aynı konutta birlikte yaşayan kardeşlerdir.
+İlk uyarı — NLI ekleme riski | NLI kayıp riski
+İnceleme — İki suç istisnası, eşler için ayrılık kararı ve kardeşler için aynı konutta yaşama şartı korundu.
+Tur 1 — Yağma ve nitelikli yağma hariç, bu bölümdeki suçlar a) haklarında ayrılık kararı verilmemiş eşlerden birinin, b) üstsoy veya altsoydan ya da bu derecedeki kayın hısımlarından birinin, evlat edinenin veya evlatlığın, c) aynı konutta birlikte yaşayan kardeşlerden birinin zararına işlenirse ilgili akrabaya ceza verilmez.
+Uyarı — Ateşman artışı yok
+NLI ileri/geri 0.449944 / 0.555738 | Çelişki 0.058422 / 0.031032 | Ateşman farkı -49.162 | Kopya 0.7
+Tur 2 — Yağma ve nitelikli yağma hariç, bu bölümdeki suçlardan biri aşağıda sayılan kişilerin zararına işlenirse ilgili akrabaya ceza verilmez. Bu kapsama a) haklarında ayrılık kararı verilmemiş eşlerden biri, b) üstsoy veya altsoy ya da bu derecede kayın hısımlarından biri, evlat edinen veya evlatlık, c) aynı konutta beraber yaşayan kardeşlerden biri girer.
+Uyarı — NLI ekleme riski
+NLI ileri/geri 0.192769 / 0.472407 | Çelişki 0.130297 / 0.024110 | Ateşman farkı 2.546 | Kopya 0.5957
+Tur 3 — Yağma ve nitelikli yağma hariç, bu bölümdeki suçlar şu kişilerden birinin zararına işlenirse ilgili akrabaya ceza verilmez. Bunlar a) haklarında ayrılık kararı verilmemiş eşler, b) üstsoy veya altsoy ya da bu derecede kayın hısımları, evlat edinen veya evlatlık, c) aynı konutta beraber yaşayan kardeşlerdir.
+Uyarı — NLI ekleme riski | NLI kayıp riski | NLI çelişki riski
+NLI ileri/geri 0.210037 / 0.218323 | Çelişki 0.214025 / 0.266615 | Ateşman farkı 12.677 | Kopya 0.6098
+Tur 4 — Yağma ve nitelikli yağma hariç, bu bölümdeki suçlar şu kişilerden birinin zararına işlenirse ilgili akrabaya ceza verilmez. Bu kişiler haklarında ayrılık kararı verilmemiş eşler, üstsoy veya altsoy ya da aynı derecede kayın hısımları, evlat edinen veya evlatlık ve aynı konutta birlikte yaşayan kardeşlerdir.
+Uyarı — bent işaretleri, sırası veya içeriği değişti | NLI kayıp riski
+NLI ileri/geri 0.684721 / 0.126010 | Çelişki 0.010440 / 0.002959 | Ateşman farkı 10.69 | Kopya 0.6047
+Eğitime alınan hedef — yok

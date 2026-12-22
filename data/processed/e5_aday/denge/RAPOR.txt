@@ -1,0 +1,66 @@
+E5 | Eğitim dağılımı ve örnekleme deneyi | 18 Aralık 2026
+
+2.307 farklı eğitim çifti, 8 kanun ve 1.495 farklı kanun-madde eşleşmesi
+incelendi. Kanun numarası konu için yaklaşık gösterge olarak kullanıldı.
+Her cümlenin alt konusu ayrıca etiketlenmedi. Eğitim başlatılmadı.
+
+Bulgular
+- Medyan kaynak uzunluğu 23, hedef uzunluğu 21 kelime. Boşlukla ayrılan
+  birimler sayıldı. 59 kaynağın uzunluğu en az 50 kelime.
+- 40 veya daha fazla kelime içeren 213 kaynağın 77'si ticaret hukukundan.
+  İş hukukunda 17, tüketici hukukunda 9 böyle örnek var.
+- 1.113 hedef en az %10 kısalıyor. 49 hedef en az %10 uzuyor.
+  Kalan 1.145 hedefin uzunluğu kaynağa yakın. Uzama tek başına hata sayılmaz.
+- 310 hedefte cümle sonu işareti sayısı arttı. Nokta, soru ve ünlemden
+  sonra boşluk veya metin sonu arandı. Kısaltma ve listeler ölçümü etkileyebilir.
+- Medyan Ateşman artışı 12,67 puan. Önceki filtre zaten pozitif artış
+  aradığı için bu sonuç model başarısını ölçmez.
+- Hedefteki atıf dışı sözcüklerin kaynakta aynen bulunma oranının medyanı
+  %64,71. 31 çiftte oran en az %85. Bunlardan 7'si ayrıca uyarılı.
+  Yüksek örtüşme bazen terim korumasından kaynaklanır.
+- Tüm örneklerde harici_v2 kaynak etiketi var. Farklı üreticilerin dil
+  çeşitliliği bu etiketle değerlendirilemez.
+- İş ve tüketici hukukundaki eksik temsil ilk modern eğitim havuzunda da
+  görülüyor. Başlangıçta 152 ve 108 örnek vardı. Yeni kaynak toplamada bu
+  iki alanda farklı maddelere ve özellikle uzun cümlelere öncelik verilmeli.
+
+Gösterim payı                         Ham       Plan
+Medeni hukuk                          %15,95    %14,79
+İş hukuku                              %6,24     %7,95
+Tüketici hukuku                        %4,51     %5,83
+40 kelime ve üzeri                     %9,23    %10,46
+Cümle sonu sayısı artanlar            %13,44    %14,62
+Önceki denetimde uyarısı sürenler      %9,80     %9,49
+
+Yöntem
+Her alan için başlangıç hedefi mevcut pay ile %12,5'in ortasıdır.
+40 kelime ve üzeri kaynaklara 1,20 ve cümle sonu sayısı artanlara 1,12
+çarpanı uygulandı. Bunlar deneysel tercihler. Uyarılı 226 çift, sözcük
+örtüşmesi en az %85 olanlar ve beş veya daha çok örneği bulunan maddeler
+için üst sınır sekiz gösterim. Diğerleri için üst sınır 12 gösterim.
+Ölçekleme ve birikimli yuvarlama sonunda toplam 18.456 gösterim elde edildi.
+Her çift sekiz turda 7–12 kez görülüyor. Her turda 2.307 gösterim var.
+Her turda her örneğin bulunması garanti edilmez. Erken durdurmada oranlar
+değişebilir. Aynı kaynağı daha sık görmek yeni metin çeşitliliği sağlamaz.
+
+Dosyalar
+- profil.csv her çiftin ölçümlerini, ağırlığını ve gösterim sayısını içerir.
+- dagilim.csv tüm grupların, alan_uzunluk.csv alan ve uzunluk kesişimlerinin
+  özetidir. plan_yuzde sütunu tüm gösterimler içindeki payı verir.
+- yuksek_ortusme.csv kontrol için ayrılan 31 çiftin metnini içerir.
+- egitim_agirlikli.csv önceki 2.307 çifte agirlik sütunu ekler.
+- tur_plani.csv sekiz turun sıralı kayıt kimliklerini içerir.
+
+Kullanım
+Tek bir yöntem seçilmeli. Önerilen deneyde her tur için tur_plani.csv
+içindeki id değerleri sıra ile v2 eğitim dosyasına bağlanır. Satır tekrarı
+bu planda kasıtlıdır. Ayrıca ağırlık uygulanmaz. Alternatif olarak her
+çift için ortalama kayıp agirlik değeriyle çarpılabilir. Bu iki yöntem
+aynı optimizasyon adımlarını üretmez. Mevcut Colab betiği bu dosyaları
+otomatik kullanmaz. E5 öncesi karşılaştırmada aynı 2.307 çifti düz ve
+planlı örneklemeyle, eşit güncelleme bütçesinde ayrı ayrı ölçmek gerekir.
+Model seçimi için doğrulama verisi kullanılmalı. Test ölçümü sona saklanmalı.
+
+Yeniden üretim
+python -X utf8 -B -m scripts.e5_denge
+CSV tabloları yenilenir. Bu rapor sabit v2 dosyasına aittir.

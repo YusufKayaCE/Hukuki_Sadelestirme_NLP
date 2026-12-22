@@ -1,0 +1,1467 @@
+﻿E5 | 83 izleme ve 59 ayrılmış çift
+düzeltildi — 70
+korundu — 12
+çıkarıldı — 1
+düzeltilip eklendi — 57
+dışarıda kaldı — 2
+Eğitim 2914 → 2970. Doğrulama 436, değişmedi.
+Yeni metin ölçümü 189. Değişmeyenler için kayıtlı NLI kullanıldı.
+Kabul için son öneride tüm proje kontrolleri uyarısız olmalı. Otomatik ret tek başına hukuki hata kanıtı değildir.
+Hukukçu doğrulaması yapılmadı. Eğitim başlatılmadı. Test verisi pakete alınmadı.
+Önceki eğitim SHA-256 faaed59f6413ffbd365faaa6101bef1e0c682e3f1307c474326a9bf45da80d1a
+Yeni eğitim SHA-256 146c4e8f15edb8bd9a2388a00678d43c2df07827e89e3605c394212361dfadac
+
+1 | M0014 | 6100 md. 94 | izleme | düzeltildi
+Kaynak — Bu takdirde hâkim, tayin ettiği kesin süreye konu olan işlemi hiçbir duraksamaya yer vermeyecek şekilde açıklar ve süreye uyulmamasının hukuki sonuçlarını açıkça tutanağa geçirerek ihtar eder.
+Eski hedef — Bu durumda hâkim, verdiği kesin sürede yapılacak işlemi hiçbir şüphe bırakmayacak biçimde açıklar. Ayrıca süreye uyulmamasının hukuki sonuçlarını tutanağa açıkça yazdırır ve bildirir.
+Gerekçe — İhtarın tutanağa geçirilmesi ve uyarı birlikte
+tur_1 — Bu durumda hâkim, verdiği kesin sürede yapılacak işlemi hiçbir şüphe bırakmayacak biçimde açıklar. Ayrıca süreye uyulmamasının hukuki sonuçlarını tutanağa açıkça yazar ve ihtar eder.
+Uyarı — yok
+NLI 0.774371 / 0.957054, çelişki 0.003497 / 0.001792, Ateşman farkı 33.71, örtüşme 0.625
+Eğitim hedefi — Bu durumda hâkim, verdiği kesin sürede yapılacak işlemi hiçbir şüphe bırakmayacak biçimde açıklar. Ayrıca süreye uyulmamasının hukuki sonuçlarını tutanağa açıkça yazar ve ihtar eder.
+
+2 | M0064 | 5237 md. 115 | izleme | düzeltildi
+Kaynak — Dini inancın gereğinin yerine getirilmesinin veya dini ibadet veya ayinlerin bireysel ya da toplu olarak yapılmasının, cebir veya tehdit kullanılarak ya da hukuka aykırı başka bir davranışla engellenmesi hâlinde, fail hakkında birinci fıkraya göre cezaya hükmolunur.
+Eski hedef — Zor kullanma, tehdit ya da hukuka aykırı başka bir davranışla dini inancın gereğinin yapılması veya dini ibadet ve ayinlerin tek başına ya da topluca yapılması engellenirse fail ceza alır. Bu durumda fail hakkında birinci fıkraya göre ceza verilir.
+Gerekçe — Cebir ile tehdit alternatif, tek yaptırım
+tur_1 — Cebir, tehdit ya da hukuka aykırı başka bir davranışla dini inancın gereğinin yerine getirilmesi veya dini ibadet ya da ayinlerin tek başına veya topluca yapılması engellenirse faile birinci fıkraya göre ceza verilir.
+Uyarı — yok
+NLI 0.809901 / 0.603836, çelişki 0.006481 / 0.006865, Ateşman farkı 17.83, örtüşme 0.7
+Eğitim hedefi — Cebir, tehdit ya da hukuka aykırı başka bir davranışla dini inancın gereğinin yerine getirilmesi veya dini ibadet ya da ayinlerin tek başına veya topluca yapılması engellenirse faile birinci fıkraya göre ceza verilir.
+
+3 | M0238 | 6098 md. 46 | izleme | düzeltildi
+Kaynak — Yetkisiz temsilcinin kendisiyle işlem yaptığı diğer taraf, temsil olunandan, uygun bir süre içinde bu hukuki işlemi onayıp onamayacağını bildirmesini isteyebilir.
+Eski hedef — Yetkisiz temsilciyle işlem yapan karşı taraf, temsil olunandan uygun bir süre içinde bu işleme onay verip vermeyeceğini bildirmesini isteyebilir.
+Gerekçe — Onayın konusu hukuki işlem
+tur_1 — Yetkisiz temsilciyle işlem yapan karşı taraf, temsil olunandan uygun bir süre içinde bu hukuki işleme onay verip vermeyeceğini bildirmesini isteyebilir.
+Uyarı — yok
+NLI 0.875688 / 0.731164, çelişki 0.008274 / 0.018469, Ateşman farkı 10.04, örtüşme 0.65
+Eğitim hedefi — Yetkisiz temsilciyle işlem yapan karşı taraf, temsil olunandan uygun bir süre içinde bu hukuki işleme onay verip vermeyeceğini bildirmesini isteyebilir.
+
+4 | M0271 | 5271 md. 148 | izleme | düzeltildi
+Kaynak — Bunu engelleyici nitelikte kötü davranma, işkence, ilâç verme, yorma, aldatma, cebir veya tehditte bulunma, bazı araçları kullanma gibi bedensel veya ruhsal müdahaleler yapılamaz.
+Eski hedef — Bunu engelleyecek biçimde kötü davranma, işkence, ilaç verme, yorma, kandırma, zor kullanma, tehdit veya bazı araçları kullanma gibi bedensel ya da ruhsal müdahaleler yapılamaz.
+Gerekçe — Müdahale listesinde cebir korunmalı
+tur_1 — Bunu engelleyecek biçimde kötü davranma, işkence, ilaç verme, yorma, kandırma, cebir veya tehdit veya bazı araçları kullanma gibi bedensel ya da ruhsal müdahaleler yapılamaz.
+Uyarı — yok
+NLI 0.541578 / 0.340534, çelişki 0.119312 / 0.097843, Ateşman farkı 7.14, örtüşme 0.708
+Eğitim hedefi — Bunu engelleyecek biçimde kötü davranma, işkence, ilaç verme, yorma, kandırma, cebir veya tehdit veya bazı araçları kullanma gibi bedensel ya da ruhsal müdahaleler yapılamaz.
+
+5 | M0287 | 4721 md. 563 | izleme | düzeltildi
+Kaynak — Tenkis, mirasbırakanın arzusunun başka türlü olduğu tasarruftan anlaşılmadıkça, mirasçı atanması yoluyla veya diğer bir ölüme bağlı tasarrufla elde edilen kazandırmaların tamamında, orantılı olarak yapılır.
+Eski hedef — Mirasbırakanın başka türlü istediği tasarruftan anlaşılmadıkça, mirasçı atama yoluyla ya da başka bir ölüme bağlı tasarrufla kazanılanların tümünde orantılı olarak tenkis yapılır.
+Gerekçe — Kazandırma ve orantılı tenkis
+tur_1 — Mirasbırakanın başka türlü istediği tasarruftan anlaşılmadıkça, mirasçı atama yoluyla ya da başka bir ölüme bağlı tasarrufla elde edilen tüm kazandırmalarda orantılı olarak tenkis yapılır.
+Uyarı — yok
+NLI 0.854580 / 0.849614, çelişki 0.004916 / 0.005299, Ateşman farkı 11.72, örtüşme 0.75
+Eğitim hedefi — Mirasbırakanın başka türlü istediği tasarruftan anlaşılmadıkça, mirasçı atama yoluyla ya da başka bir ölüme bağlı tasarrufla elde edilen tüm kazandırmalarda orantılı olarak tenkis yapılır.
+
+6 | M0324 | 6098 md. 377 | izleme | düzeltildi
+Kaynak — Aksine anlaşma veya yerel âdet yoksa kiracı, kiralanan hayvanların uğradığı bir zarardan, bu zararın, korumada dikkat ve özen gösterildiği hâlde meydana gelmiş olduğunu ispat etmedikçe sorumludur.
+Eski hedef — Aksine anlaşma ya da yerel alışkanlık yoksa kiracı, kiralanan hayvanlarda çıkan bir zararın, bakımda özen gösterdiği hâlde oluştuğunu kanıtlamadıkça bu zarardan sorumludur.
+Gerekçe — Yerel âdet, korumada dikkat ve özen
+tur_1 — Aksine anlaşma veya yerel âdet yoksa kiracı, kiralanan hayvanların uğradığı zarardan sorumludur. Kiracı, korumada dikkat ve özen gösterildiği hâlde zararın doğduğunu kanıtlarsa sorumlu olmaz.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul) | NLI ekleme riski | NLI kayıp riski
+NLI 0.138629 / 0.139525, çelişki 0.029536 / 0.014503, Ateşman farkı 28.94, örtüşme 0.833
+tur_4 — Aksine anlaşma ya da yerel âdet yoksa kiracı, kiralanan hayvanların korunmasında dikkat ve özen gösterildiği hâlde zararın oluştuğunu kanıtlamadıkça bu zarardan sorumludur.
+Uyarı — NLI ekleme riski
+NLI 0.226591 / 0.525293, çelişki 0.003196 / 0.005789, Ateşman farkı 4.82, örtüşme 0.773
+tur_5 — Aksine anlaşma veya yerel âdet yoksa kiracı, kiralanan hayvanların uğradığı zararın, korumada dikkat ve özen gösterilmesine rağmen doğduğunu kanıtlamadıkça zarardan sorumludur.
+Uyarı — Ateşman artışı yok
+NLI 0.419106 / 0.392426, çelişki 0.001054 / 0.001987, Ateşman farkı -1.96, örtüşme 0.81
+tur_6 — Aksine anlaşma veya yerel âdet yoksa kiracı, kiralanan hayvanların zarar görmesinden, korumada dikkat ve özen gösterildiği hâlde zararın oluştuğunu ispat etmedikçe sorumludur.
+Uyarı — yüksek örtüşme
+NLI 0.717113 / 0.594404, çelişki 0.011407 / 0.021258, Ateşman farkı 2.99, örtüşme 0.864
+tur_7 — Aksine anlaşma ya da yerel âdet yoksa kiracı, kiraladığı hayvanların gördüğü zarardan, onları korurken dikkat ve özen gösterildiği hâlde zararın doğduğunu kanıtlamadıkça sorumludur.
+Uyarı — yok
+NLI 0.393577 / 0.595372, çelişki 0.013705 / 0.005380, Ateşman farkı 2.05, örtüşme 0.652
+Eğitim hedefi — Aksine anlaşma ya da yerel âdet yoksa kiracı, kiraladığı hayvanların gördüğü zarardan, onları korurken dikkat ve özen gösterildiği hâlde zararın doğduğunu kanıtlamadıkça sorumludur.
+
+7 | M0387 | 6098 md. 438 | izleme | düzeltildi
+Kaynak — Belirli süreli hizmet sözleşmesinde işçinin hizmet sözleşmesinin sona ermesi yüzünden tasarruf ettiği miktar ile başka bir işten elde ettiği veya bilerek elde etmekten kaçındığı gelir, tazminattan indirilir.
+Eski hedef — Belirli süreli iş sözleşmesi bittiği için işçinin artırdığı tutar ile başka bir işten kazandığı veya bilerek kazanmaktan kaçındığı gelir, tazminattan düşülür.
+Gerekçe — Tasarruf ile gelir artışı farklı
+tur_1 — Belirli süreli hizmet sözleşmesi bittiği için işçinin tasarruf ettiği tutar ile başka bir işten kazandığı veya bilerek kazanmaktan kaçındığı gelir, tazminattan düşülür.
+Uyarı — NLI çelişki riski
+NLI 0.927552 / 0.682296, çelişki 0.024765 / 0.191735, Ateşman farkı 13.25, örtüşme 0.682
+tur_4 — Belirli süreli hizmet sözleşmesinde, işçinin sözleşme bittiği için tasarruf ettiği miktar tazminattan düşülür. İşçinin başka bir işten kazandığı veya bilerek kazanmaktan kaçındığı gelir de tazminattan düşülür.
+Uyarı — yok
+NLI 0.849292 / 0.676688, çelişki 0.006844 / 0.011897, Ateşman farkı 33.79, örtüşme 0.692
+Eğitim hedefi — Belirli süreli hizmet sözleşmesinde, işçinin sözleşme bittiği için tasarruf ettiği miktar tazminattan düşülür. İşçinin başka bir işten kazandığı veya bilerek kazanmaktan kaçındığı gelir de tazminattan düşülür.
+
+8 | M0410 | 5271 md. 335 | izleme | korundu
+Kaynak — İlan yapılıncaya kadar, Ceza Muhakemesi Kanununun 253 üncü maddesinde bu Kanunla yapılan değişiklik öncesinde öngörülen usule göre belirlenen uzlaştırmacılardan görevlendirme yapılmasına devam olunur ve bu uzlaştırmacılar görevlerini tamamlar.
+Eski hedef — İlan yapılana kadar, Ceza Muhakemesi Kanununun 253 üncü maddesinde bu Kanunla yapılan değişiklikten önceki yolla seçilen uzlaştırmacılara görev verilmeye devam edilir ve onlar görevlerini bitirir.
+Gerekçe — Görev verme görevlendirmeyi karşılıyor
+tur_1 — İlan yapılana kadar, Ceza Muhakemesi Kanununun 253 üncü maddesinde bu Kanunla yapılan değişiklikten önceki yolla seçilen uzlaştırmacılara görev verilmeye devam edilir ve onlar görevlerini bitirir.
+Uyarı — yok
+NLI 0.837876 / 0.9677, çelişki 0.005596 / 0.001709, Ateşman farkı 20.85, örtüşme 0.5
+Eğitim hedefi — İlan yapılana kadar, Ceza Muhakemesi Kanununun 253 üncü maddesinde bu Kanunla yapılan değişiklikten önceki yolla seçilen uzlaştırmacılara görev verilmeye devam edilir ve onlar görevlerini bitirir.
+
+9 | M0427 | 5237 md. 128 | izleme | düzeltildi
+Kaynak — Yargı mercileri veya idari makamlar nezdinde yapılan yazılı veya sözlü başvuru, iddia ve savunmalar kapsamında, kişilerle ilgili olarak somut isnadlarda ya da olumsuz değerlendirmelerde bulunulması halinde, ceza verilmez.
+Eski hedef — Yargı makamları veya idari makamlar önünde yapılan yazılı ya da sözlü başvuru, iddia ve savunmalarda kişiler hakkında somut suçlamalar veya olumsuz görüşler ileri sürülmesi hâlinde ceza verilmez.
+Gerekçe — Somut isnat suçlamaya daraltılmamalı
+tur_1 — Yargı makamları veya idari makamlar önünde yapılan yazılı ya da sözlü başvuru, iddia ve savunmalarda kişiler hakkında somut isnatlarda ya da olumsuz değerlendirmelerde bulunulması hâlinde ceza verilmez.
+Uyarı — yok
+NLI 0.896266 / 0.907334, çelişki 0.005196 / 0.004482, Ateşman farkı 8.61, örtüşme 0.741
+Eğitim hedefi — Yargı makamları veya idari makamlar önünde yapılan yazılı ya da sözlü başvuru, iddia ve savunmalarda kişiler hakkında somut isnatlarda ya da olumsuz değerlendirmelerde bulunulması hâlinde ceza verilmez.
+
+10 | M0699 | 4721 md. 715 | izleme | korundu
+Kaynak — Aksi ispatlanmadıkça, yararı kamuya ait sular ile kayalar, tepeler, dağlar, buzullar gibi tarıma elverişli olmayan yerler ve bunlardan çıkan kaynaklar, kimsenin mülkiyetinde değildir ve hiçbir şekilde özel mülkiyete konu olamaz.
+Eski hedef — Aksi kanıtlanmadıkça, yararı kamuya ait sular ile kayalar, tepeler, dağlar, buzullar gibi tarıma uygun olmayan yerler ve bunlardan çıkan kaynaklar kimsenin malı değildir ve hiçbir biçimde özel mülkiyet konusu olamaz.
+Gerekçe — Tarıma uygun olmayan karşılığı kapsamı koruyor
+tur_1 — Aksi kanıtlanmadıkça, yararı kamuya ait sular ile kayalar, tepeler, dağlar, buzullar gibi tarıma uygun olmayan yerler ve bunlardan çıkan kaynaklar kimsenin malı değildir ve hiçbir biçimde özel mülkiyet konusu olamaz.
+Uyarı — yok
+NLI 0.36089 / 0.61248, çelişki 0.013696 / 0.004568, Ateşman farkı 6.7, örtüşme 0.8
+Eğitim hedefi — Aksi kanıtlanmadıkça, yararı kamuya ait sular ile kayalar, tepeler, dağlar, buzullar gibi tarıma uygun olmayan yerler ve bunlardan çıkan kaynaklar kimsenin malı değildir ve hiçbir biçimde özel mülkiyet konusu olamaz.
+
+11 | M0710 | 5237 md. 116 | izleme | düzeltildi
+Kaynak — Fiilin, cebir veya tehdit kullanılmak suretiyle ya da gece vakti işlenmesi halinde, bir yıldan üç yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Eylem zor kullanma ya da tehditle veya gece vakti işlenirse bir yıldan üç yıla kadar hapis cezası verilir.
+Gerekçe — Cebir ile gece vakti alternatif
+tur_1 — Eylem cebir veya tehditle veya gece vakti işlenirse bir yıldan üç yıla kadar hapis cezası verilir.
+Uyarı — yok
+NLI 0.891281 / 0.963144, çelişki 0.003918 / 0.001929, Ateşman farkı 18.98, örtüşme 0.688
+Eğitim hedefi — Eylem cebir veya tehditle veya gece vakti işlenirse bir yıldan üç yıla kadar hapis cezası verilir.
+
+12 | M0809 | 6102 md. 1533 | izleme | düzeltildi
+Kaynak — Dördüncü fıkra uyarınca yapılan ihtar ve ilana rağmen, süresi içinde cevap vermeyen veya tasfiye memurunu bildirmeyen yahut durumunu kanuna uygun hâle getirmeyen veya faaliyette bulunduğunu adres ve kanıtlarıyla birlikte bildirmeyen şirket ve kooperatiflerin unvanı ticaret sicilinden resen silinir.
+Eski hedef — Dördüncü fıkraya göre yapılan uyarı ve ilana karşın süresi içinde yanıt vermeyen, tasfiye memurunu bildirmeyen, durumunu yasaya uygun yapmayan veya çalıştığını adres ve kanıtlarıyla bildirmeyen şirket ve kooperatiflerin adı ticaret sicilinden resen silinir.
+Gerekçe — İhtar, ilan ve sicildeki unvan
+tur_1 — Dördüncü fıkraya göre yapılan ihtar ve ilana karşın süresi içinde yanıt vermeyen, tasfiye memurunu bildirmeyen, durumunu kanuna uygun hâle getirmeyen veya faaliyette bulunduğunu adres ve kanıtlarıyla bildirmeyen şirket ve kooperatiflerin unvanı ticaret sicilinden resen silinir.
+Uyarı — yüksek örtüşme
+NLI 0.868346 / 0.751459, çelişki 0.004273 / 0.006455, Ateşman farkı 6.77, örtüşme 0.909
+tur_4 — Dördüncü fıkraya göre yapılan ihtar ve ilana rağmen zamanında cevap vermeyen, tasfiye memurunu bildirmeyen, durumunu yasaya uygun duruma getirmeyen veya faaliyetini sürdürdüğünü adres ve kanıtlarıyla bildirmeyen şirket ve kooperatiflerin unvanı ticaret sicilinden resen silinir.
+Uyarı — yok
+NLI 0.560304 / 0.756526, çelişki 0.007144 / 0.006927, Ateşman farkı 5.84, örtüşme 0.812
+Eğitim hedefi — Dördüncü fıkraya göre yapılan ihtar ve ilana rağmen zamanında cevap vermeyen, tasfiye memurunu bildirmeyen, durumunu yasaya uygun duruma getirmeyen veya faaliyetini sürdürdüğünü adres ve kanıtlarıyla bildirmeyen şirket ve kooperatiflerin unvanı ticaret sicilinden resen silinir.
+
+13 | M0831 | 5237 md. 117 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak, işçiyi veya işverenlerini ücretleri azaltıp çoğaltmaya veya evvelce kabul edilenlerden başka koşullar altında anlaşmalar kabulüne zorlayan ya da bir işin durmasına, sona ermesine veya durmanın devamına neden olan kişiye altı aydan üç yıla kadar hapis cezası verilir.
+Eski hedef — Zor kullanarak ya da tehdit ederek işçiyi veya işvereni ücretleri düşürmeye, artırmaya veya öncekinden başka şartlarda anlaşma yapmaya zorlayan ya da bir işin durmasına, bitmesine veya durmanın sürmesine yol açan kişiye altı aydan üç yıla kadar hapis cezası verilir.
+Gerekçe — İşverenlerin çoğulluğu ve anlaşmayı kabul
+tur_1 — Cebir veya tehditle işçiyi veya işverenlerini ücretleri düşürmeye, artırmaya veya önceden kabul edilenden farklı şartlarda anlaşmaları kabul etmeye zorlayan ya da bir işin durmasına, bitmesine veya durmanın sürmesine yol açan kişiye altı aydan üç yıla kadar hapis cezası verilir.
+Uyarı — NLI çelişki riski
+NLI 0.412469 / 0.325643, çelişki 0.122211 / 0.199314, Ateşman farkı 6.85, örtüşme 0.667
+tur_4 — Cebir veya tehdit kullanarak işçiyi veya işverenlerini ücretleri azaltmaya ya da artırmaya veya eskiden kabul edilenden farklı koşullarda anlaşmaları kabule zorlayan ya da bir işin durmasına, bitmesine veya durmanın sürmesine yol açan kişiye altı aydan üç yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.332366 / 0.356796, çelişki 0.010521 / 0.009772, Ateşman farkı 5.92, örtüşme 0.7
+Eğitim hedefi — Cebir veya tehdit kullanarak işçiyi veya işverenlerini ücretleri azaltmaya ya da artırmaya veya eskiden kabul edilenden farklı koşullarda anlaşmaları kabule zorlayan ya da bir işin durmasına, bitmesine veya durmanın sürmesine yol açan kişiye altı aydan üç yıla kadar hapis verilir.
+
+14 | M0883 | 6102 md. 178 | izleme | düzeltildi
+Kaynak — Eski işveren ile devralan, işçinin bölünmeden evvel muaccel olmuş alacakları ile hizmet sözleşmesinin normal olarak sona ereceği veya işçinin itirazı sebebiyle sona erdiği tarihe kadar geçen sürede muaccel olacak alacaklarından müteselsilen sorumludur.
+Eski hedef — Eski işveren ile devralan, işçinin bölünmeden önce muaccel olmuş alacakları ile iş sözleşmesinin olağan biçimde biteceği ya da işçinin itirazıyla bittiği güne kadar geçen sürede muaccel olacak alacaklarından müteselsilen sorumludur.
+Gerekçe — Hizmet sözleşmesi ve müteselsil sorumluluk
+tur_1 — Eski işveren ile devralan, işçinin bölünmeden önce muaccel olmuş alacakları ile hizmet sözleşmesinin olağan biçimde biteceği ya da işçinin itirazıyla bittiği güne kadar geçen sürede muaccel olacak alacaklarından müteselsilen sorumludur.
+Uyarı — yok
+NLI 0.980080 / 0.712232, çelişki 0.000784 / 0.007756, Ateşman farkı 6.39, örtüşme 0.7
+Eğitim hedefi — Eski işveren ile devralan, işçinin bölünmeden önce muaccel olmuş alacakları ile hizmet sözleşmesinin olağan biçimde biteceği ya da işçinin itirazıyla bittiği güne kadar geçen sürede muaccel olacak alacaklarından müteselsilen sorumludur.
+
+15 | M0977 | 6100 md. 340 | izleme | düzeltildi
+Kaynak — Adli yardımdan yararlanan kişi için mahkemenin talebi üzerine baro tarafından görevlendirilen avukatın ücreti, yargılama gideri olarak Hazineden ödenir.
+Eski hedef — Hazineden yargılama gideri olarak ödenen ücret, adli yardımdan yararlanan kişi için mahkeme isteğiyle baronun atadığı avukatın ücretidir.
+Gerekçe — Baronun görevlendirmesi ve ödeme yönü
+tur_1 — Mahkemenin isteği üzerine baronun adli yardımdan yararlanan kişi için görevlendirdiği avukatın ücreti Hazineden yargılama gideri olarak ödenir.
+Uyarı — yok
+NLI 0.912629 / 0.983759, çelişki 0.004622 / 0.001204, Ateşman farkı 1.82, örtüşme 0.824
+Eğitim hedefi — Mahkemenin isteği üzerine baronun adli yardımdan yararlanan kişi için görevlendirdiği avukatın ücreti Hazineden yargılama gideri olarak ödenir.
+
+16 | M1000 | 4721 md. 815 | izleme | düzeltildi
+Kaynak — Yerel âdetlere göre iyi bir yönetimin gereği olduğu takdirde intifa hakkı sahibi, malikin lehine malı yangına ve diğer tehlikelere karşı sigorta ettirmekle yükümlüdür.
+Eski hedef — Yerel örfe göre iyi bir yönetim için gerekirse, intifa hakkı sahibi malı yangın ve başka risklere karşı mal sahibi yararına sigorta ettirmek zorundadır.
+Gerekçe — Yerel âdet ve malik yararı
+tur_1 — Yerel âdetlere göre iyi bir yönetim için gerekirse, intifa hakkı sahibi malı yangın ve başka risklere karşı mal sahibi yararına sigorta ettirmek zorundadır.
+Uyarı — yok
+NLI 0.756364 / 0.836094, çelişki 0.004157 / 0.004672, Ateşman farkı 10.48, örtüşme 0.565
+Eğitim hedefi — Yerel âdetlere göre iyi bir yönetim için gerekirse, intifa hakkı sahibi malı yangın ve başka risklere karşı mal sahibi yararına sigorta ettirmek zorundadır.
+
+17 | M1041 | 6098 md. 40 | izleme | düzeltildi
+Kaynak — Ancak, karşı taraf bir temsil ilişkisinin varlığını durumdan çıkarıyor veya çıkarması gerekiyor ya da hukuki işlemi temsilci veya temsil olunandan biri ile yapması farksız ise, hukuki işlemin sonuçları doğrudan doğruya temsil olunana ait olur.
+Eski hedef — Ancak karşı taraf durumdan bir temsil ilişkisi olduğunu anlıyorsa veya anlaması gerekiyorsa, işlemin sonuçları doğrudan temsil edilene geçer. İşlemi temsilci veya temsil edilenden biri ile yapması karşı taraf için farksız ise sonuçlar doğrudan temsil edilene geçer.
+Gerekçe — Temsilin sonuçları iki olasılıkta da aynı
+tur_1 — Ancak karşı taraf durumdan bir temsil ilişkisi olduğunu anlıyorsa veya anlaması gerekiyorsa hukuki işlemin sonuçları doğrudan temsil edilene ait olur. Karşı taraf için hukuki işlemi temsilciyle ya da temsil edilenle yapmak arasında fark yoksa da aynı kural geçerlidir.
+Uyarı — olumsuzluk | istisna veya koşul ifadesi değişti (olumsuz koşul) | NLI ekleme riski
+NLI 0.026664 / 0.419391, çelişki 0.009060 / 0.006329, Ateşman farkı 40.95, örtüşme 0.579
+tur_4 — Ancak karşı taraf durumdan bir temsil ilişkisi olduğunu anlıyorsa veya anlaması gerekiyorsa hukuki işlemin sonuçları doğrudan temsil edilene ait olur. Karşı taraf için hukuki işlemi temsilciyle ya da temsil edilenle yapmak farksız ise de sonuçlar doğrudan temsil edilene ait olur.
+Uyarı — yok
+NLI 0.794265 / 0.730271, çelişki 0.008283 / 0.014602, Ateşman farkı 38.61, örtüşme 0.675
+Eğitim hedefi — Ancak karşı taraf durumdan bir temsil ilişkisi olduğunu anlıyorsa veya anlaması gerekiyorsa hukuki işlemin sonuçları doğrudan temsil edilene ait olur. Karşı taraf için hukuki işlemi temsilciyle ya da temsil edilenle yapmak farksız ise de sonuçlar doğrudan temsil edilene ait olur.
+
+18 | M1132 | 4721 md. 164 | izleme | düzeltildi
+Kaynak — Davaya hakkı olan eşin istemi üzerine hâkim veya noter, esası incelemeden yapacağı ihtarda terk eden eşe iki ay içinde ortak konuta dönmesi gerektiği ve dönmemesi hâlinde doğacak sonuçlar hakkında uyarıda bulunur.
+Eski hedef — Dava hakkı bulunan eşin isteğiyle hakim veya noter, esası incelemeden terk eden eşe uyarı yollar. Bu uyarıda eşin iki ay içinde ortak eve dönmesi gerektiği ve dönmezse doğacak sonuçlar bildirilir.
+Gerekçe — İhtar ile ortak konut ve süre
+tur_1 — Dava hakkı bulunan eşin isteğiyle hâkim veya noter, esası incelemeden terk eden eşe ihtar eder. Bu ihtarda eşin iki ay içinde ortak konuta dönmesi gerektiği ve dönmezse doğacak sonuçlar bildirilir.
+Uyarı — yok
+NLI 0.886611 / 0.824547, çelişki 0.005759 / 0.008026, Ateşman farkı 51.52, örtüşme 0.733
+Eğitim hedefi — Dava hakkı bulunan eşin isteğiyle hâkim veya noter, esası incelemeden terk eden eşe ihtar eder. Bu ihtarda eşin iki ay içinde ortak konuta dönmesi gerektiği ve dönmezse doğacak sonuçlar bildirilir.
+
+19 | M1191 | 6098 md. 71 | izleme | düzeltildi
+Kaynak — Bir işletmenin, mahiyeti veya faaliyette kullanılan malzeme, araçlar ya da güçler göz önünde tutulduğunda, bu işlerde uzman bir kişiden beklenen tüm özenin gösterilmesi durumunda bile sıkça veya ağır zararlar doğurmaya elverişli olduğu sonucuna varılırsa, bunun önemli ölçüde tehlike arzeden bir işletme olduğu kabul edilir.
+Eski hedef — Bir işletme, niteliği ya da kullandığı malzeme, araç ve güçler yüzünden, bu alanda uzman bir kişiden beklenen tüm özen gösterilse bile sık sık veya ağır zararlar vermeye yatkınsa, bu yerin büyük tehlike taşıyan bir işletme olduğu kabul edilir.
+Gerekçe — Elverişlilik, sık veya ağır zarar ve değerlendirme
+tur_1 — İşletmenin niteliği veya kullanılan malzeme, araç ya da güçler dikkate alınır. Bu işlerde bir uzmandan beklenen tüm özen gösterilse bile işletmenin sık sık veya ağır zararlara yol açmaya elverişli olduğu sonucuna varılırsa işletme önemli ölçüde tehlikeli sayılır.
+Uyarı — yok
+NLI 0.947713 / 0.666674, çelişki 0.001231 / 0.005416, Ateşman farkı 70.63, örtüşme 0.622
+Eğitim hedefi — İşletmenin niteliği veya kullanılan malzeme, araç ya da güçler dikkate alınır. Bu işlerde bir uzmandan beklenen tüm özen gösterilse bile işletmenin sık sık veya ağır zararlara yol açmaya elverişli olduğu sonucuna varılırsa işletme önemli ölçüde tehlikeli sayılır.
+
+20 | M1233 | 6100 md. 274 | izleme | düzeltildi
+Kaynak — Belirlenen süre içinde raporunu vermeyen bilirkişi görevden alınıp, yerine bir başka kimse, bilirkişi olarak görevlendirilebilir.
+Eski hedef — Verilen sürede raporunu sunmayan bilirkişi görevden alınıp yerine başka bir kişi bilirkişi atanabilir.
+Gerekçe — Görevden alma ve yeni görevlendirmede takdir
+tur_1 — Verilen sürede raporunu sunmayan bilirkişi görevden alınıp yerine başka bir kişi bilirkişi olarak görevlendirilebilir.
+Uyarı — yok
+NLI 0.993773 / 0.995323, çelişki 0.000455 / 0.000304, Ateşman farkı 1.84, örtüşme 0.714
+Eğitim hedefi — Verilen sürede raporunu sunmayan bilirkişi görevden alınıp yerine başka bir kişi bilirkişi olarak görevlendirilebilir.
+
+21 | M1256 | 6098 md. 252 | izleme | düzeltildi
+Kaynak — Satılan, denenmeksizin veya gözden geçirilmeksizin alıcıya verilmişse, sözleşme veya âdete göre gereken süre içinde veya böyle bir süre yoksa, satıcının ihtarı üzerine alıcı, satılanı beğenmediğini hemen bildirmez veya onu geri vermezse, beğenme koşulu gerçekleşmiş olur.
+Eski hedef — Mal denenmeden veya incelenmeden alıcıya verilmişse, sözleşme ya da gelenek gereği gereken sürede, böyle bir süre yoksa satıcının uyarısı üzerine alıcı malı beğenmediğini hemen bildirmez veya geri vermezse, beğenme şartı gerçekleşmiş sayılır.
+Gerekçe — Âdet ile ihtar sırası
+tur_1 — Mal denenmeden veya incelenmeden alıcıya verilmişse, sözleşme ya da âdete göre gereken sürede, böyle bir süre yoksa satıcının ihtarı üzerine alıcı malı beğenmediğini hemen bildirmez veya geri vermezse, beğenme şartı gerçekleşmiş olur.
+Uyarı — yok
+NLI 0.886002 / 0.450306, çelişki 0.004306 / 0.015855, Ateşman farkı 15.58, örtüşme 0.75
+Eğitim hedefi — Mal denenmeden veya incelenmeden alıcıya verilmişse, sözleşme ya da âdete göre gereken sürede, böyle bir süre yoksa satıcının ihtarı üzerine alıcı malı beğenmediğini hemen bildirmez veya geri vermezse, beğenme şartı gerçekleşmiş olur.
+
+22 | M1267 | 6098 md. 215 | izleme | düzeltildi
+Kaynak — Bildirme, davaya katılmaya ve savunmaya elverişli bir zamanda yapılmışsa, alıcının aleyhinde verilen hüküm, onun ağır kusuru yüzünden verildiği ispat edilmedikçe, satıcı için de sonuç doğurur.
+Eski hedef — Dava satıcıya katılıp savunma yapmaya uygun bir zamanda bildirilmişse, alıcı aleyhinde çıkan karar onun ağır kusuruyla verildiği kanıtlanmadıkça satıcı için de geçerli olur.
+Gerekçe — Bildirme zamanı ve ağır kusurun öznesi
+tur_1 — Bildirim davaya katılmaya ve savunma yapmaya uygun bir zamanda yapılmışsa alıcı aleyhindeki karar satıcı için de sonuç doğurur. Ancak kararın alıcının ağır kusuru yüzünden verildiği kanıtlanırsa bu kural uygulanmaz.
+Uyarı — kapsam: aleyhine | istisna veya koşul ifadesi değişti (olumsuz koşul) | NLI ekleme riski | NLI kayıp riski
+NLI 0.006968 / 0.072153, çelişki 0.003149 / 0.004281, Ateşman farkı 30.9, örtüşme 0.552
+tur_4 — Bildirim davaya katılmaya ve savunma yapmaya uygun bir zamanda yapılmışsa, alıcı aleyhinde verilen kararın onun ağır kusurundan kaynaklandığı kanıtlanmadıkça bu karar satıcı için de sonuç doğurur.
+Uyarı — yok
+NLI 0.288410 / 0.782817, çelişki 0.005001 / 0.003403, Ateşman farkı 0.29, örtüşme 0.577
+Eğitim hedefi — Bildirim davaya katılmaya ve savunma yapmaya uygun bir zamanda yapılmışsa, alıcı aleyhinde verilen kararın onun ağır kusurundan kaynaklandığı kanıtlanmadıkça bu karar satıcı için de sonuç doğurur.
+
+23 | M1295 | 4721 md. 863 | izleme | düzeltildi
+Kaynak — Rehin hakkı, kiracılara karşı ancak cebrî icra yoluyla takibin kendilerine bildirilmesi veya iflâs kararının ilânından sonra ileri sürülebilir.
+Eski hedef — Rehin hakkı kiracılara ancak icra takibi kendilerine bildirildikten veya iflas kararı duyurulduktan sonra öne sürülebilir.
+Gerekçe — Cebrî icra ile iflas ilanı
+tur_1 — Rehin hakkı kiracılara ancak cebrî icra yoluyla takip kendilerine bildirildikten veya iflas kararı ilan edildikten sonra öne sürülebilir.
+Uyarı — yok
+NLI 0.752320 / 0.725974, çelişki 0.013578 / 0.021465, Ateşman farkı 6.7, örtüşme 0.611
+Eğitim hedefi — Rehin hakkı kiracılara ancak cebrî icra yoluyla takip kendilerine bildirildikten veya iflas kararı ilan edildikten sonra öne sürülebilir.
+
+24 | M1326 | 5271 md. 239 | izleme | düzeltildi
+Kaynak — Mağdur veya suçtan zarar görenin çocuk, sağır ve dilsiz veya kendisini savunamayacak derecede akıl hastası olması halinde avukat görevlendirilmesi için istem aranmaz.
+Eski hedef — Mağdur veya suçtan zarar gören kişi çocuksa, sağır ve dilsizse ya da kendini savunamayacak kadar akıl hastasıysa avukat atamak için istek aranmaz.
+Gerekçe — Görevlendirme için istem aranmaz
+tur_1 — Mağdur veya suçtan zarar gören kişi çocuksa, sağır ve dilsizse ya da kendini savunamayacak kadar akıl hastasıysa avukat görevlendirmek için talep aranmaz.
+Uyarı — yok
+NLI 0.846712 / 0.803979, çelişki 0.016346 / 0.009198, Ateşman farkı 12.78, örtüşme 0.5
+Eğitim hedefi — Mağdur veya suçtan zarar gören kişi çocuksa, sağır ve dilsizse ya da kendini savunamayacak kadar akıl hastasıysa avukat görevlendirmek için talep aranmaz.
+
+25 | M1332 | 6100 md. 408 | izleme | düzeltildi
+Kaynak — Taşınmaz mallar üzerindeki ayni haklardan veya iki tarafın iradelerine tabi olmayan işlerden kaynaklanan uyuşmazlıklar tahkime elverişli değildir.
+Eski hedef — Taşınmaz mallardaki ayni haklardan veya iki tarafın isteğine bağlı olmayan işlerden doğan uyuşmazlıklar tahkime uygun değildir.
+Gerekçe — Tahkime elverişlilik ve taraf iradeleri
+tur_1 — Taşınmaz mallardaki ayni haklardan veya iki tarafın iradesine bağlı olmayan işlerden doğan uyuşmazlıklar tahkime elverişli değildir.
+Uyarı — yok
+NLI 0.908436 / 0.955528, çelişki 0.002530 / 0.001416, Ateşman farkı 9.55, örtüşme 0.75
+Eğitim hedefi — Taşınmaz mallardaki ayni haklardan veya iki tarafın iradesine bağlı olmayan işlerden doğan uyuşmazlıklar tahkime elverişli değildir.
+
+26 | M1336 | 5237 md. 316 | izleme | düzeltildi
+Kaynak — Bu kısmın dördüncü ve beşinci bölümlerinde yer alan suçlardan herhangi birini elverişli vasıtalarla işlemek üzere iki veya daha fazla kişi, maddi olgularla belirlenen bir biçimde anlaşırlarsa, suçların ağırlık derecesine göre üç yıldan oniki yıla kadar hapis cezası verilir.
+Eski hedef — İki veya daha çok kişi bu kısmın dördüncü ve beşinci bölümlerindeki suçlardan herhangi birini uygun araçlarla işlemek için somut olgularla belli bir biçimde anlaşırsa, suçun ağırlığına göre üç yıldan oniki yıla kadar hapis cezası verilir.
+Gerekçe — Elverişli araç ve suçların ağırlığı
+tur_1 — İki veya daha çok kişi bu kısmın dördüncü ve beşinci bölümlerindeki suçlardan herhangi birini elverişli araçlarla işlemek için somut olgularla belli bir biçimde anlaşırsa, suçların ağırlığına göre üç yıldan on iki yıla kadar hapis cezası verilir.
+Uyarı — yok
+NLI 0.866585 / 0.554662, çelişki 0.005914 / 0.008509, Ateşman farkı 11.5, örtüşme 0.735
+Eğitim hedefi — İki veya daha çok kişi bu kısmın dördüncü ve beşinci bölümlerindeki suçlardan herhangi birini elverişli araçlarla işlemek için somut olgularla belli bir biçimde anlaşırsa, suçların ağırlığına göre üç yıldan on iki yıla kadar hapis cezası verilir.
+
+27 | M1369 | 5237 md. 311 | izleme | düzeltildi
+Kaynak — Cebir ve şiddet kullanarak Türkiye Büyük Millet Meclisini ortadan kaldırmaya veya Türkiye Büyük Millet Meclisinin görevlerini kısmen veya tamamen yapmasını engellemeye teşebbüs edenler ağırlaştırılmış müebbet hapis cezasıyla cezalandırılırlar.
+Eski hedef — Zor ve şiddetle Türkiye Büyük Millet Meclisini kaldırmaya ya da görevini kısmen veya tamamen yapmasını önlemeye kalkışanlara ağırlaştırılmış müebbet hapis cezası verilir.
+Gerekçe — Teşebbüs ve Meclisin görevleri
+tur_1 — Cebir ve şiddet kullanarak Türkiye Büyük Millet Meclisini ortadan kaldırmaya ya da görevlerini kısmen veya tamamen yapmasını engellemeye teşebbüs edenlere ağırlaştırılmış müebbet hapis cezası verilir.
+Uyarı — yok
+NLI 0.672045 / 0.648101, çelişki 0.005484 / 0.007463, Ateşman farkı 16.61, örtüşme 0.8
+Eğitim hedefi — Cebir ve şiddet kullanarak Türkiye Büyük Millet Meclisini ortadan kaldırmaya ya da görevlerini kısmen veya tamamen yapmasını engellemeye teşebbüs edenlere ağırlaştırılmış müebbet hapis cezası verilir.
+
+28 | M1378 | 5237 md. 108 | izleme | düzeltildi
+Kaynak — Bir şeyi yapması veya yapmaması ya da kendisinin yapmasına müsaade etmesi için bir kişiye karşı cebir kullanılması halinde, kasten yaralama suçundan verilecek ceza üçte birinden yarısına kadar artırılarak hükmolunur.
+Eski hedef — Bir kişiye bir şeyi yapması, yapmaması ya da kendisinin yapmasına izin vermesi için zor kullanılırsa, kasten yaralama suçunun cezası üçte birinden yarısına kadar artırılır.
+Gerekçe — Cebir ve ceza artırım oranları
+tur_1 — Bir kişiye bir şeyi yapması, yapmaması ya da kendisinin yapmasına izin vermesi için cebir kullanılırsa, kasten yaralama suçunun cezası üçte birinden yarısına kadar artırılır.
+Uyarı — yok
+NLI 0.981241 / 0.970869, çelişki 0.000830 / 0.002178, Ateşman farkı 17.84, örtüşme 0.75
+Eğitim hedefi — Bir kişiye bir şeyi yapması, yapmaması ya da kendisinin yapmasına izin vermesi için cebir kullanılırsa, kasten yaralama suçunun cezası üçte birinden yarısına kadar artırılır.
+
+29 | M1490 | 4721 md. 762 | izleme | korundu
+Kaynak — Taşınır mülkiyetinin konusu, nitelikleri itibarıyla taşınabilen maddî şeyler ile edinmeye elverişli olan ve taşınmaz mülkiyetinin kapsamına girmeyen doğal güçlerdir.
+Eski hedef — Taşınır mülkiyetinin konusu, yapısı gereği taşınabilen somut eşyalar ile edinilmeye uygun ve taşınmaz mülkiyetine girmeyen doğa güçleridir.
+Gerekçe — Edinmeye uygunluk ve taşınmaz istisnası korunmuş
+tur_1 — Taşınır mülkiyetinin konusu, yapısı gereği taşınabilen somut eşyalar ile edinilmeye uygun ve taşınmaz mülkiyetine girmeyen doğa güçleridir.
+Uyarı — yok
+NLI 0.893838 / 0.913187, çelişki 0.003524 / 0.002872, Ateşman farkı 10.82, örtüşme 0.471
+Eğitim hedefi — Taşınır mülkiyetinin konusu, yapısı gereği taşınabilen somut eşyalar ile edinilmeye uygun ve taşınmaz mülkiyetine girmeyen doğa güçleridir.
+
+30 | M1522 | 4721 md. 708 | izleme | düzeltildi
+Kaynak — Birikme, dolma, toprak kayması veya kamuya ait suların yatağında ya da seviyesinde değişme gibi sebeplerle sahipsiz yerlerde yeniden oluşan yararlanmaya elverişli arazi Devlete ait olur.
+Eski hedef — Birikme, dolma, toprak kayması ya da kamu sularının yatağında veya düzeyinde değişim yüzünden sahipsiz yerlerde yeni oluşan kullanışlı toprak Devlete kalır.
+Gerekçe — Örnek nedenler sınırlı sayılmamalı
+tur_1 — Birikme, dolma, toprak kayması ya da kamu sularının yatağında veya düzeyinde değişim gibi nedenlerle sahipsiz yerlerde yeni oluşan yararlanmaya elverişli arazi Devlete ait olur.
+Uyarı — yok
+NLI 0.817130 / 0.407444, çelişki 0.013799 / 0.059119, Ateşman farkı 4.55, örtüşme 0.75
+Eğitim hedefi — Birikme, dolma, toprak kayması ya da kamu sularının yatağında veya düzeyinde değişim gibi nedenlerle sahipsiz yerlerde yeni oluşan yararlanmaya elverişli arazi Devlete ait olur.
+
+31 | M1603 | 6100 md. 219 | izleme | korundu
+Kaynak — Elektronik belgeler ise belgenin çıktısı alınarak ve talep edildiğinde incelemeye elverişli şekilde elektronik ortama kaydedilerek mahkemeye ibraz edilir.
+Eski hedef — Elektronik belgeler ise kağıt çıktısı alınıp, istendiğinde incelenmeye uygun biçimde elektronik ortama kaydedilerek mahkemeye verilir.
+Gerekçe — İncelemeye uygun kayıt ve istem koşulu doğru
+tur_1 — Elektronik belgeler ise kağıt çıktısı alınıp, istendiğinde incelenmeye uygun biçimde elektronik ortama kaydedilerek mahkemeye verilir.
+Uyarı — yok
+NLI 0.606341 / 0.927366, çelişki 0.013807 / 0.004941, Ateşman farkı 5.15, örtüşme 0.533
+Eğitim hedefi — Elektronik belgeler ise kağıt çıktısı alınıp, istendiğinde incelenmeye uygun biçimde elektronik ortama kaydedilerek mahkemeye verilir.
+
+32 | M1661 | 5237 md. 276 | izleme | düzeltildi
+Kaynak — Yargı mercileri veya suçtan dolayı kanunen soruşturma yapmak veya yemin altında tanık dinlemek yetkisine sahip bulunan kişi veya kurul tarafından görevlendirilen bilirkişinin gerçeğe aykırı mütalaada bulunması halinde, üç yıldan yedi yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Yargı kurumları ya da suç yüzünden yasayla soruşturma yapmaya veya yeminli tanık dinlemeye yetkili kişi ve kurulların atadığı bilirkişi gerçeğe aykırı görüş verirse, üç yıldan yedi yıla kadar hapis cezası verilir.
+Gerekçe — Görevlendiren kişi veya kurul alternatif
+tur_1 — Yargı mercileri ya da suç yüzünden yasayla soruşturma yapmaya veya yeminli tanık dinlemeye yetkili kişi veya kurulun görevlendirdiği bilirkişi gerçeğe aykırı görüş verirse, üç yıldan yedi yıla kadar hapis cezası verilir.
+Uyarı — yok
+NLI 0.840386 / 0.759215, çelişki 0.005066 / 0.006358, Ateşman farkı 21.4, örtüşme 0.484
+Eğitim hedefi — Yargı mercileri ya da suç yüzünden yasayla soruşturma yapmaya veya yeminli tanık dinlemeye yetkili kişi veya kurulun görevlendirdiği bilirkişi gerçeğe aykırı görüş verirse, üç yıldan yedi yıla kadar hapis cezası verilir.
+
+33 | M1687 | 5237 md. 114 | izleme | düzeltildi
+Kaynak — Bir kimseye karşı; a) Bir siyasi partiye üye olmaya veya olmamaya, siyasi partinin faaliyetlerine katılmaya veya katılmamaya, siyasi partiden veya siyasi parti yönetimindeki görevinden ayrılmaya, b) Seçim yoluyla gelinen bir kamu görevine aday olmamaya veya seçildiği görevden ayrılmaya, Zorlamak amacıyla, cebir veya tehdit kullanan kişi, bir yıldan üç yıla kadar hapis cezası ile cezalandırılır.
+Eski hedef — Bir kişiyi şu durumlara zorlamak için güç veya tehdit kullanan kişiye bir yıldan üç yıla kadar hapis cezası verilir: a) Bir siyasi partiye üye olmaya veya olmamaya, parti işlerine katılmaya veya katılmamaya, partiden ya da parti yönetimindeki görevinden ayrılmaya. b) Seçimle gelinen bir kamu görevine aday olmamaya veya seçildiği görevden ayrılmaya.
+Gerekçe — Cebir ile siyasi parti faaliyetleri
+tur_1 — Bir kişiyi şu durumlara zorlamak için cebir veya tehdit kullanan kişiye bir yıldan üç yıla kadar hapis cezası verilir: a) Bir siyasi partiye üye olmaya veya olmamaya, partinin faaliyetlerine katılmaya veya katılmamaya, partiden ya da parti yönetimindeki görevinden ayrılmaya. b) Seçimle gelinen bir kamu görevine aday olmamaya veya seçildiği görevden ayrılmaya.
+Uyarı — NLI çelişki riski
+NLI 0.446937 / 0.578287, çelişki 0.150521 / 0.080225, Ateşman farkı 30.56, örtüşme 0.816
+tur_4 — Birini aşağıdaki davranışlara zorlamak amacıyla cebir veya tehdit kullanan kişiye bir yıldan üç yıla kadar hapis cezası verilir: a) Bir siyasi partiye üye olmaya veya olmamaya, partinin faaliyetlerine katılmaya veya katılmamaya, partiden ya da parti yönetimindeki görevinden ayrılmaya. b) Seçimle gelinen bir kamu görevine aday olmamaya veya seçildiği görevden ayrılmaya.
+Uyarı — yok
+NLI 0.444817 / 0.569410, çelişki 0.066306 / 0.011922, Ateşman farkı 24.47, örtüşme 0.833
+Eğitim hedefi — Birini aşağıdaki davranışlara zorlamak amacıyla cebir veya tehdit kullanan kişiye bir yıldan üç yıla kadar hapis cezası verilir: a) Bir siyasi partiye üye olmaya veya olmamaya, partinin faaliyetlerine katılmaya veya katılmamaya, partiden ya da parti yönetimindeki görevinden ayrılmaya. b) Seçimle gelinen bir kamu görevine aday olmamaya veya seçildiği görevden ayrılmaya.
+
+34 | M1691 | 5237 md. 117 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak ya da hukuka aykırı başka bir davranışla, iş ve çalışma hürriyetini ihlal eden kişiye, mağdurun şikayeti halinde, altı aydan iki yıla kadar hapis veya adlî para cezası verilir.
+Eski hedef — Zorla, tehditle veya hukuka aykırı başka bir davranışla iş ve çalışma özgürlüğünü engelleyen kişiye, mağdur şikayet ederse altı aydan iki yıla kadar hapis veya adli para cezası verilir.
+Gerekçe — İhlal ve şikâyet şartı
+tur_1 — Cebir veya tehditle veya hukuka aykırı başka bir davranışla iş ve çalışma özgürlüğünü ihlal eden kişiye, mağdur şikayet ederse altı aydan iki yıla kadar hapis veya adli para cezası verilir.
+Uyarı — yok
+NLI 0.475874 / 0.483251, çelişki 0.138472 / 0.081334, Ateşman farkı 5.55, örtüşme 0.8
+Eğitim hedefi — Cebir veya tehditle veya hukuka aykırı başka bir davranışla iş ve çalışma özgürlüğünü ihlal eden kişiye, mağdur şikayet ederse altı aydan iki yıla kadar hapis veya adli para cezası verilir.
+
+35 | M1741 | 6100 md. 443 | izleme | düzeltildi
+Kaynak — Yargılamanın iadesi talebi kabul edilirse mahkeme, hakem kararını iptal eder ve uyuşmazlığı yeniden bir karar verilebilmesi için yeni hakeme veya hakem kuruluna gönderir.
+Eski hedef — Yeniden yargılama isteği kabul edilirse mahkeme hakem kararını iptal eder ve yeniden bir karar verilebilmesi için uyuşmazlığı yeni hakeme ya da kurula yollar.
+Gerekçe — Yargılamanın iadesi ve hakem kurulu
+tur_1 — Yargılamanın iadesi isteği kabul edilirse mahkeme hakem kararını iptal eder ve yeniden bir karar verilebilmesi için uyuşmazlığı yeni hakeme ya da hakem kuruluna yollar.
+Uyarı — yok
+NLI 0.910176 / 0.903640, çelişki 0.002947 / 0.001098, Ateşman farkı 3.94, örtüşme 0.833
+Eğitim hedefi — Yargılamanın iadesi isteği kabul edilirse mahkeme hakem kararını iptal eder ve yeniden bir karar verilebilmesi için uyuşmazlığı yeni hakeme ya da hakem kuruluna yollar.
+
+36 | M1757 | 6102 md. 392 | izleme | düzeltildi
+Kaynak — Her yönetim kurulu üyesi, yönetim kurulu toplantıları dışında, yönetim kurulu başkanının izniyle, şirket yönetimiyle görevlendirilen kişilerden, işlerin gidişi ve belirli münferit işler hakkında bilgi alabilir ve görevinin yerine getirilebilmesi için gerekliyse, yönetim kurulu başkanından, şirket defterlerinin ve dosyalarının incelemesine sunulmasını isteyebilir.
+Eski hedef — Her yönetim kurulu üyesi toplantılar dışında başkanın izniyle yöneticilerden işlerin gidişi ve tekil işler hakkında bilgi alabilir. Üye görevini yapabilmesi için gerekliyse, başkandan şirket defter ve dosyalarını incelemek üzere kendine sunmasını isteyebilir.
+Gerekçe — Bilgi alma yetkisi ve görev bağlantısı
+tur_1 — Her yönetim kurulu üyesi toplantılar dışında başkanın izniyle şirket yönetimiyle görevlendirilen kişilerden işlerin gidişi ve belirli tek tek işler hakkında bilgi alabilir. Üye, görevini yapması için gerekliyse başkandan şirket defter ve dosyalarını incelemek üzere kendine sunmasını isteyebilir.
+Uyarı — yok
+NLI 0.678028 / 0.408547, çelişki 0.007299 / 0.008597, Ateşman farkı 74.51, örtüşme 0.622
+tur_4 — Her yönetim kurulu üyesi toplantılar dışında başkanın izniyle şirket yönetimiyle görevlendirilen kişilerden işlerin gidişi ve belirli münferit işler hakkında bilgi alabilir. Üye, görevini yapması için gerekliyse başkandan şirket defterlerinin ve dosyalarının incelemesine sunulmasını isteyebilir.
+Uyarı — NLI çelişki riski
+NLI 0.437962 / 0.428843, çelişki 0.193798 / 0.140063, Ateşman farkı 66.7, örtüşme 0.824
+tur_5 — Her yönetim kurulu üyesi toplantılar dışında yönetim kurulu başkanının izniyle şirket yönetimiyle görevlendirilenlerden işlerin gidişi ve belirli işler hakkında tek tek bilgi alabilir. Görevini yapması için gerekliyse başkandan şirket defter ve dosyalarını incelemesine sunmasını isteyebilir.
+Uyarı — NLI kayıp riski
+NLI 0.824917 / 0.136625, çelişki 0.006490 / 0.005762, Ateşman farkı 71.44, örtüşme 0.714
+tur_6 — Her yönetim kurulu üyesi, kurul toplantıları dışında başkanın izniyle şirketi yönetmekle görevlendirilen kişilerden işlerin gidişi ve belirli münferit işler hakkında bilgi alabilir. Üye, görevini yapması için gerekliyse başkandan şirket defter ve dosyalarının kendisine inceleme için sunulmasını isteyebilir.
+Uyarı — yok
+NLI 0.517607 / 0.265659, çelişki 0.047854 / 0.047720, Ateşman farkı 69.08, örtüşme 0.703
+Eğitim hedefi — Her yönetim kurulu üyesi, kurul toplantıları dışında başkanın izniyle şirketi yönetmekle görevlendirilen kişilerden işlerin gidişi ve belirli münferit işler hakkında bilgi alabilir. Üye, görevini yapması için gerekliyse başkandan şirket defter ve dosyalarının kendisine inceleme için sunulmasını isteyebilir.
+
+37 | M1861 | 4721 md. 251 | izleme | düzeltildi
+Kaynak — Mal rejiminin sona ermesinden önceki bir yıl içinde diğer eşin rızası olmadan olağan hediyeler dışında yapılan karşılıksız kazandırmaların bu eşin payını azaltmak kastıyla yapıldığı varsayılır.
+Eski hedef — Mal rejiminin bitişinden önceki bir yıl içinde diğer eşin onayı olmadan olağan hediyeler dışında yapılan karşılıksız bağışların, bu eşin payını azaltma amacıyla yapıldığı sayılır.
+Gerekçe — Kazandırma bağıştan daha geniş
+tur_1 — Mal rejiminin bitişinden önceki bir yıl içinde diğer eşin onayı olmadan olağan hediyeler dışında yapılan karşılıksız kazandırmaların, bu eşin payını azaltma amacıyla yapıldığı varsayılır.
+Uyarı — Ateşman artışı yok
+NLI 0.840448 / 0.907957, çelişki 0.005007 / 0.004219, Ateşman farkı -0.54, örtüşme 0.833
+tur_4 — Mal rejimi bitmeden önceki bir yıl içinde diğer eşin rızası olmadan olağan hediyeler dışında karşılıksız kazandırmalar yapılmışsa bunların o eşin payını azaltmak için yapıldığı varsayılır.
+Uyarı — olumsuzluk
+NLI 0.799338 / 0.899930, çelişki 0.006397 / 0.008578, Ateşman farkı 3.21, örtüşme 0.72
+tur_5 — Mal rejiminin bitmesinden önceki bir yıl içinde diğer eşin rızası olmadan yapılan karşılıksız kazandırmaların o eşin payını azaltmak için yapıldığı varsayılır. Olağan hediyeler bunun dışındadır.
+Uyarı — yok
+NLI 0.636311 / 0.623919, çelişki 0.017195 / 0.015144, Ateşman farkı 32.62, örtüşme 0.8
+Eğitim hedefi — Mal rejiminin bitmesinden önceki bir yıl içinde diğer eşin rızası olmadan yapılan karşılıksız kazandırmaların o eşin payını azaltmak için yapıldığı varsayılır. Olağan hediyeler bunun dışındadır.
+
+38 | M1914 | 6100 md. 151 | izleme | düzeltildi
+Kaynak — Bir kimse, ihtara rağmen mahkemenin düzenini bozar veya mahkeme huzurunda uygun olmayan bir söz söylemeye veya davranışta bulunmaya devam ederse derhâl yakalanır ve hakkında dört güne kadar disiplin hapsi uygulanır.
+Eski hedef — Bir kişi uyarıya karşın mahkeme düzenini bozar veya mahkeme önünde uygun olmayan bir söz veya davranışını sürdürürse, hemen yakalanır ve dört güne kadar disiplin hapsi verilir.
+Gerekçe — İhtar ve derhâl yakalama
+tur_1 — Bir kişi ihtara karşın mahkeme düzenini bozar veya mahkeme önünde uygunsuz söz söylemeyi veya davranışta bulunmayı sürdürürse, hemen yakalanır ve dört güne kadar disiplin hapsi verilir.
+Uyarı — olumsuzluk
+NLI 0.924793 / 0.920869, çelişki 0.006282 / 0.003519, Ateşman farkı 10.03, örtüşme 0.654
+tur_4 — Bir kişi ihtara karşın mahkeme düzenini bozar veya mahkeme önünde uygun olmayan sözler söylemeyi veya davranışlarda bulunmayı sürdürürse, hemen yakalanır ve dört güne kadar disiplin hapsi verilir.
+Uyarı — yok
+NLI 0.901856 / 0.922161, çelişki 0.002680 / 0.002165, Ateşman farkı 5.3, örtüşme 0.63
+Eğitim hedefi — Bir kişi ihtara karşın mahkeme düzenini bozar veya mahkeme önünde uygun olmayan sözler söylemeyi veya davranışlarda bulunmayı sürdürürse, hemen yakalanır ve dört güne kadar disiplin hapsi verilir.
+
+39 | M1918 | 6102 md. 1350 | izleme | düzeltildi
+Kaynak — Bir geminin ihtiyaten veya icraen haczi, cebrî icra yoluyla satışı ve mülkiyetin intikali de dâhil olmak üzere bu satışın sonuçları ve cebrî icraya ilişkin diğer bütün işlem ve tasarruflar, geminin bu işlem ve tasarrufların yapıldığı sırada bulunduğu ülkenin hukukuna tabidir.
+Eski hedef — Bir geminin ihtiyati veya icrai haczi, zorla satışı, mülkiyetin geçişi de dâhil satış sonuçları ve zorla icraya dair tüm diğer işlemler, bunların yapıldığı anda geminin bulunduğu ülkenin hukukuna bağlıdır.
+Gerekçe — Cebrî icra ve tasarrufların tamamı
+tur_1 — Bir geminin ihtiyati veya icrai haczi, cebrî icra yoluyla satışı, mülkiyetin geçişi de dâhil satış sonuçları ve cebrî icrayla ilgili diğer tüm işlem ve tasarruflar, bunların yapıldığı anda geminin bulunduğu ülkenin hukukuna bağlıdır.
+Uyarı — yok
+NLI 0.545554 / 0.336936, çelişki 0.067577 / 0.054276, Ateşman farkı 17.02, örtüşme 0.697
+Eğitim hedefi — Bir geminin ihtiyati veya icrai haczi, cebrî icra yoluyla satışı, mülkiyetin geçişi de dâhil satış sonuçları ve cebrî icrayla ilgili diğer tüm işlem ve tasarruflar, bunların yapıldığı anda geminin bulunduğu ülkenin hukukuna bağlıdır.
+
+40 | M1930 | 4857 md. 90 | izleme | korundu
+Kaynak — İş arayanların elverişli oldukları işlere yerleştirilmeleri ve çeşitli işler için uygun işçiler bulunmasına aracılık görevi, Türkiye İş Kurumu ve bu hususta izin verilen özel istihdam bürolarınca yerine getirilir.
+Eski hedef — Türkiye İş Kurumu ve izinli özel istihdam büroları, iş arayanların uygun işlere yerleşmesine ve çeşitli işlere uygun işçi bulunmasına aracılık eder.
+Gerekçe — Uygun iş ve işçi aracılığı iki yönlü korunmuş
+tur_1 — Türkiye İş Kurumu ve izinli özel istihdam büroları, iş arayanların uygun işlere yerleşmesine ve çeşitli işlere uygun işçi bulunmasına aracılık eder.
+Uyarı — yok
+NLI 0.982192 / 0.864357, çelişki 0.000996 / 0.002557, Ateşman farkı 26.4, örtüşme 0.762
+Eğitim hedefi — Türkiye İş Kurumu ve izinli özel istihdam büroları, iş arayanların uygun işlere yerleşmesine ve çeşitli işlere uygun işçi bulunmasına aracılık eder.
+
+41 | M1959 | 5237 md. 167 | izleme | düzeltildi
+Kaynak — Bu suçların, haklarında ayrılık kararı verilmiş olan eşlerden birinin, aynı konutta beraber yaşamayan kardeşlerden birinin, aynı konutta beraber yaşamakta olan amca, dayı, hala, teyze, yeğen veya ikinci derecede kayın hısımlarının zararına olarak işlenmesi halinde; ilgili akraba hakkında şikayet üzerine verilecek ceza, yarısı oranında indirilir.
+Eski hedef — Bu suçlar şu akrabaların zararına işlenirse şikâyet üzerine ceza yarısı kadar iner. Bunlar; ayrılık kararı verilmiş eşlerden birinin, aynı evde yaşamayan kardeşlerden birinin, aynı evde yaşayan amca, dayı, hala, teyze, yeğen veya ikinci derece kayın hısımlarının zararına işlenen suçlardır.
+Gerekçe — İlgili akraba ve birlikte yaşama ayrımı
+tur_1 — Bu suçlar şu kişilerin zararına işlenirse ilgili akraba hakkında şikâyet üzerine verilecek ceza yarı oranında indirilir. Bu kişiler, haklarında ayrılık kararı verilen eşlerden biri, aynı konutta birlikte yaşamayan kardeşlerden biri veya aynı konutta birlikte yaşayan amca, dayı, hala, teyze, yeğen veya ikinci derecede kayın hısımlarıdır.
+Uyarı — yok
+NLI 0.628433 / 0.415331, çelişki 0.009795 / 0.006431, Ateşman farkı 4.92, örtüşme 0.682
+Eğitim hedefi — Bu suçlar şu kişilerin zararına işlenirse ilgili akraba hakkında şikâyet üzerine verilecek ceza yarı oranında indirilir. Bu kişiler, haklarında ayrılık kararı verilen eşlerden biri, aynı konutta birlikte yaşamayan kardeşlerden biri veya aynı konutta birlikte yaşayan amca, dayı, hala, teyze, yeğen veya ikinci derecede kayın hısımlarıdır.
+
+42 | M1964 | 6098 md. 376 | izleme | düzeltildi
+Kaynak — Tarımsal bir taşınmazın kirasıyla bağlantılı olmayan geviş getirici hayvanların kirasında, aksine anlaşma veya yerel âdet yoksa, kiralanan hayvanların kira süresi içindeki bütün ürünleri kiracının olur.
+Eski hedef — Tarımsal bir taşınmazın kirasına bağlı olmayan geviş getiren hayvan kirasında, aksine sözleşme veya yerel gelenek yoksa kira süresince hayvanların tüm ürünleri kiracının olur.
+Gerekçe — Aksine anlaşma ve yerel âdet
+tur_1 — Tarımsal bir taşınmazın kirasına bağlı olmayan geviş getiren hayvan kirasında, aksine anlaşma veya yerel âdet yoksa kira süresince hayvanların tüm ürünleri kiracının olur.
+Uyarı — yok
+NLI 0.965403 / 0.765155, çelişki 0.001877 / 0.008160, Ateşman farkı 17.31, örtüşme 0.739
+Eğitim hedefi — Tarımsal bir taşınmazın kirasına bağlı olmayan geviş getiren hayvan kirasında, aksine anlaşma veya yerel âdet yoksa kira süresince hayvanların tüm ürünleri kiracının olur.
+
+43 | M2010 | 5237 md. 276 | izleme | düzeltildi
+Kaynak — Birinci fıkrada belirtilen kişi veya kurullar tarafından görevlendirilen tercümanın ifade veya belgeleri gerçeğe aykırı olarak tercüme etmesi halinde, birinci fıkra hükmü uygulanır.
+Eski hedef — Birinci fıkradaki kişi veya kurulların atadığı çevirmen, sözleri veya belgeleri gerçeğe aykırı çevirirse birinci fıkra uygulanır.
+Gerekçe — İfade ve belgeler, görevlendirme
+tur_1 — Birinci fıkradaki kişi veya kurulların görevlendirdiği tercüman, ifadeleri veya belgeleri gerçeğe aykırı çevirirse birinci fıkra uygulanır.
+Uyarı — yok
+NLI 0.957298 / 0.769259, çelişki 0.002030 / 0.002649, Ateşman farkı 6.07, örtüşme 0.583
+Eğitim hedefi — Birinci fıkradaki kişi veya kurulların görevlendirdiği tercüman, ifadeleri veya belgeleri gerçeğe aykırı çevirirse birinci fıkra uygulanır.
+
+44 | M2042 | 5271 md. 25 | izleme | düzeltildi
+Kaynak — Tarafsızlığını şüpheye düşürecek sebeplerden dolayı bir hâkimin reddi, ilk derece mahkemelerinde sanığın sorgusu başlayıncaya; duruşmalı işlerde bölge adliye mahkemelerinde inceleme raporu ve Yargıtayda görevlendirilen üye veya tetkik hâkimi tarafından yazılmış olan rapor üyelere açıklanıncaya kadar istenebilir.
+Eski hedef — Tarafsızlığını kuşkuya düşüren nedenlerle bir hâkimin reddi, ilk derece mahkemelerinde sanığın sorgusu başlayana dek istenebilir. Duruşmalı işlerde bu istek, bölge adliye mahkemelerinde inceleme raporu, Yargıtayda ise görevli üye veya tetkik hâkiminin raporu üyelere açıklanana dek ileri sürülebilir.
+Gerekçe — Görevlendirilen üye ve rapor süresi
+tur_1 — Tarafsızlığını kuşkuya düşüren nedenlerle bir hâkimin reddi, ilk derece mahkemelerinde sanığın sorgusu başlayana dek istenebilir. Duruşmalı işlerde bu istek, bölge adliye mahkemelerinde inceleme raporu, Yargıtayda ise görevlendirilen üye veya tetkik hâkiminin raporu üyelere açıklanana dek ileri sürülebilir.
+Uyarı — yok
+NLI 0.767430 / 0.706947, çelişki 0.006139 / 0.010531, Ateşman farkı 3.4, örtüşme 0.649
+Eğitim hedefi — Tarafsızlığını kuşkuya düşüren nedenlerle bir hâkimin reddi, ilk derece mahkemelerinde sanığın sorgusu başlayana dek istenebilir. Duruşmalı işlerde bu istek, bölge adliye mahkemelerinde inceleme raporu, Yargıtayda ise görevlendirilen üye veya tetkik hâkiminin raporu üyelere açıklanana dek ileri sürülebilir.
+
+45 | M2061 | 5237 md. 28 | izleme | düzeltildi
+Kaynak — Karşı koyamayacağı veya kurtulamayacağı cebir ve şiddet veya muhakkak ve ağır bir korkutma veya tehdit sonucu suç işleyen kimseye ceza verilmez.
+Eski hedef — Karşı koyamayacağı, kurtulamayacağı şiddet veya kesin, ağır bir korkutma, tehdit yüzünden suç işleyene ceza verilmez.
+Gerekçe — Cebir ve şiddet ile korkutma alternatifleri
+tur_1 — Karşı koyamayacağı veya kurtulamayacağı cebir ve şiddet ya da kesin ve ağır bir korkutma veya tehdit yüzünden suç işleyen kişiye ceza verilmez.
+Uyarı — yok
+NLI 0.909791 / 0.861906, çelişki 0.002398 / 0.004275, Ateşman farkı 3.82, örtüşme 0.773
+Eğitim hedefi — Karşı koyamayacağı veya kurtulamayacağı cebir ve şiddet ya da kesin ve ağır bir korkutma veya tehdit yüzünden suç işleyen kişiye ceza verilmez.
+
+46 | M2062 | 4857 md. 45 | izleme | korundu
+Kaynak — Bu hususlarda işçilere daha elverişli hak ve menfaatler sağlayan kanun, toplu iş sözleşmesi, iş sözleşmesi veya gelenekten doğan kazanılmış haklar saklıdır.
+Eski hedef — Kanun, toplu iş sözleşmesi, iş sözleşmesi veya gelenekle işçilere bu konularda daha iyi hak ve çıkarlar tanıyan kazanılmış haklar saklıdır.
+Gerekçe — Kazanılmış hak ve kaynakları korunuyor
+tur_1 — Kanun, toplu iş sözleşmesi, iş sözleşmesi veya gelenekle işçilere bu konularda daha iyi hak ve çıkarlar tanıyan kazanılmış haklar saklıdır.
+Uyarı — yok
+NLI 0.929522 / 0.746753, çelişki 0.002034 / 0.0077, Ateşman farkı 7.39, örtüşme 0.75
+Eğitim hedefi — Kanun, toplu iş sözleşmesi, iş sözleşmesi veya gelenekle işçilere bu konularda daha iyi hak ve çıkarlar tanıyan kazanılmış haklar saklıdır.
+
+47 | M2089 | 5271 md. 101 | izleme | düzeltildi
+Kaynak — Tutuklama istenildiğinde, şüpheli veya sanık, kendisinin seçeceği veya baro tarafından görevlendirilecek bir müdafiin yardımından yararlanır.
+Eski hedef — Tutuklama istendiğinde şüpheli veya sanık, kendi seçtiği veya baronun atadığı bir müdafiin yardımından yararlanır.
+Gerekçe — Baronun müdafi görevlendirmesi
+tur_1 — Tutuklama istendiğinde şüpheli veya sanık, kendi seçtiği veya baronun görevlendireceği bir müdafiin yardımından yararlanır.
+Uyarı — yok
+NLI 0.982774 / 0.947237, çelişki 0.001453 / 0.002379, Ateşman farkı 12.56, örtüşme 0.643
+Eğitim hedefi — Tutuklama istendiğinde şüpheli veya sanık, kendi seçtiği veya baronun görevlendireceği bir müdafiin yardımından yararlanır.
+
+48 | M2109 | 5237 md. 227 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak, hile ile ya da çaresizliğinden yararlanarak bir kimseyi fuhşa sevk eden veya fuhuş yapmasını sağlayan kişi hakkında yukarıdaki fıkralara göre verilecek ceza yarısından iki katına kadar artırılır.
+Eski hedef — Zor, tehdit, hile ya da çaresizliğinden yararlanarak bir kişiyi fuhşa yönlendiren veya fuhuş yaptıran kişiye yukarıdaki fıkralardan verilecek ceza yarısından iki katına kadar artırılır.
+Gerekçe — Cebir, hile ve çaresizliğin kime ait olduğu
+tur_1 — Cebir veya tehdit kullanarak, hileyle ya da kişinin çaresizliğinden yararlanarak onu fuhşa yönelten veya fuhuş yapmasını sağlayan kişiye yukarıdaki fıkralara göre verilecek ceza yarısından iki katına kadar artırılır.
+Uyarı — Ateşman artışı yok
+NLI 0.534762 / 0.564499, çelişki 0.009554 / 0.011857, Ateşman farkı -0.96, örtüşme 0.815
+tur_4 — Cebir veya tehditle, hileyle ya da birinin çaresizliğinden yararlanarak onu fuhşa sevk eden veya fuhuş yapmasını sağlayan kişiye yukarıdaki fıkralara göre verilecek ceza yarısından iki katına kadar artırılır.
+Uyarı — yok
+NLI 0.799818 / 0.710952, çelişki 0.004505 / 0.003865, Ateşman farkı 3.34, örtüşme 0.815
+Eğitim hedefi — Cebir veya tehditle, hileyle ya da birinin çaresizliğinden yararlanarak onu fuhşa sevk eden veya fuhuş yapmasını sağlayan kişiye yukarıdaki fıkralara göre verilecek ceza yarısından iki katına kadar artırılır.
+
+49 | M2112 | 6100 md. 272 | izleme | düzeltildi
+Kaynak — Görevden alınma, ret ve bilirkişinin kendisini reddetmesine yönelik talep, bilirkişiyi görevlendiren mahkemece dosya üzerinden incelenir ve karara bağlanır.
+Eski hedef — Bilirkişiyi atayan mahkeme, görevden alma, ret ve bilirkişinin kendini reddetme isteklerini dosya üzerinden inceleyip karara bağlar.
+Gerekçe — Görevlendiren mahkeme ve dosya incelemesi
+tur_1 — Bilirkişiyi görevlendiren mahkeme, görevden alma, ret ve bilirkişinin kendini reddetme isteklerini dosya üzerinden inceleyip karara bağlar.
+Uyarı — yok
+NLI 0.901629 / 0.915286, çelişki 0.006472 / 0.007286, Ateşman farkı 6.61, örtüşme 0.562
+Eğitim hedefi — Bilirkişiyi görevlendiren mahkeme, görevden alma, ret ve bilirkişinin kendini reddetme isteklerini dosya üzerinden inceleyip karara bağlar.
+
+50 | M2143 | 5237 md. 115 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak ya da hukuka aykırı başka bir davranışla bir kimsenin inanç, düşünce veya kanaatlerinden kaynaklanan yaşam tarzına ilişkin tercihlerine müdahale eden veya bunları değiştirmeye zorlayan kişiye birinci fıkra hükmüne göre ceza verilir.
+Eski hedef — Zor, tehdit ya da hukuka aykırı başka bir eylemle bir kişinin inanç, düşünce veya kanaatinden doğan yaşam biçimi tercihlerine karışan veya bunları değiştirmeye zorlayan kişiye birinci fıkraya göre ceza verilir.
+Gerekçe — Cebir ve tercihleri değiştirmeye zorlama
+tur_1 — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir kişinin inanç, düşünce veya kanaatinden doğan yaşam biçimi tercihlerine karışan veya bunları değiştirmeye zorlayan kişiye birinci fıkraya göre ceza verilir.
+Uyarı — yok
+NLI 0.699829 / 0.742637, çelişki 0.005708 / 0.002961, Ateşman farkı 18.79, örtüşme 0.786
+Eğitim hedefi — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir kişinin inanç, düşünce veya kanaatinden doğan yaşam biçimi tercihlerine karışan veya bunları değiştirmeye zorlayan kişiye birinci fıkraya göre ceza verilir.
+
+51 | M2209 | 6098 md. 473 | izleme | düzeltildi
+Kaynak — Meydana getirilmesi sırasında, eserin yüklenicinin kusuru yüzünden ayıplı veya sözleşmeye aykırı olarak meydana getirileceği açıkça görülüyorsa, işsahibi bunu önlemek üzere vereceği veya verdireceği uygun bir süre içinde yükleniciye, ayıbın veya aykırılığın giderilmesi; aksi takdirde hasar ve masrafları kendisine ait olmak üzere, onarımın veya işe devamın bir üçüncü kişiye verileceği konusunda ihtarda bulunabilir.
+Eski hedef — Yapım sırasında eserin yüklenicinin kusuruyla ayıplı veya sözleşmeye aykırı olacağı açıkça belli ise, işsahibi bunu önlemek için uygun bir süre vererek yükleniciye uyarıda bulunabilir. İşsahibi bu uyarıyla ayıbın veya aykırılığın giderilmesini, aksi durumda hasar ve masrafları yükleniciye ait olmak üzere onarımın veya işe devamın bir üçüncü kişiye verileceğini bildirir.
+Gerekçe — Süreyi verme veya verdirebilme ve ihtar
+tur_1 — Yapım sırasında eserin yüklenicinin kusuruyla ayıplı veya sözleşmeye aykırı olacağı açıkça belli ise, iş sahibi bunu önlemek için uygun bir süre vererek ya da verdirerek yükleniciye ihtarda bulunabilir. İş sahibi bu ihtarla ayıbın veya aykırılığın giderilmesini, aksi durumda hasar ve masrafları yükleniciye ait olmak üzere onarımın veya işe devamın bir üçüncü kişiye verileceğini bildirir.
+Uyarı — yok
+NLI 0.604019 / 0.940674, çelişki 0.031054 / 0.002093, Ateşman farkı 11.84, örtüşme 0.623
+Eğitim hedefi — Yapım sırasında eserin yüklenicinin kusuruyla ayıplı veya sözleşmeye aykırı olacağı açıkça belli ise, iş sahibi bunu önlemek için uygun bir süre vererek ya da verdirerek yükleniciye ihtarda bulunabilir. İş sahibi bu ihtarla ayıbın veya aykırılığın giderilmesini, aksi durumda hasar ve masrafları yükleniciye ait olmak üzere onarımın veya işe devamın bir üçüncü kişiye verileceğini bildirir.
+
+52 | M2223 | 6102 md. 1527 | izleme | düzeltildi
+Kaynak — Birinci ve ikinci fıkrada öngörülen hâllerde, elektronik ortamda oy kullanabilmek için, şirketin bu amaca özgülenmiş bir internet sitesine sahip olması, ortağın bu yolda istemde bulunması, elektronik ortam araçlarının etkin katılmaya elverişliliğinin bir teknik raporla ispatlanıp bu raporun tescil ve ilan edilmesi ve oy kullananların kimliklerinin saklanması şarttır.
+Eski hedef — Birinci ve ikinci fıkradaki durumlarda elektronik oy kullanabilmek için şirketin bu işe ayrılmış bir internet sitesi olması, ortağın bunu istemesi, araçların etkin katılıma uygunluğunun bir teknik raporla kanıtlanıp tescil ve ilan edilmesi ve oy kullananların kimliğinin saklanması şarttır.
+Gerekçe — Tescil ve ilanın konusu rapordur
+tur_1 — Birinci ve ikinci fıkradaki durumlarda elektronik oy kullanabilmek için şirketin bu işe ayrılmış bir internet sitesi olması, ortağın bunu istemesi, elektronik araçların etkin katılıma elverişli olduğunun teknik raporla kanıtlanması, bu raporun tescil ve ilan edilmesi ve oy kullananların kimliğinin saklanması şarttır.
+Uyarı — yok
+NLI 0.863793 / 0.459448, çelişki 0.003196 / 0.005875, Ateşman farkı 15.56, örtüşme 0.684
+Eğitim hedefi — Birinci ve ikinci fıkradaki durumlarda elektronik oy kullanabilmek için şirketin bu işe ayrılmış bir internet sitesi olması, ortağın bunu istemesi, elektronik araçların etkin katılıma elverişli olduğunun teknik raporla kanıtlanması, bu raporun tescil ve ilan edilmesi ve oy kullananların kimliğinin saklanması şarttır.
+
+53 | M2295 | 6100 md. 271 | izleme | düzeltildi
+Kaynak — Bu bilirkişilere, görevlendirildikleri her dava veya işte ayrıca yemin verdirilmez; sadece görevlendirme yazısında, bilirkişilere önceden etmiş bulundukları yemine bağlı kalmak suretiyle oy ve görüş bildirmek zorunda oldukları hususu hatırlatılır.
+Eski hedef — Bu bilirkişilere atandıkları her dava veya görevde ayrıca yemin ettirilmez. Sadece görev yazısında, önceden ettikleri yemine bağlı kalarak oy ve görüş bildirmek zorunda oldukları hatırlatılır.
+Gerekçe — Görevlendirme yazısı ve yeminin tekrarlanmaması
+tur_1 — Bu bilirkişilere görevlendirildikleri her dava veya işte ayrıca yemin ettirilmez. Sadece görevlendirme yazısında, önceden ettikleri yemine bağlı kalarak oy ve görüş bildirmek zorunda oldukları hatırlatılır.
+Uyarı — bozuk biçim veya ek başlangıç | yüksek örtüşme
+NLI 0.928057 / 0.601636, çelişki 0.008039 / 0.112191, Ateşman farkı 8.93, örtüşme 0.88
+tur_4 — Bu bilirkişiler görev aldıkları her dava veya işte ayrıca yemin etmez. Görevlendirme yazısında sadece önceki yeminlerine bağlı kalarak oy ve görüş bildirmek zorunda oldukları hatırlatılır.
+Uyarı — bozuk biçim veya ek başlangıç
+NLI 0.971902 / 0.357259, çelişki 0.001550 / 0.015129, Ateşman farkı 20.18, örtüşme 0.72
+tur_5 — Bu bilirkişilere görev aldıkları her dava veya iş için ayrıca yemin ettirilmez. Sadece görev yazısında önceki yeminlerine bağlı kalarak oy ve görüş bildirmek zorunda oldukları hatırlatılır.
+Uyarı — yok
+NLI 0.937164 / 0.915483, çelişki 0.002780 / 0.001162, Ateşman farkı 21.66, örtüşme 0.654
+Eğitim hedefi — Bu bilirkişilere görev aldıkları her dava veya iş için ayrıca yemin ettirilmez. Sadece görev yazısında önceki yeminlerine bağlı kalarak oy ve görüş bildirmek zorunda oldukları hatırlatılır.
+
+54 | M2296 | 6098 md. 476 | izleme | düzeltildi
+Kaynak — Eserin ayıplı olması, yüklenicinin açıkça yaptığı ihtara karşın, işsahibinin verdiği talimattan doğmuş bulunur veya herhangi bir sebeple işsahibine yüklenebilecek olursa işsahibi, eserin ayıplı olmasından doğan haklarını kullanamaz.
+Eski hedef — Eserdeki ayıp yüklenicinin açık uyarısına karşın işsahibinin talimatından doğmuşsa veya herhangi bir nedenle işsahibine yüklenebilecek durumdaysa, işsahibi ayıptan doğan haklarını kullanamaz.
+Gerekçe — Açık ihtar ve talimatın etkisi
+tur_1 — Eserdeki ayıp yüklenicinin açık ihtarına karşın iş sahibinin talimatından doğmuşsa veya herhangi bir nedenle iş sahibine yüklenebilecek durumdaysa, iş sahibi ayıptan doğan haklarını kullanamaz.
+Uyarı — yok
+NLI 0.933142 / 0.823674, çelişki 0.001750 / 0.002870, Ateşman farkı 18.06, örtüşme 0.375
+Eğitim hedefi — Eserdeki ayıp yüklenicinin açık ihtarına karşın iş sahibinin talimatından doğmuşsa veya herhangi bir nedenle iş sahibine yüklenebilecek durumdaysa, iş sahibi ayıptan doğan haklarını kullanamaz.
+
+55 | M2346 | 4721 md. 684 | izleme | düzeltildi
+Kaynak — Bütünleyici parça, yerel âdetlere göre asıl şeyin temel unsuru olan ve o şey yok edilmedikçe, zarara uğratılmadıkça veya yapısı değiştirilmedikçe ondan ayrılmasına olanak bulunmayan parçadır.
+Eski hedef — Yerel geleneklere göre asıl eşyanın temel öğesi olup o eşya yok edilmedikçe, zarar görmedikçe veya yapısı değişmedikçe ondan ayrılamayan parça bütünleyici parçadır.
+Gerekçe — Yerel âdet ölçütü
+tur_1 — Yerel âdetlere göre asıl eşyanın temel öğesi olup o eşya yok edilmedikçe, zarar görmedikçe veya yapısı değişmedikçe ondan ayrılamayan parça bütünleyici parçadır.
+Uyarı — yok
+NLI 0.961140 / 0.899342, çelişki 0.001702 / 0.005208, Ateşman farkı 11.92, örtüşme 0.636
+Eğitim hedefi — Yerel âdetlere göre asıl eşyanın temel öğesi olup o eşya yok edilmedikçe, zarar görmedikçe veya yapısı değişmedikçe ondan ayrılamayan parça bütünleyici parçadır.
+
+56 | M2409 | 5237 md. 118 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanılarak ya da hukuka aykırı başka bir davranışla bir sendikanın faaliyetlerinin engellenmesi halinde, bir yıldan üç yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Zor, tehdit ya da hukuka aykırı başka bir eylemle bir sendikanın çalışması engellenirse, bir yıldan üç yıla kadar hapis verilir.
+Gerekçe — Cebir ve sendika faaliyetleri
+tur_1 — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir sendikanın faaliyetleri engellenirse, bir yıldan üç yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.817213 / 0.873699, çelişki 0.003496 / 0.003371, Ateşman farkı 23.16, örtüşme 0.8
+Eğitim hedefi — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir sendikanın faaliyetleri engellenirse, bir yıldan üç yıla kadar hapis verilir.
+
+57 | M2446 | 6100 md. 140 | izleme | düzeltildi
+Kaynak — 139 uncu madde uyarınca yapılan ihtara rağmen dilekçelerinde gösterdikleri belgeleri sunmayan veya belgelerin getirtilmesi için gerekli açıklamayı yapmayan tarafın bu delillere dayanmaktan vazgeçmiş sayılmasına karar verilir.
+Eski hedef — 139 uncu maddeye göre yapılan uyarıya karşın dilekçede yazdığı belgeleri sunmayan veya belgelerin getirilmesi için gerekli açıklamayı yapmayan tarafın, bu delillerden vazgeçmiş sayılmasına karar verilir.
+Gerekçe — İhtar ve delile dayanma
+tur_2 — 139 uncu maddeye göre yapılan ihtara karşın dilekçelerinde gösterdiği belgeleri sunmayan veya belgelerin getirilmesi için gerekli açıklamayı yapmayan tarafın, bu delillere dayanmaktan vazgeçmiş sayılmasına karar verilir.
+Uyarı — yok
+NLI 0.850038 / 0.857877, çelişki 0.018374 / 0.016094, Ateşman farkı 3.21, örtüşme 0.826
+Eğitim hedefi — 139 uncu maddeye göre yapılan ihtara karşın dilekçelerinde gösterdiği belgeleri sunmayan veya belgelerin getirilmesi için gerekli açıklamayı yapmayan tarafın, bu delillere dayanmaktan vazgeçmiş sayılmasına karar verilir.
+
+58 | M2451 | 6098 md. 316 | izleme | düzeltildi
+Kaynak — Kiracının bu yükümlülüğüne aykırı davranması durumunda kiraya veren, konut ve çatılı işyeri kirasında, en az otuz gün süre vererek, aykırılığın giderilmesi, aksi takdirde sözleşmeyi feshedeceği konusunda yazılı bir ihtarda bulunur.
+Eski hedef — Kiracı bu yükümlülüğüne aykırı davranırsa kiraya veren, konut ve çatılı işyeri kirasında en az otuz gün süre tanıyıp aykırılığın giderilmesini, aksi durumda sözleşmeyi feshedeceğini bildiren yazılı bir uyarı yapar.
+Gerekçe — Yazılı ihtar ve alt sınır
+tur_2 — Kiracı bu yükümlülüğüne aykırı davranırsa kiraya veren, konut ve çatılı işyeri kirasında en az otuz gün süre tanıyıp aykırılığın giderilmesini, aksi durumda sözleşmeyi feshedeceğini bildiren yazılı bir ihtarda bulunur.
+Uyarı — yok
+NLI 0.869392 / 0.778164, çelişki 0.004756 / 0.004327, Ateşman farkı 4.09, örtüşme 0.759
+Eğitim hedefi — Kiracı bu yükümlülüğüne aykırı davranırsa kiraya veren, konut ve çatılı işyeri kirasında en az otuz gün süre tanıyıp aykırılığın giderilmesini, aksi durumda sözleşmeyi feshedeceğini bildiren yazılı bir ihtarda bulunur.
+
+59 | M2496 | 6098 md. 360 | izleme | korundu
+Kaynak — Kiraya veren, birlikte kiralanmış taşınır şeyler varsa bunlar da içinde olmak üzere, kiralananı, sözleşmenin amacına uygun biçimde kullanılmaya ve işletilmeye elverişli bir durumda kiracıya teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür.
+Eski hedef — Kiraya veren, varsa birlikte kiralanan taşınırlar da içinde olmak üzere kiralananı, sözleşme amacına göre kullanılıp işletilmeye uygun bir hâlde kiracıya vermek ve sözleşme boyunca öyle tutmak zorundadır.
+Gerekçe — Uygun durumda tutma yükümlülüğü korunmuş
+tur_2 — Kiraya veren, varsa birlikte kiralanan taşınırlar da içinde olmak üzere kiralananı, sözleşme amacına göre kullanılıp işletilmeye uygun bir hâlde kiracıya vermek ve sözleşme boyunca öyle tutmak zorundadır.
+Uyarı — yok
+NLI 0.959636 / 0.901838, çelişki 0.000875 / 0.001641, Ateşman farkı 19.45, örtüşme 0.63
+Eğitim hedefi — Kiraya veren, varsa birlikte kiralanan taşınırlar da içinde olmak üzere kiralananı, sözleşme amacına göre kullanılıp işletilmeye uygun bir hâlde kiracıya vermek ve sözleşme boyunca öyle tutmak zorundadır.
+
+60 | M2523 | 4721 md. 653 | izleme | düzeltildi
+Kaynak — Mirasçılar arasında anlaşmazlık çıkarsa sulh hâkimi, yerel âdetleri, âdet yoksa kişisel durumları göz önünde tutarak bu eşyanın, payına mahsup edilmek veya edilmemek suretiyle mirasçılardan birine özgülenmesine ya da satılmasına karar verir.
+Eski hedef — Mirasçılar arasında anlaşmazlık olursa sulh hâkimi yerel geleneklere, gelenek yoksa kişisel durumlara bakarak bu eşyanın payından düşülmek veya düşülmemek üzere mirasçılardan birine verilmesine ya da satılmasına karar verir.
+Gerekçe — Yerel âdet ve mahsup
+tur_2 — Mirasçılar arasında anlaşmazlık olursa sulh hâkimi yerel âdetlere, âdet yoksa kişisel durumlara bakarak bu eşyanın payından düşülmek veya düşülmemek üzere mirasçılardan birine verilmesine ya da satılmasına karar verir.
+Uyarı — yok
+NLI 0.542531 / 0.514867, çelişki 0.035485 / 0.028257, Ateşman farkı 6.81, örtüşme 0.679
+Eğitim hedefi — Mirasçılar arasında anlaşmazlık olursa sulh hâkimi yerel âdetlere, âdet yoksa kişisel durumlara bakarak bu eşyanın payından düşülmek veya düşülmemek üzere mirasçılardan birine verilmesine ya da satılmasına karar verir.
+
+61 | M2554 | 5271 md. 245 | izleme | düzeltildi
+Kaynak — Adresi bilinmeyen gaibe, mahkeme önüne gelmesi veya adresini bildirmesi hususları uygun bir iletişim aracıyla ihtar edilir.
+Eski hedef — Adresi bilinmeyen gaibe, mahkemeye gelmesi veya adresini vermesi uygun bir iletişim yoluyla bildirilir.
+Gerekçe — Gaibe ihtar
+tur_2 — Adresi bilinmeyen gaibe, mahkemeye gelmesi veya adresini vermesi uygun bir iletişim yoluyla ihtar edilir.
+Uyarı — yok
+NLI 0.857108 / 0.743274, çelişki 0.015575 / 0.010194, Ateşman farkı 10.6, örtüşme 0.786
+Eğitim hedefi — Adresi bilinmeyen gaibe, mahkemeye gelmesi veya adresini vermesi uygun bir iletişim yoluyla ihtar edilir.
+
+62 | M2604 | 6098 md. 420 | izleme | düzeltildi
+Kaynak — İkinci ve üçüncü fıkra hükümleri, destekten yoksun kalanlar ile işçinin diğer yakınlarının isteyebilecekleri dâhil, hizmet sözleşmesinden doğan bütün tazminat alacaklarına da uygulanır.
+Eski hedef — İş sözleşmesi kaynaklı tüm tazminat alacakları için de ikinci ve üçüncü fıkra kuralları geçerlidir; destekten yoksun kalanlar ile işçinin başka yakınlarının isteyebilecekleri buna dâhil olur.
+Gerekçe — Hizmet sözleşmesi ve yakınların talepleri
+tur_2 — Hizmet sözleşmesinden doğan tüm tazminat alacaklarına da ikinci ve üçüncü fıkra uygulanır. Destekten yoksun kalanlar ile işçinin diğer yakınlarının isteyebileceği tazminatlar da buna dahildir.
+Uyarı — kapsam: dahil
+NLI 0.267269 / 0.662563, çelişki 0.003780 / 0.002618, Ateşman farkı 33.1, örtüşme 0.762
+tur_4 — Hizmet sözleşmesinden doğan tüm tazminat alacaklarına da ikinci ve üçüncü fıkra uygulanır. Destekten yoksun kalanlar ile işçinin diğer yakınlarının isteyebileceği tazminatlar da buna dâhildir.
+Uyarı — kapsam: dahil
+NLI 0.386655 / 0.672107, çelişki 0.010248 / 0.004693, Ateşman farkı 33.1, örtüşme 0.762
+tur_5 — İkinci ve üçüncü fıkra, destekten yoksun kalanların ve işçinin diğer yakınlarının isteyebilecekleri de dâhil olmak üzere hizmet sözleşmesinden doğan tüm tazminat alacakları için de geçerlidir.
+Uyarı — yok
+NLI 0.494251 / 0.508567, çelişki 0.009669 / 0.015561, Ateşman farkı 3.86, örtüşme 0.591
+Eğitim hedefi — İkinci ve üçüncü fıkra, destekten yoksun kalanların ve işçinin diğer yakınlarının isteyebilecekleri de dâhil olmak üzere hizmet sözleşmesinden doğan tüm tazminat alacakları için de geçerlidir.
+
+63 | M2608 | 5237 md. 220 | izleme | korundu
+Kaynak — Kanunun suç saydığı fiilleri işlemek amacıyla örgüt kuranlar veya yönetenler, örgütün yapısı, sahip bulunduğu üye sayısı ile araç ve gereç bakımından amaç suçları işlemeye elverişli olması halinde, dört yıldan sekiz yıla kadar hapis cezası ile cezalandırılır.
+Eski hedef — Kanunun suç saydığı eylemleri işlemek için örgüt kuran veya yöneten kişilere, örgüt yapısı, üye sayısı, araç ve gereç yönünden amaçlanan suçları işlemeye uygunsa dört yıldan sekiz yıla kadar hapis cezası verilir.
+Gerekçe — Örgütün suç işlemeye uygunluğu ve yaptırım korunmuş
+tur_2 — Kanunun suç saydığı eylemleri işlemek için örgüt kuran veya yöneten kişilere, örgüt yapısı, üye sayısı, araç ve gereç yönünden amaçlanan suçları işlemeye uygunsa dört yıldan sekiz yıla kadar hapis cezası verilir.
+Uyarı — yok
+NLI 0.837391 / 0.909855, çelişki 0.007567 / 0.002878, Ateşman farkı 21.33, örtüşme 0.71
+Eğitim hedefi — Kanunun suç saydığı eylemleri işlemek için örgüt kuran veya yöneten kişilere, örgüt yapısı, üye sayısı, araç ve gereç yönünden amaçlanan suçları işlemeye uygunsa dört yıldan sekiz yıla kadar hapis cezası verilir.
+
+64 | M1180 | 6102 md. 760 | izleme | düzeltildi
+Kaynak — Mahkeme, dilekçe sahibinin, poliçe elinde iken zıyaa uğradığına dair verdiği açıklamaları inandırıcı bulursa, verilecek ilanla, poliçeyi eline geçireni, poliçeyi belirli bir süre içinde getirmeye davet ve aksi takdirde poliçenin iptaline karar vereceğini ihtar eder.
+Eski hedef — Mahkeme, dilekçe sahibinin poliçenin elindeyken kaybolduğuna ilişkin açıklamalarını inandırıcı bulursa ilanla poliçeyi eline geçireni belirli bir sürede poliçeyi getirmeye çağırır. Aksi hâlde poliçenin iptaline karar vereceğini bildirir.
+Gerekçe — İptal ihtarı
+tur_2 — Mahkeme, dilekçe sahibinin poliçenin elindeyken kaybolduğuna ilişkin açıklamalarını inandırıcı bulursa ilanla poliçeyi eline geçireni belirli bir sürede poliçeyi getirmeye çağırır. Aksi hâlde poliçenin iptaline karar vereceğini ihtar eder.
+Uyarı — yok
+NLI 0.907857 / 0.338816, çelişki 0.005049 / 0.012365, Ateşman farkı 40.89, örtüşme 0.75
+Eğitim hedefi — Mahkeme, dilekçe sahibinin poliçenin elindeyken kaybolduğuna ilişkin açıklamalarını inandırıcı bulursa ilanla poliçeyi eline geçireni belirli bir sürede poliçeyi getirmeye çağırır. Aksi hâlde poliçenin iptaline karar vereceğini ihtar eder.
+
+65 | M1840 | 6098 md. 539 | izleme | düzeltildi
+Kaynak — Komisyoncu, başka sebeplerle işin yapılamaması durumunda, ancak emeğinin yerel âdete göre belirlenecek karşılığını isteyebilir.
+Eski hedef — İş başka nedenlerle yapılamazsa, komisyoncu ancak emeğinin yerel geleneğe göre belirlenen karşılığını isteyebilir.
+Gerekçe — Yerel âdet
+tur_2 — İş başka nedenlerle yapılamazsa, komisyoncu ancak emeğinin yerel âdete göre belirlenen karşılığını isteyebilir.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI 0.895938 / 0.923971, çelişki 0.002641 / 0.002464, Ateşman farkı 13.21, örtüşme 0.692
+tur_4 — Başka nedenlerle işin yapılamaması durumunda komisyoncu, ancak emeğinin yerel âdete göre belirlenen karşılığını isteyebilir.
+Uyarı — yüksek örtüşme
+NLI 0.963398 / 0.943181, çelişki 0.002380 / 0.003617, Ateşman farkı 2.87, örtüşme 0.857
+tur_5 — İşin başka nedenlerle yapılamadığı durumlarda komisyoncu ancak emeğinin yerel âdete göre belirlenen karşılığını isteyebilir.
+Uyarı — yok
+NLI 0.958865 / 0.951810, çelişki 0.002118 / 0.001662, Ateşman farkı 2.87, örtüşme 0.714
+Eğitim hedefi — İşin başka nedenlerle yapılamadığı durumlarda komisyoncu ancak emeğinin yerel âdete göre belirlenen karşılığını isteyebilir.
+
+66 | M2675 | 6098 md. 535 | izleme | korundu
+Kaynak — Vekâlet verenin belirlediği bedelin altında mal satan komisyoncu, malı satmasaydı vekâlet verenin daha fazla zarar göreceğini ve durumun yeniden talimat almaya elverişli bulunmadığını ispat etmedikçe, belirlenen bedel ile satış bedeli arasındaki farkı gidermekle yükümlüdür.
+Eski hedef — Vekâlet verenin belirlediği bedelin altında mal satan komisyoncu, malı satmasaydı vekâlet verenin daha çok zarar göreceğini ve durumun yeniden talimat almaya elvermediğini kanıtlamadıkça belirlenen bedelle satış bedeli arasındaki farkı gidermek zorundadır.
+Gerekçe — Yeniden talimat almaya elvermeme şartı korunmuş
+tur_2 — Vekâlet verenin belirlediği bedelin altında mal satan komisyoncu, malı satmasaydı vekâlet verenin daha çok zarar göreceğini ve durumun yeniden talimat almaya elvermediğini kanıtlamadıkça belirlenen bedelle satış bedeli arasındaki farkı gidermek zorundadır.
+Uyarı — yok
+NLI 0.46895 / 0.668116, çelişki 0.001869 / 0.002485, Ateşman farkı 5.01, örtüşme 0.806
+Eğitim hedefi — Vekâlet verenin belirlediği bedelin altında mal satan komisyoncu, malı satmasaydı vekâlet verenin daha çok zarar göreceğini ve durumun yeniden talimat almaya elvermediğini kanıtlamadıkça belirlenen bedelle satış bedeli arasındaki farkı gidermek zorundadır.
+
+67 | E5N_5B0B0BBAB682 | 6098 md. 66 | izleme | düzeltildi
+Kaynak — Bir işletmede adam çalıştıran, işletmenin çalışma düzeninin zararın doğmasını önlemeye elverişli olduğunu ispat etmedikçe, o işletmenin faaliyetleri dolayısıyla sebep olunan zararı gidermekle yükümlüdür.
+Eski hedef — Bir işletmede çalışan çalıştıran kişi, işletmenin çalışma düzeninin zararın doğmasını önlemeye uygun olduğunu kanıtlamadıkça, o işletmenin faaliyetleri yüzünden oluşan zararı gidermekle yükümlüdür.
+Gerekçe — Çalışan çalıştıran tekrarını düzelt
+tur_2 — Bir işletmede başkasını çalıştıran kişi, işletmenin çalışma düzeninin zararın doğmasını önlemeye elverişli olduğunu kanıtlamadıkça, o işletmenin faaliyetleri yüzünden oluşan zararı gidermekle yükümlüdür.
+Uyarı — Ateşman artışı yok
+NLI 0.830437 / 0.924304, çelişki 0.002896 / 0.002213, Ateşman farkı -3.66, örtüşme 0.773
+tur_4 — İşletmede adam çalıştıran kişi, iş düzeninin zararı önlemeye uygun olduğunu kanıtlamadıkça işletmenin faaliyetlerinden doğan zararı gidermek zorundadır.
+Uyarı — yok
+NLI 0.761509 / 0.805159, çelişki 0.002075 / 0.003609, Ateşman farkı 14.22, örtüşme 0.529
+Eğitim hedefi — İşletmede adam çalıştıran kişi, iş düzeninin zararı önlemeye uygun olduğunu kanıtlamadıkça işletmenin faaliyetlerinden doğan zararı gidermek zorundadır.
+
+68 | E5N_D323A32619E6 | 6098 md. 301 | izleme | korundu
+Kaynak — Kiraya veren, kiralananı kararlaştırılan tarihte, sözleşmede amaçlanan kullanıma elverişli bir durumda teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür.
+Eski hedef — Kiraya veren, kiralanan malı kararlaştırılan tarihte sözleşmedeki kullanıma uygun durumda teslim etmek zorundadır. Sözleşme boyunca da bu durumda tutmakla yükümlüdür.
+Gerekçe — Teslim ve uygunluk birlikte
+tur_2 — Kiraya veren, kiralanan malı kararlaştırılan tarihte sözleşmedeki kullanıma uygun durumda teslim etmek zorundadır. Sözleşme boyunca da bu durumda tutmakla yükümlüdür.
+Uyarı — yok
+NLI 0.748458 / 0.752415, çelişki 0.003325 / 0.001834, Ateşman farkı 34.13, örtüşme 0.6
+Eğitim hedefi — Kiraya veren, kiralanan malı kararlaştırılan tarihte sözleşmedeki kullanıma uygun durumda teslim etmek zorundadır. Sözleşme boyunca da bu durumda tutmakla yükümlüdür.
+
+69 | E5N_C6AB1E2A3FA2 | 5271 md. 30 | izleme | düzeltildi
+Kaynak — Hâkim, yasaklılığını gerektiren sebeplere dayanarak çekindiğinde; merci, bir başka hâkimi veya mahkemeyi davaya bakmakla görevlendirir.
+Eski hedef — Hâkim yasaklılık nedeniyle davadan çekilirse, yetkili makam davaya bakmak için başka bir hâkim veya mahkeme seçer.
+Gerekçe — Seçim yerine görevlendirme
+tur_2 — Hâkim yasaklılık nedeniyle davadan çekilirse, yetkili makam başka bir hâkimi veya mahkemeyi davaya bakmakla görevlendirir.
+Uyarı — Ateşman artışı yok | NLI ekleme riski
+NLI 0.164463 / 0.494505, çelişki 0.007142 / 0.013782, Ateşman farkı -6.18, örtüşme 0.6
+tur_4 — Hâkim yasaklılık gereği çekilirse yetkili merci davaya bakmak üzere başka bir hâkim veya mahkeme görevlendirir.
+Uyarı — NLI kayıp riski
+NLI 0.896430 / 0.120458, çelişki 0.002863 / 0.005292, Ateşman farkı 4.53, örtüşme 0.533
+tur_5 — Hâkim yasaklılık nedeniyle çekilirse, yetkili makam davaya bakmak için başka bir hâkim ya da mahkeme görevlendirir.
+Uyarı — yok
+NLI 0.978413 / 0.903005, çelişki 0.000811 / 0.003547, Ateşman farkı 8.78, örtüşme 0.375
+Eğitim hedefi — Hâkim yasaklılık nedeniyle çekilirse, yetkili makam davaya bakmak için başka bir hâkim ya da mahkeme görevlendirir.
+
+70 | E5N_2E1BA9318FEE | 5237 md. 232 | izleme | düzeltildi
+Kaynak — Aynı konutta birlikte yaşadığı kişilerden birine karşı kötü muamelede bulunan kimse, iki aydan bir yıla kadar hapis cezası ile cezalandırılır.
+Eski hedef — Aynı evde birlikte yaşadığı kişilerden birine kötü davranan kimse, iki aydan bir yıla kadar hapis cezası alır.
+Gerekçe — Aynı konut ve kötü muamele
+tur_2 — Aynı konutta birlikte yaşadığı kişilerden birine kötü muamele eden kimse, iki aydan bir yıla kadar hapis cezası alır.
+Uyarı — yok
+NLI 0.934077 / 0.945433, çelişki 0.006610 / 0.002716, Ateşman farkı 15.26, örtüşme 0.833
+Eğitim hedefi — Aynı konutta birlikte yaşadığı kişilerden birine kötü muamele eden kimse, iki aydan bir yıla kadar hapis cezası alır.
+
+71 | E5N_C8F8C5240FAB | 5271 md. 176 | izleme | çıkarıldı
+Kaynak — Bu işlem, tutuklunun bulunduğu ceza infaz kurumunda cezaevi kâtibi veya bu işle görevlendirilen personel yanına getirilerek tutanak tutulmak suretiyle yapılır.
+Eski hedef — Bu işlem tutuklunun kaldığı cezaevinde yapılır. Cezaevi kâtibi veya görevli personel tutuklunun yanına gelerek tutanak düzenler.
+Gerekçe — Yanına getirme yönü bağlam olmadan güvenle çözülemiyor
+Eğitim hedefi — yok, Editör kararı
+
+72 | E5N_EA05E8E9D2F6 | 6100 md. 75 | izleme | düzeltildi
+Kaynak — Dava için birden fazla vekil görevlendirilmiş ise vekillerden her biri, vekâletten kaynaklanan yetkileri, diğerinden bağımsız olarak kullanabilir.
+Eski hedef — Dava için birden çok vekil atanmışsa, vekillerden her biri vekâletten doğan yetkileri diğerinden bağımsız kullanabilir.
+Gerekçe — Vekil görevlendirmesi
+tur_2 — Dava için birden çok vekil görevlendirilmişse, vekillerden her biri vekâletten doğan yetkileri diğerinden bağımsız kullanabilir.
+Uyarı — yok
+NLI 0.983250 / 0.964391, çelişki 0.001095 / 0.002319, Ateşman farkı 7.58, örtüşme 0.8
+Eğitim hedefi — Dava için birden çok vekil görevlendirilmişse, vekillerden her biri vekâletten doğan yetkileri diğerinden bağımsız kullanabilir.
+
+73 | E5N_E9D336156D81 | 6100 md. 267 | izleme | düzeltildi
+Kaynak — Ancak, gerekçesi açıkça gösterilmek suretiyle, tek sayıda, birden fazla kişiden oluşacak bir kurulun bilirkişi olarak görevlendirilmesi de mümkündür.
+Eski hedef — Ancak gerekçesi açıkça gösterilerek, tek sayıda ve birden çok kişiden oluşan bir kurulun bilirkişi atanması da mümkündür.
+Gerekçe — Kurulun tek sayıda olması
+tur_2 — Ancak gerekçesi açıkça gösterilerek, tek sayıda ve birden çok kişiden oluşan bir kurulun bilirkişi olarak görevlendirilmesi da mümkündür.
+Uyarı — yok
+NLI 0.956133 / 0.966148, çelişki 0.001589 / 0.001223, Ateşman farkı 8.93, örtüşme 0.722
+tur_5 — Ancak gerekçesi açıkça gösterilerek, tek sayıda ve birden çok kişiden oluşan bir kurulun bilirkişi olarak görevlendirilmesi de mümkündür.
+Uyarı — yok
+NLI 0.961473 / 0.979541, çelişki 0.001701 / 0.001624, Ateşman farkı 8.93, örtüşme 0.778
+Eğitim hedefi — Ancak gerekçesi açıkça gösterilerek, tek sayıda ve birden çok kişiden oluşan bir kurulun bilirkişi olarak görevlendirilmesi de mümkündür.
+
+74 | E5N_A3FE5BBE3A2F | 5237 md. 28 | izleme | düzeltildi
+Kaynak — Bu gibi hallerde cebir ve şiddet, korkutma ve tehdidi kullanan kişi suçun faili sayılır.
+Eski hedef — Bu tür durumlarda güç, şiddet, korkutma ve tehdit kullanan kişi asıl suçlu sayılır.
+Gerekçe — Fail ve cebir
+tur_2 — Bu gibi durumlarda cebir ve şiddet, korkutma ve tehdit kullanan kişi suçun faili sayılır.
+Uyarı — Ateşman artışı yok | yüksek örtüşme
+NLI 0.932714 / 0.863938, çelişki 0.004199 / 0.007480, Ateşman farkı 0.0, örtüşme 0.857
+tur_4 — Böyle bir durumda cebir ve şiddet, korkutma ve tehdide başvuran kimse suçun faili sayılır.
+Uyarı — Ateşman artışı yok
+NLI 0.988613 / 0.982889, çelişki 0.000746 / 0.001065, Ateşman farkı 0.0, örtüşme 0.571
+tur_5 — Böyle durumlarda cebir ve şiddet, korkutma ve tehdit kullanan kimse suçun faili sayılır.
+Uyarı — Ateşman artışı yok
+NLI 0.992110 / 0.987566, çelişki 0.000838 / 0.001214, Ateşman farkı -1.14, örtüşme 0.692
+tur_6 — Bu hâllerde suçun faili, cebir ve şiddet, korkutma ve tehdit kullanan kişi sayılır.
+Uyarı — yok
+NLI 0.902363 / 0.839265, çelişki 0.004922 / 0.006095, Ateşman farkı 5.04, örtüşme 0.846
+tur_7 — Böyle durumlarda cebir ve şiddet, korkutma ve tehdit kullanan kişi suçun faili sayılır.
+Uyarı — Ateşman artışı yok
+NLI 0.981951 / 0.969156, çelişki 0.001466 / 0.002070, Ateşman farkı -1.14, örtüşme 0.769
+tur_8 — O hâllerde cebir ve şiddet, korkutma ve tehdit kullanan kişi suçun faili sayılır.
+Uyarı — yok
+NLI 0.960257 / 0.917495, çelişki 0.002134 / 0.006346, Ateşman farkı 5.04, örtüşme 0.769
+Eğitim hedefi — O hâllerde cebir ve şiddet, korkutma ve tehdit kullanan kişi suçun faili sayılır.
+
+75 | E5N_08540E871A5A | 5237 md. 217 | izleme | düzeltildi
+Kaynak — Sırf halk arasında endişe, korku veya panik yaratmak saikiyle, ülkenin iç ve dış güvenliği, kamu düzeni ve genel sağlığı ile ilgili gerçeğe aykırı bir bilgiyi, kamu barışını bozmaya elverişli şekilde alenen yayan kimse, bir yıldan üç yıla kadar hapis cezasıyla cezalandırılır.
+Eski hedef — Yalnızca halk arasında endişe, korku veya panik yaratmak amacıyla ülkenin iç ve dış güvenliği, kamu düzeni ve genel sağlığı hakkında gerçeğe aykırı bilgiyi kamu barışını bozmaya uygun biçimde alenen yayan kişiye bir yıldan üç yıla kadar hapis cezası verilir.
+Gerekçe — Bozma elverişliliği
+tur_2 — Yalnızca halk arasında endişe, korku veya panik yaratmak amacıyla ülkenin iç ve dış güvenliği, kamu düzeni ve genel sağlığı hakkında gerçeğe aykırı bilgiyi kamu barışını bozmaya elverişli biçimde alenen yayan kişiye bir yıldan üç yıla kadar hapis cezası verilir.
+Uyarı — yok
+NLI 0.680320 / 0.514988, çelişki 0.002239 / 0.004322, Ateşman farkı 4.27, örtüşme 0.821
+Eğitim hedefi — Yalnızca halk arasında endişe, korku veya panik yaratmak amacıyla ülkenin iç ve dış güvenliği, kamu düzeni ve genel sağlığı hakkında gerçeğe aykırı bilgiyi kamu barışını bozmaya elverişli biçimde alenen yayan kişiye bir yıldan üç yıla kadar hapis cezası verilir.
+
+76 | E5N_40A06DDCAD1A | 5237 md. 239 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak bir kimseyi bu madde kapsamına giren bilgi veya belgeleri açıklamaya mecbur kılan kişi, üç yıldan yedi yıla kadar hapis cezasıyla cezalandırılır.
+Eski hedef — Zor kullanarak ya da korkutarak bir kişiyi bu maddedeki bilgi veya belgeleri söylemeye zorlayan kimseye üç yıldan yedi yıla kadar hapis verilir.
+Gerekçe — Tehdit ve açıklama eylemi
+tur_2 — Cebir veya tehditle bir kişiyi bu maddedeki bilgi veya belgeleri açıklamaya zorlayan kimseye üç yıldan yedi yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.974365 / 0.564345, çelişki 0.001956 / 0.009383, Ateşman farkı 15.86, örtüşme 0.737
+Eğitim hedefi — Cebir veya tehditle bir kişiyi bu maddedeki bilgi veya belgeleri açıklamaya zorlayan kimseye üç yıldan yedi yıla kadar hapis verilir.
+
+77 | E5N_C5C6E4B13F75 | 5237 md. 103 | izleme | düzeltildi
+Kaynak — Cinsel istismarın, birinci fıkranın (a) bendindeki çocuklara karşı cebir veya tehditle ya da (b) bendindeki çocuklara karşı silah kullanmak suretiyle gerçekleştirilmesi hâlinde, yukarıdaki fıkralara göre verilecek ceza yarı oranında artırılır.
+Eski hedef — Cinsel istismar, birinci fıkranın (a) bendindeki çocuklara karşı zor veya tehditle ya da (b) bendindeki çocuklara karşı silahla yapılırsa, yukarıdaki fıkralara göre verilecek ceza yarısı kadar artırılır.
+Gerekçe — Bentlerdeki farklı araçlar
+tur_2 — Cinsel istismar, birinci fıkranın (a) bendindeki çocuklara karşı cebir veya tehditle ya da (b) bendindeki çocuklara karşı silah kullanılarak işlenirse, yukarıdaki fıkralara göre verilecek ceza yarısı kadar artırılır.
+Uyarı — yok
+NLI 0.761446 / 0.788519, çelişki 0.005148 / 0.005816, Ateşman farkı 11.05, örtüşme 0.762
+Eğitim hedefi — Cinsel istismar, birinci fıkranın (a) bendindeki çocuklara karşı cebir veya tehditle ya da (b) bendindeki çocuklara karşı silah kullanılarak işlenirse, yukarıdaki fıkralara göre verilecek ceza yarısı kadar artırılır.
+
+78 | E5N_257B6FA206A8 | 6098 md. 365 | izleme | düzeltildi
+Kaynak — Kiracı, yerel âdete uygun olarak küçük onarımları yapmak, bozulan veya kullanılmayla yok olan düşük değerli araç ve gereçlerin yerine yenilerini koymak zorundadır.
+Eski hedef — Kiracı, yerel alışkanlıklara göre küçük tamirleri yapmak zorundadır. Ayrıca bozulan veya kullanımla yok olan düşük değerli araç ve gereçlerin yerine yenilerini koymalıdır.
+Gerekçe — Yerel âdet ve iki zorunluluk
+tur_2 — Kiracı yerel âdete göre küçük onarımları yapmak ve bozulan ya da kullanıldıkça yok olan düşük değerli araç ve gereçlerin yerine yenilerini koymak zorundadır.
+Uyarı — yok
+NLI 0.853722 / 0.913742, çelişki 0.004707 / 0.004157, Ateşman farkı 5.73, örtüşme 0.826
+Eğitim hedefi — Kiracı yerel âdete göre küçük onarımları yapmak ve bozulan ya da kullanıldıkça yok olan düşük değerli araç ve gereçlerin yerine yenilerini koymak zorundadır.
+
+79 | E5N_8A6C8EC83592 | 6098 md. 315 | izleme | düzeltildi
+Kaynak — Kiracıya verilecek süre en az on gün, konut ve çatılı işyeri kiralarında ise en az otuz gündür.
+Eski hedef — Kiracıya tanınan mühlet en az on gün, ev ile çatılı işyeri kiralarında ise en az otuz gündür.
+Gerekçe — Konut ve alt sınırlar
+tur_2 — Kiracıya tanınan süre en az on gün, konut ve çatılı işyeri kiralarında ise en az otuz gündür.
+Uyarı — yüksek örtüşme
+NLI 0.848112 / 0.794104, çelişki 0.013471 / 0.025774, Ateşman farkı 2.36, örtüşme 0.941
+tur_4 — Kiracıya en az on gün süre verilir. Konut ve çatılı işyeri kiralarında bu süre en az otuz gündür.
+Uyarı — yüksek örtüşme
+NLI 0.977517 / 0.921326, çelişki 0.001771 / 0.003642, Ateşman farkı 25.61, örtüşme 0.889
+tur_5 — Kiracıya en az on gün tanınır. Konut ve çatılı işyeri kiralarında ise en az otuz gün süre tanınır.
+Uyarı — yüksek örtüşme
+NLI 0.840558 / 0.559088, çelişki 0.010096 / 0.026015, Ateşman farkı 23.37, örtüşme 0.889
+tur_6 — Konut ve çatılı işyeri kiralarında kiracıya en az otuz gün, diğer kiralarda en az on gün süre verilir.
+Uyarı — süre, birim veya zaman sınırı değişti | Ateşman artışı yok
+NLI 0.840282 / 0.951398, çelişki 0.007984 / 0.003224, Ateşman farkı -2.35, örtüşme 0.833
+tur_7 — Kiracıya en az on gün süre tanınır. Konut ve çatılı işyeri kiraları için bu süre en az otuz gün olmalıdır.
+Uyarı — yok
+NLI 0.965641 / 0.964391, çelişki 0.001394 / 0.001147, Ateşman farkı 23.0, örtüşme 0.75
+Eğitim hedefi — Kiracıya en az on gün süre tanınır. Konut ve çatılı işyeri kiraları için bu süre en az otuz gün olmalıdır.
+
+80 | E5N_21FED4DCC4EF | 5237 md. 102 | izleme | düzeltildi
+Kaynak — Cinsel saldırı için başvurulan cebir ve şiddetin kasten yaralama suçunun ağır neticelerine neden olması hâlinde, ayrıca kasten yaralama suçuna ilişkin hükümler uygulanır.
+Eski hedef — Cinsel saldırıda kullanılan zor ve şiddet kasten yaralamanın ağır sonuçlarını doğurursa, ayrıca kasten yaralama kuralları da uygulanır.
+Gerekçe — Cebir ve ek yaptırım
+tur_2 — Cinsel saldırıda kullanılan cebir ve şiddet kasten yaralamanın ağır sonuçlarını doğurursa, ayrıca kasten yaralama suçuna ilişkin kurallar da uygulanır.
+Uyarı — yok
+NLI 0.860386 / 0.848784, çelişki 0.003400 / 0.005285, Ateşman farkı 6.29, örtüşme 0.579
+Eğitim hedefi — Cinsel saldırıda kullanılan cebir ve şiddet kasten yaralamanın ağır sonuçlarını doğurursa, ayrıca kasten yaralama suçuna ilişkin kurallar da uygulanır.
+
+81 | E5N_35F8699B5ED7 | 5237 md. 223 | izleme | düzeltildi
+Kaynak — Cebir veya tehdit kullanarak ya da hukuka aykırı başka bir davranışla kara ulaşım aracının hareket etmesini engelleyen, bu aracı hareket halinde iken durduran veya gitmekte olduğu yerden başka yere götüren kişi, bir yıldan üç yıla kadar hapis cezası ile cezalandırılır.
+Eski hedef — Zor ya da tehdit kullanarak veya hukuka aykırı başka bir yolla kara taşıtının gitmesini önleyen, giderken durduran ya da başka yere yönlendiren kişiye bir yıldan üç yıla kadar hapis verilir.
+Gerekçe — Götürme salt yönlendirme değil
+tur_2 — Cebir ya da tehdit kullanarak veya hukuka aykırı başka bir yolla kara taşıtının hareketini engelleyen, hareket hâlindeyken durduran ya da gideceği yerden başka bir yere götüren kişiye bir yıldan üç yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.797639 / 0.712524, çelişki 0.003919 / 0.002571, Ateşman farkı 21.57, örtüşme 0.794
+Eğitim hedefi — Cebir ya da tehdit kullanarak veya hukuka aykırı başka bir yolla kara taşıtının hareketini engelleyen, hareket hâlindeyken durduran ya da gideceği yerden başka bir yere götüren kişiye bir yıldan üç yıla kadar hapis verilir.
+
+82 | E5N_621600C5BD9B | 6502 md. 49 | izleme | korundu
+Kaynak — Bu yükümlülük, tüketicinin sözleşmeyi kuran iradesini yöneltmesinden önce veya tüketicinin talebi üzerine yazılı bilgilendirmeye elverişli olmayan bir uzaktan iletişim aracı kullanılarak sözleşmenin kurulması hâlinde sözleşmenin kurulmasından hemen sonra yerine getirilir.
+Eski hedef — Bu yükümlülük tüketicinin sözleşmeyi kuran iradesini yöneltmesinden önce veya tüketicinin isteği üzerine yazılı bilgi vermeye uygun olmayan bir uzaktan iletişim aracıyla sözleşme kurulursa sözleşmenin kurulmasından hemen sonra yerine getirilir.
+Gerekçe — Yazılı bilgiye uygun olmayan araç ve zaman korunmuş
+tur_2 — Bu yükümlülük tüketicinin sözleşmeyi kuran iradesini yöneltmesinden önce veya tüketicinin isteği üzerine yazılı bilgi vermeye uygun olmayan bir uzaktan iletişim aracıyla sözleşme kurulursa sözleşmenin kurulmasından hemen sonra yerine getirilir.
+Uyarı — yok
+NLI 0.919775 / 0.625214, çelişki 0.002664 / 0.011643, Ateşman farkı 13.0, örtüşme 0.759
+Eğitim hedefi — Bu yükümlülük tüketicinin sözleşmeyi kuran iradesini yöneltmesinden önce veya tüketicinin isteği üzerine yazılı bilgi vermeye uygun olmayan bir uzaktan iletişim aracıyla sözleşme kurulursa sözleşmenin kurulmasından hemen sonra yerine getirilir.
+
+83 | E5N_3A651F886A96 | 4721 md. 432 | izleme | korundu
+Kaynak — Akıl hastalığı, akıl zayıflığı, alkol veya uyuşturucu madde bağımlılığı, ağır tehlike arzeden bulaşıcı hastalık veya serserilik sebeplerinden biriyle toplum için tehlike oluşturan her ergin kişi, kişisel korunmasının başka şekilde sağlanamaması hâlinde, tedavisi, eğitimi veya ıslahı için elverişli bir kuruma yerleştirilir veya alıkonulabilir.
+Eski hedef — Akıl hastalığı, akıl zayıflığı, alkol ya da uyuşturucu madde bağımlılığı, ağır tehlike taşıyan bulaşıcı hastalık veya serserilik yüzünden toplum için tehlike oluşturan her ergin kişi, kişisel korunması başka yolla sağlanamıyorsa tedavi, eğitim veya ıslah için uygun bir kuruma yerleştirilir veya alıkonulabilir.
+Gerekçe — Uygun kurum ile yerleştirme ve alıkoyma kipleri korunmuş
+tur_2 — Akıl hastalığı, akıl zayıflığı, alkol ya da uyuşturucu madde bağımlılığı, ağır tehlike taşıyan bulaşıcı hastalık veya serserilik yüzünden toplum için tehlike oluşturan her ergin kişi, kişisel korunması başka yolla sağlanamıyorsa tedavi, eğitim veya ıslah için uygun bir kuruma yerleştirilir veya alıkonulabilir.
+Uyarı — yok
+NLI 0.483676 / 0.644778, çelişki 0.007104 / 0.007265, Ateşman farkı 14.23, örtüşme 0.725
+Eğitim hedefi — Akıl hastalığı, akıl zayıflığı, alkol ya da uyuşturucu madde bağımlılığı, ağır tehlike taşıyan bulaşıcı hastalık veya serserilik yüzünden toplum için tehlike oluşturan her ergin kişi, kişisel korunması başka yolla sağlanamıyorsa tedavi, eğitim veya ıslah için uygun bir kuruma yerleştirilir veya alıkonulabilir.
+
+84 | M1669 | 6502 md. 35 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak, konut finansmanı kuruluşunun sorumluluğu; konutun teslim edilmemesi durumunda konut satış sözleşmesinde veya bağlı kredi sözleşmesinde belirtilen konut teslim tarihinden, konutun teslim edilmesi durumunda konutun teslim edildiği tarihten itibaren, kullanılan kredi miktarı ile sınırlı olmak üzere bir yıldır.
+Eski hedef — Ancak konut finansmanı kurumunun sorumluluğu, kullanılan kredi tutarıyla sınırlı olarak bir yıldır. Bu süre, ev teslim edilmezse satış veya bağlı kredi sözleşmesinde yazan teslim gününden, ev teslim edilirse teslim gününden başlar.
+Gerekçe — Konut, kuruluş ve başlangıç günleri
+tur_2 — Ancak konut finansmanı kuruluşunun sorumluluğu, kullanılan kredi tutarıyla sınırlı olarak bir yıldır. Bu süre, konut teslim edilmezse konut satış veya bağlı kredi sözleşmesinde yazan teslim gününden, konut teslim edilirse teslim gününden başlar.
+Uyarı — istisna veya koşul ifadesi değişti (olumsuz koşul)
+NLI 0.972860 / 0.711761, çelişki 0.001400 / 0.008699, Ateşman farkı 22.7, örtüşme 0.688
+tur_4 — Ancak konut finansmanı kuruluşunun sorumluluğu, kullanılan kredi tutarıyla sınırlı olarak bir yıldır. Bu süre, konutun teslim edilmemesi durumunda konut satış veya bağlı kredi sözleşmesinde yazan teslim gününden, konut teslim edilirse teslim gününden başlar.
+Uyarı — yok
+NLI 0.946970 / 0.865193, çelişki 0.000822 / 0.003254, Ateşman farkı 17.32, örtüşme 0.727
+Eğitim hedefi — Ancak konut finansmanı kuruluşunun sorumluluğu, kullanılan kredi tutarıyla sınırlı olarak bir yıldır. Bu süre, konutun teslim edilmemesi durumunda konut satış veya bağlı kredi sözleşmesinde yazan teslim gününden, konut teslim edilirse teslim gününden başlar.
+
+85 | M0701 | 6102 md. 178 | ayrılan | düzeltilip eklendi
+Kaynak — Devreden şirketin bölünmeden önce şirket borçlarından dolayı sorumlu olan ortakları, hizmet sözleşmesinden doğan ve intikal gününe kadar muaccel olan borçlarla, hizmet sözleşmesi normal olarak sona ermiş olsaydı muaccel hâle gelecek olan veya işçinin itirazı sebebiyle hizmet sözleşmesinin sona erdiği ana kadar doğacak olan borçlardan müteselsilen sorumlu olmakta devam ederler.
+Eski hedef — Devreden şirketin bölünmeden önce şirket borçlarından sorumlu olan ortakları, iş sözleşmesinden doğup geçiş gününe kadar muaccel olan borçlar ile sözleşme olağan biçimde bitseydi muaccel olacak veya işçinin itirazıyla sözleşmenin bittiği ana kadar doğacak borçlardan müteselsilen sorumlu olmayı sürdürür.
+Gerekçe — Hizmet sözleşmesi ve muacceliyet tarihleri
+tur_2 — Devreden şirketin bölünmeden önce şirket borçlarından sorumlu olan ortakları, hizmet sözleşmesinden doğup devir gününe kadar muaccel olan borçlar ile sözleşme olağan biçimde bitseydi muaccel olacak veya işçinin itirazıyla sözleşmenin bittiği ana kadar doğacak borçlardan müteselsilen sorumlu olmayı sürdürür.
+Uyarı — yok
+NLI 0.772986 / 0.572090, çelişki 0.003234 / 0.009427, Ateşman farkı 23.68, örtüşme 0.632
+Eğitim hedefi — Devreden şirketin bölünmeden önce şirket borçlarından sorumlu olan ortakları, hizmet sözleşmesinden doğup devir gününe kadar muaccel olan borçlar ile sözleşme olağan biçimde bitseydi muaccel olacak veya işçinin itirazıyla sözleşmenin bittiği ana kadar doğacak borçlardan müteselsilen sorumlu olmayı sürdürür.
+
+86 | E5N_96EF59BCAEB6 | 6102 md. 882 | ayrılan | düzeltilip eklendi
+Kaynak — Özel Çekme Hakkı, eşyanın taşıma amacıyla taşıyıcıya teslim edildiği tarihteki veya taraflarca kararlaştırılan diğer bir tarihteki, Türkiye Cumhuriyet Merkez Bankasınca belirlenen değerine göre Türk Lirasına çevrilir.
+Eski hedef — Özel Çekme Hakkı, malın taşıyıcıya verildiği gündeki ya da tarafların seçtiği başka bir gündeki Türkiye Cumhuriyet Merkez Bankası kuruna göre Türk Lirasına çevrilir.
+Gerekçe — Taşıma amacı ve Merkez Bankası değeri
+tur_2 — Özel Çekme Hakkı, malın taşınmak üzere taşıyıcıya verildiği gündeki ya da tarafların seçtiği başka bir gündeki Türkiye Cumhuriyet Merkez Bankasının belirlediği değere göre Türk Lirasına çevrilir.
+Uyarı — yok
+NLI 0.922228 / 0.714739, çelişki 0.004693 / 0.016442, Ateşman farkı 13.91, örtüşme 0.462
+Eğitim hedefi — Özel Çekme Hakkı, malın taşınmak üzere taşıyıcıya verildiği gündeki ya da tarafların seçtiği başka bir gündeki Türkiye Cumhuriyet Merkez Bankasının belirlediği değere göre Türk Lirasına çevrilir.
+
+87 | M1519 | 6098 md. 414 | ayrılan | düzeltilip eklendi
+Kaynak — Yazılı olarak yapılmış bir hizmet veya toplu iş sözleşmesinde, bizzat işçi tarafından karşılanması kararlaştırılan harcamaların, işçiye götürü biçimde günlük, haftalık veya aylık olarak ödenmesi öngörülebilir.
+Eski hedef — Yazılı olarak yapılan bir iş veya toplu iş sözleşmesinde, işçinin kendi ödeyeceği masraflar için anlaşma yapılabilir. Bu masrafların işçiye günlük, haftalık veya aylık götürü ödenmesi seçilebilir.
+Gerekçe — Önceden kararlaştırılmış gider, götürü ödeme seçeneği
+tur_2 — Yazılı bir hizmet veya toplu iş sözleşmesinde, işçinin kendisinin karşılaması kararlaştırılan giderlerin işçiye günlük, haftalık veya aylık olarak götürü ödenmesi öngörülebilir.
+Uyarı — yok
+NLI 0.976065 / 0.819354, çelişki 0.000595 / 0.001464, Ateşman farkı 7.91, örtüşme 0.81
+Eğitim hedefi — Yazılı bir hizmet veya toplu iş sözleşmesinde, işçinin kendisinin karşılaması kararlaştırılan giderlerin işçiye günlük, haftalık veya aylık olarak götürü ödenmesi öngörülebilir.
+
+88 | M0641 | 6100 md. 398 | ayrılan | düzeltilip eklendi
+Kaynak — Davetiyede, savunma ve delillerini duruşma gününe kadar bildirmesi ve duruşmaya gelmediği takdirde yargılamaya yokluğunda devam olunarak karar verileceği ihtar edilir.
+Eski hedef — Davetiyede, savunma ve kanıtlarını duruşma gününe dek vermesi ve gelmezse davanın yokluğunda sürüp karar çıkacağı bildirilir.
+Gerekçe — Delilleri bildirme ve gelmeme ihtarı
+tur_2 — Davetiyede, savunma ve delillerini duruşma gününe kadar bildirmesi ve duruşmaya gelmezse yargılamanın yokluğunda sürdürülüp karar verileceği ihtar edilir.
+Uyarı — yok
+NLI 0.607147 / 0.639292, çelişki 0.033117 / 0.025542, Ateşman farkı 4.1, örtüşme 0.833
+Eğitim hedefi — Davetiyede, savunma ve delillerini duruşma gününe kadar bildirmesi ve duruşmaya gelmezse yargılamanın yokluğunda sürdürülüp karar verileceği ihtar edilir.
+
+89 | M2242 | 6100 md. 273 | ayrılan | düzeltilip eklendi
+Kaynak — Bilirkişiye, görevlendirme yazısının ekinde, inceleyeceği şeyler, dizi pusulasına bağlı olarak ve gerekiyorsa mühürlü bir biçimde teslim edilir; ayrıca bu husus tutanakta gösterilir.
+Eski hedef — Bilirkişiye inceleyeceği şeyler, görev yazısının ekinde dizi listesiyle ve gerekiyorsa mühürlü bir biçimde verilir. Ayrıca bu durum tutanağa yazılır.
+Gerekçe — Dizi pusulası ve görevlendirme yazısı
+tur_2 — Bilirkişiye inceleyeceği şeyler, görevlendirme yazısının ekinde dizi pusulasına bağlı olarak ve gerekiyorsa mühürlü bir biçimde verilir. Ayrıca bu durum tutanağa yazılır.
+Uyarı — yok
+NLI 0.968391 / 0.896280, çelişki 0.001065 / 0.004242, Ateşman farkı 1.04, örtüşme 0.81
+Eğitim hedefi — Bilirkişiye inceleyeceği şeyler, görevlendirme yazısının ekinde dizi pusulasına bağlı olarak ve gerekiyorsa mühürlü bir biçimde verilir. Ayrıca bu durum tutanağa yazılır.
+
+90 | M0616 | 6098 md. 418 | ayrılan | düzeltilip eklendi
+Kaynak — İşçi işverenle birlikte ev düzeni içinde yaşıyorsa işveren, yeterli gıda ve uygun bir barınak sağlamakla yükümlüdür.
+Eski hedef — İşçi işverenle aynı evde yaşıyorsa, işveren yeterli yiyecek ve uygun bir barınak sağlamak zorundadır.
+Gerekçe — Ortak ev düzeni
+tur_2 — İşçi işverenle birlikte ev düzeni içinde yaşıyorsa, işveren yeterli yiyecek ve uygun bir barınak sağlamak zorundadır.
+Uyarı — Ateşman artışı yok
+NLI 0.991451 / 0.996346, çelişki 0.000322 / 0.000181, Ateşman farkı 0.0, örtüşme 0.812
+tur_4 — İşçi işverenle ortak bir ev düzeninde yaşıyorsa işveren yeterli gıda ve uygun bir barınak sağlamak zorundadır.
+Uyarı — yok
+NLI 0.992265 / 0.985854, çelişki 0.000308 / 0.000367, Ateşman farkı 7.53, örtüşme 0.75
+Eğitim hedefi — İşçi işverenle ortak bir ev düzeninde yaşıyorsa işveren yeterli gıda ve uygun bir barınak sağlamak zorundadır.
+
+91 | M1813 | 4721 md. 391 | ayrılan | düzeltilip eklendi
+Kaynak — Aile yurdu ve eklentileri hakkında, mahkeme eliyle yönetim hâli saklı kalmak kaydıyla, cebrî icra yoluna başvurulamaz.
+Eski hedef — Mahkeme yoluyla yönetim durumu saklı kalmak şartıyla, aile yurdu ve eklentileri için icra takibi yapılamaz.
+Gerekçe — Cebrî icra yasağı
+tur_2 — Mahkeme yoluyla yönetim durumu saklı kalmak şartıyla, aile yurdu ve eklentileri için cebrî icraya başvurulamaz.
+Uyarı — yok
+NLI 0.969590 / 0.978811, çelişki 0.000988 / 0.000736, Ateşman farkı 0.6, örtüşme 0.667
+Eğitim hedefi — Mahkeme yoluyla yönetim durumu saklı kalmak şartıyla, aile yurdu ve eklentileri için cebrî icraya başvurulamaz.
+
+92 | M2280 | 4857 md. 20 | ayrılan | düzeltilip eklendi
+Kaynak — Taraflar anlaşırlarsa uyuşmazlık aynı sürede iş mahkemesi yerine özel hakeme de götürülebilir.
+Eski hedef — Aynı sürede iş mahkemesi yerine özel hakeme de, taraflar uzlaşırsa uyuşmazlık için gidilebilir.
+Gerekçe — Anlaşma ve aynı süre
+tur_2 — Taraflar anlaşırsa uyuşmazlığı aynı süre içinde iş mahkemesi yerine özel hakeme de götürebilir.
+Uyarı — yok
+NLI 0.824097 / 0.944749, çelişki 0.013966 / 0.003624, Ateşman farkı 3.83, örtüşme 0.615
+Eğitim hedefi — Taraflar anlaşırsa uyuşmazlığı aynı süre içinde iş mahkemesi yerine özel hakeme de götürebilir.
+
+93 | M2083 | 5271 md. 248 | ayrılan | düzeltilip eklendi
+Kaynak — Kaçak hakkında 100 üncü ve sonraki maddeler gereğince, sulh ceza hâkimi veya mahkeme tarafından yokluğunda tutuklama kararı verilebilir.
+Eski hedef — 100 üncü ve izleyen maddeler uyarınca kaçak kişi yokluğunda, sulh ceza hâkimi veya mahkemece tutuklanabilir.
+Gerekçe — Yoklukta karar verilebilir
+tur_2 — 100 üncü ve sonraki maddelere göre sulh ceza hâkimi veya mahkeme, kaçak hakkında yokluğunda tutuklama kararı verebilir.
+Uyarı — yüksek örtüşme
+NLI 0.913954 / 0.946119, çelişki 0.001818 / 0.002689, Ateşman farkı 10.44, örtüşme 0.857
+tur_4 — Sulh ceza hâkimi ya da mahkeme, 100 üncü ve onu izleyen maddelere göre kaçak hakkında kendisi yokken tutuklama kararı verebilir.
+Uyarı — yok
+NLI 0.978102 / 0.988562, çelişki 0.000943 / 0.000718, Ateşman farkı 13.31, örtüşme 0.529
+tur_9 — Kaçak hazır bulunmasa da sulh ceza hâkimi ya da mahkeme 100 üncü ve sonraki maddelere göre kaçağın yokluğunda tutuklama kararı verebilir.
+Uyarı — NLI ekleme riski
+NLI 0.134033 / 0.961493, çelişki 0.006599 / 0.001452, Ateşman farkı 7.53, örtüşme 0.556
+tur_10 — Sulh ceza hâkimi ya da mahkeme, 100 üncü ve onu izleyen maddelere göre kaçağın yokluğunda onun hakkında tutuklama kararı verebilir.
+Uyarı — yok
+NLI 0.982308 / 0.985028, çelişki 0.000774 / 0.000704, Ateşman farkı 9.08, örtüşme 0.529
+Eğitim hedefi — Sulh ceza hâkimi ya da mahkeme, 100 üncü ve onu izleyen maddelere göre kaçağın yokluğunda onun hakkında tutuklama kararı verebilir.
+
+94 | E5N_14AB530CB378 | 5237 md. 303 | ayrılan | düzeltilip eklendi
+Kaynak — Savaş zamanında düşman devlet toprağında bulunup da bu devlet ordusunda hizmete alınmak mecburiyetinde kalan vatandaş hakkında, bu nedenle cezaya hükmolunmaz.
+Eski hedef — Savaş sırasında düşman ülkede bulunup o ülkenin ordusunda zorla göreve alınan yurttaşa bu yüzden ceza verilmez.
+Gerekçe — Mecburiyetin kapsamı
+tur_2 — Savaş sırasında düşman ülkede bulunup o ülkenin ordusunda göreve alınmak zorunda kalan yurttaşa bu yüzden ceza verilmez.
+Uyarı — yok
+NLI 0.871010 / 0.938386, çelişki 0.004500 / 0.002979, Ateşman farkı 16.34, örtüşme 0.412
+Eğitim hedefi — Savaş sırasında düşman ülkede bulunup o ülkenin ordusunda göreve alınmak zorunda kalan yurttaşa bu yüzden ceza verilmez.
+
+95 | M0783 | 4857 md. 30 | ayrılan | düzeltilip eklendi
+Kaynak — İşverenler çalıştırmakla yükümlü oldukları işçileri Türkiye İş Kurumu aracılığı ile sağlarlar.
+Eski hedef — İşverenler, almak zorunda oldukları işçileri Türkiye İş Kurumu eliyle bulur.
+Gerekçe — Çalıştırma yükümlülüğü
+tur_2 — İşverenler, çalıştırmak zorunda oldukları işçileri Türkiye İş Kurumu eliyle bulur.
+Uyarı — yok
+NLI 0.954511 / 0.968314, çelişki 0.004277 / 0.001863, Ateşman farkı 13.2, örtüşme 0.6
+Eğitim hedefi — İşverenler, çalıştırmak zorunda oldukları işçileri Türkiye İş Kurumu eliyle bulur.
+
+96 | E5N_8B5633E159B5 | 6102 md. 1476 | ayrılan | düzeltilip eklendi
+Kaynak — Sigortacı, 1475 inci maddeye uygun olarak bildirimde bulunulması tarihinden itibaren beş gün içinde, zarara uğrayanın istemleriyle ilgili olarak ve sigortalının adına, fakat sorumluluk ve tüm giderler kendisine ait olmak üzere, gerekli hukuki işlemlerin gerçekleştirilip, kararların alınmasını ve ayrıca savunmaya yardımda bulunmayı üstlenip üstlenmeyeceğini sigortalıya bildirir; aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Eski hedef — Sigortacı, 1475 inci maddeye uygun bildirim yapılmasından başlayarak beş gün içinde zarara uğrayanın istemleriyle ilgili hukuki işlemleri yürütmeyi, kararları almayı ve savunmaya yardım etmeyi üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu işlemler sigortalı adına, ancak sorumluluk ve tüm giderler sigortacıya ait olmak üzere yapılır; aksi halde bu maddenin dördüncü fıkrası uygulanır.
+Gerekçe — Sigortacının bildirim süresi ve yaptırımı
+tur_2 — Sigortacı 1475 inci maddeye uygun bildirimden itibaren beş gün içinde sigortalıya şu işleri üstlenip üstlenmeyeceğini bildirir. Bunlar zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmak, kararları almak ve savunmaya yardım etmektir. Bu işler sigortalı adına yapılır ve sorumluluk ile tüm giderler sigortacıya aittir. Sigortacı bildirimde bulunmazsa bu maddenin dördüncü fıkrası uygulanır.
+Uyarı — olumsuzluk | istisna veya koşul ifadesi değişti (aksi)
+NLI 0.498200 / 0.476111, çelişki 0.021319 / 0.014382, Ateşman farkı 41.04, örtüşme 0.6
+tur_4 — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Uyarı — yok
+NLI 0.701751 / 0.555059, çelişki 0.073675 / 0.072399, Ateşman farkı 33.68, örtüşme 0.738
+Eğitim hedefi — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+
+97 | M1628 | 6102 md. 400 | ayrılan | dışarıda kaldı
+Kaynak — Aşağıdaki hâllerden birinin varlığında, yeminli mali müşavir, serbest muhasebeci mali müşavir ve/veya sermaye şirketi ve bunların ortaklarından biri ve bunların ortaklarının yanında çalışan veya bu cümlede anılan kişilerin mesleği birlikte yaptıkları kişi veya kişiler, ilgili şirkette denetçi olamaz.
+Eski hedef — Şu durumlardan biri varsa yeminli mali müşavir, serbest muhasebeci mali müşavir ya da sermaye şirketi ile bunların ortaklarından biri, o ortakların yanında çalışanlar veya bu cümledeki kişilerle mesleği birlikte yürütenler ilgili şirkette denetçi olamaz.
+Gerekçe — Kişi grupları arasında ve/veya bağlantısı belirsiz, liste bağlamı eksik
+Eğitim hedefi — yok, Editör kararı
+
+98 | M1344 | 6102 md. 464 | ayrılan | düzeltilip eklendi
+Kaynak — Şartlı olarak artırılan sermayenin toplam itibarî değeri sermayenin yarısını aşamaz.
+Eski hedef — Şartlı artırılan sermayenin toplam itibari tutarı ana sermayenin yarısını geçemez.
+Gerekçe — Ana sermaye eklemesini kaldır
+tur_2 — Şartlı artırılan sermayenin toplam itibari değeri sermayenin yarısını geçemez.
+Uyarı — yok
+NLI 0.913910 / 0.958554, çelişki 0.005639 / 0.002205, Ateşman farkı 1.27, örtüşme 0.778
+Eğitim hedefi — Şartlı artırılan sermayenin toplam itibari değeri sermayenin yarısını geçemez.
+
+99 | M2198 | 4721 md. 751 | ayrılan | düzeltilip eklendi
+Kaynak — Yetkili makamlar tarafından bitki örtüsünü korumak amacıyla yasaklanmadıkça, herkes başkasının orman ve mer'asına girebilir ve oralarda yetişen yabanî meyve, mantar ve benzeri şeyleri, yerel âdetlerin izin verdiği ölçüde toplayıp alabilir.
+Eski hedef — Yetkili makamlar bitki örtüsünü korumak için yasaklamadıkça herkes başkasının orman ve mer'asına girebilir, yerel geleneklerin izin verdiği ölçüde oradaki yabanî meyve, mantar ve benzeri ürünleri toplayabilir.
+Gerekçe — Toplayıp alma ve yerel âdet
+tur_2 — Yetkili makamlar bitki örtüsünü korumak için yasaklamadıkça herkes başkasının orman ve mer'asına girebilir, yerel âdetlerin izin verdiği ölçüde oradaki yabanî meyve, mantar ve benzeri ürünleri toplayıp alabilir.
+Uyarı — yüksek örtüşme
+NLI 0.852818 / 0.876190, çelişki 0.004443 / 0.001806, Ateşman farkı 8.39, örtüşme 0.857
+tur_4 — Yetkili makamlar bitki örtüsünü korumak için yasaklamadıkça herkes başkasının orman ve merasına girebilir, yerel âdetlerin elverdiği kadar orada yetişen yabanî meyve, mantar ve benzeri ürünleri toplayıp alabilir.
+Uyarı — yok
+NLI 0.576587 / 0.756942, çelişki 0.003275 / 0.002951, Ateşman farkı 6.74, örtüşme 0.741
+Eğitim hedefi — Yetkili makamlar bitki örtüsünü korumak için yasaklamadıkça herkes başkasının orman ve merasına girebilir, yerel âdetlerin elverdiği kadar orada yetişen yabanî meyve, mantar ve benzeri ürünleri toplayıp alabilir.
+
+100 | M0984 | 5237 md. 245 | ayrılan | düzeltilip eklendi
+Kaynak — Bir cihazın, bilgisayar programının, şifrenin veya sair güvenlik kodunun; münhasıran bu Bölümde yer alan suçlar ile bilişim sistemlerinin araç olarak kullanılması suretiyle işlenebilen diğer suçların işlenmesi için yapılması veya oluşturulması durumunda, bunları imal eden, ithal eden, sevk eden, nakleden, depolayan, kabul eden, satan, satışa arz eden, satın alan, başkalarına veren veya bulunduran kişi, bir yıldan üç yıla kadar hapis ve beşbin güne kadar adli para cezası ile cezalandırılır.
+Eski hedef — Bir cihaz, bilgisayar programı, şifre veya başka güvenlik kodu yalnızca bu Bölümdeki suçlar ile bilişim araçlarıyla işlenebilen diğer suçlar için yapılmış veya üretilmişse, bunları üreten, yurda sokan, yollayan, taşıyan, saklayan, alan, satan, satışa sunan, satın alan, başkasına veren veya tutan kişi bir yıldan üç yıla kadar hapis alır. Bu kişiye beşbin güne kadar adli para cezası verilir.
+Gerekçe — İthal, sevk, kabul ve bulundurma ayrımı
+tur_2 — Bir cihaz, bilgisayar programı, şifre veya başka güvenlik kodu yalnızca bu Bölümdeki suçlar ile bilişim sistemleri kullanılarak işlenebilen diğer suçlar için yapılmış veya üretilmişse, bunları üreten, ithal eden, sevk eden, taşıyan, depolayan, kabul eden, satan, satışa sunan, satın alan, başkasına veren veya bulunduran kişi bir yıldan üç yıla kadar hapis alır. Bu kişiye beş bin güne kadar adli para cezası verilir.
+Uyarı — yok
+NLI 0.663508 / 0.482070, çelişki 0.030146 / 0.149446, Ateşman farkı 17.48, örtüşme 0.672
+Eğitim hedefi — Bir cihaz, bilgisayar programı, şifre veya başka güvenlik kodu yalnızca bu Bölümdeki suçlar ile bilişim sistemleri kullanılarak işlenebilen diğer suçlar için yapılmış veya üretilmişse, bunları üreten, ithal eden, sevk eden, taşıyan, depolayan, kabul eden, satan, satışa sunan, satın alan, başkasına veren veya bulunduran kişi bir yıldan üç yıla kadar hapis alır. Bu kişiye beş bin güne kadar adli para cezası verilir.
+
+101 | M0265 | 6102 md. 1083 | ayrılan | düzeltilip eklendi
+Kaynak — Mahkemece verilen süre içinde davacı paydaş donatanın payı devralınmadığı takdirde, mahkeme iştirakin feshine karar verir.
+Eski hedef — Mahkemenin verdiği sürede davacı paydaş donatanın payı alınmazsa, mahkeme iştirakin feshine karar verir.
+Gerekçe — Payın devralınması
+tur_2 — Mahkemenin verdiği sürede davacı paydaş donatanın payı devralınmazsa, mahkeme iştirakin feshine karar verir.
+Uyarı — yok
+NLI 0.882055 / 0.921611, çelişki 0.011908 / 0.004653, Ateşman farkı 4.81, örtüşme 0.692
+Eğitim hedefi — Mahkemenin verdiği sürede davacı paydaş donatanın payı devralınmazsa, mahkeme iştirakin feshine karar verir.
+
+102 | M1287 | 6100 md. 443 | ayrılan | düzeltilip eklendi
+Kaynak — Yargılamanın iadesine ilişkin yukarıdaki Sekizinci Kısmın Üçüncü Bölümü hükümleri, niteliğine uygun düştüğü şekilde tahkime de uygulanır.
+Eski hedef — Yukarıdaki Sekizinci Kısmın Üçüncü Bölümündeki yeniden yargılama kuralları, yapısına uyduğu ölçüde tahkimde de uygulanır.
+Gerekçe — Yargılamanın iadesi ve bölüm atfı
+tur_2 — Yukarıdaki Sekizinci Kısmın Üçüncü Bölümündeki yargılamanın iadesi kuralları, tahkimin yapısına uyduğu ölçüde tahkimde de uygulanır.
+Uyarı — Ateşman artışı yok
+NLI 0.700079 / 0.937897, çelişki 0.007859 / 0.005503, Ateşman farkı -1.24, örtüşme 0.385
+tur_4 — Yukarıdaki Sekizinci Kısmın Üçüncü Bölümünde yer alan yargılamanın iadesi kuralları, tahkime de yapısına uyduğu ölçüde uygulanır.
+Uyarı — yok
+NLI 0.831622 / 0.836542, çelişki 0.005655 / 0.005844, Ateşman farkı 7.53, örtüşme 0.429
+Eğitim hedefi — Yukarıdaki Sekizinci Kısmın Üçüncü Bölümünde yer alan yargılamanın iadesi kuralları, tahkime de yapısına uyduğu ölçüde uygulanır.
+
+103 | M1631 | 5271 md. 119 | ayrılan | düzeltilip eklendi
+Kaynak — Cumhuriyet savcısı hazır olmaksızın konut, işyeri veya diğer kapalı yerlerde arama yapabilmek için o yer ihtiyar heyetinden veya komşulardan iki kişi bulundurulur.
+Eski hedef — Cumhuriyet savcısı olmadan konut, işyeri veya başka kapalı yerde arama yapabilmek için ihtiyar heyetinden ya da komşulardan iki kişi bulundurulur.
+Gerekçe — O yer ihtiyar heyeti
+tur_2 — Cumhuriyet savcısı olmadan konut, işyeri veya başka kapalı yerde arama yapabilmek için o yerin ihtiyar heyetinden ya da komşulardan iki kişi bulundurulur.
+Uyarı — yok
+NLI 0.896245 / 0.530575, çelişki 0.007816 / 0.014352, Ateşman farkı 5.48, örtüşme 0.727
+Eğitim hedefi — Cumhuriyet savcısı olmadan konut, işyeri veya başka kapalı yerde arama yapabilmek için o yerin ihtiyar heyetinden ya da komşulardan iki kişi bulundurulur.
+
+104 | E5N_E3E3983627F4 | 4857 md. 26 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak işçinin olayda maddi çıkar sağlaması halinde bir yıllık süre uygulanmaz.
+Eski hedef — Ancak işçi bu olayda parasal yarar sağlamışsa bir yıllık süre geçerli olmaz.
+Gerekçe — Maddi çıkarın kapsamı
+tur_2 — Ancak işçi bu olayda maddi çıkar sağlamışsa bir yıllık süre geçerli olmaz.
+Uyarı — yok
+NLI 0.990523 / 0.994342, çelişki 0.000625 / 0.000426, Ateşman farkı 12.61, örtüşme 0.583
+Eğitim hedefi — Ancak işçi bu olayda maddi çıkar sağlamışsa bir yıllık süre geçerli olmaz.
+
+105 | M1766 | 4721 md. 50 | ayrılan | düzeltilip eklendi
+Kaynak — Organlar, hukukî işlemleri ve diğer bütün fiilleriyle tüzel kişiyi borç altına sokarlar.
+Eski hedef — Organlar hukuki işleri ve öteki tüm eylemleriyle tüzel kişiyi borçlu kılar.
+Gerekçe — Hukuki işlem ve diğer eylemler
+tur_2 — Organlar hukuki işlemleri ve öteki tüm eylemleriyle tüzel kişiyi borçlu kılar.
+Uyarı — yok
+NLI 0.963425 / 0.958765, çelişki 0.002533 / 0.004086, Ateşman farkı 3.83, örtüşme 0.455
+Eğitim hedefi — Organlar hukuki işlemleri ve öteki tüm eylemleriyle tüzel kişiyi borçlu kılar.
+
+106 | M2313 | 5271 md. 55 | ayrılan | düzeltilip eklendi
+Kaynak — Tanığa verilecek yemin, tanıklıktan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." ve 54 üncü maddeye göre tanıklıktan sonra verilmesi hâlinde "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." biçiminde olur.
+Eski hedef — "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." sözü tanıklıktan önce edilir. 54 üncü madde gereği sonradan yemin ettirilirse "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." denir.
+Gerekçe — Yemin sözleri aynen, zamanlar ayrı
+tur_2 — Tanık, tanıklıktan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." der. 54 üncü maddeye göre tanıklıktan sonra yemin ederse "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." der.
+Uyarı — yüksek örtüşme | NLI kayıp riski
+NLI 0.501603 / 0.162661, çelişki 0.142852 / 0.082156, Ateşman farkı 15.83, örtüşme 0.857
+tur_4 — Tanık yemin ederken tanıklıktan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." der. Yemin 54 üncü maddeye göre tanıklıktan sonra verilirse tanık "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." der.
+Uyarı — NLI kayıp riski
+NLI 0.865007 / 0.241726, çelişki 0.008113 / 0.019010, Ateşman farkı 14.48, örtüşme 0.806
+tur_5 — Tanık, tanıklık yapmadan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." diye yemin eder. 54 üncü maddeye göre tanıklık yaptıktan sonra yemin ediyorsa "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." der.
+Uyarı — olumsuzluk | NLI kayıp riski
+NLI 0.789938 / 0.238244, çelişki 0.011039 / 0.021345, Ateşman farkı 14.8, örtüşme 0.719
+tur_6 — Tanığa tanıklıktan önce şu yemin verdirilir: "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." 54 üncü maddeye göre yemin tanıklıktan sonra verilirse tanık şöyle der: "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim."
+Uyarı — eksik son veya kesik | NLI kayıp riski
+NLI 0.423140 / 0.248252, çelişki 0.014521 / 0.026614, Ateşman farkı 12.43, örtüşme 0.812
+tur_7 — Tanık tanıklıktan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." diyerek yemin eder. 54 üncü maddeye göre yemin tanıklıktan sonra verilirse "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." denir.
+Uyarı — yok
+NLI 0.537986 / 0.257527, çelişki 0.041805 / 0.037045, Ateşman farkı 11.6, örtüşme 0.833
+Eğitim hedefi — Tanık tanıklıktan önce "Bildiğimi dosdoğru söyleyeceğime namusum ve vicdanım üzerine yemin ederim." diyerek yemin eder. 54 üncü maddeye göre yemin tanıklıktan sonra verilirse "Bildiğimi dosdoğru söylediğime namusum ve vicdanım üzerine yemin ederim." denir.
+
+107 | M1019 | 6100 md. 399 | ayrılan | düzeltilip eklendi
+Kaynak — Lehine ihtiyati tedbir kararı verilen taraf, ihtiyati tedbir talebinde bulunduğu anda haksız olduğu anlaşılır yahut tedbir kararı kendiliğinden kalkar ya da itiraz üzerine kaldırılır ise haksız ihtiyati tedbir nedeniyle uğranılan zararı tazminle yükümlüdür.
+Eski hedef — Lehine ihtiyati tedbir kararı verilen taraf tedbiri istediği anda haksız çıkarsa, karar kendiliğinden kalkarsa veya itirazla kaldırılırsa, haksız tedbir yüzünden doğan zararı ödemek zorundadır.
+Gerekçe — Talep anındaki haksızlığın anlaşılması
+tur_2 — Lehine ihtiyati tedbir kararı verilen taraf, tedbiri istediği anda haksız olduğu anlaşılırsa, karar kendiliğinden kalkarsa veya itirazla kaldırılırsa, haksız tedbir yüzünden doğan zararı ödemek zorundadır.
+Uyarı — yok
+NLI 0.511359 / 0.534791, çelişki 0.011663 / 0.008219, Ateşman farkı 16.84, örtüşme 0.52
+Eğitim hedefi — Lehine ihtiyati tedbir kararı verilen taraf, tedbiri istediği anda haksız olduğu anlaşılırsa, karar kendiliğinden kalkarsa veya itirazla kaldırılırsa, haksız tedbir yüzünden doğan zararı ödemek zorundadır.
+
+108 | E5N_5D1E92B56A24 | 4857 md. 10 | ayrılan | düzeltilip eklendi
+Kaynak — Süreksiz işlerde, bu maddelerde düzenlenen konularda Borçlar Kanunu hükümleri uygulanır.
+Eski hedef — Süreksiz işlerde, bu maddelerde geçen işlerde Borçlar Kanunu kuralları geçerlidir.
+Gerekçe — Düzenlenen konular
+tur_2 — Süreksiz işlerde, bu maddelerde düzenlenen konularda Borçlar Kanunu kuralları geçerlidir.
+Uyarı — Ateşman artışı yok
+NLI 0.783344 / 0.972473, çelişki 0.013174 / 0.002571, Ateşman farkı 0.0, örtüşme 0.778
+tur_4 — Süreksiz işlerde bu maddelerin ele aldığı konular için Borçlar Kanunu kuralları geçerlidir.
+Uyarı — yok
+NLI 0.697439 / 0.983468, çelişki 0.004625 / 0.000980, Ateşman farkı 9.51, örtüşme 0.455
+Eğitim hedefi — Süreksiz işlerde bu maddelerin ele aldığı konular için Borçlar Kanunu kuralları geçerlidir.
+
+109 | M2177 | 5237 md. 75 | ayrılan | düzeltilip eklendi
+Kaynak — Cumhuriyet savcılığınca madde kapsamına giren suç nedeniyle önödeme işlemi yapılmadan dava açılması veya dava konusu fiilin niteliğinin değişmesi suretiyle madde kapsamına giren bir suça dönüşmesi halinde de yukarıdaki fıkra uygulanır.
+Eski hedef — Cumhuriyet savcılığı bu maddedeki suç için önödeme yapılmadan dava açarsa veya yargılanan eylemin niteliği değişip bu maddeye giren bir suça dönüşürse de yukarıdaki fıkra uygulanır.
+Gerekçe — Önödeme işlemi
+tur_2 — Cumhuriyet savcılığı bu maddedeki suç için önödeme işlemi yapılmadan dava açarsa veya yargılanan eylemin niteliği değişip bu maddeye giren bir suça dönüşürse de yukarıdaki fıkra uygulanır.
+Uyarı — yok
+NLI 0.894583 / 0.859453, çelişki 0.005389 / 0.007927, Ateşman farkı 20.84, örtüşme 0.565
+Eğitim hedefi — Cumhuriyet savcılığı bu maddedeki suç için önödeme işlemi yapılmadan dava açarsa veya yargılanan eylemin niteliği değişip bu maddeye giren bir suça dönüşürse de yukarıdaki fıkra uygulanır.
+
+110 | M0392 | 5237 md. 221 | ayrılan | düzeltilip eklendi
+Kaynak — Örgütün faaliyeti çerçevesinde herhangi bir suçun işlenişine iştirak etmeden yakalanan örgüt üyesinin, pişmanlık duyarak örgütün dağılmasını veya mensuplarının yakalanmasını sağlamaya elverişli bilgi vermesi halinde, hakkında cezaya hükmolunmaz.
+Eski hedef — Örgüt işi kapsamında herhangi bir suça katılmadan yakalanan örgüt üyesi, pişmanlık duyup örgütün dağılmasını veya üyelerinin yakalanmasını sağlayacak bilgiler verirse kendisine ceza verilmez.
+Gerekçe — Sonuç değil elverişlilik ölçütü
+tur_2 — Örgütün faaliyetleri kapsamında herhangi bir suça katılmadan yakalanan örgüt üyesi, pişmanlık duyup örgütün dağılmasını veya üyelerinin yakalanmasını sağlamaya elverişli bilgi verirse kendisine ceza verilmez.
+Uyarı — yok
+NLI 0.737471 / 0.611818, çelişki 0.035049 / 0.093236, Ateşman farkı 12.29, örtüşme 0.542
+Eğitim hedefi — Örgütün faaliyetleri kapsamında herhangi bir suça katılmadan yakalanan örgüt üyesi, pişmanlık duyup örgütün dağılmasını veya üyelerinin yakalanmasını sağlamaya elverişli bilgi verirse kendisine ceza verilmez.
+
+111 | M1858 | 4721 md. 357 | ayrılan | düzeltilip eklendi
+Kaynak — Ana ve baba, faiz getiren yatırım veya tasarruf hesabı açılmak üzere ya da açıkça ana ve babanın kullanmaması koşuluyla çocuğa yapılan kazandırmaların gelirlerini kendi menfaatlerine sarfedemezler.
+Eski hedef — Anne ve baba, faiz getiren yatırım veya tasarruf hesabı açılması için ya da açıkça kendilerinin kullanmaması şartıyla çocuğa verilen malların gelirini kendi çıkarlarına harcayamazlar.
+Gerekçe — Kazandırmaların gelirleri
+tur_2 — Anne ve baba, faiz getiren yatırım veya tasarruf hesabı açılması için ya da açıkça kendilerinin kullanmaması şartıyla çocuğa yapılan kazandırmaların gelirini kendi çıkarlarına harcayamazlar.
+Uyarı — yok
+NLI 0.932750 / 0.921489, çelişki 0.003106 / 0.004197, Ateşman farkı 2.0, örtüşme 0.667
+Eğitim hedefi — Anne ve baba, faiz getiren yatırım veya tasarruf hesabı açılması için ya da açıkça kendilerinin kullanmaması şartıyla çocuğa yapılan kazandırmaların gelirini kendi çıkarlarına harcayamazlar.
+
+112 | M2100 | 4721 md. 25 | ayrılan | düzeltilip eklendi
+Kaynak — Davacı, hâkimden saldırı tehlikesinin önlenmesini, sürmekte olan saldırıya son verilmesini, sona ermiş olsa bile etkileri devam eden saldırının hukuka aykırılığının tespitini isteyebilir.
+Eski hedef — Davacı hâkimden saldırı riskinin önlenmesini, süren saldırının durmasını ve bitse bile etkisi süren saldırının hukuka aykırı sayılmasını isteyebilir.
+Gerekçe — Hukuka aykırılığın tespiti
+tur_2 — Davacı hâkimden saldırı riskinin önlenmesini, süren saldırının sona erdirilmesini ve bitse bile etkisi süren saldırının hukuka aykırılığının tespitini isteyebilir.
+Uyarı — yok
+NLI 0.530427 / 0.893041, çelişki 0.016890 / 0.006379, Ateşman farkı 6.1, örtüşme 0.632
+Eğitim hedefi — Davacı hâkimden saldırı riskinin önlenmesini, süren saldırının sona erdirilmesini ve bitse bile etkisi süren saldırının hukuka aykırılığının tespitini isteyebilir.
+
+113 | E5N_395291BF3889 | 6102 md. 126 | ayrılan | düzeltilip eklendi
+Kaynak — Her şirket türüne özgü hükümler saklı kalmak şartıyla, Türk Medenî Kanununun tüzel kişilere ilişkin genel hükümleri ile bu Kısımda hüküm bulunmayan hususlarda Türk Borçlar Kanununun adi şirkete dair hükümleri her şirket türünün niteliğine uygun olduğu oranda, ticaret şirketleri hakkında da uygulanır.
+Eski hedef — Her şirket türüne özgü kurallar saklı kalmak şartıyla, Türk Medenî Kanununun tüzel kişilere ait genel kuralları ticaret şirketleri hakkında da uygulanır. Bu Kısımda kural bulunmayan konularda ise Türk Borçlar Kanununun adi şirkete dair kuralları her şirket türünün yapısına uygun düştüğü oranda geçerlidir.
+Gerekçe — İki kanun için ortak uygunluk kaydı
+tur_2 — Her şirket türüne özgü kurallar saklıdır. Türk Medenî Kanununun tüzel kişilere ilişkin genel kuralları ile bu Kısımda kural bulunmayan konularda Türk Borçlar Kanununun adi şirkete ilişkin kuralları, her şirket türünün yapısına uyduğu ölçüde ticaret şirketlerine de uygulanır.
+Uyarı — yok
+NLI 0.814753 / 0.618153, çelişki 0.005649 / 0.011575, Ateşman farkı 55.86, örtüşme 0.703
+Eğitim hedefi — Her şirket türüne özgü kurallar saklıdır. Türk Medenî Kanununun tüzel kişilere ilişkin genel kuralları ile bu Kısımda kural bulunmayan konularda Türk Borçlar Kanununun adi şirkete ilişkin kuralları, her şirket türünün yapısına uyduğu ölçüde ticaret şirketlerine de uygulanır.
+
+114 | M1734 | 5271 md. 201 | ayrılan | düzeltilip eklendi
+Kaynak — Heyet halinde görev yapan mahkemelerde, heyeti oluşturan hâkimler, birinci fıkrada belirtilen kişilere soru sorabilir.
+Eski hedef — Kurul olan mahkemelerde üye hakimler birinci fıkradaki kişilere soru sorabilir.
+Gerekçe — Heyeti oluşturan bütün hâkimler
+tur_3 — Heyet olarak çalışan mahkemelerde heyetteki hâkimler birinci fıkradaki kişilere soru sorabilir.
+Uyarı — Ateşman artışı yok
+NLI 0.948935 / 0.975476, çelişki 0.002273 / 0.001752, Ateşman farkı -1.04, örtüşme 0.667
+tur_4 — Heyet olarak görev yapan mahkemelerde heyetteki hâkimler ilk fıkrada sayılan kişilere soru sorabilir.
+Uyarı — sayı
+NLI 0.983921 / 0.960411, çelişki 0.001952 / 0.002639, Ateşman farkı 11.44, örtüşme 0.667
+tur_5 — Mahkeme heyet olarak çalışıyorsa heyetteki hâkimler birinci fıkradaki kişilere soru sorabilir.
+Uyarı — Ateşman artışı yok
+NLI 0.933512 / 0.906557, çelişki 0.003376 / 0.003945, Ateşman farkı -1.04, örtüşme 0.556
+tur_6 — Heyetle çalışan mahkemelerde heyetteki hâkimler birinci fıkrada adı geçen kişilere soru sorabilir.
+Uyarı — yok
+NLI 0.934078 / 0.928979, çelişki 0.005619 / 0.006562, Ateşman farkı 4.26, örtüşme 0.5
+Eğitim hedefi — Heyetle çalışan mahkemelerde heyetteki hâkimler birinci fıkrada adı geçen kişilere soru sorabilir.
+
+115 | M0146 | 5237 md. 191 | ayrılan | düzeltilip eklendi
+Kaynak — Kişinin, erteleme süresi zarfında; a) Kendisine yüklenen yükümlülüklere veya uygulanan tedavinin gereklerine uygun davranmamakta ısrar etmesi, b) Tekrar kullanmak için uyuşturucu veya uyarıcı madde satın alması, kabul etmesi veya bulundurması, c) Uyuşturucu veya uyarıcı madde kullanması, hâlinde, hakkında kamu davası açılır.
+Eski hedef — Kişi erteleme süresi içinde a) verilen görevlere veya tedavinin gereklerine uymamakta direnirse hakkında kamu davası açılır. Ayrıca b) tekrar kullanmak için uyuşturucu veya uyarıcı madde alır, kabul eder ya da bulundurursa veya c) bunları kullanırsa da hakkında kamu davası açılır.
+Gerekçe — Erteleme süresi tüm bentler için geçerli
+tur_3 — Erteleme süresi içinde şu durumlardan biri gerçekleşirse kişi hakkında kamu davası açılır: a) Kişi yükümlülüklerine veya uygulanan tedavinin gereklerine uymamakta ısrar ederse, b) Tekrar kullanmak için uyuşturucu veya uyarıcı madde satın alır, kabul eder veya bulundurursa, c) Uyuşturucu veya uyarıcı madde kullanırsa.
+Uyarı — yok
+NLI 0.258094 / 0.627762, çelişki 0.087855 / 0.011280, Ateşman farkı 2.54, örtüşme 0.622
+Eğitim hedefi — Erteleme süresi içinde şu durumlardan biri gerçekleşirse kişi hakkında kamu davası açılır: a) Kişi yükümlülüklerine veya uygulanan tedavinin gereklerine uymamakta ısrar ederse, b) Tekrar kullanmak için uyuşturucu veya uyarıcı madde satın alır, kabul eder veya bulundurursa, c) Uyuşturucu veya uyarıcı madde kullanırsa.
+
+116 | E5N_4433BA8580D3 | 5237 md. 304 | ayrılan | düzeltilip eklendi
+Kaynak — Türkiye Cumhuriyeti Devletine karşı savaş açması veya hasmane hareketlerde bulunması için yabancı devlet yetkililerini tahrik eden veya bu amaca yönelik olarak yabancı devlet yetkilileri ile işbirliği yapan kişi, on yıldan yirmi yıla kadar hapis cezası ile cezalandırılır.
+Eski hedef — Türkiye Cumhuriyeti Devletine karşı savaş açılması veya düşmanca eylemler yapılması için yabancı yetkilileri kışkırtan ya da onlarla iş birliği yapan kişiye on yıldan yirmi yıla kadar hapis verilir.
+Gerekçe — Yabancı devlet yetkilileri
+tur_3 — Türkiye Cumhuriyeti Devletine karşı savaş açılması veya düşmanca eylemler yapılması için yabancı devlet yetkililerini kışkırtan ya da onlarla iş birliği yapan kişiye on yıldan yirmi yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.956501 / 0.626443, çelişki 0.002610 / 0.005658, Ateşman farkı 28.52, örtüşme 0.586
+Eğitim hedefi — Türkiye Cumhuriyeti Devletine karşı savaş açılması veya düşmanca eylemler yapılması için yabancı devlet yetkililerini kışkırtan ya da onlarla iş birliği yapan kişiye on yıldan yirmi yıla kadar hapis verilir.
+
+117 | E5N_7F75B4D6A1C3 | 6502 md. 35 | ayrılan | düzeltilip eklendi
+Kaynak — Bağlı kredi sözleşmesi; konut finansmanı kredisinin münhasıran belirli bir konutun satın alınması durumunda bir sözleşmenin finansmanı için verildiği ve bu iki sözleşmenin objektif açıdan ekonomik bir birlik oluşturduğu sözleşmedir.
+Eski hedef — Bağlı kredi anlaşması, konut kredisinin yalnız belli bir evi satın alma sözleşmesini finanse etmek için verildiği anlaşmadır. Bu iki sözleşme nesnel yönden ekonomik bir bütün oluşturur.
+Gerekçe — İki şartın birlikte aranması
+tur_3 — Bağlı kredi sözleşmesinde konut finansmanı kredisi yalnızca belirli bir konutun satın alınmasına ilişkin sözleşmeyi finanse etmek için verilir. Ayrıca iki sözleşmenin nesnel açıdan ekonomik bir birlik oluşturması gerekir.
+Uyarı — yok
+NLI 0.376956 / 0.438669, çelişki 0.028509 / 0.079310, Ateşman farkı 1.45, örtüşme 0.536
+Eğitim hedefi — Bağlı kredi sözleşmesinde konut finansmanı kredisi yalnızca belirli bir konutun satın alınmasına ilişkin sözleşmeyi finanse etmek için verilir. Ayrıca iki sözleşmenin nesnel açıdan ekonomik bir birlik oluşturması gerekir.
+
+118 | M0135 | 5237 md. 64 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak, müsadereye ve yargılama giderlerine ilişkin olup ölümden önce kesinleşmiş bulunan hüküm, infaz olunur.
+Eski hedef — Ancak müsadere ve yargılama masraflarına dair olup ölümden önce kesinleşen karar uygulanır.
+Gerekçe — Hüküm ve infaz
+tur_3 — Ancak müsadere ve yargılama masraflarına dair olup ölümden önce kesinleşen hüküm infaz edilir.
+Uyarı — yok
+NLI 0.990513 / 0.986299, çelişki 0.001010 / 0.000959, Ateşman farkı 9.01, örtüşme 0.615
+Eğitim hedefi — Ancak müsadere ve yargılama masraflarına dair olup ölümden önce kesinleşen hüküm infaz edilir.
+
+119 | M2320 | 6100 md. 14 | ayrılan | düzeltilip eklendi
+Kaynak — Bir şubenin işlemlerinden doğan davalarda, o şubenin bulunduğu yer mahkemesi de yetkilidir.
+Eski hedef — Bir şubenin işlerinden çıkan davalarda şubenin olduğu yer mahkemesi de yetkilidir.
+Gerekçe — Şubenin işlemleri
+tur_3 — Bir şubenin işlemlerinden çıkan davalarda şubenin olduğu yer mahkemesi de yetkilidir.
+Uyarı — Ateşman artışı yok
+NLI 0.928038 / 0.782814, çelişki 0.004524 / 0.007220, Ateşman farkı -0.13, örtüşme 0.818
+tur_4 — Şubenin işlemlerinden çıkan davalara o şubenin bulunduğu yer mahkemesi de bakabilir.
+Uyarı — Ateşman artışı yok
+NLI 0.938088 / 0.679490, çelişki 0.001928 / 0.007093, Ateşman farkı -3.78, örtüşme 0.727
+tur_5 — Şubenin işlemlerinden doğan davalarda şubenin olduğu yer mahkemesi de yetkilidir.
+Uyarı — Ateşman artışı yok | yüksek örtüşme
+NLI 0.900931 / 0.829499, çelişki 0.007333 / 0.006396, Ateşman farkı -4.82, örtüşme 0.9
+tur_6 — Bir şubenin işlemlerinden doğan davalarda o şubenin olduğu yerdeki mahkeme de yetkilidir.
+Uyarı — Ateşman artışı yok
+NLI 0.717093 / 0.782206, çelişki 0.030430 / 0.021130, Ateşman farkı 0.0, örtüşme 0.75
+tur_7 — Bir şubenin işlemlerinden çıkan davalarda o şubenin yer aldığı yerdeki mahkeme de yetkilidir.
+Uyarı — yok
+NLI 0.922762 / 0.887940, çelişki 0.004524 / 0.006326, Ateşman farkı 2.8, örtüşme 0.692
+tur_8 — Bir şubenin işlemlerinden çıkan davalarda o şubenin olduğu yer mahkemesi de yetkilidir.
+Uyarı — yok
+NLI 0.824061 / 0.746862, çelişki 0.018488 / 0.014342, Ateşman farkı 3.35, örtüşme 0.833
+Eğitim hedefi — Bir şubenin işlemlerinden çıkan davalarda o şubenin olduğu yer mahkemesi de yetkilidir.
+
+120 | M1109 | 5271 md. 302 | ayrılan | düzeltilip eklendi
+Kaynak — Hüküm, temyiz dilekçesinde gösterilen sebeplerle bozulduğunda, dilekçede açıklanmış olmasa bile saptanan bütün diğer hukuka aykırılık hâlleri de ilâmda gösterilir.
+Eski hedef — Karar temyiz dilekçesindeki nedenlerle bozulursa, dilekçede yazılmış olmasa bile bulunan tüm diğer hukuka aykırılık durumları da kararda belirtilir.
+Gerekçe — Bozulan hüküm ve ilâm
+tur_3 — Hüküm temyiz dilekçesindeki nedenlerle bozulursa, dilekçede yazılmış olmasa bile bulunan tüm diğer hukuka aykırılık durumları da ilâmda belirtilir.
+Uyarı — yok
+NLI 0.976902 / 0.955020, çelişki 0.001514 / 0.002913, Ateşman farkı 6.72, örtüşme 0.5
+Eğitim hedefi — Hüküm temyiz dilekçesindeki nedenlerle bozulursa, dilekçede yazılmış olmasa bile bulunan tüm diğer hukuka aykırılık durumları da ilâmda belirtilir.
+
+121 | E5N_884340D67111 | 6502 md. 18 | ayrılan | düzeltilip eklendi
+Kaynak — Cayma hakkı süresi sona ermeden önce, tüketicinin onayı ile hizmetin ifasına başlanan hizmet sözleşmelerinde de tüketici cayma hakkını kullanamaz.
+Eski hedef — Cayma süresi bitmeden önce tüketicinin izniyle işe başlanan hizmet sözleşmelerinde de tüketici cayma hakkını kullanamaz.
+Gerekçe — Hizmetin ifasına başlama
+tur_3 — Cayma süresi bitmeden önce tüketicinin onayıyla hizmetin ifasına başlanan hizmet sözleşmelerinde de tüketici cayma hakkını kullanamaz.
+Uyarı — Ateşman artışı yok | yüksek örtüşme
+NLI 0.940305 / 0.908009, çelişki 0.005952 / 0.007219, Ateşman farkı -1.82, örtüşme 0.875
+tur_4 — Tüketici, cayma süresi dolmadan kendi onayıyla hizmetin sunulmaya başlandığı hizmet sözleşmelerinde de cayma hakkını kullanamaz.
+Uyarı — yok
+NLI 0.963494 / 0.884202, çelişki 0.002520 / 0.004417, Ateşman farkı 2.97, örtüşme 0.667
+Eğitim hedefi — Tüketici, cayma süresi dolmadan kendi onayıyla hizmetin sunulmaya başlandığı hizmet sözleşmelerinde de cayma hakkını kullanamaz.
+
+122 | M0586 | 6098 md. 177 | ayrılan | düzeltilip eklendi
+Kaynak — Aksine sözleşme veya yerel âdet olmadıkça, bağlanma parası esas alacaktan düşülür.
+Eski hedef — Aksine sözleşme ya da yerel alışkanlık yoksa, bağlanma parası ana alacaktan düşülür.
+Gerekçe — Yerel âdet ve sözleşme istisnası
+tur_3 — Aksine sözleşme ya da yerel âdet yoksa, bağlanma parası ana alacaktan düşülür.
+Uyarı — yok
+NLI 0.948218 / 0.956591, çelişki 0.002721 / 0.002957, Ateşman farkı 13.52, örtüşme 0.667
+Eğitim hedefi — Aksine sözleşme ya da yerel âdet yoksa, bağlanma parası ana alacaktan düşülür.
+
+123 | E5N_1CA9CF2B1B11 | 5271 md. 327 | ayrılan | düzeltilip eklendi
+Kaynak — Bu kişinin önceden ödemek zorunda kaldığı giderler, Devlet Hazinesince üstlenilir.
+Eski hedef — Bu kimsenin baştan ödemek zorunda olduğu parayı Devlet Hazinesi öder.
+Gerekçe — Önceden zorunlu yapılan gider
+tur_3 — Devlet Hazinesi, bu kişinin önceden ödemek zorunda kaldığı giderleri üstlenir.
+Uyarı — yok
+NLI 0.994547 / 0.996610, çelişki 0.000600 / 0.000522, Ateşman farkı 4.02, örtüşme 0.7
+Eğitim hedefi — Devlet Hazinesi, bu kişinin önceden ödemek zorunda kaldığı giderleri üstlenir.
+
+124 | M2101 | 4721 md. 774 | ayrılan | düzeltilip eklendi
+Kaynak — Su, rüzgâr, çığ veya diğer doğal güçlerin etkisiyle veya rastlantı sonucunda taşınır mallar veya hayvanlar kimin egemenlik alanına girerse, o kimse kaybolan eşyayı bulanın haklarına sahip ve yükümlülüklerine tâbi olur.
+Eski hedef — Kaybolan eşyayı bulan kişinin haklarına sahip olup yükümlülüklerine bağlı kalan kimse, su, rüzgâr, çığ, diğer doğal güçler veya rastlantıyla taşınır mal veya hayvanların alanına girdiği kişidir.
+Gerekçe — Egemenlik alanına giriş ve hakların yönü
+tur_3 — Su, rüzgâr, çığ veya başka doğal güçler yüzünden ya da rastlantıyla taşınır mallar veya hayvanlar kimin egemenlik alanına girerse o kişi kayıp eşyayı bulanın haklarına sahip olur. Onun yükümlülüklerini de taşır.
+Uyarı — yok
+NLI 0.552436 / 0.264929, çelişki 0.007606 / 0.008022, Ateşman farkı 46.44, örtüşme 0.613
+Eğitim hedefi — Su, rüzgâr, çığ veya başka doğal güçler yüzünden ya da rastlantıyla taşınır mallar veya hayvanlar kimin egemenlik alanına girerse o kişi kayıp eşyayı bulanın haklarına sahip olur. Onun yükümlülüklerini de taşır.
+
+125 | M0170 | 6502 md. 4 | ayrılan | düzeltilip eklendi
+Kaynak — Tüketicinin yapmış olduğu işlemler nedeniyle kıymetli evrak niteliğinde sadece nama yazılı ve her bir taksit ödemesi için ayrı ayrı olacak şekilde senet düzenlenebilir.
+Eski hedef — Tüketicinin yaptığı işler yüzünden kıymetli evrak olarak sadece nama yazılı ve her bir taksit ödemesi için ayrı ayrı senet çıkarılabilir.
+Gerekçe — Tüketici işlemleri ve ayrı senet
+tur_3 — Tüketicinin yaptığı işlemler nedeniyle kıymetli evrak olarak sadece nama yazılı ve her bir taksit ödemesi için ayrı ayrı senet çıkarılabilir.
+Uyarı — yüksek örtüşme
+NLI 0.977371 / 0.986538, çelişki 0.001234 / 0.000448, Ateşman farkı 11.15, örtüşme 0.85
+tur_4 — Tüketicinin işlemleri için kıymetli evrak olarak yalnızca nama yazılı senet düzenlenebilir. Her taksit ödemesi için ayrı bir senet düzenlenir.
+Uyarı — yok
+NLI 0.986386 / 0.674486, çelişki 0.000809 / 0.003662, Ateşman farkı 34.96, örtüşme 0.789
+tur_5 — Tüketicinin işlemleri için kıymetli evrak olarak yalnızca nama yazılı ve her taksit için ayrı bir senet düzenlenebilir.
+Uyarı — yok
+NLI 0.992809 / 0.889349, çelişki 0.000391 / 0.001972, Ateşman farkı 23.47, örtüşme 0.824
+Eğitim hedefi — Tüketicinin işlemleri için kıymetli evrak olarak yalnızca nama yazılı ve her taksit için ayrı bir senet düzenlenebilir.
+
+126 | M0485 | 6102 md. 1265 | ayrılan | düzeltilip eklendi
+Kaynak — Taşıyanın veya fiilî taşıyanın adamları aleyhine bu Bölümde düzenlenen zararlar dolayısıyla dava açılmışsa, bu kişiler, zararın görevlerini yerine getirdikleri sırada meydana gelmiş olduğunu ispatlamak şartıyla, taşıyana ve fiilî taşıyana bu Bölümde tanınan savunma imkânlarından ve sorumluluk sınırlarından yararlanabilirler.
+Eski hedef — Taşıyanın ya da fiilî taşıyanın çalışanları aleyhine bu Bölümdeki zararlar için dava açılırsa, bu kişiler zararın görevlerini yaparken doğduğunu kanıtlamak şartıyla, taşıyana ve fiilî taşıyana bu Bölümde tanınan savunma hakları ile sorumluluk sınırlarından yararlanabilir.
+Gerekçe — Taşıyanın adamları kavramı ve ispat
+tur_3 — Taşıyanın ya da fiilî taşıyanın adamları aleyhine bu Bölümdeki zararlar için dava açılırsa, bu kişiler zararın görevlerini yaparken doğduğunu kanıtlamak şartıyla, taşıyana ve fiilî taşıyana bu Bölümde tanınan savunma imkânları ile sorumluluk sınırlarından yararlanabilir.
+Uyarı — yok
+NLI 0.873590 / 0.815209, çelişki 0.003775 / 0.003128, Ateşman farkı 18.4, örtüşme 0.676
+Eğitim hedefi — Taşıyanın ya da fiilî taşıyanın adamları aleyhine bu Bölümdeki zararlar için dava açılırsa, bu kişiler zararın görevlerini yaparken doğduğunu kanıtlamak şartıyla, taşıyana ve fiilî taşıyana bu Bölümde tanınan savunma imkânları ile sorumluluk sınırlarından yararlanabilir.
+
+127 | E5N_7A87ADFAB5FF | 6098 md. 521 | ayrılan | düzeltilip eklendi
+Kaynak — Simsarın faaliyeti sonucunda kurulan sözleşme geciktirici koşula bağlanmışsa ücret, koşulun gerçekleşmesi hâlinde ödenir.
+Eski hedef — Aracının çabasıyla yapılan sözleşme geciktirici bir şarta bağlanmışsa, ücret ancak bu şart gerçekleştiğinde ödenir.
+Gerekçe — Simsarın faaliyeti
+tur_3 — Simsarın faaliyeti sonucu yapılan sözleşme geciktirici bir şarta bağlanmışsa, ücret ancak bu şart gerçekleştiğinde ödenir.
+Uyarı — yok
+NLI 0.931748 / 0.971150, çelişki 0.003516 / 0.002387, Ateşman farkı 19.09, örtüşme 0.467
+Eğitim hedefi — Simsarın faaliyeti sonucu yapılan sözleşme geciktirici bir şarta bağlanmışsa, ücret ancak bu şart gerçekleştiğinde ödenir.
+
+128 | M0470 | 6102 md. 497 | ayrılan | düzeltilip eklendi
+Kaynak — Red hukuka aykırı ise şirket, mahkeme kararının kesinleşme tarihinden itibaren, oy hakkını ve buna bağlı hakları tanır.
+Eski hedef — Red hukuka aykırı çıkarsa şirket, mahkeme kararı kesinleştiği günden başlayıp oy hakkını ve ona bağlı hakları tanır.
+Gerekçe — Ret yazımı ve kesinleşme günü
+tur_3 — Ret hukuka aykırıysa şirket, mahkeme kararının kesinleştiği günden itibaren oy hakkını ve buna bağlı hakları tanır.
+Uyarı — yok
+NLI 0.820073 / 0.884897, çelişki 0.012482 / 0.009293, Ateşman farkı 1.13, örtüşme 0.75
+Eğitim hedefi — Ret hukuka aykırıysa şirket, mahkeme kararının kesinleştiği günden itibaren oy hakkını ve buna bağlı hakları tanır.
+
+129 | M2252 | 5237 md. 114 | ayrılan | düzeltilip eklendi
+Kaynak — Cebir veya tehdit kullanılarak ya da hukuka aykırı başka bir davranışla bir siyasi partinin faaliyetlerinin engellenmesi halinde, iki yıldan beş yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Zor, tehdit ya da hukuka aykırı başka bir eylemle bir siyasi partinin çalışması engellenirse, iki yıldan beş yıla kadar hapis verilir.
+Gerekçe — Cebir ve siyasi parti faaliyetleri
+tur_3 — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir siyasi partinin faaliyetleri engellenirse, iki yıldan beş yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.871819 / 0.799064, çelişki 0.004228 / 0.006279, Ateşman farkı 22.45, örtüşme 0.81
+Eğitim hedefi — Cebir, tehdit ya da hukuka aykırı başka bir eylemle bir siyasi partinin faaliyetleri engellenirse, iki yıldan beş yıla kadar hapis verilir.
+
+130 | M2418 | 5271 md. 198 | ayrılan | düzeltilip eklendi
+Kaynak — Duruşma, sanık hazır bulunmaksızın yapılırsa, mahkemenin karar ve işlemlerinin kendisine tebliği tarihinden itibaren bir hafta içinde, sürenin geçmesinden doğan sonuçları gidermek için sanık, kanunî nedenlere dayanarak, mahkemenin o karar ve işlemleri hakkında eski hâle getirme isteminde bulunabilir.
+Eski hedef — Duruşma sanık olmadan yapılırsa sanık, mahkemenin karar ve işlemlerin kendisine tebliğinden başlayarak bir hafta içinde yasal nedenlerle, sürenin geçmesinden doğan sonuçları gidermek için o karar ve işlemler için eski hâle getirme talebinde bulunabilir.
+Gerekçe — Tebliğden başlayan hafta ve eski hâle getirme
+tur_3 — Duruşma sanık olmadan yapılırsa sanık, sürenin geçmesinden doğan sonuçları gidermek için yasal nedenlere dayanarak mahkemenin o karar ve işlemleri hakkında eski hâle getirme isteyebilir. Bu talebi karar ve işlemlerin kendisine tebliğinden itibaren bir hafta içinde yapabilir.
+Uyarı — yok
+NLI 0.362968 / 0.477920, çelişki 0.010446 / 0.011756, Ateşman farkı 56.29, örtüşme 0.778
+Eğitim hedefi — Duruşma sanık olmadan yapılırsa sanık, sürenin geçmesinden doğan sonuçları gidermek için yasal nedenlere dayanarak mahkemenin o karar ve işlemleri hakkında eski hâle getirme isteyebilir. Bu talebi karar ve işlemlerin kendisine tebliğinden itibaren bir hafta içinde yapabilir.
+
+131 | M1454 | 5271 md. 158 | ayrılan | düzeltilip eklendi
+Kaynak — Bu fıkra uyarınca yapılan işlemler ve verilen kararlar, bunlara mahsus bir sisteme kaydedilir.
+Eski hedef — Bu fıkradaki işler ve kararlar buna özel bir sisteme yazılır.
+Gerekçe — İşlemlerin ve kararların kaydı
+tur_3 — Bu fıkraya göre yapılan işlemler ve verilen kararlar bunlara özel bir sisteme kaydedilir.
+Uyarı — yok
+NLI 0.957958 / 0.973140, çelişki 0.005032 / 0.001875, Ateşman farkı 3.09, örtüşme 0.833
+Eğitim hedefi — Bu fıkraya göre yapılan işlemler ve verilen kararlar bunlara özel bir sisteme kaydedilir.
+
+132 | M2034 | 4721 md. 743 | ayrılan | düzeltilip eklendi
+Kaynak — Bir arazinin suyu öteden beri alt taraftaki araziye doğal bir şekilde akmakta ise, alt taraftaki arazi maliki, üst taraftaki araziden fazla suyun boşaltılması sırasında da bu suları tazminat isteme hakkı olmaksızın kabul etmek zorundadır.
+Eski hedef — Bir arazinin suyu eskiden beri alt araziye doğal bir yolla akıyorsa, alt arazi sahibi üst araziden fazla su boşaltılırken de tazminat istemeden bu suyu kabul etmek zorundadır.
+Gerekçe — Tazminat isteme hakkının bulunmaması
+tur_3 — Bir arazinin suyu eskiden beri alt araziye doğal bir yolla akıyorsa, alt arazi sahibi üst araziden fazla su boşaltılırken de tazminat isteme hakkı olmadan bu suyu kabul etmek zorundadır.
+Uyarı — yok
+NLI 0.921731 / 0.868570, çelişki 0.001939 / 0.002946, Ateşman farkı 23.81, örtüşme 0.724
+Eğitim hedefi — Bir arazinin suyu eskiden beri alt araziye doğal bir yolla akıyorsa, alt arazi sahibi üst araziden fazla su boşaltılırken de tazminat isteme hakkı olmadan bu suyu kabul etmek zorundadır.
+
+133 | M2475 | 5271 md. 335 | ayrılan | düzeltilip eklendi
+Kaynak — Adalet Bakanlığı tarafından bu listelere uygun uzlaştırmacı görevlendirmesi amacıyla bir ilan yapılır.
+Eski hedef — Adalet Bakanlığı bu listelere uygun uzlaştırmacı atamak için bir ilan verir.
+Gerekçe — Uzlaştırmacı görevlendirmesi
+tur_3 — Adalet Bakanlığı bu listelere uygun uzlaştırmacı görevlendirmek için bir ilan verir.
+Uyarı — yok
+NLI 0.994027 / 0.985616, çelişki 0.000869 / 0.001295, Ateşman farkı 19.96, örtüşme 0.727
+Eğitim hedefi — Adalet Bakanlığı bu listelere uygun uzlaştırmacı görevlendirmek için bir ilan verir.
+
+134 | M0543 | 6098 md. 618 | ayrılan | düzeltilip eklendi
+Kaynak — Bu durumda bakım alacaklısı, bakım borçlusunun iflası hâlinde, iflas masasından isteyebileceği miktara eşit bir paranın kendisine ödenmesini, bakım borçlusunun mirasçılarından isteyebilir.
+Eski hedef — Bakım alacaklısı bu durumda bakım borçlusunun mirasçılarından, borçlu iflas etseydi iflas masasından alabileceği tutara eşit bir para ödenmesini isteyebilir.
+Gerekçe — Talep edilebilir tutar
+tur_3 — Bakım alacaklısı bu durumda bakım borçlusunun mirasçılarından, borçlu iflas etseydi iflas masasından isteyebileceği tutara eşit bir para ödenmesini isteyebilir.
+Uyarı — yok
+NLI 0.942115 / 0.951207, çelişki 0.004408 / 0.004170, Ateşman farkı 12.07, örtüşme 0.789
+Eğitim hedefi — Bakım alacaklısı bu durumda bakım borçlusunun mirasçılarından, borçlu iflas etseydi iflas masasından isteyebileceği tutara eşit bir para ödenmesini isteyebilir.
+
+135 | M1953 | 6098 md. 552 | ayrılan | düzeltilip eklendi
+Kaynak — Ticari işletmenin alışılmış işlemlerinden doğan borçların ifa edilmesine veya bunların hiç ya da gereği gibi ifa edilmemesine ilişkin ihtar veya diğer açıklamaları işletme sahibi adına yapmak; bu nitelikteki ihtar veya diğer açıklamaları, özellikle alışılmış işlem dolayısıyla teslim edilmiş mallara ilişkin ayıp bildirimlerini ticari işletme adına kabul etmek.
+Eski hedef — Ticari işletmenin olağan işlerinden doğan borçların yerine getirilmesine veya hiç ya da gereği gibi yerine getirilmemesine dair uyarı ve açıklamaları işletme sahibi adına yapmak. Bu tür uyarı ve açıklamalar ile özellikle olağan iş gereği teslim edilen mallardaki ayıp bildirimlerini işletme adına kabul etmek.
+Gerekçe — İhtar ile açıklamalar ve temsil yönü
+tur_3 — Ticari işletmenin olağan işlemlerinden doğan borçların yerine getirilmesine veya hiç ya da gereği gibi yerine getirilmemesine dair ihtar veya diğer açıklamaları işletme sahibi adına yapmak. Bu tür ihtar veya diğer açıklamaları, özellikle olağan işlem gereği teslim edilen mallardaki ayıp bildirimlerini işletme adına kabul etmek.
+Uyarı — NLI kayıp riski | NLI çelişki riski
+NLI 0.426599 / 0.226860, çelişki 0.244619 / 0.234230, Ateşman farkı 7.63, örtüşme 0.773
+tur_4 — Ticari işletmenin olağan işlemlerinden doğan borçların yerine getirilmesi ya da hiç veya gereği gibi yerine getirilmemesiyle ilgili ihtar veya diğer açıklamaları işletme sahibi adına yapmak. Böyle ihtar veya açıklamaları, özellikle olağan bir işlemle teslim edilen malların ayıp bildirimlerini ticari işletme adına kabul etmek.
+Uyarı — yok
+NLI 0.835105 / 0.569210, çelişki 0.003410 / 0.004136, Ateşman farkı 7.17, örtüşme 0.721
+Eğitim hedefi — Ticari işletmenin olağan işlemlerinden doğan borçların yerine getirilmesi ya da hiç veya gereği gibi yerine getirilmemesiyle ilgili ihtar veya diğer açıklamaları işletme sahibi adına yapmak. Böyle ihtar veya açıklamaları, özellikle olağan bir işlemle teslim edilen malların ayıp bildirimlerini ticari işletme adına kabul etmek.
+
+136 | M1068 | 6098 md. 415 | ayrılan | düzeltilip eklendi
+Kaynak — İşçi işverenle anlaşarak, işin görülmesinde kendi motorlu aracını kullanıyorsa, işveren ayrıca bu araçla ilgili vergiyi, zorunlu mali sorumluluk sigortası primini ve aracın yıpranması karşılığında uygun bir tazminatı hizmet için kullanıldığı ölçüde işçiye ödemekle yükümlüdür.
+Eski hedef — İşçi işverenle anlaşıp işi yaparken kendi motorlu aracını kullanıyorsa, işveren ayrıca bu aracın vergisini, zorunlu trafik sigortası primini ve yıpranma karşılığı uygun bir tazminatı, aracın iş için kullanıldığı oranda işçiye ödemek zorundadır.
+Gerekçe — Sigortanın tam adı
+tur_3 — İşçi işverenle anlaşıp işi yaparken kendi motorlu aracını kullanıyorsa, işveren ayrıca bu aracın vergisini, zorunlu mali sorumluluk sigortası primini ve yıpranma karşılığı uygun bir tazminatı, aracın iş için kullanıldığı oranda işçiye ödemek zorundadır.
+Uyarı — yok
+NLI 0.510545 / 0.519804, çelişki 0.103096 / 0.043617, Ateşman farkı 9.77, örtüşme 0.697
+Eğitim hedefi — İşçi işverenle anlaşıp işi yaparken kendi motorlu aracını kullanıyorsa, işveren ayrıca bu aracın vergisini, zorunlu mali sorumluluk sigortası primini ve yıpranma karşılığı uygun bir tazminatı, aracın iş için kullanıldığı oranda işçiye ödemek zorundadır.
+
+137 | E5N_6936E91C6148 | 5237 md. 96 | ayrılan | düzeltilip eklendi
+Kaynak — Bir kimsenin eziyet çekmesine yol açacak davranışları gerçekleştiren kişi hakkında iki yıldan beş yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Bir kişiye acı ve eziyet çektirecek davranışlar yapan kimseye iki yıldan beş yıla kadar hapis verilir.
+Gerekçe — Eziyet dışında ek şart yok
+tur_3 — Bir kimsenin eziyet çekmesine yol açacak davranışlarda bulunan kişiye iki yıldan beş yıla kadar hapis verilir.
+Uyarı — yok
+NLI 0.937583 / 0.907502, çelişki 0.002559 / 0.004097, Ateşman farkı 14.15, örtüşme 0.75
+Eğitim hedefi — Bir kimsenin eziyet çekmesine yol açacak davranışlarda bulunan kişiye iki yıldan beş yıla kadar hapis verilir.
+
+138 | M0679 | 5237 md. 128 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak, bunun için isnat ve değerlendirmelerin, gerçek ve somut vakıalara dayanması ve uyuşmazlıkla bağlantılı olması gerekir.
+Eski hedef — Ancak bunun için suçlama ve görüşlerin gerçek ve somut olaylara dayanması ve uyuşmazlıkla ilgili olması gerekir.
+Gerekçe — İsnat ve değerlendirme
+tur_3 — Ancak bunun için isnat ve değerlendirmelerin gerçek ve somut olaylara dayanması ve uyuşmazlıkla ilgili olması gerekir.
+Uyarı — yüksek örtüşme
+NLI 0.936802 / 0.905432, çelişki 0.003656 / 0.003553, Ateşman farkı 5.02, örtüşme 0.875
+tur_4 — Ancak bunun için isnat ve değerlendirmeler gerçek ve somut olaylara dayanmalı ve uyuşmazlıkla ilgili olmalıdır.
+Uyarı — yok
+NLI 0.994150 / 0.991347, çelişki 0.000368 / 0.000325, Ateşman farkı 8.3, örtüşme 0.667
+Eğitim hedefi — Ancak bunun için isnat ve değerlendirmeler gerçek ve somut olaylara dayanmalı ve uyuşmazlıkla ilgili olmalıdır.
+
+139 | E5N_3F3F01A9D7D8 | 4721 md. 705 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak, bu hâllerde malikin tasarruf işlemleri yapabilmesi, mülkiyetin tapu kütüğüne tescil edilmiş olmasına bağlıdır.
+Eski hedef — Ancak bu durumlarda mal sahibinin işlem yapabilmesi için mülkiyetin tapuya tescil edilmiş olması şarttır.
+Gerekçe — Tasarruf işlemi ve tapu kütüğü
+tur_3 — Ancak bu durumlarda mal sahibinin tasarruf işlemi yapabilmesi için mülkiyetin tapu kütüğüne tescil edilmiş olması şarttır.
+Uyarı — yok
+NLI 0.881939 / 0.976579, çelişki 0.004873 / 0.002238, Ateşman farkı 5.18, örtüşme 0.562
+Eğitim hedefi — Ancak bu durumlarda mal sahibinin tasarruf işlemi yapabilmesi için mülkiyetin tapu kütüğüne tescil edilmiş olması şarttır.
+
+140 | M1870 | 5237 md. 235 | ayrılan | dışarıda kaldı
+Kaynak — Ancak, kasten yaralama veya tehdit suçunun daha ağır cezayı gerektiren nitelikli hâllerinin gerçekleşmesi durumunda, ayrıca bu suçlar dolayısıyla cezaya hükmolunur. b) İşlenmesi sonucunda ilgili kamu kurumu veya kuruluşu açısından bir zarar meydana gelmemiş ise, bu fıkranın (a) bendinde belirtilen hâller hariç olmak üzere, fail hakkında bir yıldan üç yıla kadar hapis cezasına hükmolunur.
+Eski hedef — Ancak kasten yaralama veya tehdit suçunun daha ağır cezalı nitelikli hâlleri oluşursa, ayrıca bu suçlardan ceza verilir. b) Suç işlenince ilgili kamu kurumu veya kuruluşu için bir zarar doğmamışsa, bu fıkranın (a) bendindeki durumlar hariç, faile bir yıldan üç yıla kadar hapis verilir.
+Gerekçe — Kaynak önceki bendin sonu ile b bendini birleştiriyor, kapsamı tamamlamak için eksik metin gerekir
+Eğitim hedefi — yok, Editör kararı
+
+141 | M0232 | 5271 md. 119 | ayrılan | düzeltilip eklendi
+Kaynak — Ancak, konutta, işyerinde ve kamuya açık olmayan kapalı alanlarda arama, hâkim kararı veya gecikmesinde sakınca bulunan hallerde Cumhuriyet savcısının yazılı emri ile yapılabilir.
+Eski hedef — Ancak ev, işyeri ve kamuya açık olmayan kapalı yerlerde arama, hâkim kararıyla ya da gecikmede sakınca olan durumlarda Cumhuriyet savcısının yazılı emriyle yapılabilir.
+Gerekçe — Konut ve yazılı emir
+tur_3 — Ancak konut, işyeri ve kamuya açık olmayan kapalı yerlerde arama, hâkim kararıyla ya da gecikmede sakınca olan durumlarda Cumhuriyet savcısının yazılı emriyle yapılabilir.
+Uyarı — yok
+NLI 0.953879 / 0.864059, çelişki 0.003861 / 0.011074, Ateşman farkı 6.99, örtüşme 0.565
+Eğitim hedefi — Ancak konut, işyeri ve kamuya açık olmayan kapalı yerlerde arama, hâkim kararıyla ya da gecikmede sakınca olan durumlarda Cumhuriyet savcısının yazılı emriyle yapılabilir.
+
+142 | M1416 | 6098 md. 233 | ayrılan | düzeltilip eklendi
+Kaynak — Bazı ticari malların satışında, daralı ağırlıktan miktar olarak ya da yüzde hesabıyla bir indirim yapılmasına veya bedelin, daralı ağırlık üzerinden belirlenmesine ilişkin ticari teamüller saklıdır.
+Eski hedef — Bazı ticari mallar satılırken daralı ağırlıktan tutar veya yüzde hesabıyla bir indirim yapılması ya da fiyatın daralı ağırlıktan hesaplanması yönündeki ticari gelenekler saklı kalır.
+Gerekçe — Ağırlıktan miktar veya yüzde indirimi
+tur_3 — Bazı ticari mallar satılırken daralı ağırlıktan miktar veya yüzde hesabıyla bir indirim yapılması ya da fiyatın daralı ağırlıktan hesaplanması yönündeki ticari teamüller saklı kalır.
+Uyarı — yok
+NLI 0.987001 / 0.989785, çelişki 0.000449 / 0.000471, Ateşman farkı 9.31, örtüşme 0.667
+Eğitim hedefi — Bazı ticari mallar satılırken daralı ağırlıktan miktar veya yüzde hesabıyla bir indirim yapılması ya da fiyatın daralı ağırlıktan hesaplanması yönündeki ticari teamüller saklı kalır.

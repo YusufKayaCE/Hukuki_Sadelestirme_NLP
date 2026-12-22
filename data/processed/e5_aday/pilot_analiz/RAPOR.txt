@@ -1,0 +1,247 @@
+E5 PİLOTU | 20.12.2026 | Tam eğitim öncesi karar raporu
+==========================================================
+
+KARAR
+Mevcut E5_deney.ipynb ile sekiz turluk eğitimi başlatmayın. Pilot eğitimini
+teknik olarak tamamladı. Değerlendirme, tahminleri yanlış kaynaklarla karşılaştırdı.
+Çıktılar yeniden sıralandığında model kopya tabanını geçiyor, ancak modern
+doğrulamada dört seçim koşulunu hâlâ karşılamıyor. İlk düzeltme ölçüm hattında.
+İkinci öncelik uzun hükümler ile anlamı tek sözcükle değişen kısa hükümler.
+
+1. Deney ve kayıtların güvenilirliği
+-----------------------------------
+Drive > hukuki_sadelestirme > e5_pilot > E5_pilot_sonuc_20261220_195108_837539.zip
+Yerelde aynı adlı kopya, 80.348 bayt. SHA-256
+b68b85c8033b3dc4286914e9dbd9319270409a879893597804c0b0fa0613da0a
+Arşiv sağlam. pilot_rapor.json, egitim_gecmisi.csv ve dogrulama_ciktilari.csv
+okundu. Çalıştırılan E5_pilot_v2.ipynb hücre içerikleri yerel pilot_drive
+sürümüyle, yedi girdi dosyasının özetleri raporla, 436 satırın kaynak, referans,
+kanun, madde ve tür alanları deney_v2/dogrulama.csv ile eşleşti.
+
+Pilotun 7. hücresinde group_by_length=True. Bu kurulumda Transformers 4.57.3
+tahmin veri yükleyicisi de uzunluğa göre grupluyor. 8. hücrede trainer.predict
+çıktılarla etiketleri birlikte döndürüyor. compute_metrics ise bunları etiket
+sırasıyla eşleştirmeden sabit VAL_SRC ve VAL_REF ile karşılaştırıyor. Aynı hata
+CSV'ye yazılırken tekrarlanıyor. Örneğin çıktı 2, kaynağı 139 olan hükümden.
+Kaynak ile hedefin modelin içinde birlikte işlendiği kayıp hesabı bu raporlama
+hatasından etkilenmiyor. Tam eğitim defterindeki aynı varsayım, en iyi ağırlık
+seçimini ve erken durdurmayı da etkileyebilir.
+
+Arşivde tahmin sırasındaki label_ids ve kimlikler yok. Kurtarma yöntemi
+* Her çıktı için 436 kaynak içinden 3–5 karakterli TF-IDF parçalarıyla en yakın
+  metin seçildi. Zorla bire bir atama yapılmadan 436 farklı kaynak bulundu.
+  En düşük benzerlik yaklaşık 0,244. En küçük ilk iki aday farkı 0,00655.
+  Salt metin benzerliği özellikle bu örneklerde yeterli güvence sağlamaz.
+* Paket tokenizer'ı ve görev önekiyle girdi uzunlukları çıkarıldı. Seed 42 ile
+  0–6099 rastgele sayı kaydırması arasında 2973'te 436/436 uyum görüldü.
+  En iyi diğer sonuç 25/436. Bu arama benzerlik sonucundan yararlandı.
+* Eğitim yükleyicisinin başlangıç çekimi, 2970'lik permütasyon ve tahmin
+  yükleyicisinin başlangıç çekimi aynı CPU rastgele sayı durumunu verdi.
+  Gerçek LengthGroupedSampler (parti 2) ile 436/436 uyum yeniden üretildi.
+  Yerel Torch 2.14.1+cpu, pilot 2.14.1+cu130. Sadece 4 konum yerinde kaldı.
+* 432 çıktı yeniden konumlandırıldı. Tek bir çıktı metni dahi değiştirilmedi.
+  Eski SARI değerleri yanlış sıra kullanılarak modern 300 satırın her birinde
+  tekrar elde edildi. Yeni sırada aynı proje ölçütleri ve sürümü sabitlenmiş
+  yerel ONNX modeli ile modern NLI tekrar hesaplandı. Proje kuralı gereği bire
+  bir kopyalarda NLI doğrudan geçer. 136 eski-yeni satırına NLI uygulanmadı.
+
+Bulgular güçlü bir yeniden kurmaya dayanıyor. Özgün label_ids ile doğrudan
+teyit veya yeni bir GPU koşusu yapılmadı. Bu sonuçları kesin deney tablosuna
+aktarmadan önce kayıtlı kimliklerle doğrulayın. Bu permütasyon yalnız bu arşiv
+içindir. Gelecek koşularda benzerliğe veya sabit bir sıraya göre eşleştirmeyin.
+
+2. Eğitim seyri
+----------------
+google/mt5-base, 2.970 çift, bir tur, 186 güncelleme, Adafactor, BF16, L4.
+Parti 4 × 4 birikim, seed 42, 9 ısınma adımı, doğrusal azalma, en yüksek
+öğrenme oranı 0,0003. Bildirilen GPU bellek zirvesi 6,24 GiB.
+Eğitim 257,01 sn, doğrulama ve ölçüm 457,14 sn. Toplam yaklaşık 11 dk 54 sn.
+Ortalama eğitim kaybı 3,0150. Doğrulama kaybı 1,4425.
+
+Adım          1        10       20      30      60      90      170     180
+Kayıp      17,8017  14,9011   8,9024  3,4278  1,9947  1,8678  1,5357  1,7044
+Gradyan normu ilk kayıtta yaklaşık 267.469, 10. adımda 24.597, 20'de 168,
+30'da 5,17. Çok yüksek başlangıç değerleri hızla sönmüş. Günlükte sonlu
+olmayan değer görülmedi. 180 son ara kayıt, 186 eğitim bitişi. Bir doğrulama
+noktasıyla aşırı öğrenme veya ideal tur sayısı belirlenemez. İlk kontrollü
+denemede öğrenme oranını değiştirmek için yeterli kanıt yok. Tek turluk pilotun
+öğrenme oranı turun sonunda sıfıra iner. Sekiz turluk planın ilk turu aynı
+deney sayılmaz. E3 üstünlüğü veya gerilemesi de bu koşudan çıkarılamaz.
+
+3. Model seçimi | Modern 300 örnek
+----------------------------------
+Ölçüt                    Hatalı sıra   Yeniden kurulan     Kabul koşulu
+SARI                         24,57       43,68             kopya tabanı 14,09
+NLI uyarısı                 297/300      92/300  %30,67    en fazla 42   KALDI
+Kritik kural uyarısı        265/300      39/300  %13,00    en fazla 24   KALDI
+Olumsuzluk sayısı değişen   180/300      21/300   %7,00    en fazla  3   KALDI
+Sayı ve süre koruma         %52,67      288/300  %96,00    en az 294     KALDI
+Boş çıktı                     0/300       0/300             sıfır         GEÇTİ
+Aynı metin                    0/300      22/300   %7,33    150'den az    GEÇTİ
+
+Ham bileşik puan 63,0223. En az bir koşul ihlal edilince 101 puan düşülüyor.
+Seçim skoru −37,9777 ve uygun=0. Bu bir sıralama değeri, başarı yüzdesi değil.
+Eşikleri karşılamak için net olarak en az 50 NLI, 15 kritik, 18 olumsuzluk
+ve 6 sayı/süre ihlali azalmalı. Kümeler kesiştiği için sayılar toplanamaz.
+Eski-yeni 136 örnekte SARI 23,26'dan 37,40'a düzeliyor. Kopya tabanı 14,92.
+Modern kanun makro SARI 43,45. Metriklerin tamamı metrikler.csv dosyasında.
+
+NLI ile kritik kurallar aynı 31 satırı işaretledi. Yalnız NLI 61, yalnız
+kurallar 8, ikisi de susan 200. İleri çıkarım 26, geri çıkarım 72 satırda
+0,25 altı. En az bir yönde çelişki 21 satırda 0,15 veya üstü. Kümeler örtüşür.
+Geri yöndeki zayıflık bilgi kaybıyla uyumlu, tek başına kanıt sayılmaz.
+deney_v1/kalibrasyon.csv referans karşılaştırmasında bile %12,33 NLI ve
+%6,67 kritik uyarı var. Bunlar inceleme işareti. Eşikleri sonuçlara bakıp
+gevşetmeyin. Yanlış alarmları ve kaçan hataları ayrı etiketleyin.
+
+Basit sayı koruması %96,3. Sayı algılanan 90 kaynakta 10 değişiklik, diğer
+210 kaynakta 1 ekleme var. Sayı içerenlerde koruma yalnız %88,89. Birleşik
+sayı ve süre denetimi 12 satır işaretliyor. Olumsuzluk sayısı 18 satırda
+azaldı, 3 satırda arttı. Terim puanı %99,67 görünse de sözlüğün kaynakta
+yakalanabildiği satır sayısı yalnız 14. Kapsam ve başarıyı birlikte izleyin.
+
+4. Hata nerede yoğunlaşıyor?
+----------------------------
+Modern kaynak           n     SARI      kritik       NLI     yarıdan kısa
+1–19 sözcük             107   38,06      3 (%2,8)     11           1
+20–39 sözcük            156   47,76     14 (%9,0)     54           1
+40 ve üstü               37   42,73     22 (%59,5)    27           9
+
+40 ve üstü kaynaklar kümenin %12,3'ü, kritik uyarıların %56,4'ü. 40 altındaki
+oran 17/263 (%6,5). 50 ve üstünde 13/18 kritik. Bent algılanan 17 kaynakta
+13 kritik. Bent işaretlerinde değişim 11 örnekte. Numara ve fıkra işaretleri
+de tetikleyebilir. Uzun, tek cümleli, bent algılanmayan grupta dahi 10/24
+kritik. Çok cümleli 7 kaynağın 7'si kritik, 6'sı yarıdan kısa çıktı vermiş.
+Bu gruplar kesişiyor. Küçük grupları genel hata oranı gibi yorumlamayın.
+
+Eğitimde 10/2970 çok cümleli kaynak ve 51/2970 bentli kaynak var. Uzun
+kaynaklarda bent oranı eğitimde 27/285, modern doğrulamada 13/37. Eğitimde
+482 çok cümleli hedef olmasına rağmen modern pilotta cümle sayısını artıran
+örnek 0/300, referanslarda 33/300. Cümle sınırı için boşluk veya metin sonu
+öncesindeki nokta, soru ve ünlem kullanıldı. Kısaltma ve madde numaraları
+nedeniyle bu bir yaklaşık ölçüm. 139, 154, 219 ve 372'de fıkra birleşmesi,
+numara veya dipnot olasılığını özgün belgeyle karşılaştırın.
+
+Kanun     n    SARI    kritik   NLI        Kanun     n    SARI    kritik   NLI
+4721     39   40,55      1      11         4857     35   40,93      3      10
+5237     45   49,96      9      18         5271     24   40,97      8       8
+6098     30   42,80      2      10         6100     68   42,81      7      14
+6102     33   47,71      8      16         6502     26   41,88      1       5
+5271 ve 6102 öncelikli inceleme grupları. 5237 en yüksek SARI'ye karşın
+9 kritik uyarı içeriyor. Kanun etkisini uzunluk ve yapıdan ayırmadan bu tabloyu
+kanun bazlı performans sıralaması olarak kullanmayın.
+
+5. Sadeleştirme ve anlam kaybı
+------------------------------
+Çıktı sözcüklerinin kaynakta bulunma oranı ortalama %92,19, referanslarda
+%62,75. 261/300 çıktıda oran en az %85. 22 metin aynen kaldı, 36'sında
+noktalama ve büyük/küçük harf göz ardı edildiğinde sözcük dizisi aynı.
+Bu örtüşme ardışık kopya oranı değildir. Yasal terimlerin tekrarı gerekebilir.
+Model ortalama 26,04 sözcükten 23,40'a iniyor, referans 23,22. Ortalamaların
+yakınlığı eksik hükümleri ve tekrar döngülerini gizliyor.
+Ateşman kazancı modelde +6,25, referansta +19,24. Uyarısız 200 örnekte +3,27,
+kritik 39 örnekte +12,71. Bir hükmü atmak okunabilirlik puanını da artırabilir.
+Anlam denetiminden geçenlerdeki okunabilirlik ayrıca raporlanmalı.
+
+Vaka numarası satirlar.csv içindeki no alanıdır. 1'den başlar, başlık sayılmaz.
+241   “girmiyorsa” → “giriyorsa”. Koşul tersine dönüyor. NLI kaçırdı.
+251   “ispat edilmedikçe” → “anlaşılırsa”. İspat koşulu değişiyor.
+370   “Devlet” → “İşveren”. Sorumlu taraf değişiyor.
+380   “avukatlar hariç” ve “derhâl” yok. İstisna ve zaman kaybı birlikte.
+348   “İlk derece” → “İkinci derece”. Yazıyla sıra değişimi.
+384   Yaptırım korunmuş, uygulandığı fiil ve kişi kayıp. SARI 62,88.
+432   “Sulh” → “Suç”. SARI 73,30. İki denetim de kaçırdı.
+291   “taksirle” düştü. İki denetim de kaçırdı.
+260   “Hâkim, istem hâlinde” → “Hâkim istemiyle”. İstemin sahibi değişebiliyor.
+357   “derhâl” düştü. Süre yalnız sayı arayarak korunamaz.
+182   Virgül çıkarıldığı hâlde NLI uyardı.
+197   “hâlinde” → “durumunda” yakın anlamlı değişimine kritik uyarı geldi.
+213, 369, 430   Tekrar ve yeniden kodlandığında 256 token sınırına yakınlık
+      var. Özgün üretim kimlikleri olmadan kesilme kesinleştirilemez.
+428   Tekrar sorunu sınırdaki üç örnekle kısıtlı değil.
+
+300 modern kaydın metin farkları gözden geçirildi. 100 uyarılı kaydın tamamı
+ve ayrıca seçilmiş 26 uyarısız kayıt için vaka_notlari.csv içinde tek tek
+not ve baskın konu var. 100 kaydın 21'i kaynağa yakın göründü, 2'si için
+ek inceleme gerekli. 26 örnek özellikle sorun aramak için seçildi. Bu dağılım
+bağımsız hukukçu değerlendirmesi veya topluma genellenebilir doğruluk ölçüsü
+değildir. İnceleme yalnız verilen metin çiftleri arasındaki farklara dayanır.
+
+6. Tam eğitimden önce yapılacaklar | Öncelik sırası
+--------------------------------------------------
+P0 — Önce ölçümün doğruluğunu güvenceye alın.
+1) Pilot ve tam eğitim defterlerini üreten betiklerde doğrulama ve tahmin için
+   sıralı örnekleyici kullanın. En basit seçenek group_by_length=False.
+   Eğitimde gruplama korunacaksa yalnız eğitim yükleyicisinde etkinleştirin.
+   Tam deftere pilot v2'nin boş extra_special_tokens listesi uyarlamasını
+   taşıyın. Dolu özel token tanımlarını değiştirmeyin.
+2) Her değerlendirmede tahmin, gerçek etiket ve sabit örnek kimliğini birlikte
+   taşıyın. compute_metrics ve CSV aynı sıra kontrolünden geçsin. Kimlikleri
+   kaynak özeti ve veri sürümüyle kaydedin. Etiket sırası ile örnek kimliği
+   uyuşmazsa puanlamayı, erken durdurmayı ve en iyi model seçimini durdurun.
+   sira_guvencesi.py bu 436 benzersiz hedef için denenmiş yardımcıdır.
+   Tekrarlanan hedeflerde gerçek örnek kimliği kullanmadan eşleştirmeyin.
+3) Kopya tabanı, bilinen permütasyon, eksik, yabancı ve yinelenen kimlik testi
+   zorunlu olsun. Her değerlendirme için örnek bazlı tablo, etiket kimlikleri,
+   model adımı, üretim ayarları ve bitiş nedeni kaydedilsin. Doğrudan ve CSV
+   üzerinden tekrar hesaplanan ölçütler yuvarlama payında aynı olmalı.
+   Uygun kontrol noktası yoksa modeli “başarılı” diye dışa aktarmayın.
+
+P1 — Anlam kaybını azaltın ve değişikliklerin etkisini ayrı ölçün.
+4) Eğitim kaynağında fıkra, dipnot ve bent sınırlarını kontrol edin. Bentli ve
+   uzun örnekleri farklı kanun-madde gruplarından tamamlayın. Her bent için
+   özne, görev, nesne, koşul, istisna, süre ve yaptırımın hedefteki karşılığını
+   işaretleyin. Bölme yapılacaksa ortak koşulu ve bağlandığı bentleri koruyun.
+   Doğrulama örneklerini, düzeltmelerini veya yakın kopyalarını eğitime almayın.
+   Orijinal doğrulamayı sabit tutun, kusurlu kaynakları ayrıca raporlayın.
+5) Ayrı geliştirme örneklerinde olumsuz koşul, ispat yükü, özne, istisna,
+   sıra sayısı, zamansal zarflar ve temel terimler için olumlu/olumsuz kontrol
+   çiftleri yazın. “Sulh/Suç”, “taksirle”, “derhâl”, “hariç”, “-medikçe”
+   gibi ayrımlara ve eşdeğer ifadelere birlikte bakın. Uyarısız örneklerden
+   rastgele bir grup ve uyarılı örnekler hukukçu tarafından kör incelensin.
+   Kural değişikliklerinde eski ölçütleri de aynı çıktılarda raporlayın.
+6) Aynı ağırlıklarla 4 ışın ve 256 sınırını sabit tutup no_repeat_ngram_size
+   için 0, 4 ve 6 değerlerini karşılaştırın. Tekrar, EOS, sınırda kalanlar,
+   kaybolan bent ve zorunlu terim tekrarı ayrı ölçülsün. Uzunluk sınırını
+   otomatik yükseltmeyin. Riskli çıktılarda kaynağı koruyup inceleme isteyin.
+   Uygulama filtresiyle düzeltilen sonuçları ham modelden ayrı raporlayın.
+
+P2 — Yeniden ölçüm ve karar.
+7) Önce sabit girdilerle uçtan uca değerlendirme testi. Ardından düzeltilmiş
+   defterle kontrollü bir kısa koşu. Model bellekteyse aynı ağırlıklarla
+   yeniden değerlendirme yeterli olabilir. Arşivde ağırlık yok. Yeni kontrol
+   noktalarını saklayın. Veri ve üretim ayarlarını aynı anda değiştirmeyin.
+8) Ölçüm doğrulandıktan sonra gerçek anlam hatalarının gerileyip gerilemediğine
+   bakın. Sekiz turu üst sınır sayın. Yarım turda bir değerlendirme ve üç
+   değerlendirme sabrı ancak güvenilir puanla kullanılmalı. Pilotun tüm seçim
+   eşiklerini tek turda geçmesi eğitime başlamak için teknik zorunluluk değil.
+   Nihai aday tüm seçim koşullarını geçmeli, kör değerlendirme ayrıca yapılmalı.
+   Test kümesini bu kararlar için kullanmayın.
+
+7. Dosyalar ve tekrarlama
+-------------------------
+VAKALAR.html       çevrimdışı filtrelenebilir karşılaştırma. Kaynak no alanı
+                   doluyken diğer filtreler geçici olarak dikkate alınmaz.
+esleme.csv         no kaynak sırası, cikti_no arşiv çıktı sırası, benzerlik ve NLI
+satirlar.csv       436 kaynağın çıktısı, referansı ve ölçütleri
+metrikler.csv      geçersiz ve yeniden hesaplanan toplu değerler
+gruplar.csv        uzunluk, kanun, uyarı ve kaynak türü kırılımları
+inceleme.csv       100 uyarılı örnek
+vaka_notlari.csv   126 örneğin metinleri, farkları ve gözlemleri
+okuma.txt          satır bazlı gözlem kaynağı
+sira_test.json     yerel örnekleyici ve sıra kontrolü sonucu
+colab_kontrol.py   isteğe bağlı, yalnız ilk tahmin sonucu hâlâ bellekteyse
+                   yeni hücreye kopyalanabilir. Eğitimi veya predict'i tekrarlamaz.
+
+Proje kökünde yerel NLI modeli ve pilot bağımlılıklarıyla PowerShell komutları
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.sira_kontrol
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.yeniden_nli
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.analiz
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.incele
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.gorunum
+python -X utf8 -B -m data.processed.e5_aday.pilot_analiz.sira_test
+
+Son test özgün Colab etiketlerinin yerine örnekleyiciden üretilen dolgulu
+etiketleri kullanır. Sıra koruması ve Colab kontrolü yalnız bu analiz
+klasöründedir. Etkin eğitim defterlerine henüz uygulanmadı. Drive, eğitim,
+doğrulama, test verileri ve model ağırlıkları değiştirilmedi.

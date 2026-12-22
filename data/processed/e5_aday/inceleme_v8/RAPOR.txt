@@ -1,0 +1,36 @@
+34. AŞAMA — 22.12.2026 — V7 sonrasında kritik işaretler ve NLI incelemesi
+
+Kapsam ve yöntem
+4 kritik kayıt ve modern grupta 53 NLI uyarısı var. 292 iki listede de yer aldığından 56 farklı kaynak ve çıktı çifti tek tek karşılaştırıldı. İnceleme metin içi anlam eşdeğerliğini değerlendiriyor. Hukukçu onayı veya bağımsız test yapılmadı. Ölçümde kullanılan örnekler kuralların geliştirilmesinde görüldü.
+inceleme_56.csv her kayıt için kaynak, eski çıktı, sınıf, gerekçe, uygulama çıktısı, varsa editör önerisi ve ölçümleri içerir. ek_6.csv taramada ayrıca bulunan sorunları gösterir. Öneriler otomatik çıktıdan ayrı tutuldu. Yanlış alarmlarda editör önerisi boş bırakıldı. Eğitim veya doğrulama verilerine öneri eklenmedi.
+
+Sınıf                          53 NLI       56 benzersiz
+Anlam kaybı veya açık kip kaybı    18                21
+Dil bilgisi sorunu                 10                10
+Yoruma açık                         3                 3
+Yanlış alarm                       22                22
+
+Dört kritik kaydın tamamında anlam değişimi görüldü.
+111 — Kaptanın yetkisi sorumluluğa dönüştü.
+292 — Haksız fiil haklı fiile dönüştü. Hükmün dava kapsamı da silindi.
+325 — Hak sahibi iş sahibi oldu ve lehine sınırlama ilişkisi kayboldu.
+355 — Kararların kapsamı amaca dönüştü.
+Bu dördünde otomatik sonuç kaynaktır. Sadeleştirme önerileri inceleme dosyasındadır.
+186, 201 ve 294 teknik terim, güvence ilişkisi ve olası uyuşmazlık kapsamı bakımından ikinci görüşe ayrıldı. 354'te geniş zamanın normatif okunabilmesi mümkün olsa da açık zorunluluğun silinmesi kip kaybı sayıldı.
+Ek tarama 8, 34, 86 ve 110'da yetki kaybı, 189 ve 301'de sanık kaybı buldu. Altısı da ayrıca okundu. Böylece 34 hedef ve 6 ek kayıt için toplam 40 editör önerisi hazırlandı.
+
+Aynı 436 kayıtta karşılaştırma
+V7 arşiv çıktısı yeni kontroller kapalıyken 436/436 eşleşti. Aynı adaylarla HybridSimplifier yeniden çalıştırıldı. Model yeniden eğitilmedi ve sinir ağıyla yeni V5 metni üretilmedi. Değişenlerde E5 ölçütleri ve yerel NLI tekrar uygulandı. Eşit kaynak ve hedefte mevcut puanlama yöntemi tam eşleşme verir. Değişmeyenlerde eski ölçüm korundu.
+Kritik işaret 4 → 0. Modern 300 kayıtta ham NLI uyarısı 53 → 22. Uyarı eşiği değiştirilmedi. Kalan 22'nin tamamı bu incelemede yanlış alarm olarak değerlendirildi. Puanlar silinmedi.
+40 sonuç değişti, 396 sonuç aynı kaldı. 86, 177 ve 294'te denetimden geçen sınırlı ifade değişiklikleri seçildi. 37 ek kayıtta kaynak aynen korundu. Kaynağı aynen gösterme 90/436 (%20,64) → 127/436 (%29,13). Bu artış 8,49 yüzde puanı. Uyarı azalmasının büyük bölümü kaynak korumasından geliyor. 0 kritik işaret tüm metinlerin hukuken eksiksiz olduğunu göstermez.
+Yeni kurallar 2.970 eğitim çiftinde 0, 436 referansta 1 uyarı üretti. Referans 297'de “geçici işçi çalıştıran işveren” yalnız “işveren” olmuş. Öneri — Geçici işçi çalıştıran işveren, iş sözleşmesi feshedilen işçisini fesih tarihinden itibaren altı ay geçmeden geçici iş ilişkisi kapsamında çalıştıramaz. Sabit karşılaştırma verisi korunmuştur.
+
+Değişiklikler
+- src/son_koruma.py kaynak ve çıktıdaki taraf, yetki, yükümlülük, kapsam, koşul, fiil ve ek değişimlerini denetler. Kayıt kimliği kullanmaz. Eş anlamlı karşılıklar için toleranslar eklendi.
+- src/model.py içinde HybridSimplifier model çıktılarını alternatif seçiminden önce denetler. Tek birimin reddinde özgün kesme işareti de korunur. Doğrudan alt model üretimleri ve Colab eğitim kodu bu uygulama katmanını çalıştırmaz.
+- src/alternatif.py yeni koruma nedeniyle reddedilenler için ek ifade seçeneklerini önceki NLI, okunabilirlik ve anlam eşikleriyle değerlendirir.
+- scripts/e5_v5_uygulama.py, scripts/e5_kavram_denetle.py, scripts/e5_alternatif.py eski deneyler için son_koruma=False kullanır.
+- scripts/e5_inceleme_v8.py kararlar.txt ve ek.txt içindeki editör notlarını sonuçlara bağlar. Bu notlar uygulama seçimine girmez. denetim_436.csv ve izler.json tam karşılaştırma ve karar izleridir. onceki klasöründe önceki sürümler ve değişmeyen app.py yedeği bulunur.
+- tests/test_son_koruma.py ile 22 test eklendi. Uygulama, hatalı ve eşdeğer örnekler, referanslar, arşiv ve öneriler sınandı.
+- python -X utf8 -B -m scripts.e5_inceleme_v8 ve python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short çalıştırıldı. 633 test geçti. anyio kaynaklı bir kullanımdan kaldırma uyarısı kaldı.
+- Model ağırlıkları, Drive, Colab paketleri ve geçmiş sonuçlar değiştirilmedi.

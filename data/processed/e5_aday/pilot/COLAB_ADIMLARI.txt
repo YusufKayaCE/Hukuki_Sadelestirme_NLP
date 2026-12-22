@@ -1,0 +1,29 @@
+E5 PİLOT EĞİTİMİ | 20.12.2026
+
+Bu klasördeki E5_pilot.ipynb ve E5_pilot_veri.zip dosyalarını kullan. ZIP dosyasını açma. E5_deney.ipynb tam eğitim içindir. Pilot için Drive izni veya ücretli abonelik gerekmez. GPU erişimi hesabındaki uygunluğa bağlıdır.
+
+1. https://colab.research.google.com/ adresine gir. Google hesabınla oturum aç.
+2. Dosya > Not defteri yükle (File > Upload notebook) yoluyla E5_pilot.ipynb dosyasını seç.
+3. Çalışma zamanı > Çalışma zamanı türünü değiştir (Runtime > Change runtime type) menüsünde Python 3 ve GPU seç. Varsa T4 kullanabilirsin. Kaydet ve bağlan. GPU seçeneği yoksa CPU ile eğitim başlatma.
+4. Kod hücrelerini üstten aşağı tek tek sol taraftaki oynat simgesiyle çalıştır. Önceki hücre bitmeden diğerine geçme. Kırmızı hata ile durursa sonraki hücreye geçme.
+
+Hücre 1 — GPU adı ve belleği görünmeli.
+Hücre 2 — Bağımlılıkları kurar. Colab isterse oturumu yeniden başlatıp 3. hücreden devam et. Kurulum hatası varsa önce hatayı çöz.
+Hücre 3 — Dosya seçimi açılınca E5_pilot_veri.zip dosyasını seç. 7 dosyanın özeti kontrol edilir. Dosyalar geçici Colab makinesine yüklenir. Drive bağlanmaz. Paket doğrulandı mesajını bekle.
+Hücre 4 — 2970 eğitim, 300 modern ve 136 eski-yeni doğrulama örneği görmelisin. Eğitimde test verisi yoktur.
+Hücre 5 — Belirteçleme. Beklenen en uzun girdi ve hedef eğitimde 153 ve 148, doğrulamada 152 ve 165. Sınır 256.
+Hücre 6 — Ölçütler hazırlanır, NLI modeli indirilir. 14,09 kopya tabanıdır. Pilot sonucu daha sonra hesaplanacak. PİLOT HAZIR yazısını bekle.
+Hücre 7 — Gerçek eğitim burada başlar. google/mt5-base indirilir. 1 epoch, 186 güncelleme. İlk indirme ve ilk adım uzun sürebilir. Öğrenme oranı 0,0003, parti 4, birikim 4, etkin parti 16. T4 üzerinde BF16 False olması olağan. PİLOT EĞİTİMİ BİTTİ mesajından sonra 8. hücreye geç.
+Hücre 8 — Model 436 doğrulama örneğinde çıktı üretir. 300 modern örnekte çift yönlü NLI hesaplanır. İlerleme çubuğu dolduktan sonra da puanlama sürebilir. RAPOR HAZIR yazana kadar bekle. uygun=0 sonucu da değerlendirmeye alınır.
+Hücre 9 — E5_pilot_sonuc.zip bilgisayarına iner. İndirme başlamazsa soldaki klasör simgesinden /content/E5_pilot_sonuc.zip dosyasını bulup menüsünden indir. ZIP'i açıp üç dosyayı kontrol et ve sohbete ZIP olarak ekle.
+
+pilot_rapor.json — Ayarlar, donanım, süre, kayıp ve ölçütler.
+dogrulama_ciktilari.csv — Kaynak, referans, pilot çıktısı ve modern kayıtların risk göstergeleri.
+egitim_gecmisi.csv — Eğitim sırasındaki kayıp ve öğrenme oranı.
+
+Sonuç ZIP'i doğrulama metinleri içerir. Herkese açık paylaşma. Bu deneme ağırlıkları ve ara kontrol noktalarını kaydetmez. Tam eğitime otomatik geçmez. Oturum silinirse pilotu baştan çalıştırmak gerekir. İndirmeyi kontrol ettikten sonra çalışma zamanı bağlantısını kes.
+
+CUDA out of memory hatasında yeni oturum aç. Hücre 3 içindeki PARTI = 4 satırını PARTI = 2 yap ve 1. hücreden başla. Birikim otomatik 8 olur. 8. hücrede puanlama veya ağ hatası varsa oturum açıksa yalnız 8. hücreyi tekrar dene. Eğitim hücresini tekrar çalıştırma. Bir hata sürerse hücre numarası ve hata metnini paylaş. Token veya hesap bilgisi paylaşma.
+
+Bu pilot bir turda eğitimin sayısal kararlılığını, bellek tüketimini ve ilk çıktıların niteliğini ölçer. Öğrenme oranı tek tur boyunca düşer. Tam eğitimdeki ilk turun birebir tekrarı değildir. E3 başarısı ile doğrudan karşılaştırma için yeterli değildir.
+Colab menüleri ve kullanım sınırları https://research.google.com/colaboratory/faq.html

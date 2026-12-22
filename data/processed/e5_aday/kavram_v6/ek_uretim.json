@@ -1,0 +1,68 @@
+[
+ {
+  "no": "130",
+  "girdi": "Cumhuriyet Savcıları emirleri yazılı olarak verir, acele hallerde sözlü emir de verebilir.",
+  "ham": "Cumhuriyet Savcıları emirleri yazılı olarak verir, acele durumlarda yazılı emir de verebilir.",
+  "neden": "terim kaybı — sözlü ifade biçimi"
+ },
+ {
+  "no": "159",
+  "girdi": "202 ilâ 205 inci madde hükümleri saklıdır.",
+  "ham": "Bir ilâ 202 ilâ 205 inci madde kuralları saklıdır.",
+  "neden": "sıra — madde veya fıkra aralığına fazladan sınır eklendi"
+ },
+ {
+  "no": "160",
+  "girdi": "Aksi kararlaştırılmadıkça, taraflardan birinin talebi veya hakem ya da hakem kurulunun gerekli görmesi üzerine bilirkişiler, yazılı veya sözlü raporlarını vermelerinden sonra çağrılacakları duruşmaya katılırlar.",
+  "ham": "Aksi kararlaştırılmadıkça taraflardan birinin talebi veya hakem ya da hakem kurulunun gerekli görmesi için bilirkişiler yazılı veya özlü raporlarını vermelerinden sonra çağrılacakları duruşmaya katılırlar.",
+  "neden": "terim kaybı — sözlü ifade biçimi"
+ },
+ {
+  "no": "219",
+  "girdi": "Geçici işçiler, çalışmadıkları dönemlerde ise özel istihdam bürosundaki eğitim ve çocuk bakım hizmetlerinden yararlandırılır.",
+  "ham": "Bir Geçici işçiler çalışmadıkları dönemlerde özel istihdam bürosunun eğitim ve çocuk bakım hizmetlerinden yararlanır.",
+  "neden": ""
+ },
+ {
+  "no": "228",
+  "girdi": "Geçici işçi sağlama sözleşmesi ikinci fıkranın (a) bendinde sayılan hâllerin devamı süresince, (b) ve (c) bentlerinde sayılan hâllerde süre sınırı olmaksızın, diğer bentlerde sayılan hâllerde ise en fazla dört ay süreyle kurulabilir.",
+  "ham": "İşçi sağlama sözleşmesi ikinci fıkranın (a) bendinde sayılan hâllerin devamı süresince, (b) ve (c) bentlerinde sayılan hâllerde süre sınırı olmadan, diğer bentlerde sayılan hâllerde en fazla dört ay süreyle kurulabilir.",
+  "neden": "kapsam — geçici işçi niteliği kayboldu"
+ },
+ {
+  "no": "244",
+  "girdi": "Geçici işçi sağlama sözleşmesi ile çalışan işçi, 30 uncu maddenin uygulanmasında özel istihdam bürosu ve geçici işçi çalıştıran işverenin işçi sayısına dâhil edilmez.",
+  "ham": "Geici işçi sağlama sözleşmesi ile çalışan işçi 30 uncu maddenin uygulanmasında özel istihdam bürosu ve geçici işçi çalıştıran işverenin işçi sayısına dâhil edilmez.",
+  "neden": "kapsam — geçici işçi niteliği kayboldu"
+ },
+ {
+  "no": "291",
+  "girdi": "Deniz, hava veya demiryolu ulaşımında, kişilerin hayatı, sağlığı veya malvarlığı bakımından bir tehlikeye taksirle neden olan kimseye üç aydan üç yıla kadar hapis cezası verilir.",
+  "ham": "İş, hava veya demiryolu ulaşımında kişilerin hayatı, sağlığı veya malvarlığı için bir tehlikeye taksirle neden olan kişiye üç aydan üç yıla kadar hapis verilir.",
+  "neden": "kapsam — ulaşım türleri değişti (deniz)"
+ },
+ {
+  "no": "297",
+  "girdi": "Geçici işçi çalıştıran işveren, iş sözleşmesi feshedilen işçisini fesih tarihinden itibaren altı ay geçmeden geçici iş ilişkisi kapsamında çalıştıramaz.",
+  "ham": "Görici işçi çalıştıran işveren, iş sözleşmesi feshedilen işçisini fesih tarihinden itibaren altı ay geçmeden geçici iş ilişkisi kapsamında çalıştıramaz.",
+  "neden": "kapsam — geçici işçi niteliği kayboldu"
+ },
+ {
+  "no": "391",
+  "girdi": "Mahkeme, bilirkişinin oy ve görüşünü sözlü olarak açıklamasına karar verirse, bilirkişinin açıklamaları tutanağa geçirilir ve tutanağın altına bilirkişinin de imzası alınır.",
+  "ham": "Mahkeme bilirkişinin oy ve görüşünü özlü olarak açıklamasına karar verirse bilirkişinin açıklamaları tutanağa geçirilir ve tutanağın altına bilirkişinin de imzası alınır.",
+  "neden": "terim kaybı — sözlü ifade biçimi"
+ },
+ {
+  "no": "415",
+  "girdi": "Bilirkişi, raporunda ve sözlü açıklamaları sırasında çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapamaz; hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerde bulunamaz.",
+  "ham": "Bilirkişi raporunda ve özlü açıklamalarında çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapamaz hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerde bulunamaz.",
+  "neden": "terim kaybı — sözlü ifade biçimi"
+ },
+ {
+  "no": "427",
+  "girdi": "Mahkeme, bilirkişinin oy ve görüşünü yazılı veya sözlü olarak bildirmesine karar verir.",
+  "ham": "Mahkeme bilirkişinin oy ve görüşünü yazılı veya özlü olarak bildirmesine karar verir.",
+  "neden": "terim kaybı — sözlü ifade biçimi"
+ }
+]

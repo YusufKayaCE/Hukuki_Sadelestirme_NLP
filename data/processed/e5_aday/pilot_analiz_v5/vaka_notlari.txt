@@ -1,0 +1,50 @@
+141 | Eksilme | “İstemesi” yazımı iyileşmiş. Sözlü beyan “özlü” olmuş ve dosya üzerinden karar seçeneği kayıp.
+146 | Belirsizlik | Cezanın indirilebilecek kısmı ile cezanın indirileceği son miktarı ayırmak gerekiyor. Kesri aynen koru.
+148 | Yaptırım | İki ceza aralığından yalnız biri kalmış. “Hükmolunabilir” yerine “verilir” denmiş.
+160 | Terim | “Sözlü rapor” yerine “özlü rapor” kalmış. Yerel kritik ve NLI uyarıları yok.
+161 | Yaptırım | Cezada indirim seçeneği ve öznenin nitelikleri düşmüş.
+169 | Dilbilgisi | Koşul eki geri gelmiş ancak “iş çağrılmazsa” bozuk. “İşe çağrılmazsa” korunmalı.
+170 | Kapsam | “Olsa bile” yapısı koşula dönmüş. Ödeme yükümlülüğünün kapsamı değişiyor.
+175 | Olumsuzluk | “Cezaya hükmolunmaz” ifadesi “ceza verilir” olmuş. Zaman ve bildirim şartlarında da eksilme var.
+177 | Taraf | V3'teki eksilme azalıyor ancak “sanık” sözcüğü “anık” olmuş.
+183 | Atıf | Tarih yerine gün denmiş. “Bendi uyarınca” ilişkisinin “bendiyle” karşılığı belirsiz.
+186 | Terim | “Şirketin sona ermesi” yerine “şirketin bitmesi” denmiş. Teknik ifadeyi koru.
+187 | Yön | Tam süreliden kısmî süreliye geçiş, kısmî süreliden kısmî süreliye dönüşmüş.
+210 | Yazım | “Vesayet” düzelmiş. İlk sözcükte “Özgürlüğü” yerine “İşgürlüğü” hatası kalmış.
+213 | Bent | Çıktı sonlanıyor ancak a bendi ve bentler arasındaki ayrım korunmuyor. Yeni bent üretilmiş.
+218 | Terim | “Özel belge” yerine “bir belge” denmiş. Özel ve resmî belge ayrımı bozuluyor.
+223 | Olumsuzluk | “Sorumlu olmadığı” ifadesi “sorumlu olduğu” olmuş. “Yanılma” da “Ayılma” olmuş.
+228 | Kapsam | Dört aylık sınır yerinde ancak “geçici” niteliği düşmüş.
+230 | Denetim | “Üç ayın geçmesi” ve “üç ay geçmesi” aynı süreyi ifade ediyor. Süre alarmı incelenmeli. “Söz konusu” ayrıca “İş konusu” olmuş.
+241 | Olumsuzluk | “Girmiyorsa” koşulu tersine çevrilmiş. Üçüncü kişi lehine garanti ilişkisi de bozulmuş.
+249 | Eksilme | Yalnız başkanlık cümlesi kalmış. Hakemlerin belirlenmesi ile kıdem ve meslek şartları yok.
+252 | İyileşme | “Şirketlere” eki geri gelmiş. Kıyas yoluyla uygulama ve fıkra atıfları korunuyor.
+260 | Taraf | İstem üzerine karar veren hâkim, istemin sahibi gibi gösteriliyor.
+264 | Dilbilgisi | Yetki ve istisna görünür. İlk sözcük “Başkanı” biçiminde bozuk.
+267 | Yüzey | V3 ile fark virgülde. Yeni sadeleştirme kazanımı sınırlı.
+273 | Dilbilgisi | “Görevlendirme yapılan yere” yerine “yapılan yer” denmiş. Yakınlığın yönü belirsizleşmiş.
+283 | Koşul | “Yapılmışsa” eki düşmüş. Koşullu ifade gerçekleşmiş olay gibi okunabiliyor.
+284 | İyileşme | “Anlaşamamışlarsa” biçimi geri gelmiş. İstem ve mahkeme korunuyor.
+288 | Dilbilgisi | Paralel sıralama ve tamlayan ekleri bozulmuş. Aynılık koşullarının ayrımı zorlaşmış.
+291 | Kapsam | “Deniz” yerine “İş” denmiş. “Taksirle neden olan” bağı da bozulmuş. Kritik ve NLI uyarısı yok.
+298 | Kip | Paydaşların paylaşım isteyebilmesi düşmüş. Koşullu hak yerine ortaklığı sürdürme zorunluluğu üretilmiş.
+301 | Taraf | Tekrar kalkmış ancak “sanık” yerine “anık” kalmış. Yalnız ek inceleme notu var.
+302 | Kapsam | Doğrudan ve dolaylı telkin ayrımının ikinci kısmı kaybolmuş.
+310 | Dilbilgisi | “Hangi tarafa” yönelme eki kaybolmuş.
+318 | Bent | Döngü kalkmış ancak bir alternatif atlanmış. Uzun metnin kısalması burada riskli.
+321 | İyileşme | İşletme planı koşulu geri gelmiş. “Ondan” zamirinin silinmesi bağlamda ayrıca okunmalı.
+326 | Atıf | “66 ncı” atfı “Bir ncı” olmuş. 68 ve 73 kalmış.
+332 | Kurum | “İşteşarlık” yerine “Müteşarlık” üretilmiş. “Müsteşarlık” hâlâ yanlış.
+340 | İyileşme | Sözleşmenin uzun adı ve 19/11/1976 tarihi korunmuş. V3'te bu bölüm eksikti.
+348 | Derece | “İlk derece” yerine “İkinci derece” yazılmış. Her üç pilotta da görülüyor.
+357 | Koruma | İade yükümlülüğü, kesinti yasağı ve “derhâl” ifadesi V3 ve V5'te korunuyor.
+369 | Kopya | V3'teki döngü kalkmış ancak V5 metni kaynağın birebir aynısı.
+379 | Kapsam | “Başvurulmuş olsa dahi” ifadesi “başvurulmuşsa” olmuş. V3'te bulunan “dahi” de kayıp.
+380 | İstisna | “Avukatlar hariç” ve “derhâl” düşmüş. Dört günlük üst sınır tek başına yeterli değil.
+394 | Yüzey | V3 ile fark virgülde. Koşulun öznesi ve tamlama akıcılığı sorunlu.
+399 | Dil | Süre ve izin yokluğu korunmuş. “Hükûmetin izni” tamlaması bozulmuş.
+404 | Tekrar | Senedi imha etme veya imhaya karşı koymama bölümü tekrar edilmiş.
+423 | Yüzey | Kamu görevlisi koşulu ve yarı oranı korunmuş. “Bu suç” ifadesi önceki bağlama dayanıyor.
+428 | Bent | EOS var ancak b bendi tekrar ediyor ve farklı koşullar karışıyor.
+430 | Bent | Yüzeysel tekrar azalmış. İzin şartı farklı biçimlerde tekrarlanmış, a ve b bentleri düşmüş.
+432 | Terim | “Sulh” teknik terimi “Suh” olmuş.

@@ -1,0 +1,123 @@
+E5 | 30 öncelikli hükmün incelemesi | 21.12.2026
+
+Karar
+Önce sonuç yönünü ve bent kapsamını koruyun. Aynı tek turluk eğitimi
+tekrarlamak için gerekçe bulamadım. Bu inceleme kaynak metinlere sadakati
+değerlendiriyor. Mevzuatın yürürlük durumu ve hukukçu onayı ayrıca ele alınmalı.
+
+Okuma rehberi
+inceleme_30.csv her kayıt için kaynak, referans, V2, V3, V5, gözlenen fark,
+olası neden, önerilen işlem, kabul testi ve mevcut uyarıları birlikte verir.
+teshis.txt aynı 30 notun kısa metin sürümüdür. Son alan kabul ölçütüdür.
+deneme.csv dar kapsamlı kuralların işaretlediği ve süre kararı değişen satırları
+içerir. Bunlar yeni eğitim hedefleri değildir.
+
+1. Bulgular
+Seçim 24 sayı/süre veya olumsuzluk uyarısı, 13 uzun bileşik örnek ve iki
+sessiz hatadan oluşuyor. İlk iki küme 9 satırda kesişiyor. Bu seçilmiş grubun
+oranları tüm modele genellenemez. Her kayda tek bir ana sınıf verdim.
+İkincil sorunlar kayıt notlarında yer alıyor.
+
+13 yapı ve bent kapsamı     139 152 154 174 213 219 249 299 318 372 378 428 430
+ 6 kip ve olumsuzluk        148 175 223 241 298 347
+ 6 atıf, istisna veya süre  159 248 314 326 348 380
+ 2 terim ve anlam alanı     160 291
+ 2 dil ve biçim             184 230
+ 1 inceleme                 333
+
+İlk dört grupta 27 belirgin anlam veya kapsam sorunu görüyorum. 184 ve
+230'da dil sorunu var. 184'te geçmeksizin sözcüğünün sonu eksik, olumsuz
+sonucun tersine döndüğü kesin değil. 230'da süre korunmuş ama “Söz konusu”
+bozulmuş. 333'te iki aşama ve istisnalar hâlâ görünüyor. Yerel NLI uyarırken
+Colab uyarmamış. Metni otomatik reddetmeden kör incelemeye gönderin.
+
+V3 ve V5 çıktıları 23/30 satırda birebir aynı. Değişenler 160, 213, 230,
+291, 318, 428 ve 430. Örneğin 318'de tekrar azalmış ama b bendi kaybolmuş.
+Tüm V5 çıktılarında EOS var. 249'da 15 tokenda biten üretim iki bendi atlıyor.
+428'de 240 token üretilmesine rağmen bentler karışıyor. 139 ve 174'te V2 ile
+V5 aynı kaynağın farklı parçalarını tutmuş. Bu nedenle yalnız uzunluk sınırını
+artırmak veya en kısa çıktıyı seçmek bu sorunu çözmez.
+
+V5'te kritik kural ve yerel NLI birlikte 24, yalnız kural 3, yalnız NLI 1
+satırı işaretledi. İkisinin de kaçırdığı kayıtlar 160 ve 291. NLI tek başına
+223'te “olmadığı” kaybını ve 326'da 66'nın bozulmasını da kaçırıyor.
+
+2. Nedenlere ilişkin kanıt
+Tüm girdiler önceki tokenizer doğrulamasında 256 token sınırının altında
+kalmıştı. Kısa çıktı, modelin erkenden tamamlanmış görünen bir yargı seçmesiyle
+uyumlu. Uzun ve bileşik örnekler eğitimde 30/2.970, modern doğrulamada 13/300.
+Bu dağılım ve 13 örneğin tamamının uyarı alması yapısal güçlükle tutarlı.
+İç mekanizma veya eğitim verisinin nedensel etkisi bu gözlemle kanıtlanamaz.
+
+175 ve 347 aynı maddeye ait. V2 sonuç cümlesini düşürürken V3 ve V5 ikisinde de
+“ceza verilir” üretmiş. Eğitim kaynaklarında “cezaya hükmolunmaz” 14 satırda
+geçiyor. Hedeflerde “ceza verilmez” ve “ceza almaz” gibi karşılıklar mevcut.
+Dolayısıyla olumsuz örnek hiç yok varsayımı desteklenmiyor. 223 ve 241'de
+ara koşulun yönü bozuluyor. Tek bir genel olumsuzluk sayacı hangi tarafa hangi
+sonucun bağlandığını gösteremez.
+
+139 ve 154'te 48 ve 9 işaretleri dipnot olabilir. 219'da e bendinin öznesi
+parçada açık değil. 318'de ilk bent etiketi referansta eklenmiş. Referansı
+koşulsuz doğru saymak, işaretleri otomatik silmek veya özne uydurmak yerine
+kaynak belgedeki üst fıkrayı ve dizgiyi doğrulayın. 333'te (d), (e), (f)
+göndermelerini yeni bentlerin başlangıcı saymayın.
+
+3. Deneme sonuçları
+python -X utf8 -B -m scripts.e5_oncelikli_30
+Betik 30 kimliği ortak pilot tablosuyla, 300 modern kritik kararı mevcut
+kodla tekrar karşılaştırır. Beş dar örüntüyü 300 V5 tahmini ve aynı 300
+referans üzerinde tarar. Model çağırmaz, NLI çalıştırmaz, üretime bağlanmaz.
+
+Sözlü → özlü             160, 427
+Deniz türünün kaybı      291
+Cezasızlık → ceza        175, 347
+Eksik olumsuzluk eki     184
+Söz konusu → İş konusu   230
+
+Yedi V5 eşleşmesi, sıfır referans eşleşmesi. 427 seçilen listenin dışındadır.
+Kaynakta bilirkişinin yazılı veya sözlü bildirmesi, çıktıda yazılı veya özlü
+bildirmesi var. Kritik ve yerel NLI bunu kaçırdı. Yeni örüntüler önceden
+uyarısız üç satırı buldu. Bu sayılar bağımsız doğruluk ölçümü
+değil. Kurallar örnekler görüldükten sonra yazıldı. Bağlam dışındaki “özlü”
+veya “iş konusu” sözcüklerine genel yasak getirilmemeli.
+
+230 için mevcut _sureler işlevi “üç ayın geçmesi” ile boş liste, “üç ay
+geçmesi” ile 3 ay üretiyor. Sınırlı ek normalleştirmesi yalnız 230'da hem
+V5 hem referans için bu farkı kaldırdı. İki ay, üç yıl ve en az üç ay
+karşı örnekleri ayrı kaldı. Üç ay içinde ile üç ay geçtikten sonra gibi
+farkları korumak ve başlangıç olayını ayrıca karşılaştırmak gerekir.
+
+4. Uygulama sırası
+A. Her koşulda tarafı, fiili, olumsuzluğu, izin veya zorunluluğu ve varsa
+istisnayı karşılaştırın. İlk testler 175, 347, 223, 241, 298 ve 148 olsun.
+Birden fazla sonucu olan cümlede eksik veya zıt sonuç varsa özgün hükmü
+koruyun. Çıktıyı körlemesine olumlu veya olumsuz yapmayın.
+B. Başlangıç bağlamını, etiketli bentleri ve ortak yüklemi ayırın. Sadece
+bağımsız cümleleri tek başına üretin. Bağımlı bentleri ortak yüklem ve
+koşulla işleyin. Yeniden birleştirirken etiket ve içerik birebir kapsanmalı.
+Biri kayıpsa ya da yeni alternatif eklendiyse güvenli geri dönüş uygulayın.
+C. Tarih, madde dizisi, mahkeme derecesi, süre ve istisna için kaynakla
+eşleşme denetimi yapın. Önce adayları sıralayın. Yalnız kesin atıflarda
+kısıtlı üretimi deneyin. Terim yerinde olsa da yanlış özneye bağlanabilir.
+D. Kayıtlı ağırlıkla aynı 436 kaynağı sabit üretim ayarlarında karşılaştırın.
+30 kaydı geliştirme örneği olarak işaretleyin. Ölçümlerde ham hata, geri dönüş,
+birebir kopya ve gerçek sadeleştirmeyi ayrı raporlayın. 333 gibi belirsiz
+örnekleri ve uyarısız kontrolleri kör inceletin. Bağımsız test verisini ve
+eğitim kümesini bu aşamada değiştirmeyin.
+
+5. Araştırma dayanağı
+Devaraj ve arkadaşları (2022), Evaluating Factuality in Text Simplification
+https://aclanthology.org/2022.acl-long.506/
+Sadeleştirme ölçütlerinin kaçırdığı içerik hataları için doğrudan metin
+incelemesini destekliyor. Burada 160, 291 ve 427 bunun yerel örnekleri.
+
+Niklaus ve arkadaşları (2019), DisSim
+https://aclanthology.org/W19-8662/
+Ana önerme ile bağlamın ilişkisini koruyarak bölme fikri. Çalışma İngilizce
+ve Almanca için. Türkçe bent ve fıkralara uyarlama henüz sınanmadı.
+
+Post ve Vilar (2018), Fast Lexically Constrained Decoding
+https://aclanthology.org/N18-1119/
+Çeviride belirli ifadeleri üretime zorlamayı inceliyor. Türkçe çekim ve
+hukuki anlam için doğrudan kanıt sayılmaz. Sayı ve sabit atıf koruması için
+karşılaştırılabilecek bir yöntemdir.

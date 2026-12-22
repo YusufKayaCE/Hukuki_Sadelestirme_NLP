@@ -1,0 +1,21 @@
+﻿no,sinif,risk,desen,once,sonra,madde,modern_val,ornek_id
+3,Terim ve sözcük anlamı,Süreç ile süre karıştı,süre[cç],15,15,15,3,M0511 M1134 M1348 M1366
+28,"Koşul, kapsam ve zaman",Genel koşul mahkemenin özelliğine dönüştü,yetki & olmad|değil|yoksa,20,20,19,2,M0557 M0665 M0674 M0959
+31,Eylem ve yükümlülük,İfa fiilinin içeriği silindi,\bifa\b|ifada & borç|borc,14,13,13,0,M0048 M0219 M0425 M0625
+33,Terim ve sözcük anlamı,Mülkiyet ilişkisi bozuldu,paylı mülkiyet,5,5,4,2,M1859 M2488 M0559 E5N_2E8CF965DFA8
+36,"Koşul, kapsam ve zaman",Sürenin başlangıcı kayboldu,izleyen|itibaren|başlayarak & gün içinde,26,25,25,1,M0034 M0497 M0674 M1230
+56,Eylem ve yükümlülük,Dava açma ile tespit etme karıştı,tespit & dava,6,5,5,1,M2470 M1459 M2278 E5N_26F50B2020E2
+57,Kişi ve rol,Muayene edilen kişi değişti,muayene & hekim|tabip,1,1,1,0,E5N_CF4263D959F2
+69,Terim ve sözcük anlamı,Terim kelime kelime çevrildi,yargılamanın iade,8,7,6,0,M0598 M1741 M1882 M1894
+73,Liste ve atıf,İşaretsiz listenin ilk öğesi kayboldu,"^[^:;]+,[^:;]+,[^:;]+,[^:;]+ & veya|yahut",373,367,340,36,M0010 M0011 M0023 M0024
+77,Liste ve atıf,Uygulanacak kuralların kaynağı silindi,kıyasen & uygulan,3,3,3,0,M0533 M1080 M1268
+80,Eylem ve yükümlülük,Beyan iki yerde vaade dönüştü,beyan.*beyan,1,1,1,0,E5N_EFE1C3093D67
+92,"Koşul, kapsam ve zaman",Niteleme eylemden nesneye kaydı,tehlike & biçimde|şekilde|suretiyle|nitelikte,9,9,8,1,M0171 M0706 M0738 M1012
+102,Terim ve sözcük anlamı,Mahkeme hükmü genel kurala dönüştü,mahkeme & hük[mü],59,59,53,14,M0211 M0332 M0356 M0591
+112,Eylem ve yükümlülük,Ödeme yükümlülüğü talebe dönüştü,ödenti|aidat & zorunda|yükümlü,1,1,1,0,M2481
+120,"Koşul, kapsam ve zaman",Şikâyet koşulu tamamen düştü,şik[aâ]yet.+(?:üzer|bağlı)|şik[aâ]yet üzerine,23,23,21,1,M0209 M0230 M0270 M1112
+138,"Koşul, kapsam ve zaman",Koşulun öznesi silindi,sebeb|neden & sona er|ortadan kalk,14,13,13,1,M0198 M0484 M0617 M0729
+139,Eylem ve yükümlülük,İfa ile sözleşmenin kurulması karıştı,sözleşme & \bifa(?!de),8,7,7,1,M0048 M0625 M0757 M1371
+148,Terim ve sözcük anlamı,Hüküm verilmesi kural verilmesine dönüştü,hüküm veril|hüküm kur,13,13,12,1,M0381 M1136 M1718 M1869
+159,Kişi ve rol,"Zamir, mülkiyeti kazananı belirsizleştirdi",mülkiyet & kazan,2,2,2,1,M2164 E5N_1A328ABC2DF8
+182,Kişi ve rol,Onaylayan ile onaylanan karıştı,onay & tarafından|ince|ınca|unca|ünce,13,13,13,0,M0423 M0645 M0990 M1154

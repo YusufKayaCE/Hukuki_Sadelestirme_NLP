@@ -1,0 +1,6 @@
+8|anlam|Şarta bağlı hak bozulmuş ve tedbir alma yetkisi kayıp.|Şarta bağlı hakkı tehlikeye düçar edilen alacaklı, alacağı mutlak olan alacaklıların haklarını muhafaza için yapmağa salahiyettar oldukları tedbirleri ittihaz edebilir.>Şarta bağlı hakkı tehlikeye düşürülen alacaklı, alacağı mutlak olan alacaklıların haklarını korumak için almaya yetkili oldukları önlemleri alabilir.
+34|anlam|Temsil yetkisi zorunluluğa dönmüş.|Şirketi temsile salahiyetli olan kimse, şirketin gayesine dahil olan her nevi iş ve hukuki muameleleri şirket namına yapmak ve şirketin unvanını kullanmak salahiyetini haizdir.>Şirketi temsile yetkili kişi, şirketin amacına dahil her türlü işi ve hukuki işlemi şirket adına yapmaya ve şirketin unvanını kullanmaya yetkilidir.
+86|anlam|Teslim alacak hamilin yetkili olması koşulu düşmüş.|salahiyetli>yetkili
+110|anlam|Kaptanın işlem yapma yetkisi karar verme eylemine dönüşmüş.|salahiyetlidir>yetkilidir
+189|anlam|Tebliğ listesinden sanık düşmüş ve basit yargılama terimi bozulmuş.|karar verildiği takdirde>karar verilirse
+301|anlam|Sanık sözcüğü anık olmuş. Başlangıca karşıtlık eklenmiş.|bulunması halinde>bulunması durumunda

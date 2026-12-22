@@ -1,0 +1,38 @@
+E5 V5 pilotu • Ağırlıkları Drive'a kaydetme
+
+Drive'ım → hukuki_sadelestirme → e5_pilot_v5
+E5_pilot_v5_agirlikli.ipynb dosyasını Google Colaboratory ile açın.
+Eski E5_pilot_v5.ipynb ağırlık kaydetmez. Veri ZIP'ini açmanız gerekmez.
+Model için Drive'da en az 3 GB boş alan bırakmanız önerilir.
+
+Yeni pilot
+1. Yeni bir oturumda Çalışma zamanı → Çalışma zamanı türünü değiştir
+   menüsünden bir GPU seçin. T4 kullanılabilir. Kaydedin.
+2. 1. kod hücresinde GPU adını görün. 2. hücrede paketleri kurun.
+   Yeniden başlatma istenirse oturumu yeniden başlatıp 3'e geçin.
+3. 3. hücrede KAYITLI_MODEL = "" ve PARTI = 4 kalsın.
+   Doğru Google hesabına Drive erişimi verin. Paket doğrulandı yazısını bekleyin.
+4. 4–6'yı sırayla çalıştırın. PİLOT HAZIR yazısını kontrol edin.
+5. 7–10'u sırayla çalıştırın. 7'yi başlattıktan sonra 8, 9 ve 10'u
+   sıraya ekleyin. 7'yi tekrar çalıştırmayın. Oturumu açık tutun.
+   7. hücre 2.970 örnekle tek tur, 186 güncelleme yapar.
+   8. hücre modeli ve tokenizer'ı kaydeder. Model klasörü adını saklayın.
+   9. hücre 436 çıktıyı değerlendirir ve raporu Drive'a yazar.
+   10. hücre model ve rapor eşleşmesini denetler.
+6. PİLOT TAMAMLANDI mesajı ve iki dosya adı görününce Drive'da
+   E5_model_ ile başlayan klasörü ve E5_pilot_sonuc_ ile başlayan ZIP'i kontrol edin.
+   Klasörde model.safetensors, yapılandırmalar, tokenizer ve kayit.json bulunur.
+   uygun=0 çıksa bile iki kaydı da koruyun. Tam eğitim otomatik başlamaz.
+
+Bir sorun olursa
+- 7'de GPU belleği yetmezse yeni GPU oturumunda 1'den başlayın.
+  3'te PARTI = 2 yapın. Eğitim sırasında ara kayıt oluşturulmaz.
+- 8'de kayıt hatası olursa oturumu kapatmayın. Drive erişimini ve boş
+  alanı kontrol edin. Aynı oturumda yalnızca 8'den itibaren tekrar deneyin.
+  kayit.json olmayan klasörü tamamlanmış bir model olarak kullanmayın.
+- 8 başarıyla biter ve 9 kesilirse aynı oturumda 9 ve 10'u çalıştırın.
+  Oturum kapandıysa yeni bir GPU oturumunda 1 ve 2'yi çalıştırın.
+  3'te KAYITLI_MODEL tırnaklarının arasına E5_model_ ile başlayan
+  klasör adını yazın. Tam yolu yazmayın. 3–10'u çalıştırın.
+  7'de YALNIZ DOĞRULAMA yazısını görmelisiniz. Eğitim atlanır.
+  Sonuç ZIP'i yeni bir adla kaydedilir. Eski çıktılar korunur.

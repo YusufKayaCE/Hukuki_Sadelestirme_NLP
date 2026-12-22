@@ -1,0 +1,6 @@
+﻿# E5 • Deney adayı 5d05d30f6ce8
+E5_deney.zip içindeki e5_veri klasörünü Drive'da MyDrive/hukuki_sadelestirme/e5_deney_v6 altına kopyalayın. GPU kullanın. İlk altı hücre hazırlık içindir. İlk çalıştırmada NLI dosyaları sabit sürümden indirilir ve özetleri doğrulanır. Metinler çıkarım için dış servise gönderilmez.
+7. hücre eğitim başlatır ve aynı paketin son tamamlanmış Drive kontrol noktasından devam eder. Eğitim bitince 8. hücre yalnız uygun bir modeli ayrı dizine yazar. E3 değişmez. Yeterli Drive alanı ayırın.
+2970 eğitim, 300 modern seçim ve 136 eski-yeni izleme örneği. Eski seçim puanı da saklanır. Yeni puan deneyseldir. Otomatik kontroller hukukçu onayı sağlamaz.
+Her ölçümde gerçek girdi ve hedef kimlikleri denetlenir. Satır bazlı sonuçlar kontrol noktası dizinindeki dogrulama klasörüne yazılır. Modern çıktılarda kritik_neden ve inceleme ayrıdır. İnceleme notları puanı düşürmez.
+Kaynakta yinelenen kalıplara izin veren üretim kontrolü kullanılır. Değerlendirme ilk üretimi puanlar. Eksik çıktılar kaynakla değiştirilmez.

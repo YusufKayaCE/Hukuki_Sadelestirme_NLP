@@ -1,0 +1,54 @@
+E5 | Eğitim öncesi beş denetim | 19.12.2026
+
+Karar
+Tam eğitimden önce izleme.csv içindeki 83 benzer kullanımı gözden geçir. Bunlar otomatik eşleşme. Hepsi hatalı kabul edilmedi. 2.973 satırlık son_84 korundu. Ayrı deney adayı 2.914 satır. Ağırlıklar değişmedi. Eğitim yapılmadı.
+
+1. Metin incelemesi
+Kaynak son_84/egitim.csv. Tohum 20261218. Sekiz kanun ve 1–19, 20–39, 40+ kelime aralıklarından 24 tabaka oluşturuldu. Kotalar en büyük kalan yöntemiyle orantılı dağıtıldı. Tüm tabakalar temsil edildi. 200 satır önce yalnız sıra, kaynak ve hedef olarak okundu. NLI değerleri karar verildikten sonra eşleştirildi. Aynı proje üzerinde çalışmış bir yapay zekânın ikinci okumasıdır. Önceki metinlerle aşinalık olabilir. Bağımsız insan değerlendirmesi veya vatandaş anlama testi yapılmadı.
+
+Her satıra tek baskın not verildi. Anlam ve ekleme riski, terim, akıcılık ve okunabilirlik birlikte değerlendirildi.
++   97 (%48,5) belirgin sorun saptanmadı.
+R   26 (%13) olası anlam veya kapsam değişimi. Örn. 34 numarada karar verme, tutuklama eylemine dönüşmüş. 188 numarada tasarruf işlemi genel işlem olmuş.
+T   28 (%14) teknik terimi veya karşılığını yeniden kontrol et. Örn. 77 numarada yargılamanın iadesi yerine yeniden yargılama kullanılmış.
+D   49 (%24,5) dil, doğallık, sadeleştirme düzeyi veya kaynak bütünlüğü. Ağır metinler tek başına elenmedi.
+Ayrı adaydan R ve T ile birlikte söz dizimi, yazım veya kesik bent sorunu görülen 29, 85, 155, 159, 191 çıkarıldı. Geriye kalan 44 D örneği anlam riski belirgin olmadığı için korundu. Hedefler değiştirilmedi. Ayrılan 59 kaydın eski metinleri ayrilan.csv içinde. Oranlar örnekleme ait, tüm veri için kesin hata sayısı vermez.
+İki yönlü NLI desteğinin küçüğünün medyanı + grubunda 0,798, R grubunda 0,669 ve T grubunda 0,804. NLI terim denetiminin yerini tutmuyor. Örneklem dışındaki 2.773 çiftte 17 desenle 83 eşleşme bulundu. Öncelik elverişlilik, ihtar, cebir ve görevlendirme. Hedefin kaynakta belirtilen işlem, yetki ve koşulu gerçekten karşılayıp karşılamadığını değerlendir.
+
+2. E3 hata kapsamı
+İki değerlendiriciden en az birinin anlam için sıfır verdiği 20 eski vaka esas alındı. Terim 5, eylem 5, koşul 5, kişi 3, liste ve atıf 2. e3_kapsam.csv her vaka için arama desenini, önceki ve yeni sayıları, ayrı madde sayısını, modern doğrulama sayısını ve örnek kimlikleri gösterir. Bu 20 kaynağın hiçbiri eğitim veya modern doğrulamada aynen bulunmadı. Örnekler pakete eklenmedi. Bu vakalar artık geliştirme kararlarını etkilediği için nihai bağımsız başarı ölçümünde yeni metinler gerekir.
+Yedi desenin modern doğrulamada karşılığı yok. Seyrek beş desenin sekiz eğitim eşleşmesi ayrıca okundu.
+• 57. Muayene ve hekim birlikte bir kez geçiyor. E5N_CF4263D959F2 işlemi kimin yapacağını anlatıyor. Muayene edilen kişinin değişmesini doğrudan sınamıyor.
+• 80. İki beyan içeren tek örnek E5N_EFE1C3093D67. Hedefte söz kullanılmış. Beyan ile vaat ayrımı yeterince temsil edilmiyor.
+• 112. Tek aidat eşleşmesi M2481 aidatsız kart sunma yükümlülüğü. Üyenin aidat ödemesi için doğrudan karşılık bulunamadı.
+• 159. İki mülkiyet örneğinden M2164 tescil talebi, E5N_1A328ABC2DF8 itiraz yasağıyla ilgili. İkincisinde ayrıca mülkiyet kazanır denmesini hukukçuya göster.
+• 77. M0533, M1080, M1268 atıf yapılan kuralları koruyor, fakat üç örnek az. Ayrıca 69 numaralı yargılamanın iadesi deseni için yedi eğitim eşleşmesi ve sıfır modern doğrulama eşleşmesi var.
+Geniş desenler yanlış pozitif üretebilir. 367 virgüllü dizi 367 doğru liste sadeleştirmesi anlamına gelmez. Kopyalama ve bilgi ekleme ayrı izlendi. Yeni sözcük sayısı bilgi uydurma kanıtı sayılmaz.
+
+3. Eğitim ayarları
+E3 kaydı hukuki_model_e3/egitim_bilgisi.json içinde. 4,5 epoch sırasında eski seçim puanı 42,22 ve modern SARI 53,22. Son kayıtta 6 epoch, SARI 54,19 ve seçim 39,19. Tek başına SARI artışı eski seçim ölçütünü iyileştirmemiş. Bu gözlem aşırı öğrenmeyi tek başına kanıtlamaz.
+E3 ile ortak başlangıç için google/mt5-base seçildi. E3 ağırlıklarından devam edilmedi. Modern eğitim verisi değiştiği için ortak başlangıç yorumlamayı kolaylaştırır. Adafactor, doğrusal azalma, öğrenme oranı 0,0003, ısınma %5, ağırlık azalması 0,01, dropout 0,1, tohum 42, en çok 8 epoch. Bellek için tek GPU üzerinde 4 örnek ve 4 birikim adımıyla etkili 16 korundu. Değerlendirme partisi 4. Girdi ve hedef 256. BF16 desteklenirse açık, FP16 kapalı. Işın sayısı 4. Bunlar pilot öncesi başlangıç değerleri. Optimum oldukları ölçülmedi.
+Yaklaşık 183 güncelleme/epoch, 1.464 toplam, 73 ısınma, 92 adımda bir ölçüm ve kayıt. Üç değerlendirmede 0,5 puanlık iyileşme görülmemesi erken durdurmayı tetikleyebilir. Eğitim kaybı azalırken doğrulama kaybı ve anlam uyarıları artarsa daha erken kayıtları incele. Drive üzerinde en çok iki kontrol noktası, tamam işareti, kesinti sonrası devam ve ayrı model dizini var. Eksik son kayıtta durur. Aynı deney dizininde ayar değiştirerek devam etme.
+
+4. Deneysel model seçimi
+300 modern doğrulama kullanılır. 136 eski-yeni yalnız izlenir. Eski seçim puanı ve kanun başına, makro ve uzun cümle SARI ayrıca kaydedilir. Yeni puanı E3'ün eski puanıyla doğrudan karşılaştırma.
+Yüzlük bileşenler ve ağırlıklar
+%30 iki yönlü desteğin küçüğü × (1 − yüksek çelişki olasılığı)
+%25 modern SARI
+%15 kip, kapsam, yapı ve olumsuzluk kontrollerinden birlikte geçen oran
+%10 sözlükte terim kaybı görülmeyen oran
+%10 sayı, ondalık ve süreleri koruyan oran
+%10 Ateşman kazancı, 0–12 aralığına kırpılıp 12’ye bölünür. 12 eğitim medyanına yakın yuvarlak bir seçim.
+Kural kapsamına girmeyen satırlar da geçer. Süre bazı yapısal kontrollerle kesişir. Ağırlıklar insan tercihleriyle optimize edilmedi.
+NLI uyarısı iki yönden birinde destek 0,25 altında veya çelişki en az 0,15. Ham model 300 tam kopyanın 80’ini de işaretledi. Bu yüzden birebir kopyalar anlamsal açıdan aynı sayılır, okuma kazancı sıfırdır. Ayrıca doğrudan kopya oranı %50 ve üzerindeyse kayıt elenir.
+Modern referanslarda 37 NLI, 20 birleşik kural, 0 olumsuzluk uyarısı var. Bu oranlara bir yüzde puanı eklenip yukarı yuvarlandı. Üst sınırlar sırasıyla %14, %8, %1. Sayı ve süre başarısı en az %98 olmalı, boş çıktı kabul edilmez. Herhangi bir sınır ihlalinde 101 puan düşülür. Hiçbir kayıt uygun olmazsa nihai model yazılmaz. Bu sınırlar tek tek metinlerin doğruluğunu garanti etmez.
+Kontrol deneyinde referanslar 86,14 ham puanla geçti. Aynen kopyalama 68,52 ham puanla elendi. Bunlar E5 performansı değildir. Kalibrasyon yalnız iki kontrol ucu ve referans oranlarıyla sınırlı. Gerçek model çıktılarıyla doğrulanması gerekir.
+
+5. Dağılım ve çeşitlilik
+Önce 2.973 çift ve 1.835 kanun-madde, yeni adayda 2.914 çift ve 1.815 kanun-madde var. Tek kanun-madde en fazla 11 satır. Kaynak grupları harici_v2 2.242, genisletme_v1_llm 672. Modern doğrulamanın tamamı harici_v2. İkinci grubun üslubunu ayrı sınamak yararlı olur.
+Kısa 1.107, orta 1.528, uzun 279. 50+ kelimede 63/2.914 (%2,16), modern doğrulamada 18/300 (%6). 279 uzun kaydın 103’ü ticaret hukuku. İş 173 (%5,94), tüketici 134 (%4,60). Öncelik bu alanlarda bağımsız uzun örnekler ve seyrek rol ilişkileri. Mevcut testlerden eğitim verisi türetme.
+676 çiftte en az dört yapısal gösterge var (%23,20). Modern doğrulamada 73 (%24,33). Bu vekil zorluk ölçüsü, insan puanı değildir. 1.032 kip, 1.370 olumsuzluk, 383 istisna, 1.336 koşul, 854 sayı, 449 süre, 201 sözlük terimi, 190 çok taraf, 669 liste, 426 atıf işareti. Gruplar kesişir.
+462 hedef daha fazla cümleye ayrılmış. Medyan Ateşman kazancı 11,73, medyan kopya oranı 0,667. Tam kopya yok, örtüşme ≥0,85 olan 34 çift var. Özet tablosunda zorluk ≥4, ortusme ≥0,85, kazanc ≤0 ve yeni_sozcuk ≥10 olarak sayılır. Son gösterge ek ve noktalama değişikliklerini de yakalar.
+
+Doğrulama ve tekrar
+Proje kökünde python -X utf8 -B -m ile sırasıyla scripts.e5_ornek200, scripts.e5_denetim, scripts.e5_izleme, scripts.e5_deney_paket ve scripts.e5_deney_kuru çalıştırılır. okuma.txt sabit form sırasındaki kararları içerir. Farklı örnekleme taşınmamalıdır.
+Yerelde paket açıldı. 4–6. hücreler önbellekteki NLI modeliyle çalıştırıldı. En uzun giriş/hedef eğitimde 153/148, doğrulamada 152/165. Kopya elendi. 329 test geçti. anyio kaynaklı bir uyumluluk uyarısı var. Colab kurulumu, GPU eğitimi, Drive kesinti kurtarması ve gerçek model seçimi çalıştırılmadı.

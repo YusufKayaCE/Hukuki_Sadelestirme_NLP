@@ -1,0 +1,40 @@
+35. AŞAMA — E5 tam eğitimi için hedefli genişletme — 22.12.2026
+Yerel sürüm data/processed/e5_aday/deney_v4. Deney kimliği 645fa17f0798.
+
+Tamamlanan iş listesi
+[x] 34. aşamadaki hata türleri eğitim hedeflerine eşlendi. 56 değerlendirme kaydı ve ek 6 kayıt eğitim hedefi olarak kullanılmadı.
+[x] genisletme_v1/inceleme.csv dosyasındaki 217 kaynaktan daha önce eğitime girmemiş 126 metin seçildi. Bunlar proje arşivindeki mevzuat cümleleridir. Hedefler kaynaklardan yeniden yazıldı. Beş dosyada 183 farklı deneme saklandı. Eski inceleme hedefleri otomatik olarak kabul edilmedi.
+[x] Kaynak ve hedefler sabit değerlendirme, karantina, önceki eğitim ve yeni kabul metinleriyle karşılaştırıldı. Korunan kanun ve madde eşleşmeleri dışlandı. Normalleştirilmiş eşitlik ve projenin üçlü kelime benzerliği ile dizi benzerliği taraması kullanıldı. Yakınlık taraması sezgiseldir.
+[x] Kip, taraf, kapsam, sayı, süre, olumsuzluk, terim, son koruma, biçim, uzunluk, kopya oranı, Ateşman ve iki yönlü NLI denetlendi. Her iki yönde gerektirme en az 0,25, çelişki 0,15 altında olmalı. İzin verilen kopya oranı 0,85 altında. Uyarı veren hiçbir son deneme eklenmedi. Ayırma gerekçeleri denetim.csv dosyasındadır.
+[x] 64 çift kabul edildi, 62 aday ayrıldı. Seçilmeyen 91 kaynak bu aşamada işlenmedi. Eski 2.970 satır aynı içerik ve sırada tutuldu. 436 doğrulama satırı ve seçim eşikleri bayt düzeyinde değişmedi. Eğitimde 3.034 çift, 1.864 kanun-madde çifti var. Önceden 1.833 farklı kanun-madde çifti vardı. Yeni çiftlerin tümü birbirinden farklı 64 maddeye ait. 31 madde eğitimde ilk kez yer aldı.
+[x] Yeni örneklerin 31'inde hedef birden çok cümleye ayrıldı. Sekiz kaynak en az 40 kelime. Medyan Ateşman artışı 12,26, ortalama artış 18,55 puan. Ortalama kopya oranı 0,699. En uzun yeni girdi 121, hedef 108 belirteç. Sınır 256.
+[x] Paket manifesti, satır sırası, kaynaklar, eğitim ve doğrulama ayrımı ile kabul koşulları için 5 test yazıldı. 638 test geçti. anyio için bir kullanımdan kaldırma uyarısı var. Yerel kuru denemede 3.034 eğitim ve 436 doğrulama metni işlendi. Kopya üreten deneme girdisi beklenildiği gibi uygun bulunmadı. Veri kümesi dönüşümünün önbellek özeti için uyarı alındı. Bu deneme model performansını ölçmez.
+
+Yeni çiftlerin birincil hedefleri
+Yetki 10, istisna 9, koşul 9, taraf 8, süre 7, zorunluluk 7, kapsam 6, sonuç 3, yaptırım 3, olumsuzluk 2.
+Kanun dağılımı 4721 için 12, 4857 için 3, 5237 için 7, 5271 için 9, 6098 için 10, 6100 için 13, 6102 için 9, 6502 için 1.
+
+Eşiğe yakın son okuma — denetim.csv içindeki sıfır tabanlı indeksler
+10 — Yalnız hâkim veya heyet dinliyor. Kâtibin dışlanması korunuyor.
+20 — Ayrı dava ve resmiyet kazandıran kişinin de taraf gösterilmesi birlikte korunuyor.
+115 — Ret sonrası on gün ve diğer hâllerde makul süre ayrımı ile mahkeme korunuyor.
+137 — Hizmet izni ile sözleşmelerin niteliğine bakılmaması korunuyor.
+172 — İfa anına kadar bildirim, sözleşmeyle saklama ve koşullardan anlaşılma yolları korunuyor.
+187 — İndirim sebebi ile alt ve üst oranlar aynı.
+191 — Taahhütlü mektup, diğer alacaklılar için üç ilan, birer hafta ve bildirim çağrısı korunuyor.
+Bu okuma hukukçu onayı değildir. Kaynak metinler güncel mevzuat görüşü olarak sunulmaz.
+
+Dosyalar ve tekrar çalıştırma
+scripts/e5_hedefli.py son hedefleri birleştirir ve denetler. tur1.txt–tur5.txt içinde aynı kimlik için son kayıt kullanılır. nli_cache.json ikili metin özetiyle puanları saklar. yeni.csv sadece yeni kabullerdir. egitim.csv tüm eğitim kümesidir. egitim_nli.csv aynı sıradaki puanlardır.
+scripts/e5_deney_paket.py yeni paket için ayrı Drive yolu kullanır. Önceki betik e5_deney_paket_onceki.py.txt içinde saklandı. E5_deney.zip, defteri ve veri klasörünü içerir. E5_deney.ipynb ve BASLA.txt ayrı olarak da yazıldı. manifest.json paket içeriğini doğrular. kuru_deneme.json yalnız ön işleme ve puanlama denetimidir.
+python -X utf8 -B -m scripts.e5_hedefli
+Transformers 4.57.3 ortamında python -X utf8 -B -c "from scripts.e5_hedefli import OUT; from scripts.e5_deney_kuru import main; main(OUT)"
+python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+tests/test_e5_hedefli.py yeni test dosyasıdır.
+
+Kalan ve sonraki işler
+[ ] Eğitimden önce mümkünse özellikle yedi sınır örneğini ve uzun hükümleri bağımsız hukukçuya okut. 297 numaralı doğrulama referansına ilişkin önceki notu ayrıca incele. Karşılaştırma kümesini sessizce değiştirme.
+[ ] 62 ayrılan kaydı kullanmadan önce yeniden yazıp bütün kontrolleri tekrarla. Kalan 91 kaynak ileride değerlendirilebilir. 6502 ile olumsuzluk ve yaptırım örneklerine öncelik ver.
+[ ] Eğitim başlatılacağı zaman yeni paketteki e5_veri klasörünü MyDrive/hukuki_sadelestirme/e5_deney_v7 altında hazırla. Eşleşen E5_deney.ipynb ile tek GPU üzerinde ön kontrolleri çalıştır. Eski sürüm kontrol noktasını kullanma.
+[ ] Önce kısa pilotla veri etkisini aynı koşullarda ölç, ardından tam eğitim kararını ver. Ham çıktıları ve uygulama koruması sonrası sonuçları ayrı raporla. Bağımsız test ile kör hukukçu değerlendirmesini koru.
+Bu aşamada Drive'a yazılmadı. Eğitim, pilot ve ağırlık güncellemesi yapılmadı.

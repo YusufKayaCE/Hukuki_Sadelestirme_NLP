@@ -1,0 +1,43 @@
+{
+  "surum": "v1_e1_e2_e3",
+  "aciklama": "E1, E2, E3 eğitiminde ve testinde kullanılan veri (2026-12-13). Değiştirilmez.",
+  "tarih": "2026-12-14",
+  "dosyalar": {
+    "sentetik_modern_sade.csv": {
+      "sha256": "cc44b22d2fa462e879438205bedb7392196387ce26e1dad8cacc568604034094",
+      "satir": 2695
+    },
+    "egitim_gercek.csv": {
+      "sha256": "e998ff1e908e1249ffc7e4d3af3819573564d5b972fbffcd4e098c21e8112214",
+      "satir": 758
+    },
+    "dogrulama_gercek.csv": {
+      "sha256": "29550d6cb7b51a027cf208e4daaeb16733a338b7a82d957227193c0a7ca49569",
+      "satir": 137
+    },
+    "test_gercek.csv": {
+      "sha256": "e39c725f110acb71a6d8fee5450d82b5ef7c98a4235271c54fdd7698315e382a",
+      "satir": 230
+    },
+    "test_modern_insan.csv": {
+      "sha256": "8334c0158df378100cad827ff0d348b6eec56eabce175e37ac4b633b8dfd891c",
+      "satir": 128
+    },
+    "test_modern_insan.csv.sha256": {
+      "sha256": "454561c80fdb95c1ec8823e25be33be3af817362e59833a43cfc1d801697bee0",
+      "satir": null
+    },
+    "test_modern_kaynak.csv": {
+      "sha256": "90e3c6796e9da01df3c4a1ee304d2a42f29f3c4cb88ab16c3394b4942a76e4ba",
+      "satir": 128
+    },
+    "kanun_paralel_ciftler.csv": {
+      "sha256": "b008e3e4403c4867177036ab50ea208497bff8a9f291b5d95e16bae6bd7b74b6",
+      "satir": 2194
+    },
+    "test_haric_tutulacak.txt": {
+      "sha256": "710a69cd602003a48c50c5d7764c3b7f432328e83c4ff97a9216c258a2769e88",
+      "satir": null
+    }
+  }
+}

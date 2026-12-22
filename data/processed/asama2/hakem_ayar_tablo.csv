@@ -1,0 +1,104 @@
+varyant,yakalama,yakalama_pct,yakalama_alt95,haksiz_ret,haksiz_ret_pct,kalan,tahmini_kabul_hatasi_pct,alt_kume
+A1 çerçeve v1 (sıcaklık 0),30/39,77,62,62/162,38.0,9/109,8.3,v2+v3
+liste (Gemma),23/39,59,43,9/162,6.0,16/169,9.5,v2+v3
+A1 zincir: kural+v1+liste,35/39,90,76,67/162,41.0,4/99,4.0,v2+v3
+zincir: kural+v1_ornek|tek+liste,36/39,92,80,74/162,46.0,3/91,3.3,v2+v3
+zincir: kural+v1_ornek|hayir>=1+liste,39/39,100,91,112/162,69.0,0/50,0.0,v2+v3
+zincir: kural+v1_ornek|hayir>=2+liste,36/39,92,80,70/162,43.0,3/95,3.2,v2+v3
+zincir: kural+v1_ornek|hayir>=3+liste,33/39,85,70,33/162,20.0,6/135,4.4,v2+v3
+zincir: kural+v2|tek+liste,33/39,85,70,23/162,14.0,6/145,4.1,v2+v3
+zincir: kural+v2|hayir>=1+liste,37/39,95,83,41/162,25.0,2/123,1.6,v2+v3
+zincir: kural+v2|hayir>=2+liste,35/39,90,76,20/162,12.0,4/146,2.7,v2+v3
+zincir: kural+v2|hayir>=3+liste,32/39,82,67,15/162,9.0,7/154,4.5,v2+v3
+zincir: kural+v3|tek+liste,32/39,82,67,27/162,17.0,7/142,4.9,v2+v3
+zincir: kural+v3|hayir>=1+liste,38/39,97,87,48/162,30.0,1/115,0.9,v2+v3
+zincir: kural+v3|hayir>=2+liste,36/39,92,80,31/162,19.0,3/134,2.2,v2+v3
+zincir: kural+v3|hayir>=3+liste,35/39,90,76,22/162,14.0,4/144,2.8,v2+v3
+zincir: kural+v3|hayir>=4+liste,29/39,74,59,19/162,12.0,10/153,6.5,v2+v3
+zincir: kural+v3|hayir>=5+liste,28/39,72,56,14/162,9.0,11/159,6.9,v2+v3
+zincir: kural+g2|tek+liste,35/39,90,76,50/162,31.0,4/116,3.4,v2+v3
+zincir: kural+g2|hayir>=1+liste,38/39,97,87,92/162,57.0,1/71,1.4,v2+v3
+zincir: kural+g2|hayir>=2+liste,35/39,90,76,68/162,42.0,4/98,4.1,v2+v3
+zincir: kural+g2|hayir>=3+liste,33/39,85,70,44/162,27.0,6/124,4.8,v2+v3
+zincir: kural+g2|hayir>=4+liste,32/39,82,67,32/162,20.0,7/137,5.1,v2+v3
+zincir: kural+g2|hayir>=5+liste,31/39,79,64,27/162,17.0,8/143,5.6,v2+v3
+zincir: kural+g3|tek+liste,32/39,82,67,45/162,28.0,7/124,5.6,v2+v3
+zincir: kural+g3|hayir>=1+liste,37/39,95,83,92/162,57.0,2/72,2.8,v2+v3
+zincir: kural+g3|hayir>=2+liste,35/39,90,76,62/162,38.0,4/104,3.8,v2+v3
+zincir: kural+g3|hayir>=3+liste,34/39,87,73,39/162,24.0,5/128,3.9,v2+v3
+zincir: kural+g3|hayir>=4+liste,31/39,79,64,30/162,19.0,8/140,5.7,v2+v3
+zincir: kural+g3|hayir>=5+liste,30/39,77,62,21/162,13.0,9/150,6.0,v2+v3
+zincir: kural+v2|hayir>=1+g2|hayir>=1+liste,38/39,97,87,98/162,60.0,1/65,1.5,v2+v3
+zincir: kural+v2|hayir>=1+g3|hayir>=1+liste,38/39,97,87,99/162,61.0,1/64,1.6,v2+v3
+zincir: kural+v3|hayir>=1+g3|hayir>=1+liste,39/39,100,91,98/162,60.0,0/64,0.0,v2+v3
+zincir: kural+v2|hayir>=1+g2|hayir>=2+liste,37/39,95,83,77/162,48.0,2/87,2.3,v2+v3
+zincir: kural+v2|hayir>=1+g3|hayir>=2+liste,38/39,97,87,75/162,46.0,1/88,1.1,v2+v3
+zincir: kural+v3|hayir>=2+g3|hayir>=2+liste,38/39,97,87,68/162,42.0,1/95,1.1,v2+v3
+A1 çerçeve v1 (sıcaklık 0),0/35,0,0,0/260,0.0,35/295,,a1
+liste (Gemma),0/35,0,0,0/260,0.0,35/295,,a1
+A1 zincir: kural+v1+liste,7/35,20,10,1/260,0.0,28/287,,a1
+zincir: kural+v1_ornek|tek+liste,19/35,54,38,61/260,23.0,16/215,,a1
+zincir: kural+v1_ornek|hayir>=1+liste,25/35,71,55,119/260,46.0,10/151,,a1
+zincir: kural+v1_ornek|hayir>=2+liste,16/35,46,30,48/260,18.0,19/231,,a1
+zincir: kural+v1_ornek|hayir>=3+liste,11/35,31,19,18/260,7.0,24/266,,a1
+zincir: kural+v2|tek+liste,13/35,37,23,20/260,8.0,22/262,,a1
+zincir: kural+v2|hayir>=1+liste,22/35,63,46,43/260,17.0,13/230,,a1
+zincir: kural+v2|hayir>=2+liste,12/35,34,21,15/260,6.0,23/268,,a1
+zincir: kural+v2|hayir>=3+liste,10/35,29,16,3/260,1.0,25/282,,a1
+zincir: kural+v3|tek+liste,16/35,46,30,17/260,7.0,19/262,,a1
+zincir: kural+v3|hayir>=1+liste,24/35,69,52,63/260,24.0,11/208,,a1
+zincir: kural+v3|hayir>=2+liste,16/35,46,30,28/260,11.0,19/251,,a1
+zincir: kural+v3|hayir>=3+liste,16/35,46,30,13/260,5.0,19/266,,a1
+zincir: kural+v3|hayir>=4+liste,10/35,29,16,6/260,2.0,25/279,,a1
+zincir: kural+v3|hayir>=5+liste,7/35,20,10,2/260,1.0,28/286,,a1
+zincir: kural+g2|tek+liste,22/35,63,46,82/260,32.0,13/191,,a1
+zincir: kural+g2|hayir>=1+liste,26/35,74,58,148/260,57.0,9/121,,a1
+zincir: kural+g2|hayir>=2+liste,24/35,69,52,104/260,40.0,11/167,,a1
+zincir: kural+g2|hayir>=3+liste,22/35,63,46,71/260,27.0,13/202,,a1
+zincir: kural+g2|hayir>=4+liste,19/35,54,38,50/260,19.0,16/226,,a1
+zincir: kural+g2|hayir>=5+liste,16/35,46,30,35/260,13.0,19/244,,a1
+zincir: kural+g3|tek+liste,23/35,66,49,76/260,29.0,12/196,,a1
+zincir: kural+g3|hayir>=1+liste,29/35,83,67,138/260,53.0,6/128,,a1
+zincir: kural+g3|hayir>=2+liste,26/35,74,58,96/260,37.0,9/173,,a1
+zincir: kural+g3|hayir>=3+liste,24/35,69,52,60/260,23.0,11/211,,a1
+zincir: kural+g3|hayir>=4+liste,21/35,60,44,43/260,17.0,14/231,,a1
+zincir: kural+g3|hayir>=5+liste,18/35,51,36,28/260,11.0,17/249,,a1
+zincir: kural+v2|hayir>=1+g2|hayir>=1+liste,32/35,91,78,155/260,60.0,3/108,,a1
+zincir: kural+v2|hayir>=1+g3|hayir>=1+liste,33/35,94,81,147/260,57.0,2/115,,a1
+zincir: kural+v3|hayir>=1+g3|hayir>=1+liste,33/35,94,81,152/260,58.0,2/110,,a1
+zincir: kural+v2|hayir>=1+g2|hayir>=2+liste,31/35,89,74,117/260,45.0,4/147,,a1
+zincir: kural+v2|hayir>=1+g3|hayir>=2+liste,31/35,89,74,109/260,42.0,4/155,,a1
+zincir: kural+v3|hayir>=2+g3|hayir>=2+liste,29/35,83,67,103/260,40.0,6/163,,a1
+A1 zincir: kural+v1+liste,0/3,0,0,,,3/95,,a1 gemma4
+zincir: kural+v1_ornek|tek+liste,1/3,33,6,,,2/82,,a1 gemma4
+zincir: kural+v1_ornek|hayir>=1+liste,1/3,33,6,,,2/61,,a1 gemma4
+zincir: kural+v1_ornek|hayir>=2+liste,0/3,0,0,,,3/83,,a1 gemma4
+zincir: kural+v1_ornek|hayir>=3+liste,0/3,0,0,,,3/95,,a1 gemma4
+zincir: kural+v2|tek+liste,0/3,0,0,,,3/93,,a1 gemma4
+zincir: kural+v2|hayir>=1+liste,1/3,33,6,,,2/86,,a1 gemma4
+zincir: kural+v2|hayir>=2+liste,0/3,0,0,,,3/92,,a1 gemma4
+zincir: kural+v2|hayir>=3+liste,0/3,0,0,,,3/95,,a1 gemma4
+zincir: kural+v3|tek+liste,0/3,0,0,,,3/90,,a1 gemma4
+zincir: kural+v3|hayir>=1+liste,2/3,67,21,,,1/76,,a1 gemma4
+zincir: kural+v3|hayir>=2+liste,0/3,0,0,,,3/90,,a1 gemma4
+zincir: kural+v3|hayir>=3+liste,0/3,0,0,,,3/92,,a1 gemma4
+zincir: kural+v3|hayir>=4+liste,0/3,0,0,,,3/94,,a1 gemma4
+zincir: kural+v3|hayir>=5+liste,0/3,0,0,,,3/95,,a1 gemma4
+zincir: kural+g2|tek+liste,1/3,33,6,,,2/74,,a1 gemma4
+zincir: kural+g2|hayir>=1+liste,2/3,67,21,,,1/51,,a1 gemma4
+zincir: kural+g2|hayir>=2+liste,2/3,67,21,,,1/67,,a1 gemma4
+zincir: kural+g2|hayir>=3+liste,1/3,33,6,,,2/79,,a1 gemma4
+zincir: kural+g2|hayir>=4+liste,1/3,33,6,,,2/84,,a1 gemma4
+zincir: kural+g2|hayir>=5+liste,1/3,33,6,,,2/89,,a1 gemma4
+zincir: kural+g3|tek+liste,1/3,33,6,,,2/78,,a1 gemma4
+zincir: kural+g3|hayir>=1+liste,3/3,100,44,,,0/52,,a1 gemma4
+zincir: kural+g3|hayir>=2+liste,3/3,100,44,,,0/71,,a1 gemma4
+zincir: kural+g3|hayir>=3+liste,2/3,67,21,,,1/81,,a1 gemma4
+zincir: kural+g3|hayir>=4+liste,1/3,33,6,,,2/84,,a1 gemma4
+zincir: kural+g3|hayir>=5+liste,0/3,0,0,,,3/88,,a1 gemma4
+zincir: kural+v2|hayir>=1+g2|hayir>=1+liste,3/3,100,44,,,0/49,,a1 gemma4
+zincir: kural+v2|hayir>=1+g3|hayir>=1+liste,3/3,100,44,,,0/51,,a1 gemma4
+zincir: kural+v3|hayir>=1+g3|hayir>=1+liste,3/3,100,44,,,0/45,,a1 gemma4
+zincir: kural+v2|hayir>=1+g2|hayir>=2+liste,3/3,100,44,,,0/64,,a1 gemma4
+zincir: kural+v2|hayir>=1+g3|hayir>=2+liste,3/3,100,44,,,0/69,,a1 gemma4
+zincir: kural+v3|hayir>=2+g3|hayir>=2+liste,3/3,100,44,,,0/69,,a1 gemma4

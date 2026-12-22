@@ -1,0 +1,54 @@
+{
+  "val_modern": {
+    "arsiv": {
+      "sozcuk_ayni": 51,
+      "sozcuk_farkli": 249,
+      "kritik_yok": 191,
+      "iki_uyari_yok": 146
+    },
+    "ham": {
+      "sozcuk_ayni": 51,
+      "sozcuk_farkli": 249,
+      "kritik_yok": 190,
+      "iki_uyari_yok": 146
+    },
+    "butun": {
+      "sozcuk_ayni": 102,
+      "sozcuk_farkli": 198,
+      "kritik_yok": 195,
+      "iki_uyari_yok": 150
+    },
+    "uygulama": {
+      "sozcuk_ayni": 98,
+      "sozcuk_farkli": 202,
+      "kritik_yok": 199,
+      "iki_uyari_yok": 153
+    }
+  },
+  "val_eski_yeni": {
+    "arsiv": {
+      "sozcuk_ayni": 24,
+      "sozcuk_farkli": 112,
+      "kritik_yok": 99,
+      "iki_uyari_yok": null
+    },
+    "ham": {
+      "sozcuk_ayni": 24,
+      "sozcuk_farkli": 112,
+      "kritik_yok": 98,
+      "iki_uyari_yok": null
+    },
+    "butun": {
+      "sozcuk_ayni": 34,
+      "sozcuk_farkli": 102,
+      "kritik_yok": 101,
+      "iki_uyari_yok": null
+    },
+    "uygulama": {
+      "sozcuk_ayni": 33,
+      "sozcuk_farkli": 103,
+      "kritik_yok": 102,
+      "iki_uyari_yok": null
+    }
+  }
+}

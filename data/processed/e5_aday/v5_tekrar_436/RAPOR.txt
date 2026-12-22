@@ -1,0 +1,104 @@
+E5 | Kayıtlı V5 ağırlıklarıyla yeniden üretim | 22.12.2026
+
+Karar
+Mevcut sonuçlarla tam eğitimi erteleyin. Güncel uygulama, modern kümede
+kritik uyarıları 59'dan 3'e indiriyor. Bu 56 kaydın 45'inde çıktı kaynağa
+birebir dönüyor. Geri kalan 11 farklı çıktıda da elle görülen anlam sorunları
+var. 300 modern örnekte NLI uyarısı %18. Proje üst sınırı %14 (42 kayıt).
+Kural uyarıları bağımsız hukukçu puanı veya doğruluk oranı değildir.
+
+1. Çalışma düzeni
+Model E5_model_20261220_212256_1bc26e96, adım 186, mT5, 582.401.280 parametre
+Ağırlık SHA-256 4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047
+Doğrulama SHA-256 6ab5af5af46d0067594929a144596568f56ae0115209e73d0588ed4f9c4131e9
+V5 paketinin bütünlüğü, model dosyaları ve 436 kaynak/referans sırası
+doğrulandı. Yüklemede tokenizer düzenli ifade uyarısı görüldü. V5 paketi
+ile ağırlık dizinindeki tokenizer için 436 girdi ve 436 hedef kimlik dizisi
+karşılaştırıldı. 872 dizide fark yok. Üretimde V5 paketi tokenizer'ı kullanıldı.
+Önceki Colab NVIDIA L4, yeni yerel PyTorch 2.14.1 CPU, Transformers 4.57.3.
+İlk üretimde aynı arama ayarları, 4 ışın, örnekleme kapalı, üst sınır 256,
+tekrar penceresi 10, uzunluk cezası 1. Yerel partiler uzunluğa göre sıralı
+ve dörderli. Colab doğrulama partisi ikiliydi. Küçük farklar tek bir nedene
+bağlanamaz. 422/436 birebir eşleşti (modern 288, eski-yeni 134).
+İlk 436 üretimin ve 69 ikinci denemenin tamamında EOS var. 430 numarada
+EOS olmasına rağmen son bent yarım. EOS tek başına yeterli değil.
+
+V5, deney_v2 verisiyle eğitilmiş modeldir. Yeni deney_v3 hedefleri bu modelin
+ağırlıklarına işlenmedi. Bu deney veri düzeltmelerinin eğitim etkisini ölçmez.
+Yeni eğitim yapılmadı. 30 örnek geliştirme amacıyla daha önce incelendi.
+Karşılaştırma doğrulama verisindedir, bağımsız test kümesi açılmadı.
+
+2. Modern doğrulama (300)
+Aşama                       SARI   Ateşman   Aynı  Kritik  NLI  Birleşim
+Arşiv V5 eski kurallar      41,14   +4,69     24      58    88   108
+Arşiv V5 güncel kurallar    41,14   +4,69     24      58    88   107
+Yeni ham eski kurallar      40,98   +4,70     24      58    88   108
+Yeni ham güncel kurallar    40,98   +4,70     24      59    88   108
+Tek parça ve koruma         36,80   +2,39     75       3    51    53
+Uygulama                    37,28   +2,40     69       3    54    56
+
+Aynı, kaynakla birebir eşitliktir. Birleşim, kritik kural veya NLI uyarısıdır.
+Ateşman, kaynağa göre ortalama değişimdir. SARI tek referansla hesaplandı.
+Yeni ham metin sabit tutulduğunda kurallar 141 numarada kayıp dosya üzerinden
+yargılama seçeneğini ayrıca yakaladı. Büyük düşüş yeniden deneme ve kaynağa
+dönme aşamasında oluştu. Etkiyi yalnızca yeni kurallara atfetmek doğru olmaz.
+NLI ve seçim puanı sadece modern kümede ölçüldü. Aynı kaynak/çıktıda yerel
+önceki NLI değerleri kullanıldı. Yeni 27 farklı çiftte çift yönlü yerel NLI
+çalıştı. Birebir eşleşmede proje puanlayıcısı tam anlam puanı verir. Kopya
+oranı arttığında bu puan ve NLI uyarı oranı yapay olarak iyileşebilir.
+Modern ham sayı/süre kontrolü 286/300, olumsuzluk uyarısı 13. Uygulamada
+300/300 ve sıfır. Sayı karşılaştırması 159'daki fazladan “Bir”i kaçırıyor.
+Noktalama ve harf büyüklüğü dışarıda bırakıldığında aynı sözcük dizisi
+51'den 98'e yükseldi. Sözcükleri farklı ve her iki denetimi geçen sayısı
+146'dan 153'e çıktı. Değişmiş olması sadeleştiğini kanıtlamaz.
+
+172 kanun-madde grubu, 10.000 eşli bootstrap örneklemesi, tohum 42.
+Yeni hamdan uygulamaya SARI farkı −3,70 (yüzde 95 aralığı −4,99 ile −2,52).
+Kritik uyarı farkı −18,67 yüzde puan (−23,18 ile −14,33), birebir eşitlik
++15,00 yüzde puan (+11,19 ile +18,98). Aralıklar yalnız bu doğrulama
+kümesindeki grup örneklemesi belirsizliğini gösterir.
+
+3. Üretim ve bölme
+Tek parça ölçümünde 436 örnekten 367 ilk aday, 8 ikinci aday, 61 kaynak.
+İkinci üretim penceresi 8, uzunluk cezası 1,25 ve erken durma kapalı.
+Uygulama girdisi değişmeyen 422 kayıtta aynı ham üretimler yeniden kullanıldı.
+14 farklı girdide 25 ilk ve 6 ek üretim gerçek modelle yapıldı. Uygulamanın
+447 biriminde 66 ikinci denemeden 7'si kabul edildi. 60 birim korundu.
+Bunların biri 174 numarada etiket geri eklendikten sonra reddedildi.
+59 kayıtta en az bir bölüm korundu (55 tam ve 4 kısmi). 96/436 çıktı kaynakla
+birebir aynı. 377'de tırnak değişimi eşitliği bozuyor ve NLI uyarısı doğuruyor.
+Eski-yeni 136 kayıt için arşiv SARI 39,09, ham 38,95, uygulama 37,36.
+Bütün 436 kayıtta kritik kural sayısı ham 73, uygulama 4. Kalanlar 111, 292,
+325, 355. Uygulamanın kapsam ve terim uyarıları bu çıktıları engellemiyor.
+
+40+ kelimeli 37 modern kayıtta ham 19 kritik, 29 NLI uyarısı ve 1 kopya.
+Tek parça koruması 0 kritik, 11 NLI, 20 kopya. Uygulama 0 kritik, 13 NLI,
+15 kopya. Bölme SARI değerini 33,04'ten 37,07'ye taşıdı. Bazı kayıplar var.
+Modern ham üretimde 4 tekrar, 1 kesik, 12 bent, 23 eksik bölüm ve birleşik
+28 üretim uyarısı görüldü. Uygulama çıkışında bu dört ölçüt sıfır. Kural
+kapsamı dışındaki aşağıdaki hatalar devam ediyor.
+
+4. Nitel inceleme ve önerilen sıra
+Öncelikli 30 örnekte 17 kaynak dönüşü var. Geri kalan 13'te 5 belirgin anlam
+riski, 4 dil sorunu, 2 büyük ölçüde korunmuş çıktı, 1 biçim farkı ve 1 belirsiz
+örnek var. Bu seçilmiş grubun yüzdeleri tüm veri için hata tahmini değildir.
+Beş anlam riski de kritik ve NLI uyarısı almadan çıktı. Ayrıntılar inceleme.csv.
+1) Bölme öncesi ve sonrası adayları birlikte karşılaştırın. 159'da tek parça
+   ikinci aday doğru sayı dizisini içerirken bölme fazladan “Bir ilâ” ekliyor.
+   219'da geçici işçiler tüm işçilere genişliyor. Sayı dizisi ve niteleyici
+   kaybını nihai birleştirmede de sınayın.
+2) 160 ve 427 sözlü/özlü, 223 yanılma/ayılma, 291 deniz/iş, 292 haksız/haklı
+   fiil, 325 hak sahibi/iş sahibi değişimlerini karşıt örneklerle deneyin.
+   111 yetki/sorumluluk ve 355 dâhil/için dönüşümleri için de koruma gerekli.
+3) İkinci adayların kabulü için uyarı yokluğu yeterli değil. Özellikle 54, 65,
+   223'te ikinci adayın anlamı bozuk. Kaynak dönüşlerini ayrı raporlayın.
+4) Yeni sürümü sabitledikten sonra daha önce geliştirmede kullanılmamış bir
+   örneklemde kör hukukçu değerlendirmesi yapın. Öncelikli 30 kaydı bağımsız
+   başarı ölçümü için kullanmayın.
+
+5. Dosyalar
+KARSILASTIRMA.html yerel filtrelenebilir görünüm. karsilastirma_436.csv
+satır bazında çıktılar ve gerekçeler. uretim.json ham adaylar, uygulama.json
+gerçek bölüm kararları. gruplar.csv, akis.json, sozcukler.json, puanlar.json ve
+esli_farklar.csv farklı paydalardaki sonuçlar. oncelikli_30.csv eski bulgular
+ve yeni çıktılar, inceleme.csv bu aşamadaki 40 kaydın okuma notları.

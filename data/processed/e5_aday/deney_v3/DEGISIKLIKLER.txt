@@ -1,0 +1,230 @@
+
+30. AŞAMA — 21.12.2026 | 27 eğitim çiftinin tek tek incelenmesi ve E5 deney_v3
+- 27 kaynak ve hedef karşılaştırıldı. 15 hedef düzeltildi veya açıklaştırıldı,
+  12 hedef aynen korundu. Kayıt eklenmedi ve silinmedi. Her kararın metni,
+  gerekçesi ve önceki uyarısı deney_v3/DEGISIKLIKLER.txt ile kararlar.csv içinde.
+- scripts/e5_atif_27.py önceki eğitim özetini ve 27 kimliği doğruluyor. Değişen
+  hedefler için yerel mDeBERTa ile iki yönde NLI tekrar hesaplandı. Diğerlerinde
+  önceki skorlar korundu. Her iki yönde de gerektirme en az 0,25 ve çelişki 0,15 altındaydı.
+  15 yeni hedefin kaynağına göre ortalama Ateşman farkı +13,99 puan.
+  Örtüşme ortalaması 0,683. Bunlar model performans ölçümü değildir.
+- src/anlam_koruma.py içinde olumsuz sınırların yönü, koşul ekleri, tek işlem
+  ve toplam süre, yayım ve öğrenme gibi başlangıç olayları, istinaf hükümlerinin
+  temyizde kıyasen uygulanması ve mahkeme derecesinin atıf dizisinden ayrılması
+  düzenlendi. Bazı yükümlülüklere özgü muafiyet ve başkan ile üyelerin kapsamı
+  kontrol ediliyor. Önceki eğitim filtresinin dosyası scripts/e5_genisletme_dogrula.py
+  için denenen değişiklik geri alındı. Eski SHA-256 kontrolü geçti.
+  M1007 için eski filtredeki olumsuzluk sayısı farkı ayrı sütunda saklandı.
+  Yeni denetimde on beş dakikadan az olmamak üzere ile en az on beş dakika
+  aynı sınırdır. Diğer olumsuzluklar, eşik ve süre ayrıca doğrulandı.
+- Ara taramalarda ek yanlış uyarı veren M0217, M0936, M1211, M1302, M1314,
+  M1340 ve M0225 de incelendi. Eğitim hedefleri korunarak karşılıklar düzeltildi.
+  scripts/e5_atif_denetle.py yeni sürümü tarayıp deney_v3/atif_denetimi içine
+  yazıyor. Eski 27 satırlık liste korundu. Son 2.970 çiftte bu atıf ve sınır
+  taramasında kalan uyarı yok. Bu sonuç tüm dil ve hukuk hatalarını dışlamaz.
+- scripts/e5_pilot.py eğitim girdisi ve sabit özeti deney_v3 sürümüne taşındı.
+  Yeni veri c52d21fda9de5c4ef02c2305e285bb3a9298829654d2cbfec34e3dbee545e515
+  Önceki deney_v2 ve eşikler korundu. 436 doğrulama örneği değişmedi.
+  Eğitim, doğrulama ve ayrılmış kümeler arasında yeni çakışma bulunmadı.
+  Üç ZIP içindeki eğitim CSV, seçim ve denetim dosyaları doğrulandı.
+  Yerel pilot defter ve ZIP dosyalarının eski kopyaları deney_v3/onceki altında.
+- tests/test_e5_atif_27.py ile 24 test eklendi. Veri bütünlüğü, kararlar, anlam
+  ve NLI kontrolleri, eşdeğer ifadeler ve gerçek risklerin engellenmesi sınandı.
+  python -X utf8 -B -m scripts.e5_atif_27
+  python -X utf8 -B -m pytest tests -q -p no:cacheprovider --tb=short
+  561 test geçti. Bir anyio PytestRemovedIn10Warning uyarısı görüldü.
+  python -X utf8 -B -m scripts.e5_atif_denetle ile 14 yapay risk yakalandı.
+  300 V5 ve 300 referansın kritik kararlarında önceki aşamaya göre fark yok.
+  python -X utf8 -B -m scripts.e5_pilot_kuru küçük modelle çevrimdışı başarılı.
+  Drive, eski ağırlıklar ve bağımsız test verisi değiştirilmedi. E5 eğitimi
+  çalıştırılmadı. Kaynak metin esas alındı. Bağımsız hukukçu onayı yok.
+
+M0004 | 6102 md. 1445 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Sigortacı sözleşmenin süresi içinde, rizikonun gerçekleşmesi veya mevcut durumun ağırlaşması ihtimalini ya da sözleşmede riziko ağırlaşması olarak kabul edilebilecek olayların varlığını öğrendiği takdirde, bu tarihten itibaren bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Önce — Sigortacı, sözleşme süresi içinde rizikonun gerçekleşme veya var olan durumun ağırlaşma olasılığını ya da sözleşmede riziko ağırlaşması sayılabilecek olayların bulunduğunu öğrenirse, öğrendiği tarihten başlayarak bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Sonra — Sigortacı, sözleşme süresi içinde rizikonun gerçekleşme veya var olan durumun ağırlaşma olasılığını ya da sözleşmede riziko ağırlaşması sayılabilecek olayların bulunduğunu öğrenirse, öğrendiği tarihten başlayarak bir ay içinde sözleşmeyi feshedebilir veya prim farkı isteyebilir.
+Gerekçe — Öğrenme tarihi açıklaştırılmış. Süre, fesih ve prim farkı seçenekleri aynı.
+
+M0163 | 6100 md. 366 | korundu
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — Bu Kanunun istinaf yolu ile ilgili 343 ilâ 349 ve 352 nci maddeleri hükümleri, temyizde de kıyas yoluyla uygulanır.
+Önce — Temyiz yolunda da bu Kanunun istinafla ilgili 343 ilâ 349 ve 352 nci maddeleri kıyas yoluyla geçerlidir.
+Sonra — Temyiz yolunda da bu Kanunun istinafla ilgili 343 ilâ 349 ve 352 nci maddeleri kıyas yoluyla geçerlidir.
+Gerekçe — Temyiz başa alınmış. İstinaf maddelerinin temyizde kıyasen uygulanma yönü korunuyor.
+
+M0356 | 6100 md. 365 | korundu
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — Temyiz dilekçesi, kararı veren bölge adliye mahkemesi hukuk dairesine veya Yargıtayın bozması üzerine hüküm veren ilk derece mahkemesine yahut temyiz edenin bulunduğu yer bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine verilebilir.
+Önce — Kişi temyiz dilekçesini kararı veren bölge adliye mahkemesi hukuk dairesine ya da Yargıtayın bozması üzerine karar veren ilk derece mahkemesine verebilir; dilerse bulunduğu yerdeki bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine de verebilir.
+Sonra — Kişi temyiz dilekçesini kararı veren bölge adliye mahkemesi hukuk dairesine ya da Yargıtayın bozması üzerine karar veren ilk derece mahkemesine verebilir; dilerse bulunduğu yerdeki bölge adliye mahkemesi hukuk dairesine veya ilk derece mahkemesine de verebilir.
+Gerekçe — Dilekçenin verilebileceği dört seçenek aynı. İkinci temyiz sözcüğü başvurucuyu niteliyor.
+
+M0429 | 5271 md. 311 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bu hâlde yargılamanın yenilenmesi, Avrupa İnsan Hakları Mahkemesi kararının kesinleştiği tarihten itibaren bir yıl içinde istenebilir.
+Önce — Bu durumda yargılamanın yenilenmesi, Avrupa İnsan Hakları Mahkemesi kararı kesinleştikten sonra bir yıl içinde istenebilir.
+Sonra — Bu durumda yargılamanın yenilenmesi için bir yıl içinde başvuru yapılabilir. Süre, Avrupa İnsan Hakları Mahkemesi kararının kesinleştiği tarihten başlar.
+Gerekçe — Kesinleşme tarihini belirsiz bir sonralık yerine açık başlangıç olarak yazdım.
+
+M0517 | 4721 md. 307 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Otuz yaşını doldurmuş olan eş, diğer eşin ayırt etme gücünden sürekli olarak yoksunluğu veya iki yılı aşkın süreden beri nerede olduğunun bilinmemesi ya da mahkeme kararıyla iki yılı aşkın süreden beri eşinden ayrı yaşamakta olması yüzünden birlikte evlât edinmesinin mümkün olmadığını ispat etmesi hâlinde, tek başına evlât edinebilir.
+Önce — Otuz yaşını dolduran eş, öteki eşin ayırt etme gücünden sürekli yoksun olması, iki yıldan uzun süredir nerede olduğunun bilinmemesi veya mahkeme kararıyla iki yıldan uzun süredir ayrı yaşaması yüzünden birlikte evlât edinmesinin mümkün olmadığını kanıtlarsa tek başına evlât edinebilir.
+Sonra — Otuz yaşını dolduran eş, öteki eşin ayırt etme gücünden sürekli yoksun olması, iki yıldan uzun süredir nerede olduğunun bilinmemesi veya mahkeme kararıyla iki yıldan uzun süredir ayrı yaşaması yüzünden birlikte evlât edinmesinin mümkün olmadığını kanıtlarsa tek başına evlât edinebilir.
+Gerekçe — Her iki koşulda da iki yılı aşma ve birlikte evlât edinememeyi ispat şartı korunmuş.
+
+M0539 | 6100 md. 437 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Taraflardan her biri, hakem kararının kendilerine bildirilmesinden itibaren bir ay içinde, karşı tarafa da bilgi vermek kaydıyla, yargılama sırasında ileri sürülmüş olmasına rağmen karara bağlanmamış konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Önce — Taraflardan her biri, hakem kararının kendisine ulaşmasından başlayarak bir ay içinde karşı tarafa da bilgi vermek şartıyla, yargılamada öne sürüldüğü hâlde karara bağlanmayan konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Sonra — Taraflardan her biri, hakem kararının kendisine bildirildiği günden başlayarak bir ay içinde karşı tarafa da bilgi vermek şartıyla, yargılamada öne sürülmesine rağmen karara bağlanmayan konularda tamamlayıcı hakem kararı verilmesini isteyebilir.
+Gerekçe — Kararın ulaşması bildirim yerine kullanılmış. Bir aylık sürenin başlangıcını ve karşı tarafa bilgi verme şartını açık tuttum.
+
+M0556 | 6102 md. 1022 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bununla beraber, sigortacı veya sigorta ettiren kişi, zararın meydana geldiğini alacaklıya bildirmiş ve bildirimden itibaren iki haftalık bir süre geçmişse, sigortacı, tazminatı sigortalıya ödemekle alacaklıya karşı da sorumluluktan kurtulur.
+Önce — Bununla birlikte sigortacı, kendisi veya sigorta ettiren kişi zararı alacaklıya bildirmiş ve bunun üstünden iki haftalık bir süre geçmişse, tazminatı sigortalıya ödeyerek alacaklıya karşı da sorumluluktan kurtulur.
+Sonra — Ancak sigortacı ya da sigorta ettiren kişi zararı alacaklıya bildirmiş ve bildirimden itibaren iki hafta geçmişse, sigortacı tazminatı sigortalıya ödeyerek alacaklıya karşı da sorumluluktan kurtulur.
+Gerekçe — Bunun üstünden ifadesi zarar tarihine de bağlanabilir. İki haftayı bildirime bağladım.
+
+M1076 | 6100 md. 394 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — İhtiyati tedbir kararının uygulanması sebebiyle menfaati açıkça ihlal edilen üçüncü kişiler de ihtiyati tedbiri öğrenmelerinden itibaren bir hafta içinde ihtiyati tedbirin şartlarına ve teminata itiraz edebilirler.
+Önce — İhtiyati tedbir kararı uygulanınca çıkarı açıkça zedelenen üçüncü kişiler de, tedbiri öğrendikleri günden sonra bir hafta içinde tedbirin şartlarına ve güvenceye itiraz edebilir.
+Sonra — İhtiyati tedbir kararı uygulanınca çıkarı açıkça zedelenen üçüncü kişiler de tedbiri öğrendikleri tarihten başlayarak bir hafta içinde tedbirin şartlarına ve güvenceye itiraz edebilir.
+Gerekçe — Öğrenilen günden sonra ifadesinin başlangıcı kaydırma riskini giderdim. İtirazın iki konusunu korudum.
+
+M1331 | 6100 md. 442 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Yargılamanın durdurulduğunun taraflara bildirilmesinden itibaren bir ay içinde avans ödenirse yargılamaya devam olunur; aksi hâlde tahkim yargılaması sona erer.
+Önce — Yargılamanın durduğu taraflara bildirildikten sonra bir ay içinde avans yatırılırsa yargılama sürer. Aksi hâlde tahkim yargılaması biter.
+Sonra — Yargılamanın durdurulduğunun taraflara bildirildiği tarihten itibaren bir ay içinde avans ödenirse yargılama sürer. Aksi hâlde tahkim yargılaması biter.
+Gerekçe — Durdurma kararının taraflara bildirimini başlangıç olarak belirttim. Ödenmemenin sonucunu korudum.
+
+M1488 | 6102 md. 474 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — İlanda alacaklılara, Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan itibaren iki ay içinde, alacaklarını bildirerek bunların ödenmesini veya teminat altına alınmasını isteyebileceklerini belirtir.
+Önce — Duyuruda alacaklılara, Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan sonra iki ay içinde alacaklarını bildirip ödenmesini veya güvence verilmesini isteyebilecekleri yazılır.
+Sonra — İlanda alacaklılara şu bilgi verilir. Türkiye Ticaret Sicili Gazetesindeki üçüncü ilandan itibaren iki ay içinde alacaklarını bildirip bunların ödenmesini veya güvence altına alınmasını isteyebilirler.
+Gerekçe — Süreyi üçüncü ilandan başlattım. Alacakların ödenmesi ve güvence altına alınması seçeneklerini ayırdım.
+
+M1507 | 5271 md. 285 | korundu
+Uyarı — sıra veya atıf değişti
+Kaynak — 23/4/2016 tarihli ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası hükmü hariç; diğer kanunlarda temyiz edilebileceği veya haklarında Yargıtaya başvurulabileceği belirtilmiş olup da bölge adliye mahkemelerinin görev alanına giren dava ve işlere ilişkin ilk derece mahkemelerinin karar ve hükümlerine karşı istinaf yoluna başvurulur.
+Önce — Başka yasalarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazılıp da bölge adliye mahkemesinin görevine giren dava ve işlerde, ilk derece mahkemelerinin karar ve hükümlerine karşı istinafa gidilir. 23/4/2016 günlü ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası bu kuraldan hariç kalır.
+Sonra — Başka yasalarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazılıp da bölge adliye mahkemesinin görevine giren dava ve işlerde, ilk derece mahkemelerinin karar ve hükümlerine karşı istinafa gidilir. 23/4/2016 günlü ve 6706 sayılı Cezaî Konularda Uluslararası Adlî İş Birliği Kanununun 18 inci maddesinin dördüncü fıkrası bu kuraldan hariç kalır.
+Gerekçe — İstisna ayrı cümleye alınmış. Kanun, madde ve fıkra sırası kendi içinde doğru. İlk derece ifadesi ayrı bir mahkeme niteliği.
+
+M1825 | 4721 md. 634 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Mirasçılar ve tereke alacaklıları, sulh mahkemesine, tasfiye memuru tarafından yapılan veya tasarlanan işlemlerden dolayı bunu öğrendikleri tarihten başlayarak yedi gün içinde yazılı olarak şikâyette bulunabilirler.
+Önce — Mirasçılar ve miras alacaklıları, tasfiye memurunun yaptığı veya planladığı işlemleri öğrendikleri günden sonra yedi gün içinde sulh mahkemesine yazılı olarak şikayet edebilir.
+Sonra — Mirasçılar ve tereke alacaklıları, tasfiye memurunun yaptığı ya da planladığı işlemleri öğrendikleri tarihten itibaren yedi gün içinde sulh mahkemesine yazılı olarak şikâyette bulunabilir.
+Gerekçe — Öğrenme tarihini ve tereke alacaklısı sıfatını açıkça korudum.
+
+M1921 | 6100 md. 326 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Aleyhine hüküm verilenler birden fazla ise mahkeme yargılama giderlerini, bunlar arasında paylaştırabileceği gibi, müteselsilen sorumlu tutulmalarına da karar verebilir.
+Önce — Aleyhine karar verilenler birden çoksa mahkeme dava giderlerini aralarında bölebilir, müteselsilen sorumlu olmalarına da karar verebilir.
+Sonra — Aleyhine karar verilenler birden çoksa mahkeme dava giderlerini aralarında bölebilir, müteselsilen sorumlu olmalarına da karar verebilir.
+Gerekçe — Birden çoksa ile birden fazla ise aynı eşiği bildiriyor. Mahkemenin iki seçeneği korunmuş.
+
+M2081 | 6502 md. 53 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Süreli yayının birden fazla sayıda satın alınmasını gerektiren ve belirli bir zamana yayılan promosyon uygulamalarının süresi; günlük süreli yayınlarda yetmiş beş günü, haftalık süreli yayınlarda on sekiz haftayı, daha uzun süreli yayınlarda ise on iki ayı geçemez.
+Önce — Günlük yayınlarda yetmiş beş günü, haftalık yayınlarda on sekiz haftayı, daha uzun aralıklı yayınlarda ise on iki ayı geçemez. Bu üst süre, süreli yayının birden çok kez alınmasını gerektiren ve belli bir döneme yayılan promosyonlarda geçerlidir.
+Sonra — Bu sınırlar, süreli yayının birden çok sayısını satın almayı gerektiren ve belli bir döneme yayılan promosyonlar için geçerlidir. Promosyon süresi günlük yayınlarda yetmiş beş günü, haftalık yayınlarda on sekiz haftayı, daha uzun aralıklı yayınlarda ise on iki ayı geçemez.
+Gerekçe — Öznesiz başlangıcı giderdim. Promosyon süresini her yayın aralığının üst sınırına bağladım.
+
+M1007 | 6502 md. 59 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları 08.00-22.00 saatleri arasında, ayda on beş dakikadan az olmamak üzere tüketicinin bilinçlendirilmesi amacıyla yayınlar yapmak zorundadır.
+Önce — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları, tüketiciyi bilinçlendirmek için 08.00-22.00 saatleri arasında ayda en az on beş dakika yayın yapmak zorundadır.
+Sonra — Ülke genelinde yayın yapan radyo ve televizyon kuruluşları, tüketiciyi bilinçlendirmek için 08.00-22.00 saatleri arasında ayda en az on beş dakika yayın yapmak zorundadır.
+Gerekçe — Dakikadan az olmamak üzere ifadesinin karşılığı en az. Aylık yükümlülük ve saat aralığı aynı.
+Sınır eşdeğerliği doğrulandı. Eski olumsuzluk sayacı farklı.
+
+M1008 | 5271 md. 91 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Toplu olarak işlenen suçlarda, delillerin toplanmasındaki güçlük veya şüpheli sayısının çokluğu nedeniyle; Cumhuriyet savcısı gözaltı süresinin, her defasında bir günü geçmemek üzere, üç gün süreyle uzatılmasına yazılı olarak emir verebilir.
+Önce — Toplu işlenen suçlarda delil toplamak güçse veya şüpheli sayısı fazlaysa Cumhuriyet savcısı gözaltı süresinin üç gün süreyle uzatılmasına yazılı emir verebilir. Her uzatma bir günü geçemez.
+Sonra — Toplu işlenen suçlarda delil toplamak güçse veya şüpheli sayısı fazlaysa Cumhuriyet savcısı gözaltı süresini uzatmak için yazılı emir verebilir. Süre, her defasında bir günü geçmemek üzere üç gün süreyle uzatılabilir.
+Gerekçe — Bir günlük sınırın her defasında uygulandığını açık ettim. Üç günlük süreyi ve savcının yazılı emir yetkisini korudum.
+
+M2003 | 6100 md. 317 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Ancak mahkeme durum ve koşullara göre cevap dilekçesinin bu süre içinde hazırlanmasının çok zor yahut imkânsız olduğu durumlarda, yine bu süre zarfında mahkemeye başvuran davalıya, cevap süresinin bitiminden itibaren işlemeye başlamak, bir defaya mahsus olmak ve iki haftayı geçmemek üzere ek bir süre verebilir.
+Önce — Ancak koşullara göre cevap dilekçesini bu sürede hazırlamak çok zor veya imkânsızsa mahkeme aynı sürede kendisine başvuran davalıya ek süre verebilir. Ek süre cevap süresi bitince başlar, yalnız bir kez verilebilir ve iki haftayı geçemez.
+Sonra — Ancak koşullara göre cevap dilekçesini bu sürede hazırlamak çok zor veya imkânsızsa mahkeme aynı sürede kendisine başvuran davalıya ek süre verebilir. Ek süre cevap süresi bitince başlar, yalnız bir kez verilebilir ve iki haftayı geçemez.
+Gerekçe — Başvuru zamanı, bir defaya özgü olma, cevap süresinin bitiminde başlama ve iki haftalık üst sınır aynı.
+
+M2457 | 5271 md. 333 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Bu maddeyi ihdas eden Kanunla; a) 102 nci maddede yapılan düzenleme, bu maddenin yayımlandığı tarihten itibaren üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarında yapılan düzenleme uyarınca kurulması gereken merkezler, en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Önce — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Sonra — Bu maddeyi getiren Kanuna göre: a) 102 nci maddedeki düzenleme bu maddenin yayımından üç ay sonra uygulanır. b) 236 ncı maddenin dördüncü ve beşinci fıkralarına göre kurulması gereken merkezler en geç 1/9/2020 tarihine kadar faaliyete geçirilir.
+Gerekçe — Yayımından üç ay sonra ifadesinde olay ve zaman yönü korunmuş. İki bent ve son tarih aynı.
+
+E5N_F7DEF3C8A814 | 4857 md. 18 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — İşçinin altı aylık kıdemi, aynı işverenin bir veya değişik işyerlerinde geçen süreler birleştirilerek hesap edilir.
+Önce — İşçinin altı aylık kıdemi, aynı işverenin bir veya birden fazla işyerinde çalıştığı süreler toplanarak hesaplanır.
+Sonra — İşçinin altı aylık kıdemi hesaplanırken aynı işverenin tek bir işyerinde ya da farklı işyerlerinde geçen süreler toplanır.
+Gerekçe — İşyerinde geçen süreleri sadece çalışılan süreler gibi göstermemek için kaynak kapsamını geri getirdim.
+
+E5N_8B5633E159B5 | 6102 md. 1476 | korundu
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Sigortacı, 1475 inci maddeye uygun olarak bildirimde bulunulması tarihinden itibaren beş gün içinde, zarara uğrayanın istemleriyle ilgili olarak ve sigortalının adına, fakat sorumluluk ve tüm giderler kendisine ait olmak üzere, gerekli hukuki işlemlerin gerçekleştirilip, kararların alınmasını ve ayrıca savunmaya yardımda bulunmayı üstlenip üstlenmeyeceğini sigortalıya bildirir; aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Önce — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Sonra — Sigortacı, zarara uğrayanın talepleriyle ilgili gerekli hukuki işlemleri yapmayı, kararları almayı ve savunmaya yardım etmeyi sigortalı adına, sorumluluk ve tüm giderler kendisine ait olmak üzere üstlenip üstlenmeyeceğini sigortalıya bildirir. Bu bildirimi 1475 inci maddeye uygun bildirimden itibaren beş gün içinde yapar. Aksi hâlde bu maddenin dördüncü fıkrası uygulanır.
+Gerekçe — 1475 inci maddeye uygun bildirim ile sigortacının cevabı ayrı. Başlangıç olayı, beş gün ve dördüncü fıkra korunmuş.
+
+E5N_3F3BEB95E898 | 6100 md. 341 | düzeltildi
+Uyarı — sıra — mahkeme veya kanun yolu değişti
+Kaynak — İlk derece mahkemelerinin diğer kanunlarda temyiz edilebileceği veya haklarında Yargıtaya başvurulabileceği belirtilmiş olup da bölge adliye mahkemelerinin görev alanına giren dava ve işlere ilişkin nihai kararlarına karşı, bölge adliye mahkemelerine başvurulabilir.
+Önce — İlk derece mahkemelerinin bölge adliye mahkemelerinin görev alanına giren dava ve işlerdeki son kararlarına karşı, başka kanunlarda temyiz edilebileceği veya Yargıtaya başvurulabileceği yazsa bile bölge adliye mahkemelerine başvurulabilir.
+Sonra — İlk derece mahkemelerinin başka kanunlarda temyiz edilebileceği veya Yargıtaya başvurulabileceği belirtilen dava ve işlerdeki nihai kararlarına karşı, bu dava ve işler bölge adliye mahkemelerinin görevine giriyorsa bölge adliye mahkemelerine başvurulabilir.
+Gerekçe — Yazsa bile sözü kanundaki koşulu genelleştirebilir. Yargıtay atfını, görev alanını ve nihai karar şartını birlikte korudum.
+
+E5N_34D069298CD0 | 5271 md. 96 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Soruşturma ve kovuşturması şikâyete bağlı olan suç hakkında 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanmış olursa şikâyete yetkili olan kimseye ve bunlar birden fazla ise hiç olmazsa birine yakalama bildirilir.
+Önce — Soruşturma ve kovuşturması şikâyete bağlı suçta 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanırsa, şikâyete yetkili kişiye yakalama bildirilir. Yetkililer birden fazlaysa hiç olmazsa birine yakalama bildirilir.
+Sonra — Soruşturma ve kovuşturması şikâyete bağlı suçta 90 ıncı maddenin üçüncü fıkrasına göre şikâyetten önce şüpheli yakalanırsa, şikâyete yetkili kişiye yakalama bildirilir. Yetkililer birden fazlaysa hiç olmazsa birine yakalama bildirilir.
+Gerekçe — Birden fazlaysa koşulu ikinci cümlede korunuyor. En az bir yetkiliye bildirim şartı aynı.
+
+E5N_554F98BD8982 | 5271 md. 25 | düzeltildi
+Uyarı — süre — başlangıç olayı değişti
+Kaynak — Ancak bu istemin, ret sebebinin öğrenilmesinden itibaren yedi gün içinde yapılması şarttır.
+Önce — Ancak bu talebin, ret nedeni öğrenildikten sonraki yedi gün içinde yapılması gerekir.
+Sonra — Ancak ret nedeninin öğrenildiği günden itibaren yedi gün içinde bu talebi yapmak gerekir.
+Gerekçe — Sonraki yedi gün ifadesi yerine süreyi ret sebebinin öğrenilmesinden başlattım.
+
+E5N_F977ED093B1B | 6100 md. 47 | düzeltildi
+Uyarı — sıra veya atıf değişti | sıra — mahkeme veya kanun yolu değişti
+Kaynak — Devlet aleyhine açılan tazminat davası, ilk derece ve bölge adliye mahkemesi hâkimlerinin fiil ve kararlarından dolayı, Yargıtay ilgili hukuk dairesinde; Yargıtay Başkan ve üyeleri ile kanunen onlarla aynı konumda olanların fiil ve kararlarından dolayı Yargıtay Dördüncü Hukuk Dairesinde ilk derece mahkemesi sıfatıyla görülür.
+Önce — Devlete karşı açılan tazminat davası, ilk derece ve bölge adliye hâkimlerinin iş ve kararlarından dolayı Yargıtay ilgili hukuk dairesinde görülür. Yargıtay Başkan ve üyeleriyle aynı konumdakilerin iş ve kararlarından dolayı ise ilk derece mahkemesi olarak Yargıtay Dördüncü Hukuk Dairesinde görülür.
+Sonra — Devlete karşı açılan tazminat davası, ilk derece ve bölge adliye mahkemesi hâkimlerinin fiil ve kararları için Yargıtayın ilgili hukuk dairesinde görülür. Yargıtay Başkan ve üyeleri ile kanunen onlarla aynı konumda olanların fiil ve kararları için ise Yargıtay Dördüncü Hukuk Dairesinde görülür. Davaya bakan daire ilk derece mahkemesi sıfatıyla hareket eder.
+Gerekçe — Başkan ve üyelerin kendileri listeden düşmüş. Kanunen aynı konumda olanları da korudum ve ilk derece sıfatını iki gruba bağladım.
+
+E5N_DD514D1EE52B | 5271 md. 110 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Hâkim, Cumhuriyet savcısının istemiyle, adlî kontrol uygulamasında şüpheliyi bir veya birden çok yeni yükümlülük altına koyabilir; kontrolun içeriğini oluşturan yükümlülükleri bütünüyle veya kısmen kaldırabilir, değiştirebilir veya şüpheliyi bunlardan bazılarına uymaktan geçici olarak muaf tutabilir.
+Önce — Hâkim, Cumhuriyet savcısının isteği üzerine adlî kontroldeki şüpheliye bir veya daha fazla yeni kural koyabilir. Mevcut kuralları tamamen veya kısmen kaldırabilir, değiştirebilir ya da şüpheliyi bunlardan geçici olarak bağışık tutabilir.
+Sonra — Hâkim, Cumhuriyet savcısının isteği üzerine adlî kontroldeki şüpheliye bir veya birden çok yeni yükümlülük koyabilir. Mevcut yükümlülükleri tamamen veya kısmen kaldırabilir, değiştirebilir ya da şüpheliyi bunlardan bazılarına uymaktan geçici olarak muaf tutabilir.
+Gerekçe — Kurallar yerine yükümlülükleri ve geçici muafiyetin yalnız bazı yükümlülüklere ilişkin olduğunu geri getirdim.
+
+E5N_0D67B6D62196 | 6502 md. 27 | düzeltildi
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Tüketici, vadesi gelmemiş bir veya birden çok taksit ödemesinde bulunabilir veya kredi borcunun tamamını erken ödeyebilir.
+Önce — Tüketici günü gelmemiş bir ya da birkaç taksiti ödeyebilir veya tüm kredi borcunu vaktinden önce kapatabilir.
+Sonra — Tüketici, vadesi henüz gelmeyen bir ya da birden çok taksiti ödeyebilir. Kredi borcunun tümünü de erken ödeyebilir.
+Gerekçe — Birkaç ifadesi sayı bakımından daraltıcı okunabilir. Taksit sayısını açık uçlu bıraktım.
+
+E5N_065B97D50C00 | 6100 md. 427 | korundu
+Uyarı — sayı — alt veya üst sınır değişti
+Kaynak — Taraflar aksini kararlaştırmadıkça, bir hakemin görev yapacağı davalarda hakemin seçildiği, birden çok hakemin görev yapacağı davalarda ise hakem kurulunun ilk toplantı tutanağının düzenlendiği tarihten itibaren bir yıl içinde, hakem veya hakem kurulunca esas hakkında karar verilir.
+Önce — Taraflar aksini kararlaştırmadıkça hakem veya hakem kurulu esas hakkındaki kararı bir yıl içinde verir. Bu süre tek hakemli davalarda hakemin seçildiği, çok hakemli davalarda ise kurulun ilk toplantı tutanağının yazıldığı tarihten başlar.
+Sonra — Taraflar aksini kararlaştırmadıkça hakem veya hakem kurulu esas hakkındaki kararı bir yıl içinde verir. Bu süre tek hakemli davalarda hakemin seçildiği, çok hakemli davalarda ise kurulun ilk toplantı tutanağının yazıldığı tarihten başlar.
+Gerekçe — Tek hakem ile çok hakem ayrımı, iki ayrı başlangıç tarihi ve aksine anlaşma olanağı korunmuş.

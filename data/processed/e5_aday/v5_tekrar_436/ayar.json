@@ -1,0 +1,29 @@
+{
+ "torch": "2.14.1+cpu",
+ "transformers": "4.57.3",
+ "cihaz": "cpu",
+ "sha": "4f4656e75903abf85dfcf8bfcfad0aaabc7565b81452ad467b807a557ed8f047",
+ "veri": "6ab5af5af46d0067594929a144596568f56ae0115209e73d0588ed4f9c4131e9",
+ "ilk": {
+  "num_beams": 4,
+  "max_length": 256,
+  "early_stopping": true,
+  "no_repeat_ngram_size": 0,
+  "encoder_no_repeat_ngram_size": 0,
+  "repetition_penalty": 1.0,
+  "length_penalty": 1.0
+ },
+ "tekrar": {
+  "num_beams": 4,
+  "max_length": 256,
+  "early_stopping": false,
+  "no_repeat_ngram_size": 0,
+  "encoder_no_repeat_ngram_size": 0,
+  "repetition_penalty": 1.0,
+  "length_penalty": 1.25
+ },
+ "pencere": [
+  10,
+  8
+ ]
+}

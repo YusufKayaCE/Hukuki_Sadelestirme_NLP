@@ -1,0 +1,11 @@
+{
+  "e5_veri/egitim.csv": "faaed59f6413ffbd365faaa6101bef1e0c682e3f1307c474326a9bf45da80d1a",
+  "e5_veri/dogrulama.csv": "6ab5af5af46d0067594929a144596568f56ae0115209e73d0588ed4f9c4131e9",
+  "e5_veri/sade_filtreler.py": "e9dec25e37cc4511ae050515041fdead734d42454a6f5c3e5be22d1831e9ede4",
+  "e5_veri/tokenizer_config.json": "593adc68372de4b7b48ee74432e303dfb6e12f142358427431472bf714b422d1",
+  "e5_veri/tokenizer.json": "8cf2a14a94ce0311130a99a8664ee11c6d8c1d313d53f29c6b06f8fddfa5638a",
+  "e5_veri/anlam_koruma.py": "be8347270f5930dd7276188f23a2f2b1289f0ecf81b318a1c5a1e777f023f70c",
+  "e5_veri/e5_secim.py": "ed525e0d19cbe9fc81c2c757b261e1fc3ad95b876194bf5515f6c39f5784cd90",
+  "E5_deney.ipynb": "ab85cc30efa06795a30df0c7fad874a418c6dfa6a89e7e4f8a7377da6f01624a",
+  "BASLA.txt": "26d32ea96f2e3e3079c3c1f5a7e8f2ec664b3000809685c44abb5126ed2eb642"
+}

@@ -1,0 +1,56 @@
+111|anlam|Yetki sorumluluğa dönüşüyor ve görev kapsamındaki hususlar siliniyor.|Taşıma mukaveleleri yapmak ve kendi vazifeleri çerçevesine dahil hususlarda dava açmak da kaptanın salahiyetleri cümlesindendir.>Taşıma sözleşmeleri yapmak ve kendi görev kapsamına dahil konularda dava açmak da kaptanın yetkileri arasındadır.
+139|yanlış alarm|Mercilerden sonraki virgül düşmüş. Bildirim, karara geçirme ve Devlete karşı dava koşulu aynı.
+142|anlam|Piramit satış atışa dönüşmüş. Kurumlarla birlikte önlem alma, iş birliği amacına çevrilmiş.|ile ilgili gerekli incelemeleri>hakkında gerekli incelemeleri
+144|anlam|Tanımlanan sözleşme, pazarlamacı ve süreklilik koşulu düşmüş.|sürekli olarak,>sürekli biçimde,
+149|yanlış alarm|Bilginin kimden ve nasıl edinildiği ile yarı oranında indirim korunuyor.
+163|yanlış alarm|Hâller yerine durumlar kullanılmış. Tereke önlemleri eksiksiz.
+177|anlam|Sanık sözcüğü anık olmuş. Virgül kaybı taraf listesini de belirsizleştiriyor.|birlikte rıza gösterebilirler>birlikte rıza gösterebilir
+179|anlam|Geçici işçi çalıştıran işveren yerine tüm işverenler kapsama giriyor.|belirtilen sürenin sonunda>belirtilen süre sona erdiğinde
+182|yanlış alarm|Virgül dışında değişiklik yok. Emsal işçi kıyası ve önemli ölçüde azlık korunuyor.
+186|belirsiz|Şirketin bitmesi teknik sona erme terimini zayıflatıyor. Virgüller kalkınca birlikte ve yalnız çalışma ayrımı zor okunuyor.|yalnız başlarına>tek başlarına
+196|yanlış alarm|Genel kurula ayrılan işler istisnası ile şirketin işletme konusu sınırı korunmuş.
+199|yanlış alarm|Rıza, üstün yarar ve kanuni yetki seçenekleri ile aykırılık karinesi aynı.
+201|belirsiz|Güvencenin gelecekteki yükümlülüklere ilişkin olması ile onlara uygun olması aynı ilişkiyi açıkça kurmuyor.|sürekli olarak ve ısrarla>sürekli ve ısrarla
+205|dil|İki hakeme ait seçilmelerinden tekilleşiyor. İkinci sürenin başlangıcı bulanıklaşıyor.|seçilmelerinden sonraki>seçildikleri tarihten sonraki
+206|yanlış alarm|Gerçekleşme zamanına göre uygulanacak kanun ve kural olarak kaydı korunuyor.
+208|yanlış alarm|Virgül değişmiş. Yönetim yetkisi olmayan ortak da dört haktan yararlanıyor.
+219|yanlış alarm|İlk cümle ve f bendi aynı. e bendindeki dair ve zorundadır karşılıkları yükümlülüğü koruyor.
+233|yanlış alarm|Amaç, yükümlülüğün kısmen veya tamamen ihlali ve iki ceza korunuyor.
+237|anlam|Aşırılık iddiası yerine aşırılığın gerçekleşmesi koşul yapılmış.|kararlaştırılmış olduğu iddiasıyla>kararlaştırıldığı iddiasıyla
+262|anlam|Mahkemenin davacıyı gider ödemeye mahkûm etmesi atlanmış.|edilmemiş ise>edilmemişse
+264|anlam|Başkan sıfatını taşıyan müdür yerine başkanı olan müdür yazılmış.|bulunması hâlinde>bulunması durumunda
+267|yanlış alarm|Onay gerekmemesi, faiz sınırı ve genişletme yetkisi korunmuş.
+269|dil|Teşebbüs edenler ile yaptırımın bağlantısı bozuk. Cezanın muhatabını gösteren yönelme eki yok.|teşebbüs edenler ağırlaştırılmış müebbet hapis cezası ile cezalandırılırlar>teşebbüs edenlere ağırlaştırılmış müebbet hapis cezası verilir
+274|yanlış alarm|Fail, terk edilen kişi, gözetim yükümlülüğü ve hapis aralığı korunmuş.
+283|anlam|Yapılmışsa koşulu yapılmış şeklinde olguya çevrilmiş.|feragat veya kabul hususunda>feragat veya kabul hakkında
+292|anlam|Haksız fiil haklı fiile çevrilmiş ve dava türü düşmüş.|yahut>ya da
+294|belirsiz|Doğabilecek ifadesi silinmiş. İstem ile genel istek arasındaki usul anlamı açık değil.|ilişkin olarak doğabilecek>ilişkin doğabilecek
+295|dil|Uyarlamanın hedefini belirten yönelme eki düşmüş.|göz önünde tutulmayan>dikkate alınmayan
+302|anlam|Dolaylı telkinler ve kötü davranışın muhatabı silinmiş. Müfettişin rolü bozulmuş.|gerek doğrudan doğruya ve gerek dolayısıyla>gerek doğrudan gerek dolaylı olarak
+303|anlam|İzni yerine izin kullanımı iznin mirasbırakana ait olduğunu belirsizleştirmiş.|izni olmaksızın>izni olmadan
+305|yanlış alarm|İdarenin sorumluluk nedenleri, kısmi veya tam kayıp ve ölüm kapsamı aynı.
+308|anlam|Uygulanacak kaynak hükümler ve temsilcinin yasal niteliği düşmüş.|tahkime ilişkin olanlar>tahkime dair olanlar
+310|dil|Masrafın hangi tarafa yükletildiğini gösteren yönelme eki eksik.|hangi tarafa ve hangi oranda>hangi tarafa, hangi oranda
+314|dil|Mahkemece yerine mahkeme yazılmış. Edilgen yüklemin işlem yapanla bağı bozulmuş.|dikkate alınmak suretiyle>dikkate alınarak
+316|yanlış alarm|İlan ortamları, tiraj eşiği ve yurt dışı yayını koşulu korunmuş.
+319|yanlış alarm|Velayet, hısımlık, yaş sınırı, cebirsizlik ve ceza aralığı korunmuş.
+325|anlam|Hak sahibi iş sahibine dönmüş. Lehine sınırlama ilişkisi silinmiş.|sınırlanmış ise>sınırlanmışsa
+333|yanlış alarm|İki aşamalı liste sırası, hariç tutulan bentler ve şartlar korunmuş. Noktalı virgül okunabilirliği artırır.
+336|dil|Başvurulmaksızın yerine başvurmadan yazılınca kararlar başvuru yapan özne gibi okunuyor.|başvurulmaksızın>başvurulmadan
+340|yanlış alarm|Tarihler, sözleşmenin adı ve Türkiye bakımından yürürlük sınırı aynı.
+349|anlam|Kazanç olanağı ümidi doğrudan olanak olmuş. Karşılık ve koşul ayrımı kaybolmuş.|gerçekleşmesi çok güç>gerçekleşmesi çok zor
+354|anlam|Açık zorunluluk bildiren yüklem silinmiş. Geniş zaman normatif okunabilse de kip açıkça korunmalı.|Bu durumda fazla çalışma yapan işçilere uygun bir dinlenme süresi verilmesi zorunludur.>Bu durumda fazla çalışma yapan işçilere uygun bir dinlenme süresi vermek zorunludur.
+355|anlam|Dâhil ile örneklenen kararlar için ile amaca dönüştürülmüş.|dâhil gerekli kararları>dâhil olmak üzere gerekli kararları
+359|yanlış alarm|Zorunlu sebepler ve madde ile üç fıkra atfı aynı.
+361|dil|Mirası ve arzusunun ekleri bozulmuş. Ret nesnesi ve aksi irade ilişkisi zor okunuyor.|arzusunun başka türlü olduğu>isteğinin farklı olduğu
+366|dil|Fail kişi olarak bırakılırken verilir yüklemine geçilmiş. Kişiye olmalı.|kılan kişi, altı yıldan on yıla kadar hapis cezası ile cezalandırılır>kılan kişiye altı yıldan on yıla kadar hapis cezası verilir
+368|anlam|Mecraların geçirilmesi yerine araziden geçilmesi yazılmış. Eylem değişmiş.|tam olarak karşılayacak>bütünüyle karşılayacak
+370|anlam|Rücu eden Devlet ve tazminatı ödediği bilgisi silinmiş.|aykırı hareket etmek suretiyle>aykırı davranarak
+372|dil|Bir ile çoğul düzenleyicileri uyumsuz. İkinci hüküm aynı.|mesafeli olarak kurulan>mesafeli kurulan
+377|yanlış alarm|Yalnızca tırnak biçimi değişmiş. Elverişlilik ölçütleri ve istisna aynı.
+386|yanlış alarm|Virgül dışında değişiklik yok. Süreye göre dönüştürme aynı.
+393|yanlış alarm|Virgül dışında değişiklik yok. Çocuğun yararı ve üç ölçüt korunmuş.
+394|dil|Teslim engelinin tamlayanı ile kaynaklanmamışsa yüklemi uyuşmuyor.|riziko alanına>risk alanına
+413|anlam|Görevleri yavaşlatan yerine kendisi yavaşlayan anlamı gelmiş.|Hukuka aykırı olarak ve>Hukuka aykırı ve
+414|yanlış alarm|Virgül dışında değişiklik yok. Dava açıldıktan sonra tasarruf yetkisi sürüyor.
+429|anlam|Yazılı rıza alınması araç ve şart iken yalnızca amaç olmuş. Devredilen işçiyle iyelik bağı da bozulmuş.|almak suretiyle>alarak
