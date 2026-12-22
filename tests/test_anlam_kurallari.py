@@ -87,3 +87,13 @@ def test_baglac_ve_eksik_ek_yalniz_uyarir():
     b = "Bu kural kiracıya uygulanmayacağı kabul edilir."
     assert not reddedildi(a, b) and anlam_uyarilari(a, b)["inceleme"][0].startswith("dil bilgisi")
     assert not anlam_uyarilari(a, "Bu kuralın kiracıya uygulanmayacağı kabul edilir.")
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Yazılı yapılmadıkça geçerli olmaz.", "Ancak sözlü yapılırsa geçerli olur."),
+    ("İtiraz edilmedikçe hüküm uygulanmaz.", "Sadece bedel ödenirse hüküm uygulanır."),
+    ("Yazılı yapılmadıkça geçerli olmaz.", "Ancak yazılı yapılırsa geçersiz olur."),
+    ("Bu hüküm uygulanmayacaktır ve karar açıklanacaktır.", "Bu hüküm uygulanacaktır ve karar açıklanmayacaktır."),
+])
+def test_olumsuzluk_ayni_kosul_ve_sonuca_bagli_kalmali(a, b):
+    assert reddedildi(a, b)

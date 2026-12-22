@@ -50,3 +50,26 @@ def test_varsayilan_model_uygulamadaki_modeldir_ve_korumali_cikti_ayridir(ortam)
 def test_taban_modelsiz_calisir(ortam):
     t = md.main(["--sadece-taban", "--sinir", "1"])
     assert set(t.sistem) == {"kopya", "sozluk", "(insan referansı)"} and (t.cift == 1).all() and not ortam[1]
+
+
+def test_bos_ham_ve_aynen_kopya(ortam):
+    klasor, _ = ortam
+    pd.DataFrame({"original": ["Karar kesindir."], "simplified": ["Karar nihaidir."]}).to_csv(
+        klasor / "test_modern_insan_v2.csv", index=False)
+    t = md.main([]).set_index(["test", "sistem"]).loc[("test_modern_insan_v2", "korumali")]
+    assert t["kaynakta_kalan_%"] == 100 and t["korunan_%"] == 0
+
+    class Bos(Sahte):
+        def simplify_sentencewise(self, xs, **kwargs):
+            return [""] * len(xs)
+
+    r = md.uret(HybridSimplifier(simplifier=Bos()), ["Karar kesindir."]).iloc[0]
+    assert r.ham == "" and r.bos_ham == r.kaynakta_kalan == r.korunan == 1
+
+
+def test_bert_score_olmadan_baska_puan_verilmez(monkeypatch):
+    import sys
+    from src.metrics import calculate_bertscore
+    monkeypatch.setitem(sys.modules, "bert_score", None)
+    with pytest.raises(ImportError, match="bert-score"):
+        calculate_bertscore(["Sözleşme geçerlidir."], ["Sözleşme geçersizdir."])

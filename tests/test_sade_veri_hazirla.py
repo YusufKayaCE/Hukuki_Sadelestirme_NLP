@@ -26,3 +26,18 @@ def test_satirlar_ve_mevcut_sutunlar_degismez():
                       "test_turu": ["eski_yeni_kanun"]})
     b = sayi_bayraklari(t)
     assert b[t.columns].equals(t)
+
+
+def test_yeniden_bolme_ayrilmis_maddeleri_ve_test_bayraklarini_korur(monkeypatch):
+    import sade_veri_hazirla as v
+    import korunan_testler as kt
+    cikti = {}
+    monkeypatch.setattr(sys, "argv", ["sade_veri_hazirla.py", "--yenile"])
+    monkeypatch.setattr(v, "csv_yaz", lambda d, yol, *args: cikti.update({os.path.basename(yol): d}))
+    monkeypatch.setattr(v, "yaz", lambda *args: None)
+    v.main()
+    assert set(cikti) == {"egitim_gercek.csv", "dogrulama_gercek.csv"}
+    e, d = cikti["egitim_gercek.csv"], cikti["dogrulama_gercek.csv"]
+    assert len(e) and len(d)
+    assert not kt.cakisma(e, [d, *kt.korunan()]).any()
+    assert not kt.cakisma(d, kt.korunan()).any()

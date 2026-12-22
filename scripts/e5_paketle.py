@@ -1,12 +1,13 @@
 """Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. Veri değişmez, eğitim başlatmaz, ağa bağlanmaz.
 
-  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v6 klasörünü oluşturur
+  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v7 klasörünü oluşturur
   python -X utf8 scripts/e5_paketle.py --denetle   var olan paketteki kurallar güncel src/ ile aynı mı?
 
 Eğitim, doğrulama verisi ve defter deney_v5 paketinden aynen alınır. Yalnız kural dosyaları, dosya özetleri ve Drive
 klasör adı yenilenir; böylece eski Drive klasöründeki kontrol noktalarıyla karışmaz.
 """
 import argparse
+from io import BytesIO
 import json
 import re
 import sys
@@ -16,8 +17,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 KOK = Path(__file__).resolve().parents[1]
 E5 = KOK / "data/processed/e5_aday"
-TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v6"
-ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v9"
+TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v7"
+ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v10"
 # Colab'daki adı -> güncel kaynak dosya
 KURALLAR = {"sade_filtreler.py": "sade_filtreler.py", "anlam_koruma.py": "anlam_koruma.py",
             "uretim_koruma.py": "uretim_koruma.py", "e5_secim.py": "nli.py",
@@ -32,7 +33,12 @@ def ozet(b):
 def oku(zip_yolu):
     with ZipFile(zip_yolu) as z:
         dosyalar = {n: z.read(n) for n in z.namelist()}
-    for ad, beklenen in json.loads(dosyalar["manifest.json"]).items():
+        if len(dosyalar) != len(z.namelist()):
+            raise ValueError("Pakette yinelenmiş dosya var.")
+    manifest = json.loads(dosyalar["manifest.json"])
+    if set(manifest) != set(dosyalar) - {"manifest.json"}:
+        raise ValueError("Paket ile manifest dosya listeleri farklı.")
+    for ad, beklenen in manifest.items():
         if ozet(dosyalar[ad]) != beklenen:
             raise ValueError(f"{zip_yolu.name} içindeki {ad} bozuk")
     return dosyalar
@@ -42,10 +48,30 @@ def guncel_kurallar():
     return {f"e5_veri/{ad}": (KOK / "src" / kaynak).read_bytes() for ad, kaynak in KURALLAR.items()}
 
 
+def veri_denetle(dosyalar):
+    """Paketin kendi CSV baytlarını güncel yedi korunan kümeye karşı denetle."""
+    import pandas as pd
+    if __package__:
+        from .korunan_testler import cakisma, korunan
+    else:
+        from korunan_testler import cakisma, korunan
+    egitim, dogrulama = (
+        pd.read_csv(BytesIO(dosyalar[f"e5_veri/{ad}.csv"]), keep_default_na=False, dtype=str)
+        for ad in ("egitim", "dogrulama")
+    )
+    testler = korunan()
+    for ad, df, ayrilan in (("doğrulama/test", dogrulama, testler), ("eğitim/test", egitim, testler),
+                            ("eğitim/doğrulama", egitim, [dogrulama])):
+        sayi = int(cakisma(df, ayrilan).sum())
+        if sayi:
+            raise ValueError(f"{ad} arasında {sayi} satırda metin veya madde çakışması.")
+
+
 def uret(hedef):
     if hedef.exists():
         raise FileExistsError(f"{hedef} zaten var. Üzerine yazılmaz; önce kendiniz taşıyın.")
     dosyalar = oku(TABAN / "E5_deney.zip") | guncel_kurallar()
+    veri_denetle(dosyalar)
     defter = json.loads(dosyalar["E5_deney.ipynb"])
     hucreler = ["".join(c["source"]) for c in defter["cells"]]
     eski_anahtar = re.search(r"Deney adayı ([0-9a-f]{12})", hucreler[0])[1]
@@ -84,7 +110,18 @@ def uret(hedef):
 def eskimis(hedef):
     """Paketteki, güncel src/ sürümünden farklı kural dosyaları."""
     paket = oku(hedef / "E5_deney.zip")
-    return [ad for ad, b in guncel_kurallar().items() if paket.get(ad) != b]
+    veri_denetle(paket)
+    kurallar = guncel_kurallar()
+    fark = [ad for ad, b in kurallar.items() if paket.get(ad) != b]
+    for ad in ("E5_deney.ipynb", "BASLA.txt", "manifest.json"):
+        if not (hedef / ad).is_file() or (hedef / ad).read_bytes() != paket.get(ad):
+            fark.append(ad)
+    taban = oku(TABAN / "E5_deney.zip")
+    fark.extend(sorted(set(paket) - set(taban) - set(kurallar)))
+    for ad, b in taban.items():
+        if ad.startswith("e5_veri/") and ad not in kurallar and paket.get(ad) != b:
+            fark.append(ad)
+    return fark
 
 
 if __name__ == "__main__":

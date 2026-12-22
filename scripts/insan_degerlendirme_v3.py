@@ -15,6 +15,7 @@ Testler: tests/test_insan_degerlendirme_v3.py
 """
 import argparse
 import glob
+import re
 import json
 import os
 import sys
@@ -83,12 +84,30 @@ def form(degerlendiriciler: list, seed: int = 7) -> pd.DataFrame:
     """Aynı (kaynak, aday) bir kez sorulur; anahtar hangi sistemlere ait olduğunu tutar."""
     os.makedirs(D, exist_ok=True)
     anahtar_yolu = os.path.join(D, "anahtar.csv")
-    if os.path.exists(anahtar_yolu):
+    if os.path.exists(anahtar_yolu) or glob.glob(os.path.join(D, "form_*.csv")):
         raise SystemExit("Form zaten üretildi; anahtar değiştirilmez.")
-    c = pd.concat([pd.read_csv(f).assign(sistem=os.path.basename(f)[15:-4])
-                   for f in sorted(glob.glob(os.path.join(P, "insan_v3_cikti_*.csv")))])
-    if c.empty:
+    if not degerlendiriciler or len({d.casefold() for d in degerlendiriciler}) != len(degerlendiriciler):
+        raise SystemExit("Değerlendirici adları boş veya yinelenmiş.")
+    dosyalar = [f for f in sorted(glob.glob(os.path.join(P, "insan_v3_cikti_*.csv")))
+                if not re.search(r"_yedek_\d{8}_\d{6}(?:_\d+)?\.csv$", f)]
+    if not dosyalar:
         raise SystemExit("Önce 'uret' çalıştırılmalı.")
+    yol = os.path.join(P, os.path.basename(KAYNAK))
+    kaynaklar = None
+    if os.path.exists(yol):
+        kaynak = pd.read_csv(yol, keep_default_na=False, dtype=str).original
+        if not kaynak.is_unique or kaynak.str.strip().eq("").any():
+            raise SystemExit("Kaynak dosyasında boş veya yinelenen cümle var.")
+        kaynaklar = set(kaynak)
+    modeller = []
+    for f in dosyalar:
+        x = pd.read_csv(f, keep_default_na=False, dtype=str)
+        if kaynaklar is None:
+            kaynaklar = set(x.original)
+        if x.empty or not x.original.is_unique or set(x.original) != kaynaklar or x.output.str.strip().eq("").any():
+            raise SystemExit(f"{os.path.basename(f)}: eksik, yinelenen veya eşleşmeyen model çıktısı.")
+        modeller.append(x.assign(sistem=os.path.basename(f)[15:-4]))
+    c = pd.concat(modeller)
     a = (c.groupby(["original", "output"], sort=False)["sistem"].agg(lambda s: "|".join(sorted(s))).reset_index()
          .sample(frac=1, random_state=seed).reset_index(drop=True))
     a.insert(0, "no", range(1, len(a) + 1))
@@ -118,9 +137,23 @@ def wilson(x: int, n: int, z: float = 1.96):
 
 
 def oku_formlar() -> pd.DataFrame:
+    anahtar = pd.read_csv(os.path.join(D, "anahtar.csv"), keep_default_na=False, dtype=str)
+    if anahtar.empty or not anahtar.no.is_unique or not anahtar.no.str.fullmatch("[1-9][0-9]*").all():
+        raise SystemExit("Anahtar boş veya numaraları hatalı.")
+    beklenen = anahtar.rename(columns={"original": "kaynak", "output": "aday"}).set_index("no")[["kaynak", "aday"]]
     parcalar = []
     for f in sorted(glob.glob(os.path.join(D, "form_*.csv"))):
-        x = pd.read_csv(f, encoding="utf-8-sig", keep_default_na=False)
+        if re.search(r"_yedek_\d{8}_\d{6}(?:_\d+)?\.csv$", f):
+            continue
+        x = pd.read_csv(f, encoding="utf-8-sig", keep_default_na=False, dtype=str)
+        if not {"no", "kaynak", "aday", *OLCUTLER}.issubset(x.columns):
+            raise SystemExit(f"{os.path.basename(f)}: form sütunları eksik.")
+        if not x.no.is_unique or set(x.no) != set(beklenen.index):
+            raise SystemExit(f"{os.path.basename(f)}: eksik, yabancı veya yinelenmiş numara.")
+        satirlar = x.set_index("no").loc[beklenen.index, ["kaynak", "aday"]]
+        if not satirlar.equals(beklenen):
+            raise SystemExit(f"{os.path.basename(f)}: kaynak veya aday anahtarla eşleşmiyor.")
+        x["no"] = x.no.astype(int)
         for o, (lo, hi) in OLCUTLER.items():
             v = pd.to_numeric(x[o], errors="coerce")
             hata = x.loc[~v.between(lo, hi) | (v % 1 != 0), "no"].tolist()
@@ -130,12 +163,12 @@ def oku_formlar() -> pd.DataFrame:
         parcalar.append(x.assign(degerlendirici=os.path.basename(f)[5:-4]))
     if not parcalar:
         raise SystemExit("Doldurulmuş form yok.")
-    return pd.concat(parcalar)
+    return pd.concat(parcalar, ignore_index=True)
 
 
 def puanla() -> str:
     f = oku_formlar()
-    a = pd.read_csv(os.path.join(D, "anahtar.csv"))
+    a = pd.read_csv(os.path.join(D, "anahtar.csv"), keep_default_na=False)
     r = f.merge(a[["no", "sistem"]], on="no").assign(sistem=lambda d: d["sistem"].str.split("|")).explode("sistem")
     sat = ["# İnsan değerlendirmesi v3 – sonuç", "", f"Değerlendirici: {', '.join(f['degerlendirici'].unique())}", ""]
     sat += ["| Sistem | n | anlam ort | anlam=0 % (GA) | sadelik ort | sadelik≥3 % | dil ort |", "|---|---|---|---|---|---|---|"]

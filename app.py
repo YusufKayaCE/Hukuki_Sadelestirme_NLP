@@ -235,7 +235,7 @@ def anlam_uyari_metni(uyarilar: dict) -> str:
     if uyarilar.get("inceleme"):
         mesajlar.append("Kaynakla karşılaştırın — " + ", ".join(uyarilar["inceleme"]))
     if uyarilar.get("nli"):
-        mesajlar.append("Anlam farkı — " + ", ".join(uyarilar["nli"]))
+        mesajlar.append("Anlam karşılaştırması — " + ", ".join(uyarilar["nli"]))
     return " · ".join(mesajlar)
 
 
@@ -374,7 +374,7 @@ MAX_LENGTH, NUM_BEAMS = 256, 4
 PARTI = 4
 
 compute_bert = st.sidebar.checkbox(
-    "Anlam korunumunu ölç (BERTScore, yavaş)",
+    "Metin benzerliğini ölç (BERTScore, yavaş)",
     value=False,
     help="Kaynak ile çıktı arasındaki anlamsal benzerliği ikinci bir BERT modeliyle hesaplar. Ekrandaki sonuç için "
     "hemen çalışır, birkaç saniye sürer. Model bu bilgisayarda yoksa ilk kullanımda internetten indirilir.",
@@ -740,8 +740,7 @@ if metrics:
             st.metric(
                 label="BERTScore F1 (kaynak ↔ çıktı)",
                 value=f"{bf1:.3f}",
-                help="Orijinal ile sade metin arasındaki anlamsal benzerlik. Çok düşükse anlam kaymış olabilir; "
-                "1'e çok yakınsa metin pek değişmemiştir.",
+                help="Kaynak ile çıktı arasındaki benzerlik. Çok yüksek puan bile hukuki anlamın korunduğunu garanti etmez.",
             )
             if PLOTLY_AVAILABLE and go is not None:
                 fig_gauge = go.Figure(

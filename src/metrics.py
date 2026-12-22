@@ -596,50 +596,8 @@ def calculate_bertscore(
             "mean_f1": round(float(f1_tensor.mean().item()), 4),
             "model_name": model_name,
         }
-    except ImportError:
-        # bert-score yüklü değilse transformers üzerinden semantik kosinüs benzerliği dene
-        try:
-            import torch
-            from transformers import AutoModel, AutoTokenizer
-
-            tokenizer = AutoTokenizer.from_pretrained(model_name)
-            model = AutoModel.from_pretrained(model_name)
-            model.eval()
-
-            precisions: List[float] = []
-            recalls: List[float] = []
-            f1s: List[float] = []
-
-            for ref, hyp in zip(references, hypotheses):
-                inputs = tokenizer([hyp, ref], padding=True, truncation=True, return_tensors="pt")
-                with torch.no_grad():
-                    outputs = model(**inputs)
-                    # Havuzlanmış ortalama embedding (mean pooling)
-                    embeddings = outputs.last_hidden_state.mean(dim=1)
-                    hyp_emb = embeddings[0]
-                    ref_emb = embeddings[1]
-                    sim = torch.cosine_similarity(hyp_emb.unsqueeze(0), ref_emb.unsqueeze(0)).item()
-                    sim_val = max(0.0, min(1.0, float(sim)))
-
-                precisions.append(round(sim_val, 4))
-                recalls.append(round(sim_val, 4))
-                f1s.append(round(sim_val, 4))
-
-            mean_f1 = sum(f1s) / len(f1s) if f1s else 0.0
-            return {
-                "precision": precisions,
-                "recall": recalls,
-                "f1": f1s,
-                "mean_precision": round(mean_f1, 4),
-                "mean_recall": round(mean_f1, 4),
-                "mean_f1": round(mean_f1, 4),
-                "model_name": model_name,
-            }
-        except ImportError:
-            raise ImportError(
-                "BERTScore hesaplayabilmek için 'bert-score' veya ('transformers' ve 'torch') "
-                "kütüphaneleri gereklidir. Lütfen 'pip install bert-score torch transformers' çalıştırınız."
-            )
+    except ImportError as exc:
+        raise ImportError("BERTScore için bert-score, torch ve transformers gereklidir.") from exc
 
 
 def readability_improvement(original: str, simplified: str) -> Dict[str, Any]:
@@ -695,7 +653,7 @@ def full_evaluation(
     - Referans YOKSA: ROUGE/BLEU kalite ölçüsü olarak anlamsızdır (girdiyi kopyalayan
       model en yüksek puanı alır). Bu durumda yalnızca okunabilirlik farkı, uzunluk
       oranı, kaynakla kelime örtüşmesi ("ne kadar kopyalandı") ve isteğe bağlı olarak
-      anlam korunumu (kaynak ile çıktı arasında BERTScore) raporlanır.
+      metin benzerliği (kaynak ile çıktı arasında BERTScore) raporlanır.
 
     Args:
         original: Orijinal hukuki metin.

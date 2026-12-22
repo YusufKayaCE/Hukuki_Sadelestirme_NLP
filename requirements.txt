@@ -17,7 +17,7 @@ numpy>=1.26
 
 # Anlam karşılaştırma ve değerlendirme
 onnxruntime>=1.17,<2       # İki yönlü anlam karşılaştırma modeli (README: "Anlam karşılaştırma modeli")
-bert-score>=0.3.13         # İsteğe bağlı anlam korunumu ölçümü (arayüzde kapalı başlar)
+bert-score>=0.3.13         # İsteğe bağlı metin benzerliği ölçümü (arayüzde kapalı başlar)
 
 # Belge okuma
 python-docx>=1.1

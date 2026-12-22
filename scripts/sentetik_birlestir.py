@@ -3,7 +3,7 @@
 - Girdi: data/processed/harici/harici_zincir.csv (kabul=True satırlar; scripts/harici_zincir.py).
 - Doğrulama: yeni çiftlerin ~%10'u, en az 300 çift (spec S8 `val_modern`), madde düzeyinde (aynı kanun+madde hep
   aynı kümede) `dogrulama`.
-- Test güvencesi: korunan_testler.py listesindeki bir testle aynı kaynak cümle ya da aynı madde atılır.
+- Test güvencesi: korunan_testler.py listesindeki bir testle aynı kaynak veya hedef cümle ya da aynı madde atılır.
 - --taban: isteğe bağlı eski sentetik dosya. Kümesi korunur; yinelenen kaynak cümlede dış üretim çifti tutulur;
   tabanda geçen bir maddenin yeni çiftleri tabanın kümesini alır (madde sızıntısı olmasın).
   Not: sentetik_modern_sade_v3_ek.csv kalite denetiminden kaldı (%8,5 hata, S19 eşiği %5); varsayılan taban yok.
@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from guvenli_yaz import YARDIM, csv_yaz
-from korunan_testler import korunan, maddeler as korunan_maddeler
+from korunan_testler import korunan, cakisma
 from sade_filtreler import atesman, kopya_orani
 
 KOK = Path(__file__).resolve().parent.parent
@@ -42,12 +42,7 @@ def yeni_ciftler(zincir):
 
 
 def test_disi(df, testler):
-    cumleler = set()
-    maddeler = set()
-    for t in testler:
-        cumleler |= set(t["original"].astype(str).str.strip())
-        maddeler |= {f"{k}/{m}" for k, m in korunan_maddeler(t)}
-    at = df["original"].isin(cumleler) | madde_anahtari(df).isin(maddeler)
+    at = cakisma(df, testler)
     return df[~at], int(at.sum())
 
 

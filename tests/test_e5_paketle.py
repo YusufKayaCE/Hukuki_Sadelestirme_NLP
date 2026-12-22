@@ -31,3 +31,26 @@ def test_paket(tmp_path):
     kod = f"import e5_secim, uretim_koruma; r = e5_secim.satir({a!r}, {b!r}, (1,1,0,0)); assert r['kritik'] and r['olumsuz']; " \
           "import sade_filtreler as s; assert s.atesman('TCK ve CMK hükümleri uygulanır.') < 100"
     subprocess.run([sys.executable, "-X", "utf8", "-B", "-c", kod], cwd=tmp_path, check=True)
+
+
+def test_dis_defterin_degismesi_yakalanir(tmp_path):
+    hedef = tmp_path / "deney"
+    p.uret(hedef)
+    (hedef / "E5_deney.ipynb").write_bytes(b"{}")
+    assert p.eskimis(hedef) == ["E5_deney.ipynb"]
+
+
+def test_egitim_ve_dogrulama_ayni_olamaz():
+    d = p.oku(p.TABAN / "E5_deney.zip")
+    d["e5_veri/dogrulama.csv"] = d["e5_veri/egitim.csv"]
+    with pytest.raises(ValueError, match="eğitim/doğrulama"):
+        p.veri_denetle(d)
+
+
+def test_manifest_disi_ekleme_yakalanir(tmp_path):
+    z = tmp_path / "bozuk.zip"
+    z.write_bytes((p.TABAN / "E5_deney.zip").read_bytes())
+    with p.ZipFile(z, "a") as paket:
+        paket.writestr("fazla.txt", b"ek")
+    with pytest.raises(ValueError, match="manifest"):
+        p.oku(z)

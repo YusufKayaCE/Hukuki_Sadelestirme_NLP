@@ -1,5 +1,6 @@
 """
-Uygulamanın kullandığı modeli, eğitime hiç girmemiş testlerde ölçer.
+Uygulamanın kullandığı modeli kayıtlı testlerde ölçer.
+Eski eğitim dosyalarıyla v1 testleri arasında madde örtüşmesi vardır. Sonuçları sürüme göre yorumlayın.
 
 Her testte dört sistem yan yana verilir:
   - "kopya"    : girdiyi aynen döndürmek (taban)
@@ -8,8 +9,8 @@ Her testte dört sistem yan yana verilir:
   - "korumalı" : kullanıcının ekranda gördüğü metin (anlam koruması, alternatif ve son koruma açık)
 
 Ölçüler: SARI (0-100, ana ölçü; kopyalama düşük puan alır), Ateşman okunabilirliği, kopyalama oranı, uzunluk oranı,
-isteğe bağlı BERTScore. Korumalı sistem için kaynağa döndürülen cümle oranı da yazılır. Bu sayılar anlamın doğru
-kaldığını göstermez.
+isteğe bağlı BERTScore. Birim bazında kaynakta_kalan_% aynen kalan tüm çıktıları, korunan_% son kararı ret
+olanları sayar. bos_ham_% ilk üretimi boş olan birimlerin oranıdır. Ölçüler hukuki doğruluğu kanıtlamaz.
 
 Kullanım:
   python scripts/modeli_degerlendir.py                       # insan testleri (v1 ve v2)
@@ -87,10 +88,14 @@ def uret(sadelestirici, kaynaklar, beams: int = 4) -> pd.DataFrame:
     for i, kaynak in enumerate(kaynaklar, 1):
         r = sadelestirici.simplify(kaynak, max_length=256, num_beams=beams)
         d = r["sentence_details"]
+        ilk = [x.get("first_model_output", x["model_output"]) for x in d]
         satirlar.append({
-            "ham": "".join(a + (x["model_output"] or x["original"]) for a, x in zip(r["separators"], d)).strip(),
+            "ham": "".join(a + ham for a, ham in zip(r["separators"], ilk)).strip(),
             "korumali": r["simplified_text"],
             "birim": len(d),
+            "bos_ham": sum(not x.strip() for x in ilk),
+            "kaynakta_kalan": sum(x["original"] == x["output"] for x in d),
+            "alternatif": sum(bool(x.get("alternatif")) for x in d),
             "korunan": sum(x["status"] == "korundu" for x in d),
             "neden": " | ".join(x["reason"] for x in d if x["reason"]),
         })
@@ -139,7 +144,8 @@ def main(argv=None) -> pd.DataFrame:
         for s in sistemler:
             satir = {"test": test, **summarize(s, kaynak, g[s].tolist(), ref, args.bertscore)}
             if s == "korumali":
-                satir["kaynakta_kalan_%"] = round(100 * g["korunan"].sum() / g["birim"].sum(), 1)
+                for ad in ("kaynakta_kalan", "korunan", "alternatif", "bos_ham"):
+                    satir[f"{ad}_%"] = round(100 * g[ad].sum() / g["birim"].sum(), 1) if g["birim"].sum() else None
             sonuc.append(satir)
         sonuc.append({"test": test, **summarize("(insan referansı)", kaynak, ref, ref)})
     tablo = pd.DataFrame(sonuc)

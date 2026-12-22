@@ -24,3 +24,13 @@ def test_tek_hakem_raporu(tmp_path, capsys):
     with pytest.raises(SystemExit, match="1 satırda"):
         il.rapor(tmp_path / "y.csv")
     assert il.rapor(yol) == (6, 100) and "ayrılmalı" in capsys.readouterr().out
+
+
+def test_rapor_ornek_butunlugu(tmp_path):
+    ornek = il.tek_hakem_ornegi()
+    yol = tmp_path / "dolu.csv"
+    ornek.iloc[::-1].assign(hata="hayır").to_csv(yol, index=False)
+    assert il.rapor(yol, ornek=ornek) == (0, len(ornek))
+    ornek.iloc[1:].assign(hata="hayır").to_csv(yol, index=False)
+    with pytest.raises(SystemExit, match="Örnek eksik"):
+        il.rapor(yol, ornek=ornek)

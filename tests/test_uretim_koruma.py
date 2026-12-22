@@ -184,3 +184,10 @@ def test_model_sinirini_asan_cumle_nedeniyle_bildirilir():
     m = sahte()
     d, = HybridSimplifier(simplifier=m).simplify(uzun, max_length=256)["sentence_details"]
     assert d["status"] == "korundu" and "çok uzun" in d["reason"] and "256" in d["reason"] and not m.calls
+
+
+def test_ham_olcum_ilk_uretimi_korur():
+    from scripts.modeli_degerlendir import uret
+    m = sahte([("Kişiye ceza verilir.", True)], [("Kişiye ceza verilmez.", True)])
+    r = uret(HybridSimplifier(simplifier=m), ["Kişi cezalandırılmaz."]).iloc[0]
+    assert r.ham == "Kişiye ceza verilir." and r.korumali == "Kişiye ceza verilmez."

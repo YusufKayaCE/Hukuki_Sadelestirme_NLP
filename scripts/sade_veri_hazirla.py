@@ -7,8 +7,8 @@ Girdiler:
         eski kanun cümlesi -> yeni, dili sadeleştirilmiş kanun cümlesi
   - data/raw/training_pairs.csv içindeki 17 "Altin Standart" çift (projenin kendi verisi)
 
-Bölme, MADDE düzeyinde yapılır: aynı eski maddeden gelen cümleler hep aynı kümeye düşer,
-böylece test cümlesinin "kardeşi" eğitimde görülmez.
+Bölme, MADDE düzeyinde yapılır: aynı eski maddeden gelen cümleler hep aynı kümeye düşer.
+Yedi korunan kümedeki metinler ve yeni kanun maddeleri eğitim ve doğrulamadan da çıkarılır.
 
 Çıktılar (data/processed/):
   - egitim_gercek.csv     : eğitim
@@ -29,11 +29,11 @@ böylece test cümlesinin "kardeşi" eğitimde görülmez.
   - Test: data/processed/test_gercek.csv varsa aynen korunur (--testi-yenile ile yeniden bölünür).
 
 Modern→sade deneyi (spec .scratch/modern-sadelestirme-deneyi/spec.md, adım 6):
-  - Sayı, kopya ve içerik ölçüleri ortak scripts/sade_filtreler.py'den gelir (sentetik veriyle aynı tanımlar;
+  - Sayı, kopya ve içerik ölçüleri ortak src/sade_filtreler.py'den gelir (sentetik veriyle aynı tanımlar;
     kopya oranında madde/fıkra/bent atıfları sayılmaz).
   - Kanun çifti başına üst sınır 300 (S4). Yalnızca 6762->6102 TTK bu sınırı aşar.
   - Eğitim ve doğrulama satırlarına kaynak_turu = "eski_yeni" yazılır (S8: val_eski_yeni ayrımı).
-  - Teste iki bayrak eklenir (S7), satırlar değişmez:
+  - Yeni teste iki bayrak eklenir (S7). Sabit testin bayrakları değiştirilmez.
         sayi_degismis   : kaynak ve hedefteki sayılar farklı
         eski_yeni_temiz : eski_yeni_kanun satırı ve sayısı değişmemiş. "tam" rapor tüm eski_yeni_kanun
                           satırlarını, "temiz" rapor yalnızca eski_yeni_temiz satırlarını kullanır.
@@ -50,6 +50,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from korunan_testler import cakisma, korunan  # noqa: E402
 from guvenli_yaz import YARDIM, csv_yaz, yaz  # noqa: E402
 from sade_filtreler import icerik_korunumu, kopya_orani, sayilar  # noqa: E402
 
@@ -138,7 +139,8 @@ def main() -> None:
     df["kume"] = df["grup"].map(kume)
 
     eski_test_yolu = os.path.join(OUT_DIR, "test_gercek.csv")
-    if os.path.exists(eski_test_yolu) and not args.testi_yenile:
+    testi_koru = os.path.exists(eski_test_yolu) and not args.testi_yenile
+    if testi_koru:
         # Turlar arası adil kıyas için test sabit: önceki testteki maddeler testte kalır, başka madde test olmaz
         eski_test = pd.read_csv(eski_test_yolu)
         test = eski_test
@@ -149,6 +151,16 @@ def main() -> None:
     else:
         test = pd.concat([df[df["kume"] == "test"].assign(test_turu="eski_yeni_kanun")[KOLONLAR + ["test_turu"]],
                           altin], ignore_index=True)
+    # Eski madde tek başına yeterli değil. Birden çok madde aynı yeni hükme hizalanabilir.
+    yasak = korunan(OUT_DIR, gercek=test)
+    if args.testi_yenile and os.path.exists(eski_test_yolu):
+        yasak.append(pd.read_csv(eski_test_yolu, keep_default_na=False))
+    df = df.loc[~cakisma(df, yasak)].copy()
+    ayrilan = [df[df.kume == "dogrulama"]]
+    dogrulama_yolu = os.path.join(OUT_DIR, "dogrulama_gercek.csv")
+    if args.egitim_cikti and os.path.exists(dogrulama_yolu):
+        ayrilan.append(pd.read_csv(dogrulama_yolu, keep_default_na=False))
+    df = df.loc[~(df.kume.eq("egitim") & cakisma(df, ayrilan))]
     test_kaynak = set(test["original"])
     egitim = filtrele(df[(df["kume"] == "egitim") & ~df["original"].isin(test_kaynak)], "Eğitim",
                       args.max_kopya, args.min_icerik)
@@ -168,7 +180,8 @@ def main() -> None:
     egitim = egitim[KOLONLAR].assign(kaynak_turu=KAYNAK_TURU)
     dogrulama = filtrele(df[(df["kume"] == "dogrulama") & ~df["original"].isin(test_kaynak)], "Doğrulama",
                          args.max_kopya, args.min_icerik)[KOLONLAR].assign(kaynak_turu=KAYNAK_TURU)
-    test = sayi_bayraklari(test.drop(columns=["sayi_degismis", "eski_yeni_temiz"], errors="ignore"))
+    if not testi_koru:
+        test = sayi_bayraklari(test)
 
     if set(egitim["original"]) & test_kaynak:
         raise SystemExit("Test ve eğitim kümeleri çakışıyor!")
@@ -182,13 +195,16 @@ def main() -> None:
 
     csv_yaz(egitim, os.path.join(OUT_DIR, "egitim_gercek.csv"), args.yenile)
     csv_yaz(dogrulama, os.path.join(OUT_DIR, "dogrulama_gercek.csv"), args.yenile)
-    csv_yaz(test, os.path.join(OUT_DIR, "test_gercek.csv"), args.yenile)
+    if not testi_koru:
+        csv_yaz(test, eski_test_yolu, args.yenile)
     yaz(os.path.join(OUT_DIR, "test_haric_tutulacak.txt"), "\n".join(test["original"]).encode("utf-8"), args.yenile)
 
     print(f"Eğitim    : {len(egitim)} çift -> data/processed/egitim_gercek.csv")
     print(f"Doğrulama : {len(dogrulama)} çift -> data/processed/dogrulama_gercek.csv")
     print(f"Test      : {len(test)} çift -> data/processed/test_gercek.csv")
     print(test["test_turu"].value_counts().to_string())
+    if not {"sayi_degismis", "eski_yeni_temiz"}.issubset(test):
+        return
     ey = test[test["test_turu"] == "eski_yeni_kanun"]
     print(f"eski_yeni_kanun: tam {len(ey)}, temiz {int(ey['eski_yeni_temiz'].sum())} "
           f"(sayısı değişen {int(ey['sayi_degismis'].sum())} çift temiz raporda yok)")

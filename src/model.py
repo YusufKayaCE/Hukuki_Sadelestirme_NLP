@@ -138,6 +138,7 @@ def nli_uyarisi(kaynak: str, cikti: str) -> List[str]:
             return ["karşılaştırma modeli iki cümleyi farklı anlamda buldu"]
     except Exception as hata:
         logger.warning("Anlam karşılaştırması yapılamadı: %s", hata)
+        return ["NLI karşılaştırması tamamlanamadı"]
     return []
 
 
@@ -169,6 +170,11 @@ class _Uretim:
     ham: str
     neden: str = ""
     yeniden: bool = False
+    ilk_ham: Optional[str] = None
+
+    @property
+    def ilk(self):
+        return self.ham if self.ilk_ham is None else self.ilk_ham
 
 
 def _mt5_yukleme_ayari(yol):
@@ -353,8 +359,9 @@ class LegalTextSimplifier:
             neden = " | ".join(_uretim.riskler(kaynak, ham, eos))
             if not neden:
                 neden = anlam_denetimi(kaynak, yazimi_koru(kaynak, ham))
+            ilk = ham
             ham = yazimi_koru(kaynak, ham)
-            sonuc.append(_Uretim(kaynak if neden else _koruma.etiketleri_koru(kaynak, ham), ham, neden))
+            sonuc.append(_Uretim(kaynak if neden else _koruma.etiketleri_koru(kaynak, ham), ham, neden, ilk_ham=ilk))
         return sonuc
 
     def simplify_batch(self, texts: List[str], batch_size: int = 8, *, _detay=False, **kwargs: Any):
@@ -406,6 +413,7 @@ class LegalTextSimplifier:
                             result[j].yeniden = True
                             if not aday.neden and not anlam_denetimi(metinler[j],aday.metin) and not anlam_uyarilari(metinler[j],aday.metin):
                                 aday.yeniden = True
+                                aday.ilk_ham = result[j].ilk
                                 result[j] = aday
                     except Exception as hata:
                         logger.warning("İkinci üretim yapılamadı, riskli kaynaklar korunuyor: %s", hata)
@@ -446,9 +454,10 @@ class LegalTextSimplifier:
                     metin = onek+kaynak
                 else:
                     metin = _koruma.etiketleri_koru(onek+kaynak, metin)
-            sonuc[i].append(_Uretim(metin,onek+aday.ham,neden,aday.yeniden))
+            sonuc[i].append(_Uretim(metin,onek+aday.ham,neden,aday.yeniden, onek+aday.ilk if aday.ilk else ""))
         tumu = [_Uretim(" ".join(x.metin for x in satir), " ".join(x.ham for x in satir),
-                       " | ".join(x.neden for x in satir if x.neden), any(x.yeniden for x in satir))
+                       " | ".join(x.neden for x in satir if x.neden), any(x.yeniden for x in satir),
+                       " ".join(x.ilk for x in satir).strip())
                 for satir in sonuc]
         return tumu if _detay else [x.metin for x in tumu]
 
@@ -514,11 +523,13 @@ class HybridSimplifier:
                 - 'original_sentences', 'simplified_sentences': birimler (List[str])
                 - 'separators': i. birimden önce gelen boşluk/satır sonu (List[str])
                 - 'readability_before', 'readability_after': Ateşman puanı (float)
-                - 'sentence_details': Birim başına {original, model_output, output, status, reason, dropped, warnings};
+                - 'sentence_details': Birim başına {original, first_model_output, model_output, output, status, reason, dropped, warnings};
                   status: 'sade' | 'ayni' | 'korundu' (anlam denetimi çıktıyı reddetti) | 'sozluk';
                   warnings: sunulan çıktıda kip, kapsam, terim, taraf ve NLI bazında olası kayıplar;
                   dropped: çıktıda karşılığı olmadan silinen 3+ sözcüklük ifadeler (uyarı)
         """
+        if batch_size < 1:
+            raise ValueError("batch_size pozitif olmalıdır")
         ham = onar(text or "").strip()
         araliklar = _hukum_araliklari(ham)
         ozgun = [ham[a:b] for a, b in araliklar]
@@ -552,7 +563,11 @@ class HybridSimplifier:
                 if son_koruma:
                     yeni = _son_koruma.denetle(yeni)
                 if alternatif:
-                    yeni = _alternatif.uygula(yeni)
+                    son = i + len(parti)
+                    yeni = _alternatif.uygula(
+                        yeni, onceki=_tek_satir(ozgun[i-1]) if i else "",
+                        sonraki=_tek_satir(ozgun[son]) if son < len(ozgun) else "",
+                    )
                 for d in yeni if nli else ():
                     if d["status"] == "sade" and not d.get("alternatif"):
                         fark = nli_uyarisi(d["original"], d["output"])
@@ -587,7 +602,7 @@ class HybridSimplifier:
             durum = "korundu" if neden else "ayni" if x.metin.strip() == kaynak.strip() else "sade"
             son = kaynak if neden else x.metin
             details.append({"original": kaynak, "model_output": x.ham, "output": son, "status": durum, "reason": neden,
-                            "yeniden_uretildi": x.yeniden,
+                            "first_model_output": x.ilk, "yeniden_uretildi": x.yeniden,
                             "warnings": anlam_uyarilari(kaynak, son) if durum == "sade" else {},
                             "dropped": dusen_ifadeler(kaynak, son) if durum == "sade" else []})
         return details

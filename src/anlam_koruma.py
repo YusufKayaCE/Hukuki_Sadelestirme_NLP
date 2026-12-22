@@ -444,9 +444,9 @@ def _atif_riskleri(k,h):
 
 _TARAF_ADI = r"(?:işçi|işveren|alıcı|satıcı|davacı|davalı|sanık|mağdur|avukat|çocuk|üye|kiracı|tüketici|borçlu|alacaklı)"
 _HARIC = re.compile(rf"\b({_TARAF_ADI})(?:lar|ler)?(?:ın|in|un|ün|nın|nin)? (?:hariç|dışında|müstesna)\b")
-_OLUMSUZ_FIIL = re.compile(r"\b(\w{2,}?)(?:madı|medi|mayacak|meyecek|mıyor|miyor|muyor|müyor|maz|mez)(?:lar|ler)?\b")
-_CIFT_OLUMSUZ = re.compile(r"\b\w+(?:madıkça|medikçe)\b.*\b\w+m[ae]z(?:lar|ler)?\b")
-_TEK_KOSUL = re.compile(r"\b(?:ancak|yalnız(?:ca)?|sadece)\b.*\b(?:\w+(?:[rzy]s[ae])|h[âa]linde|koşuluyla|şartıyla|takdirde)\b")
+_OLUMSUZ_FIIL = re.compile(r"\b(\w{2,}?)(?:madı|medi|(?:mayacak|meyecek)(?:tır|tir)?|mıyor|miyor|muyor|müyor|maz|mez)(?:lar|ler)?\b")
+_KISIT = {"ancak", "yalnızca", "yalnız", "sadece"}
+_KOSUL = re.compile(r"\b(?:ancak|yalnız(?:ca)?|sadece)\b.*\b(?:\w+(?:[rzy]s[ae])|h[âa]linde|koşuluyla|şartıyla|takdirde)\b")
 _KOSUL = re.compile(r"\b(?:şartıyla|koşuluyla|kaydıyla|şartı ile|koşulu ile|şarttır|şartı aranır)\b")
 _KOSUL_KARSILIGI = re.compile(r"\b(?:gerekir|gereklidir|h[aâ]linde|durumunda|takdirde|ise|ancak|saklı kal\w*|\w+(?:sa|se))\b")
 _CEZA_DEGISIM = {
@@ -456,9 +456,29 @@ _CEZA_DEGISIM = {
 
 
 def _cift_olumsuz_acildi(k, h):
-    """"Yazılı yapılmadıkça geçerli olmaz" ile "yalnızca yazılı yapılırsa geçerli olur" aynı hükümdür."""
-    return bool(len(_CIFT_OLUMSUZ.findall(k)) == 1 and _TEK_KOSUL.search(h) and not _TEK_KOSUL.search(k)
-                and olumsuz(k) == 2 and olumsuz(h) == 0)
+    """Yalnız aynı koşul ve sonuçla kurulan 'ancak ...-rsa ...-r' dönüşümünü tanı."""
+    if olumsuz(k) != 2 or olumsuz(h) != 0:
+        return False
+
+    def sozcukler(s):
+        return re.findall(r"\w+|[^\w\s]", re.sub(r"\byazılı (şekilde|biçimde)\b", "yazılı", s).rstrip("."))
+
+    kaynak, hedef = sozcukler(k), sozcukler(h)
+    sinir = [i for i, w in enumerate(hedef) if w in _KISIT]
+    if len(sinir) != 1 or _KISIT.intersection(kaynak) or len(hedef) != len(kaynak) + 1:
+        return False
+    hedef.pop(sinir[0])
+    kosul = [i for i, w in enumerate(kaynak) if w.endswith(("madıkça", "medikçe"))]
+    if len(kosul) != 1 or sinir[0] > kosul[0] or kosul[0] >= len(kaynak) - 1:
+        return False
+    i = kosul[0]
+    kok = re.sub(r"(madıkça|medikçe)$", "", kaynak[i])
+    sonuc = re.fullmatch(r"(\w+?)m[ae]z(lar|ler)?", kaynak[-1])
+    if not kok or not sonuc or not re.fullmatch(re.escape(kok) + r"[aeıiuü]?rs[ae]", hedef[i]):
+        return False
+    if not re.fullmatch(sonuc[1] + r"[aeıiuü]?r" + (sonuc[2] or ""), hedef[-1]):
+        return False
+    return kaynak[:i] == hedef[:i] and kaynak[i+1:-1] == hedef[i+1:-1]
 
 
 def olumsuzluk_degisti(kaynak, cikti):
@@ -569,7 +589,7 @@ def _olumsuzluk_ters(k, h):
             continue
         # "yapılamaz" için kök "yapıl"dır: yeterlik ekini de at.
         kokler = kok + (f"|{kok[:-1]}" if len(kok) > 3 and kok[-1] in "ae" else "")
-        if re.search(rf"\b(?:{kokler})(?:dı|di|du|dü|tı|ti|tu|tü|y?acak|y?ecek|[ıiuü]?yor|[aeıiuü]?r)(?:lar|ler)?\b", h):
+        if re.search(rf"\b(?:{kokler})(?:dı|di|du|dü|tı|ti|tu|tü|y?(?:acak|ecek)(?:tır|tir)?|[ıiuü]?yor|[aeıiuü]?r)(?:lar|ler)?\b", h):
             if kok not in {m[1] for m in _OLUMSUZ_FIIL.finditer(h)}:
                 return True
     return False

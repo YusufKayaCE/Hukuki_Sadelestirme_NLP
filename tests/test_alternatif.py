@@ -76,11 +76,12 @@ def test_uygulama(monkeypatch):
     assert sadelestir(A)==eski
 
 
-def test_komsu_cumleyle_celisen_alternatif_kullanilmaz(monkeypatch):
+@pytest.mark.parametrize("boyut", [1, 8])
+@pytest.mark.parametrize("a", [A+" Karar kesindir.", "Karar kesindir. "+A])
+def test_komsu_cumleyle_celisen_alternatif_kullanilmaz(monkeypatch, boyut, a):
     # Tek başına doğru görünen değişiklik, sonraki cümleyle birlikte ölçülünce reddedilir.
     monkeypatch.setattr(alt,"yerel_nli",lambda:lambda a,b: (0,0,1,1) if a!=A else olumlu(a,b))
-    a=A+" Karar kesindir."
-    assert sadelestir(a)["simplified_text"]==a
+    assert sadelestir(a, batch_size=boyut)["simplified_text"]==a
 
 
 def test_paragrafli_ve_baska_cumlesi_sadelesmis_metinde_de_calisir(monkeypatch):
@@ -96,3 +97,16 @@ def test_paragrafli_ve_baska_cumlesi_sadelesmis_metinde_de_calisir(monkeypatch):
 
 def test_yararsiz_esleme_yok():
     assert not list(alt.adaylar("Kiraya ilişkin hükümler uygulanır."))
+
+
+def test_komsu_nli_gecersizse_kaynak_korunur(monkeypatch):
+    monkeypatch.setattr(alt, "yerel_nli", lambda: lambda a,b: (float("nan"),1,0,0) if a != A else olumlu(a,b))
+    kaynak = A + " Karar kesindir."
+    assert sadelestir(kaynak, batch_size=1)["simplified_text"] == kaynak
+
+
+def test_nli_calisma_hatasi_sessiz_gecilmez(monkeypatch):
+    from src import model
+    monkeypatch.setattr(model._nli, "durum", lambda: "")
+    monkeypatch.setattr(model._nli, "yerel_nli", lambda: lambda a,b: 1/0)
+    assert "tamamlanamadı" in model.nli_uyarisi(A,B)[0]

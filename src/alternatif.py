@@ -97,7 +97,7 @@ def sec(kaynak, olc=None, ek=False):
     uygun = []
     from .son_koruma import riskler
     for metin, degisim in (adaylar(kaynak,True) if ek else adaylar(kaynak)):
-        if ek and riskler(kaynak,metin):
+        if riskler(kaynak,metin):
             continue
         if anlam_denetimi(kaynak,metin) or anlam_uyarilari(kaynak,metin):
             continue
@@ -115,7 +115,7 @@ def sec(kaynak, olc=None, ek=False):
     return max(uygun,default=None)
 
 
-def uygula(detaylar, olc=None):
+def uygula(detaylar, olc=None, *, onceki="", sonraki=""):
     """Aynen kalan her cümle için, NLI ve kurallardan geçen bir alternatif varsa onu kullan.
 
     Değişen cümle komşularıyla birlikte bir kez daha ölçülür: tek başına doğru görünen değişiklik, önceki cümlenin
@@ -132,9 +132,15 @@ def uygula(detaylar, olc=None):
             _, metin, degisim = aday
             once = [d["original"] for d in detaylar[max(0, n-1):n]]
             sonra = [d["original"] for d in detaylar[n+1:n+2]]
+            if not once and onceki:
+                once = [onceki]
+            if not sonra and sonraki:
+                sonra = [sonraki]
             if once or sonra:
                 a, b = (" ".join(once + [s] + sonra) for s in (x["original"], metin))
                 p = (olc or yerel_nli())(a, b)
+                if len(p) != 4 or not all(0 <= v <= 1 for v in p):
+                    continue
                 if min(p[:2]) < .60 or max(p[2:]) >= .10 or satir(a, b, p)["kritik"]:
                     continue
             sonuc[n] = dict(x, output=metin, status="sade", alternatif=degisim,

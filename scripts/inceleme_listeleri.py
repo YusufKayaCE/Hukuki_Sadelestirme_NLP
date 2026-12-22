@@ -97,8 +97,16 @@ def tek_hakem_ornegi() -> pd.DataFrame:
     return e.assign(hata="", aciklama="")[["id", "kanun", "madde", "original", "simplified", "hata", "aciklama"]]
 
 
-def rapor(yol) -> tuple:
+def rapor(yol, *, ornek=None) -> tuple:
     d = pd.read_csv(yol, encoding="utf-8-sig", sep=None, engine="python", keep_default_na=False, dtype=str)
+    if d.empty or "hata" not in d:
+        raise SystemExit("Boş örnek veya eksik hata sütunu.")
+    if ornek is not None:
+        alanlar = ["id", "kanun", "madde", "original", "simplified"]
+        if not set(alanlar).issubset(d) or not d.id.is_unique or not (
+            d[alanlar].set_index("id").sort_index().equals(ornek[alanlar].set_index("id").sort_index())
+        ):
+            raise SystemExit("Örnek eksik, yinelenmiş veya kaynak veri ile eşleşmiyor.")
     k = d["hata"].map(_evet_hayir)
     if k.eq("").any():
         raise SystemExit(f"{int(k.eq('').sum())} satırda `hata` EVET/HAYIR değil.")
@@ -106,6 +114,8 @@ def rapor(yol) -> tuple:
     alt, ust = wilson_araligi(n, len(k))
     print(f"Hata: {n}/{len(k)} (%{100 * n / len(k):.1f}; %95 aralık %{100 * alt:.1f}-%{100 * ust:.1f})")
     print("Sınır aşıldı: bu grup eğitimden ayrılmalı." if n / len(k) > MAX_HATA_ORANI else "Sınır (%5) aşılmadı.")
+    if alt <= MAX_HATA_ORANI <= ust:
+        print("Güven aralığı %5 eşiğini içeriyor. Grubun gerçek hata oranı eşik altında da üstünde de olabilir.")
     return n, len(k)
 
 
@@ -113,7 +123,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rapor", action="store_true")
     if ap.parse_args().rapor:
-        rapor(CIKTI / "tek_hakem_ornek.csv")
+        rapor(CIKTI / "tek_hakem_ornek.csv", ornek=tek_hakem_ornegi())
     else:
         for ad, df in (("hukukcu_listesi.csv", hukukcu_listesi()), ("tek_hakem_ornek.csv", tek_hakem_ornegi())):
             csv_yaz(df, CIKTI / ad, encoding="utf-8-sig")
