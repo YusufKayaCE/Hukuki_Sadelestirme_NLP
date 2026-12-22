@@ -3,19 +3,20 @@
 - Girdi: data/processed/harici/harici_zincir.csv (kabul=True satırlar; scripts/harici_zincir.py).
 - Doğrulama: yeni çiftlerin ~%10'u, en az 300 çift (spec S8 `val_modern`), madde düzeyinde (aynı kanun+madde hep
   aynı kümede) `dogrulama`.
-- Test güvencesi: test_modern_insan / test_gercek ile aynı kaynak cümle ya da insan testindeki madde atılır.
+- Test güvencesi: korunan_testler.py listesindeki bir testle aynı kaynak cümle ya da aynı madde atılır.
 - --taban: isteğe bağlı eski sentetik dosya. Kümesi korunur; yinelenen kaynak cümlede dış üretim çifti tutulur;
   tabanda geçen bir maddenin yeni çiftleri tabanın kümesini alır (madde sızıntısı olmasın).
   Not: sentetik_modern_sade_v3_ek.csv kalite denetiminden kaldı (%8,5 hata, S19 eşiği %5); varsayılan taban yok.
 - Mevcut sentetik_modern_sade.csv üzerine yazılmadan önce bir kez yedeklenir (yedek varsa yedeğe dokunulmaz).
 """
 import argparse
-import shutil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from guvenli_yaz import YARDIM, csv_yaz
+from korunan_testler import korunan, maddeler as korunan_maddeler
 from sade_filtreler import atesman, kopya_orani
 
 KOK = Path(__file__).resolve().parent.parent
@@ -45,8 +46,7 @@ def test_disi(df, testler):
     maddeler = set()
     for t in testler:
         cumleler |= set(t["original"].astype(str).str.strip())
-        if {"kanun", "madde"} <= set(t.columns):
-            maddeler |= set(madde_anahtari(t))
+        maddeler |= {f"{k}/{m}" for k, m in korunan_maddeler(t)}
     at = df["original"].isin(cumleler) | madde_anahtari(df).isin(maddeler)
     return df[~at], int(at.sum())
 
@@ -101,19 +101,15 @@ def main():
     ap.add_argument("--en-az-dogrulama", type=int, default=300)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--cikti", default="sentetik_modern_sade.csv")
+    ap.add_argument("--yenile", action="store_true", help=YARDIM)
     a = ap.parse_args()
     zincir = pd.read_csv(P / "harici" / "harici_zincir.csv", keep_default_na=False)
-    testler = [pd.read_csv(P / f, keep_default_na=False) for f in ("test_modern_insan.csv", "test_gercek.csv")]
+    testler = korunan()
     taban = pd.read_csv(P / a.taban, keep_default_na=False) if a.taban else None
     son, rapor = birlestir(zincir, testler, taban, a.dogrulama_orani, a.seed, a.en_az_dogrulama)
     cikti = P / a.cikti
-    if cikti.exists():
-        yedek = cikti.with_name(f"{cikti.stem}_yedek_{len(pd.read_csv(cikti))}.csv")
-        if not yedek.exists():
-            shutil.copy2(cikti, yedek)
-            print(f"Yedeklendi: {yedek.relative_to(KOK)}")
-    son.to_csv(cikti, index=False)
-    print(f"Yazıldı: {cikti.relative_to(KOK)}  {len(son)} çift  {son['kume'].value_counts().to_dict()}")
+    yeni = csv_yaz(son, cikti, a.yenile)
+    print(f"{'Yazıldı' if yeni else 'Değişiklik yok'}: {cikti.relative_to(KOK)}  {len(son)} çift  {son['kume'].value_counts().to_dict()}")
     print(f"  kaynak: {son['source'].value_counts().to_dict()}")
     print(f"  {rapor}")
     print(f"  madde: eğitim {madde_anahtari(son[son['kume'] == 'egitim']).nunique()}, "

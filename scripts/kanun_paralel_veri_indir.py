@@ -57,6 +57,8 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from guvenli_yaz import YARDIM, csv_yaz  # noqa: E402
 from src.metrics import atesman_readability  # noqa: E402
 
 EXT_DIR = os.path.join(ROOT, "data", "external", "kanunlar")
@@ -526,17 +528,28 @@ def kalite_filtresi(df: pd.DataFrame, min_kazanc: Optional[float]) -> pd.DataFra
     return df[maske].drop(columns=["neredeyse_ayni"])
 
 
+def cikti_yollari(sadece: Optional[str]) -> Tuple[str, str]:
+    """Tek kanun seçilince ana dosyalar değişmez; ad sonuna kanun çifti eklenir."""
+    if not sadece:
+        return OUT_CSV, REVIEW_CSV
+    if sadece not in {f"{k['eski']}-{k['yeni']}" for k in KANUN_CIFTLERI}:
+        raise SystemExit(f"Bilinmeyen kanun çifti: {sadece}")
+    return tuple(y.replace(".csv", f"_{sadece}.csv") for y in (OUT_CSV, REVIEW_CSV))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--esik", type=float, default=None,
                     help="Tüm kanunlar için cümle benzerlik eşiği (varsayılan: kanuna özel değerler)")
     ap.add_argument("--min-kazanc", type=float, default=None,
                     help="İsteğe bağlı: Ateşman(yeni) - Ateşman(eski) en az bu kadar olsun (varsayılan: kapalı)")
-    ap.add_argument("--sadece", default=None, help="Ör. 818-6098 (yalnızca bu kanun çifti)")
+    ap.add_argument("--sadece", default=None,
+                    help="Ör. 818-6098 (yalnızca bu kanun çifti; sonuç ayrı dosyaya yazılır)")
+    ap.add_argument("--yenile", action="store_true", help=YARDIM)
     args = ap.parse_args()
+    out_csv, review_csv = cikti_yollari(args.sadece)
 
     os.makedirs(EXT_DIR, exist_ok=True)
-    os.makedirs(os.path.dirname(OUT_CSV), exist_ok=True)
 
     tum, tum_inceleme, eksikler = [], [], []
     for k in KANUN_CIFTLERI:
@@ -570,17 +583,17 @@ def main() -> None:
     if not tum or all(d.empty for d in tum):
         raise SystemExit("Hiç çift üretilemedi. Yukarıdaki 'Elle eklemek için' adımlarını uygulayıp tekrar çalıştırın.")
     out = pd.concat(tum, ignore_index=True).drop_duplicates(subset=["original"])
-    out.to_csv(OUT_CSV, index=False, encoding="utf-8")
-    pd.concat(tum_inceleme, ignore_index=True).to_csv(REVIEW_CSV, index=False, encoding="utf-8")
+    csv_yaz(out, out_csv, args.yenile)
+    csv_yaz(pd.concat(tum_inceleme, ignore_index=True), review_csv, args.yenile)
 
     print("\n" + "=" * 60)
-    print(f"[KAYDEDİLDİ] {OUT_CSV}: {len(out)} çift")
+    print(f"[KAYDEDİLDİ] {out_csv}: {len(out)} çift")
     print(out.groupby("kanun_cifti").size().to_string())
     print(f"Eski terim sayısı ort. (eski -> yeni): {out['arkaik_kaynak'].mean():.2f} -> {out['arkaik_hedef'].mean():.2f}")
     print("\nRastgele 5 örnek:")
     for _, r in out.sample(min(5, len(out)), random_state=1).iterrows():
         print(f"  ESKİ: {r['original']}\n  YENİ: {r['simplified']}  (benzerlik {r['benzerlik']})\n")
-    print(f"Eşiğin hemen altındakiler (elle bakmak için): {REVIEW_CSV}")
+    print(f"Eşiğin hemen altındakiler (elle bakmak için): {review_csv}")
     if eksikler:
         print(f"\nAtlanan kanunlar: {eksikler}. Elle ekleyip tekrar çalıştırırsanız veri büyür.")
 

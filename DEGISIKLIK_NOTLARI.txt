@@ -1,4 +1,15 @@
-﻿TÜRKÇE HUKUKİ METİN SADELEŞTİRME
+﻿GÜNCEL DURUM | 22 Aralık 2026
+- Etkin model hukuki_model_e3. İnsan değerlendirmesinde üç hedeften yalnız dil hedefini geçti.
+- E5 eğitilmedi. Güncel paket data/processed/e5_aday/deney_v6, Drive klasör adı e5_deney_v9. Drive'a yüklenmedi.
+- Son yapılanlar bu dosyanın sonunda, 37. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
+- 35. ve 36. aşamanın başındaki işaretsiz listeler iş planıdır. Yapılanlar aynı aşamaların ikinci bölümünde
+  işaretlidir.
+- Aşağıdaki metin tarihsel kayıttır, değiştirilmedi. Betik yolları o günkü yerlerdir. E5 betiklerinin çoğu artık
+  arsiv/e5 altındadır.
+
+======================================================================
+
+TÜRKÇE HUKUKİ METİN SADELEŞTİRME
 Değişiklik defteri | 17 Aralık 2026
 
 Kapsam
@@ -1790,3 +1801,42 @@ Dosyalar ve SHA-256
   data/processed/e5_aday/deney_v5/tur4.txt 1CEE9CEDF03E047B03A61F0AC648BF88CCE4580534B0AF6445E4E669E0942EBE
   data/processed/e5_aday/deney_v5/tur5.txt 5DF449EA923B7A54B1DF104899BA440AEE53D337E34DB8DF4CD01A601C9AFD17
   data/processed/e5_aday/deney_v5/yeni.csv 22E29F61DE130E6C54BAD29E6AE51A262921341D5E3494E1597F155C4A0A6FFE
+
+37. AŞAMA — 22.12.2026 — Proje incelemesindeki 53 maddenin uygulanması
+
+Maddelerin açıklaması INCELEME_BULGULARI.txt dosyasındadır. Başlangıç durumu git'te db4cbc5 kaydıdır. Sonrası henüz
+kaydedilmedi (commit yok). Model ağırlıkları, mühürlü testler, kalite denetimi dosyaları ve eğitim verisi değişmedi.
+
+Yapılanlar
+[x] 1-5, 26, 27  Belge yükleme, eksik paketler, cümle bölme ve belge okuma düzeltildi. Kullanıcının paragrafları,
+    tırnakları, m² ve ½ yazımı korunuyor. "MADDE 49-" gibi başlıklar modele verilmiyor, çıktıya aynen ekleniyor. Gerçek
+    model denemesinde başlık düşüyor ve cümle bu yüzden boşa reddediliyordu.
+[x] 3, 10-13, 15-17  Olumsuzluk dönmesi, sayı/süre/taraf/istisna değişiklikleri ve bozuk Türkçe için kurallar eklendi.
+    Boşa retler azaltıldı. Koruma katmanı yüklenemezse uygulama durur, sessizce korumasız çalışmaz. NLI uyarısı
+    arayüze bağlandı, model yoksa nedeni yazılıyor.
+[x] 6, 18-25  app.py baştan düzenlendi: eski sonuç uyarısı, ilerleme, kalan süre, Durdur, kısmi sonuç, güvenilir
+    değerlendirme kaydı, model kimliği, yalnız yerel erişim.
+[x] 7, 31, 35  veri_topla.bat, run_data_collection.py, src/data_collector.py ve kullanılmayan kod kaldırıldı. 17 çift
+    değişmeden src/altin_ciftler.py dosyasına taşındı. data/raw verisi duruyor.
+[x] 8, 43  Betikler farklı bir eski çıktının üzerine yazmıyor (scripts/guvenli_yaz.py).
+[x] 9  Yerel git deposu açıldı.
+[x] 28, 30, 32-34  Sözlük eşleşmeleri, tek Ateşman hesabı, model yükleme, grup hatası ve uzunluk sınırı düzeltildi.
+[x] 37  Değişiklik gerekmedi. E5 defteri modeli zaten yalnız 300 modern çiftle seçiyor. Bunu denetleyen test eklendi.
+[x] 40, 41  Değerlendirme betiği etkin modeli ölçüyor. Yedi korunan testin maddeleri yeni eğitim verisine giremiyor.
+[x] 44-48  Bitmiş E5 betikleri ve eski defterler arsiv/ altına alındı. pytest kökten çalışıyor. Sürüm dosyaları yazıldı.
+[x] 50-53  README, HANDOFF, spec başlığı ve bu defterin başı güncellendi. Dış kaynakların lisansları README'de.
+
+Hazırlananlar, karar kullanıcıda ya da hukukçuda
+[ ] 14  E5 pilotu ve eğitimi. Paket güncel kurallarla üretildi (deney_v6). Eğitim ve Drive yüklemesi yapılmadı.
+[ ] 29, 36, 39  data/processed/inceleme_listeleri/hukukcu_listesi.csv: 201 satır, 41'i öncelikli.
+[ ] 38  data/processed/inceleme_listeleri/tek_hakem_ornek.csv: 777 zayıf onaylı çiftten 100'ü. Elle işaretlenecek.
+[ ] 42  Ayrılmış 199 çift ölçülmedi. Yalnız bir kez ölçülebilir.
+[ ] 49  hukuki_model (16 GB), mv, rap_video_0053-0116.mp4, audio_in, _yedek_20261117. Hiçbirine dokunulmadı.
+[ ] 53  Projenin kendi lisansı.
+
+Bilinen sınırlar
+- "Ödemekten kaçındı" → "ödemedi" gibi doğru bir sadeleştirme hâlâ reddediliyor. Bilerek bırakıldı.
+- NLI doğru cümlelerde de uyarabiliyor: "ispat yükü altındadır" → "kanıtlamak zorundadır".
+- sade_veri_hazirla.py varsayılan ayarla var olan dosyalardan 12 farklı eğitim çifti ve 137 yerine 138 doğrulama çifti
+  üretiyor. Eski kod da aynısını yapıyordu, nedeni bulunmadı. Betik artık dosyayı ezmeden duruyor.
+- Yeni kurallarla insan değerlendirmesi yapılmadı.

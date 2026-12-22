@@ -80,12 +80,10 @@ def test_korunan_cumle_ve_taraf_uyarisi_ayri_gosterilir():
     assert sonuc["simplified_text"] == liste + " O bedeli öder."
 
     at = AppTest.from_file("app.py", default_timeout=30)
-    for anahtar in ("simplified_text", "sentence_details"):
-        at.session_state[anahtar] = sonuc[anahtar]
-    at.session_state["is_fallback"] = False
+    at.session_state["sonuc"] = {**sonuc, "kaynak": "", "model": "deneme", "tamam": True, "metrics": None}
     at.run()
     assert not at.exception
     assert any("bent" in w.value and "özgün" in w.value for w in at.warning)
-    assert any("2. cümle" in w.value and "kiracı" in w.value for w in at.warning)
-    tablo = next(m.value for m in at.markdown if "<table class='fark-tablo'>" in m.value)
+    assert any("Cümle 2 ·" in w.value and "kiracı" in w.value for w in at.warning)
+    tablo = next(m.proto.body for m in at.get("html") if "<table class='fark-tablo'>" in m.proto.body)
     assert "bent" in tablo and "Taraf" in tablo and "kiracı" in tablo

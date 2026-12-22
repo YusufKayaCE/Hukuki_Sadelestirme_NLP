@@ -462,6 +462,12 @@
       "replace": false
     },
     {
+      "term": "hapis hakkı",
+      "plain": "borç ödenene kadar eşyayı elinde tutma hakkı",
+      "definition": "Alacaklının, borçluya ait olup elinde bulunan taşınır eşyayı veya kıymetli evrakı borç ödenene kadar geri vermeme hakkı (TMK 950).",
+      "category": "genel"
+    },
+    {
       "term": "adli para cezası",
       "plain": "mahkemenin kestiği para cezası",
       "definition": "Hükümlünün kanunda belirtilen esaslara göre devlet hazinesine belirli bir miktar para ödemesine yönelik ceza türü.",

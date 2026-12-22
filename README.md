@@ -1,107 +1,140 @@
-# Türkçe Hukuki Metin Sadeleştirme (Turkish Legal Text Simplification)
+# Türkçe Hukuki Metin Sadeleştirme
 
-> **v2 güncellemesi (17.11.2026):** Eski model (`hukuki_model/`) sözlük kurallarıyla üretilmiş verilerle
-> eğitildiği için metni gerçekten sadeleştirmiyordu (doğrulamada ROUGE-L 99 = kopyalama). Yeni model
-> yalnızca internetten çekilen **gerçek, insan yazımı** verilerle eğitilir; hiçbir hedef metin LLM ile üretilmez.
-> Değiştirilen dosyaların eski halleri `_yedek_20261117/` klasöründedir.
+Türkçe hukuki metni (özellikle günümüz kanun dilini) sade Türkçeye çeviren bir model, bu modelin çıktısını denetleyen
+kurallar ve yerel bir web arayüzü.
 
-## Hızlı başlangıç (v2)
+**Sonuç hukuki danışmanlık yerine geçmez.** Bağımsız insan değerlendirmesinde (100 cümle, 2 değerlendirici) etkin model
+üç hedeften yalnız birini tutturdu:
 
-```bash
-pip install -r requirements.txt
+| Ölçüt | Hedef | `hukuki_model_e3` | |
+|---|---|---|---|
+| Anlamı bozulan çıktı | en çok %10 | %20 | geçmedi |
+| Sadelik | en az 3/5 | 2,50 | geçmedi |
+| Dil | en az 2,5/3 | 2,58 | geçti |
 
-# 1) Gerçek paralel veri: eski kanun -> dili sadeleştirilmiş yeni kanun (818->6098, 765->5237, 6762->6102 ...)
-#    Kanun metinlerini indirir (WIPO Lex + Hugging Face; robots.txt'ye uyar), maddeleri ve cümleleri eşleştirir.
-python scripts/kanun_paralel_veri_indir.py
-#    Elle eklemek isterseniz: data/external/kanunlar/<kanun_no>.pdf veya .txt (ör. 743.pdf, 1086.pdf)
+Ayrıntı: `data/processed/degerlendirme_v3/SONUC_OZETI.md`. Koruma kuralları bu ölçümden sonra sıkılaştırıldı; yeni hâlinin
+insan ölçümü yapılmadı.
 
-# 2) Madde düzeyinde eğitim / doğrulama / test bölmesi (test kümesi eğitime asla girmez)
-python scripts/sade_veri_hazirla.py
-
-# 3) (İsteğe bağlı) Yargıtay karar -> hukukçu özeti çiftleri (ek görev)
-python scripts/gercek_veri_indir.py
-
-# 4) Colab'da eğit: notebooks/colab_egitim_sade_v2.ipynb
-#    Drive'a (MyDrive/hukuki_sadelestirme/) yüklenecekler: data/processed/egitim_gercek.csv,
-#    dogrulama_gercek.csv, test_gercek.csv (isteğe bağlı real_training_pairs.csv)
-#    Çıkan hukuki_model_v2/ klasörünü proje klasörüne koyun.
-
-# 5) Değerlendir (SARI, Ateşman, kopyalama oranı; eski modelle karşılaştırmak için --model hukuki_model)
-python scripts/modeli_degerlendir.py
-
-# 6) Arayüz (hukuki_model_v2 varsa otomatik onu kullanır)
-streamlit run app.py
-
-# Testler
-python -m pytest tests -q
-```
-
-### v2'de neler değişti
-- **Değerlendirme:** `src/metrics.py` içine SARI (`calculate_sari`, `corpus_sari`) eklendi. Referans
-  yokken ROUGE/BLEU artık kalite gibi gösterilmiyor; arayüz okunabilirlik, kopyalama oranı, uzunluk oranı
-  ve (isteğe bağlı) anlam korunumunu gösteriyor. Uydurma yedek metrikler kaldırıldı.
-- **Veri:** `scripts/kanun_paralel_veri_indir.py` eski ve yeni kanun metinlerini cümle düzeyinde
-  eşleştirir (benzerlik + madde eşleşmesi, karşılıklı en iyi eşleşme, eski terim sayısı azalmalı).
-  Test kümesi (`test_gercek.csv`) ayrılmış kanun maddeleri + projenin 17 altın çiftinden oluşur.
-- **Sözlük:** Ek almış terimler artık bozulmuyor (`kararında` → `yargı kararı` hatası giderildi),
-  günlük dilde bilinen kelimeler (karar, hapis, borçlu…) değiştirilmiyor, arayüzde terimler korunup
-  sade karşılığı `[...]` içinde ekleniyor. 53 eski/ağdalı terim eklendi (müstecir, muaccel, tereke…).
-- **Hız:** Cümleler tek tek değil toplu (batch) üretiliyor; `max_new_tokens` girdi uzunluğuna göre
-  sınırlanıyor; tekrar engelleme (`no_repeat_ngram_size=3`); GPU'da bf16; CPU'da isteğe bağlı int8
-  (`HUKUK_CPU_INT8=1`); BERTScore arayüzde varsayılan kapalı.
-- **Eğitim:** `notebooks/colab_egitim_sade_v2.ipynb` – cümle düzeyi sadeleştirme, en iyi model SARI
-  ile seçilir, erken durdurma, isteğe bağlı Yargıtay özet görevi (`özetle: ` ön eki) ile veri arttırımı.
-- Eski defterler (`colab_training`, `colab_egitim_gercek_veri`) referans için duruyor; yeni eğitimde kullanmayın.
-
-
-Bu proje, Türk hukuku metinlerinin (kanunlar, mahkeme kararları, sözleşmeler ve yönetmelikler) anlaşılabilirliğini artırmak ve otomatik metin sadeleştirme modellerini eğitip değerlendirmek amacıyla geliştirilmiş Türkçe NLP altyapısıdır.
-
-## Proje Yapısı
-
-```
-hukuki_metin_sadelestirme/
-│
-├── requirements.txt            # Python bağımlılıkları
-├── README.md                   # Proje dokümantasyonu
-│
-└── src/
-    ├── __init__.py             # Paket başlatıcı ve dışa aktarımlar
-    ├── preprocessor.py         # Hukuki metin ön işleme ve cümle bölme modülü
-    └── metrics.py              # Ateşman, ROUGE, BLEU, BERTScore değerlendirme modülü
-```
-
-## Modüller ve Özellikler
-
-### 1. `src/preprocessor.py`
-- `clean_text(text: str) -> str`: Fazla boşlukları temizler, Unicode NFKC normalizasyonu yapar ve yaygın Türkçe kodlama bozulmalarını (mojibake) düzeltir.
-- `split_sentences(text: str) -> list[str]`: Hukuki kısaltmaları (`m.`, `md.`, `f.`, `b.`, `TMK.`, `TCK.`, `CMK.`, `HMK.`, `İİK.`), madde/fıkra atıflarını (`m. 123/2`), tarihleri (`01.01.2024`) ve numaralı listeleri koruyarak Türkçe cümleleri ayrıştırır.
-- `split_long_sentences(text: str, max_words: int = 40) -> list[str]`: Aşırı uzun hukuki cümleleri noktalı virgül ve bağlaçlar (`bununla birlikte`, `bu nedenle`, `dolayısıyla`, `ancak`, `fakat`, `ve`, `veya`) üzerinden böler.
-- `extract_articles(text: str) -> list[dict]`: Kanun veya sözleşme metinlerinden madde numaralarını, başlıklarını ve içeriklerini yapısal sözlükler halinde çıkarır.
-- `normalize_legal_text(text: str) -> str`: Tüm ön işleme adımlarını birleştiren uçtan uca boru hattı.
-- `read_document(file_path: str) -> str`: PDF, DOCX ve TXT dosyalarını otomatik kodlama algılama ile okur.
-
-### 2. `src/metrics.py`
-- `count_syllables_turkish(word: str) -> int`: Türkçe sesbilimi kurallarına uygun hece sayımı. Sayıların okunuşunu, kısaltmaları ve alıntı sözcüklerdeki ardışık ünlüleri (hiatus) destekler.
-- `atesman_readability(text: str) -> dict`: Ender Ateşman (1997) Okunabilirlik İndeksini hesaplar ve zorluk derecesini belirler.
-- `calculate_rouge(reference: str, hypothesis: str) -> dict`: Harici bağımlılık gerektirmeden ROUGE-1, ROUGE-2 ve ROUGE-L skorlarını hesaplar.
-- `calculate_bleu(reference: str, hypothesis: str) -> dict`: Chen & Cherry yumuşatma ve Papineni kısalık cezası ile 1-4 gram BLEU hesaplar.
-- `calculate_bertscore(references: list[str], hypotheses: list[str], model_name: str) -> dict`: Türkçe BERT (`dbmdz/bert-base-turkish-cased`) ile anlamsal benzerlik ölçer.
-- `readability_improvement(original: str, simplified: str) -> dict`: İki metin arasındaki Ateşman skor farkını ve yüzdesel iyileşmeyi hesaplar.
-- `full_evaluation(original: str, simplified: str, reference: str = None) -> dict`: Tüm metrikleri bir arada sunan kapsamlı değerlendirme raporu.
-- `batch_evaluation(pairs: list[dict]) -> pd.DataFrame`: Çoklu metin çiftlerini toplu olarak değerlendirip pandas DataFrame olarak raporlar.
-
-## Gerçek (İnsan Yazımı) Eğitim Verisi
-
-`data/raw/training_pairs.csv` içindeki hedef metinlerin büyük kısmı sözlük kurallarıyla üretilmiştir
-(`pair_type = kural_tabanli`). Yalnızca insanların yazdığı çiftlerle eğitim için:
+## Kurulum ve çalıştırma
 
 ```bash
-python scripts/gercek_veri_indir.py
+pip install -r requirements.txt          # denenmiş kesin sürümler: requirements-kilit.txt
+streamlit run app.py                     # ya da calistir_arayuz.bat
+python -m pytest                         # testler
 ```
 
-Çıktı: `data/processed/real_training_pairs.csv` (~5.4K çift)
-- **Yargıtay karar özetleri** – [altaidevorg/turkish-yargitay-ruling-summarizations](https://huggingface.co/datasets/altaidevorg/turkish-yargitay-ruling-summarizations): kararın tam metni → hukukçuların yazdığı ÖZET. Lisans belirtilmemiştir; ticari kullanım öncesi kontrol edin.
-- **Altın standart kanun maddesi çiftleri** (17 adet, `src/data_collector.py`).
-- Ek olarak `data/external/hukuk_terimleri_sozlugu.csv` – [istaken/turkish-legal-terms-dictionary](https://huggingface.co/datasets/istaken/turkish-legal-terms-dictionary) (CC0) terim açıklamaları için indirilir.
+- Model klasörü `hukuki_model_e3/` proje kökünde durmalıdır. Büyük olduğu için git'e eklenmez.
+- Arayüz yalnız bu bilgisayardan açılır (`.streamlit/config.toml`).
+- İşlemcide bir cümle yaklaşık 2-6 saniye sürer. İlerleme ve durdurma düğmesi vardır.
+- Belge yükleme: PDF, DOCX, TXT, en çok 20 MB. Taranmış (yazısı resim olan) PDF okunmaz.
 
-`notebooks/colab_training.py` bu dosyayı otomatik olarak önceliklendirir.
+### Anlam karşılaştırma modeli
+
+İsteğe bağlı ikinci bir model (339 MB) özgün cümle ile sade cümleyi iki yönde karşılaştırır ve farklı bulursa uyarır.
+Uygulama bu modeli kendiliğinden indirmez; yoksa sonucun altında bunu yazar. Bir kez kurmak için:
+
+```python
+import shutil
+from huggingface_hub import hf_hub_download
+from src import nli
+
+nli.klasor().mkdir(parents=True, exist_ok=True)
+for ad in ("tokenizer.json", "onnx/model_quantized.onnx"):
+    yol = hf_hub_download("MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", ad, revision=nli.REV)
+    shutil.copy(yol, nli.klasor())
+```
+
+| Ortam değişkeni | Etkisi |
+|---|---|
+| `HUKUK_NLI_KLASORU` | Modelin aranacağı klasör (varsayılan `~/.cache/hukuk_e5_nli/<sürüm>`) |
+| `HUKUK_NLI=0` | Karşılaştırmayı kapatır |
+| `HUKUK_CPU_INT8=1` | İşlemcide modeli küçültülmüş sayılarla çalıştırır |
+| `HUKUK_DEGERLENDIRME_DOSYASI` | Arayüzdeki değerlendirme formunun yazacağı CSV |
+
+## Nasıl çalışır?
+
+1. **Bölme** (`src/preprocessor.py`): Metin cümlelere ayrılır. Paragraflar, tırnaklar, `m²` gibi yazımlar ve "MADDE 49-"
+   gibi başlıklar olduğu gibi kalır.
+2. **Üretim** (`src/model.py`): mT5-base tabanlı model her cümleyi yeniden yazar.
+3. **Koruma** (`src/anlam_koruma.py`, `uretim_koruma.py`, `sade_filtreler.py`): Sayı, süre, olumsuzluk, madde atfı, bent,
+   istisna, taraf ya da kip değişmişse öneri kullanılmaz, **özgün cümle kalır**. Tekrar eden ve yarım kalan üretimler de
+   reddedilir.
+4. **Alternatif** (`src/alternatif.py`): Reddedilen kimi cümleler için kaynaktan küçük, güvenli değişikliklerle ikinci bir
+   öneri kurulur.
+5. **Uyarı** (`src/son_koruma.py`, `src/nli.py`): Şüpheli ama kesin olmayan farklar kullanıcıya gösterilir; metin değişmez.
+
+Uyarı çıkmaması metnin doğru olduğunu göstermez. Model Osmanlıca ağırlıklı eski metinlerde ve mahkeme kararlarında
+zayıftır.
+
+Model yerine **sözlük modu** da seçilebilir: `data/legal_dictionary.json` içindeki 167 terimin yanına sade karşılığını ekler,
+cümleyi değiştirmez.
+
+## Veri nereden geliyor?
+
+Eğitim hedeflerinin çoğu **yapay zekâ üretimidir**, insan yazımı değildir. Kaynak cümleler gerçek kanun maddeleridir.
+
+| Dosya (`data/processed/`) | İçerik | Kim yazdı? |
+|---|---|---|
+| `sentetik_modern_sade.csv` | 2.695 günümüz kanunu → sade çift | Hedefler: yapay zekâ. Kurallar ve yapay zekâ hakemleri süzdü |
+| `egitim_gercek.csv` | 758 eski kanun → yeni kanun çifti | İki metin de kanun koyucunun |
+| `e5_aday/deney_v5/egitim.csv` | E5 için 3.090 çift | Hedefler: yapay zekâ. Kural, NLI ve metin incelemesi; hukukçu onayı yok |
+| `test_modern_insan.csv`, `test_modern_insan_v2.csv` | 128 ve 124 test çifti | Yapay zekâ taslağını proje sahibi düzeltip onayladı |
+| `test_eski_yeni_v2.csv`, `test_gercek.csv` | Eski → yeni kanun testleri | Kanun koyucu; `test_gercek` 17 "altın" çift de içerir |
+
+- E3 eğitiminde 2.395 yapay zekâ çifti ve 611 eski → yeni çift kullanıldı.
+- Test dosyaları mühürlüdür (`.sha256`) ve değiştirilmez. Test cümleleri `scripts/korunan_testler.py` ile eğitimden ayrılır.
+- `src/altin_ciftler.py` içindeki 17 "altın" çiftin bazıları anlamı değiştiriyor; hukukçu düzeltmesi bekliyor.
+- `data/raw/` ve `hukuki_model/` ilk dönemden kalmadır (sözlük kurallarıyla üretilmiş hedefler), yeni eğitimde kullanılmaz.
+
+## Klasörler
+
+| Yer | İçerik |
+|---|---|
+| `app.py` | Streamlit arayüzü |
+| `src/` | Ön işleme, model, koruma kuralları, sözlük, ölçütler |
+| `scripts/` | Veri hazırlama, değerlendirme ve paketleme betikleri |
+| `notebooks/` | Colab defterleri (`notebooks/README.md`) |
+| `tests/` | Güncel testler |
+| `arsiv/e5/` | Bitmiş E5 aşamalarının betikleri, o günkü kurallar ve testleri |
+| `data/processed/inceleme_listeleri/` | Hukukçunun bakması gereken çiftler |
+| `HANDOFF.md`, `DEGISIKLIK_NOTLARI.txt` | Güncel durum özeti; ayrıntılı geçmiş |
+
+## Sık kullanılan komutlar
+
+```bash
+python scripts/modeli_degerlendir.py --sinir 20    # etkin modeli testlerde ölç (SARI, okunabilirlik, kopyalama)
+python scripts/inceleme_listeleri.py               # hukukçu listesi ve 100 çiftlik örnek
+python scripts/inceleme_listeleri.py --rapor       # doldurulan örneğin sonucu
+python -X utf8 scripts/e5_paketle.py --denetle     # E5 eğitim paketi güncel kurallarla aynı mı?
+python -X utf8 -m pytest arsiv/e5/tests -q         # arşiv testleri (ayrı çalıştırılır)
+python -X utf8 arsiv/e5/calistir.py <betik>        # arşivdeki bir betik
+```
+
+Veri üreten betikler var olan farklı bir çıktının üzerine yazmaz, durur. `--yenile` verilirse önce tarihli kopya alır.
+
+### E5 eğitimi (henüz yapılmadı)
+
+1. `python -X utf8 scripts/e5_paketle.py` paketi `data/processed/e5_aday/deney_v6` içine yazar.
+2. `BASLA.txt` yönergesine göre `e5_veri` klasörü Drive'a, `E5_deney.ipynb` Colab'a konur. GPU gerekir.
+3. Önce kısa pilot, sonra tam eğitim. Yeni model, daha önce görülmemiş cümlelerle insanlara puanlatılmadan etkin yapılmaz.
+
+Yerel kuru deneme için ayrı ortam: `requirements-egitim.txt`.
+
+## Lisanslar
+
+Bu projenin kendi lisansı henüz seçilmedi; seçilene kadar başkalarına kullanım izni verilmiş sayılmaz. Dışarıdan gelenler
+(Hugging Face sayfalarındaki bilgi, 2026-12-22):
+
+| Kaynak | Kullanım | Lisans |
+|---|---|---|
+| `google/mt5-base` | Modelin tabanı | Apache-2.0 |
+| `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` | Anlam karşılaştırma | MIT |
+| `dbmdz/bert-base-turkish-cased` | İsteğe bağlı BERTScore | MIT |
+| `Qwen/Qwen3-14B` | İnsan testi v1 taslağı | Apache-2.0 |
+| `hasankursun/turkish-legislation-corpus` | Güncel kanun metinleri | CC-BY-4.0 (kaynak gösterilmeli) |
+| `istaken/turkish-legal-terms-dictionary` | Terim açıklamaları | CC0-1.0 |
+| `altaidevorg/turkish-yargitay-ruling-summarizations` | Yargıtay özetleri | **Belirtilmemiş**; E3 ve E5 eğitiminde kullanılmadı |
+| WIPO Lex | Eski kanun metinleri | Sitenin kullanım koşulları okunmalı |
+
+Paylaşmadan önce bakılması gereken iki konu daha var: yapay zekâ ile üretilen çiftler için o hizmetlerin (Gemini, GPT, Claude,
+Gemma) kullanım koşulları ve eğitilmiş ağırlıkların bu veriyle birlikte paylaşılıp paylaşılamayacağı.

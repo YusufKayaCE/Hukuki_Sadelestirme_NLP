@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from guvenli_yaz import YARDIM, csv_yaz
+
 KOK = Path(__file__).resolve().parent.parent
 GECISLER = (2, 3, 4, 5)
 
@@ -63,11 +65,12 @@ def zincir(y):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.parse_args()
+    ap.add_argument("--yenile", action="store_true", help=YARDIM)
+    args = ap.parse_args()
     y = yollar()
     h = zincir(y)
-    h.to_csv(y["cikti"], index=False)
-    print(f"Yazıldı: {y['cikti'].relative_to(KOK)}  ({len(h)} çift)")
+    yeni = csv_yaz(h, y["cikti"], args.yenile)
+    print(f"{'Yazıldı' if yeni else 'Değişiklik yok'}: {y['cikti'].relative_to(KOK)}  ({len(h)} çift)")
     t = h.groupby("karar_kaynagi").agg(cift=("id", "size"), cerceve_evet=("cerceve", lambda s: int(s.eq(True).sum())),
                                        kabul=("kabul", "sum"))
     print(t.to_string())

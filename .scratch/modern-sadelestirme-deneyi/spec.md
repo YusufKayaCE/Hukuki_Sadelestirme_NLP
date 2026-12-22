@@ -1,7 +1,7 @@
 # Spec: Modern kanun dili → sade Türkçe deneyi (E0/E1/E2)
 
 Tarih: 2026-11-22
-Durum: Kararlar onaylandı, uygulama başlamadı.
+Durum: Uygulandı ve kapandı. E0-E4 denendi, `hukuki_model_e3` kullanıcı kararıyla seçildi (S20, S38). İnsan değerlendirmesi v3 yapıldı (S39): E3 üç hedeften yalnız dil hedefini geçti. E5 çalışması `DEGISIKLIK_NOTLARI.txt` içindedir. Aşağıdaki metin tarihsel kayıttır.
 
 ## 1. Sorun
 

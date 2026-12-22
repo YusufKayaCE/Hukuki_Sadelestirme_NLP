@@ -47,13 +47,6 @@ def test_reddedilen_oneriye_uyari_verilmez():
     assert d["warnings"] == {}
 
 
-def test_filtreler_yuklenemezse_kaynak_korunur(monkeypatch):
-    monkeypatch.setattr(model, "_filtreler", None)
-    d = model.HybridSimplifier(simplifier=SabitModel()).simplify(KAYNAK)["sentence_details"][0]
-    assert d["status"] == "korundu"
-    assert d["output"] == KAYNAK
-
-
 def test_uyarilar_sonucta_ve_karsilastirmada_gorunur():
     from streamlit.testing.v1 import AppTest
 
@@ -61,12 +54,10 @@ def test_uyarilar_sonucta_ve_karsilastirmada_gorunur():
     m.simplify_sentencewise = lambda xs, **kwargs: ["Kişi başvurabilir."]
     sonuc = model.HybridSimplifier(simplifier=m).simplify(KAYNAK)
     at = AppTest.from_file("app.py", default_timeout=30)
-    for anahtar in ("simplified_text", "sentence_details"):
-        at.session_state[anahtar] = sonuc[anahtar]
-    at.session_state["is_fallback"] = False
+    at.session_state["sonuc"] = {**sonuc, "kaynak": "", "model": "deneme", "tamam": True, "metrics": None}
     at.run()
     assert not at.exception
-    uyari = next(w.value for w in at.warning if "1. cümle" in w.value)
-    tablo = next(m.value for m in at.markdown if "<table class='fark-tablo'>" in m.value)
+    uyari = next(w.value for w in at.warning if "Cümle 1 ·" in w.value)
+    tablo = next(m.proto.body for m in at.get("html") if "<table class='fark-tablo'>" in m.proto.body)
     for metin in ("Kapsam", "yalnız", "Hukuki terim", "zilyet"):
         assert metin in uyari and metin in tablo

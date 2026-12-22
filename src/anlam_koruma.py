@@ -3,9 +3,9 @@ from collections import Counter
 import re
 
 if __package__:
-    from scripts.sade_filtreler import kucuk, sayilar, olumsuz, kapsam_kaybi as _temel_kapsam
+    from .sade_filtreler import kucuk, sayilar, olumsuz, olumsuzluk_farkli, kapsam_kaybi as _temel_kapsam
 else:  # src/model.py doğrudan yüklendiğinde scripts dizini arama yolundadır.
-    from sade_filtreler import kucuk, sayilar, olumsuz, kapsam_kaybi as _temel_kapsam
+    from sade_filtreler import kucuk, sayilar, olumsuz, olumsuzluk_farkli, kapsam_kaybi as _temel_kapsam
 
 
 def kapsam_kaybi(kaynak, hedef):
@@ -227,7 +227,7 @@ def yapisal_risk(kaynak: str, cikti: str) -> str:
     if _sureler(k) != _sureler(h):
         return "süre, birim veya zaman sınırı değişti"
     for ad, desen in _ISTISNALAR.items():
-        if len(desen.findall(k)) != len(desen.findall(h)):
+        if len(desen.findall(k)) != len(desen.findall(h)) and not (ad == "olumsuz koşul" and _cift_olumsuz_acildi(k, h)):
             return f"istisna veya koşul ifadesi değişti ({ad})"
     return taraf_kontrolu(k, h)[0]
 
@@ -358,6 +358,7 @@ _BASLANGIC = re.compile(
 
 def _olaylar(s):
     s = re.sub(r"\b(tarih|gün)(ten|den) başlar\b", r"\1\2 itibaren", s)
+    s = re.sub(r"\bsonra başlayarak\b", "itibaren", s)
     s = re.sub(r"\bbildirimde bulunulması tarihinden\b", "bildirimden", s)
     s = re.sub(r"\böğrendiği takdirde,? bu tarihten\b", "öğrendiği tarihten", s)
     s = re.sub(r"\byayımından(?=\s+"+_MIKTAR+r"\s+(?:"+_BIRIM+r")\s+sonra\b)", "yayımından itibaren", s)
@@ -444,6 +445,8 @@ def _atif_riskleri(k,h):
 _TARAF_ADI = r"(?:işçi|işveren|alıcı|satıcı|davacı|davalı|sanık|mağdur|avukat|çocuk|üye|kiracı|tüketici|borçlu|alacaklı)"
 _HARIC = re.compile(rf"\b({_TARAF_ADI})(?:lar|ler)?(?:ın|in|un|ün|nın|nin)? (?:hariç|dışında|müstesna)\b")
 _OLUMSUZ_FIIL = re.compile(r"\b(\w{2,}?)(?:madı|medi|mayacak|meyecek|mıyor|miyor|muyor|müyor|maz|mez)(?:lar|ler)?\b")
+_CIFT_OLUMSUZ = re.compile(r"\b\w+(?:madıkça|medikçe)\b.*\b\w+m[ae]z(?:lar|ler)?\b")
+_TEK_KOSUL = re.compile(r"\b(?:ancak|yalnız(?:ca)?|sadece)\b.*\b(?:\w+(?:[rzy]s[ae])|h[âa]linde|koşuluyla|şartıyla|takdirde)\b")
 _KOSUL = re.compile(r"\b(?:şartıyla|koşuluyla|kaydıyla|şartı ile|koşulu ile|şarttır|şartı aranır)\b")
 _KOSUL_KARSILIGI = re.compile(r"\b(?:gerekir|gereklidir|h[aâ]linde|durumunda|takdirde|ise|ancak|saklı kal\w*|\w+(?:sa|se))\b")
 _CEZA_DEGISIM = {
@@ -452,9 +455,16 @@ _CEZA_DEGISIM = {
 }
 
 
+def _cift_olumsuz_acildi(k, h):
+    """"Yazılı yapılmadıkça geçerli olmaz" ile "yalnızca yazılı yapılırsa geçerli olur" aynı hükümdür."""
+    return bool(len(_CIFT_OLUMSUZ.findall(k)) == 1 and _TEK_KOSUL.search(h) and not _TEK_KOSUL.search(k)
+                and olumsuz(k) == 2 and olumsuz(h) == 0)
+
+
 def olumsuzluk_degisti(kaynak, cikti):
     # Gecikmeden, derhâl ve hemen aynı zaman talimatı olabilir.
-    return olumsuz(_ACIL.sub("hemen", sinir_yazimi(kucuk(kaynak)))) != olumsuz(_ACIL.sub("hemen", sinir_yazimi(kucuk(cikti))))
+    k, h = (_ACIL.sub("hemen", sinir_yazimi(kucuk(s))) for s in (kaynak, cikti))
+    return olumsuzluk_farkli(k, h) and not _cift_olumsuz_acildi(k, h)
 
 
 # Aynı yaptırım farklı fiillerle ifade edilebilir. Olumsuz takdir (vermeyebilir)
@@ -551,11 +561,15 @@ def _sonuc_riskleri(k,h):
 
 def _olumsuzluk_ters(k, h):
     # İki cümlede toplam olumsuzluk sayısı aynı kalsa da fiil değişebilir.
+    if _cift_olumsuz_acildi(k, h) or _cift_olumsuz_acildi(h, k):
+        return False
     for fiil in _OLUMSUZ_FIIL.finditer(k):
         kok = fiil[1]
         if fiil[0] in ("taşınmaz", "çıkmaz"):
             continue
-        if re.search(rf"\b{kok}(?:dı|di|du|dü|tı|ti|tu|tü|y?acak|y?ecek|[ıiuü]?yor|[aeıiuü]?r)(?:lar|ler)?\b", h):
+        # "yapılamaz" için kök "yapıl"dır: yeterlik ekini de at.
+        kokler = kok + (f"|{kok[:-1]}" if len(kok) > 3 and kok[-1] in "ae" else "")
+        if re.search(rf"\b(?:{kokler})(?:dı|di|du|dü|tı|ti|tu|tü|y?acak|y?ecek|[ıiuü]?yor|[aeıiuü]?r)(?:lar|ler)?\b", h):
             if kok not in {m[1] for m in _OLUMSUZ_FIIL.finditer(h)}:
                 return True
     return False
@@ -847,6 +861,90 @@ def kavram_riskleri(k, h):
                 yield "kapsam — ulaşım türleri değişti (" + fark + ")"
 
 
+# Birbirinin yerine geçince hükmü değiştiren sözcükler. Biri kaynakta, öteki yalnız çıktıda ise anlam değişmiştir.
+_KARSIT = tuple((ad, re.compile(rf"\b(?:{a})"), re.compile(rf"\b(?:{b})")) for ad, a, b in (
+    ("ret ve kabul", r"redd[ie]\w*|ret\b", r"kabul(?:ü\w*|e)?\b"),
+    ("dönemin başı ve sonu", r"(?:ay|yıl|hafta|gün|dönem|süre|sözleşme)\w* baş(?:ı|ın|lan)\w*",
+     r"(?:ay|yıl|hafta|gün|dönem|süre|sözleşme)\w* (?:son(?:u|un)|biti)\w*"),
+    ("fesih ve iptal", r"fes(?:ih|hi|he)\w*", r"iptal\w*"),
+    ("taşınır ve taşınmaz", r"(?:taşınır|menkul)\w*", r"(?:taşınmaz|gayrimenkul)\w*"),
+))
+_O_ANDA = re.compile(r"\b\w+(?:d|t)[ıiuü]ğ[ıiuü] (?:tarihte|günde|gün|anda?|sırada)\b")
+_KADAR = re.compile(r"\b\w+[ıiuü]nc[ae]y[ae] (?:kadar|dek|değin)\b")
+_ONCEKI = re.compile(r"\b(?:kadar|dek|değin|önce\w*|sürece|boyunca|iken|henüz)\b")
+_SONRAKI = re.compile(r"\bsonra\w*|\bitibaren\b|\bbaşlayarak\b|\bberi\b|\btakib\w*")
+_OGRENME = re.compile(r"\böğren\w+(?:(?: tarih| gün)\w*)? (?:itibaren|başlayarak|sonra)\b")
+_OGRENME_KARSILIGI = re.compile(r"\b(?:öğren|haber|bilgi|fark|duy|ıttıla|muttali)\w*")
+_BAGLAC = re.compile(r"\b(\w{3,}) (ve|veya|ya da) (?=(\w{3,}))")
+# Yargı ve şirket organları ile temsilciler. İlk desen yalın (özne olabilen), ikincisi ekli biçimdir.
+_ORGANLAR = {ad: (re.compile(rf"\b{y}\b"), re.compile(rf"\b{e}")) for ad, y, e in (
+    ("hâkim", r"h[âa]kim(?! (?:şirket|teşebbüs|durum|ortak|ol))", r"h[âa]kim(?:in|e|i|den|ler\w*)\b"),
+    ("savcı", r"savcı(?:sı|lık|lığı)?", r"savcı(?:nın|ya|yı|dan|sına|sının|sını|sından|lar\w*|lığ\w{2,})\b"),
+    ("noter", r"noter", r"noter(?:in|e|i|den|ler\w*)\b"),
+    ("bilirkişi", r"bilirkişi", r"bilirkişi(?:nin|ye|yi|den|ler\w*)\b"),
+    ("tanık", r"tanık", r"tanı(?:ğın|ğa|ğı|ktan|klar\w*)\b"),
+    ("vasi", r"vas[iî]", r"vas[iî](?:nin|ye|yi|den|ler\w*)\b"),
+    ("vesayet altındaki kişi", r"vesayet altındaki kişi", r"vesayet altındaki kişi(?:nin|ye|yi|den|ler\w*)\b"),
+    ("kayyım", r"kayy[ıu]m", r"kayy[ıu]m(?:ın|un|a|ı|u|dan|lar\w*)\b"),
+    ("genel kurul", r"genel kurul", r"genel kurul(?:un|a|u|dan|ca)\b"),
+    ("yönetim kurulu", r"yönetim kurulu", r"yönetim kurulu(?:nun|na|nu|ndan|nca)\b"),
+    ("denetçi", r"denetçi", r"denetçi(?:nin|ye|yi|den|ler\w*)\b"),
+    ("mirasçı", r"mirasçı", r"mirasçı(?:nın|ya|yı|dan)\b"),
+    ("miras bırakan", r"miras ?bırakan|muris", r"(?:miras ?bırakan|muris)(?:ın|a|ı|dan|in|e|i|ten)\b"),
+)}
+
+
+def _organlar(s):
+    return {ad: rol for ad, (yalin, ekli) in _ORGANLAR.items()
+            if (rol := frozenset((["yalın"] if yalin.search(s) else []) + (["ekli"] if ekli.search(s) else [])))}
+
+
+def _karsitlik_riskleri(k, h):
+    """Cümlenin geri kalanı aynı kalsa bile hükmü değiştiren sözcük ve kişi değişiklikleri."""
+    for ad, x, y in _KARSIT:
+        for a, b in ((x, y), (y, x)):
+            if a.search(k) and not b.search(k) and b.search(h) and not a.search(h):
+                yield f"karşıt anlam — {ad} yer değiştirdi"
+    if not _SONRAKI.search(k) and re.search(r"\bsonra\b", h):
+        if _O_ANDA.search(k) and not _O_ANDA.search(h):
+            yield "süre — olay anı sonrası olarak değişti"
+        if _KADAR.search(k) and not _ONCEKI.search(h):
+            yield "süre — bitiş sınırı başlangıç oldu"
+    if _OGRENME.search(k) and not _OGRENME_KARSILIGI.search(h):
+        yield "süre — başlangıç olayı (öğrenme) değişti"
+    once, sonra = _organlar(k), _organlar(h)
+    if once.keys() - sonra.keys() and sonra.keys() - once.keys():
+        yield ("taraf — " + ", ".join(sorted(once.keys() - sonra.keys())) + " yerine "
+               + ", ".join(sorted(sonra.keys() - once.keys())) + " geldi")
+    ortak = sorted(once.keys() & sonra.keys())
+    yalin, ekli = frozenset(["yalın"]), frozenset(["ekli"])
+    if (any(once[x] == yalin and sonra[x] == ekli for x in ortak)
+            and any(once[x] == ekli and sonra[x] == yalin for x in ortak)):
+        yield "taraf — kişi veya organların cümledeki rolü yer değiştirdi"
+
+
+def _baglac_uyarisi(k, h):
+    # Onaylı çiftlerde "ve" ile "veya" çoğu kez anlam değişmeden yer değiştiriyor. Bu yüzden yalnız uyarı.
+    for m in _BAGLAC.finditer(k):
+        ters = ("veya", "ya da") if m[2] == "ve" else ("ve",)
+        ayni = ("ve",) if m[2] == "ve" else ("veya", "ya da", "yahut")
+        if any(f"{m[1]} {x} {m[3]}" in h for x in ters) and not any(f"{m[1]} {x} {m[3]}" in h for x in ayni):
+            yield f"bağlaç — {m[1]} {m[2]} {m[3]}"
+
+
+# "Bu hükmün uygulanmayacağı kabul edilir" -> "Bu kural uygulanmayacağı kabul edilir": yan cümlenin öznesi tamlayan
+# ekini yitirmiş. Boşa uyarı vermemek için yalnız "bu/şu/o" ile başlayan özne ve edilgen ana fiil aranır.
+_TAMLAYAN = r"\w+(?:ın|in|un|ün)"
+_EKSIZ_OZNE = re.compile(
+    rf"\b(?:bu|şu|o) (?!{_TAMLAYAN}\b)\w{{3,}} (?:(?!{_TAMLAYAN}\b)\w+ ){{0,6}}?\w+(?:[ae]ca[ğ][ıi]|ece[ğ]i|[dt][ıiuü]ğ[ıiuü]) "
+    r"(?:kabul edil|anlaşıl|belirtil|ifade edil|kararlaştırıl|öngörül|varsayıl|saptan|kanıtlan|ispatlan)")
+
+
+def _ek_uyarisi(k, h):
+    if _EKSIZ_OZNE.search(h) and not _EKSIZ_OZNE.search(k) and re.search(rf"\b(?:bu|şu|o) {_TAMLAYAN}\b", k):
+        yield "dil bilgisi — yan cümlenin öznesinde -ın/-in eki eksik olabilir"
+
+
 def ek_denetim(kaynak, cikti):
     """İki liste döndürür. İlkinde kaynağı koru, ikincisinde karşılaştırma iste."""
     k, h = (" ".join(kucuk(s).split()) for s in (kaynak, cikti))
@@ -897,6 +995,7 @@ def ek_denetim(kaynak, cikti):
         kritik.append("sayı — yüzde işareti veya oran değişti")
     kritik.extend(_atif_riskleri(k,h))
     kritik.extend(kavram_riskleri(k,h))
+    kritik.extend(_karsitlik_riskleri(k,h))
     if (re.search(r"\bbazılarına uymaktan\b", k) and "muaf" in k
             and not re.search(r"\b(?:bazı\w*|bir kısm\w*|kimilerine)\b", h)):
         kritik.append("kapsam — muafiyetin sınırlı olduğu doğrulanamadı")
@@ -934,4 +1033,6 @@ def ek_denetim(kaynak, cikti):
         kritik.append(bolum)
     if not kritik:
         incele.extend(_yazim_uyarisi(k,h))
+        incele.extend(_baglac_uyarisi(k,h))
+        incele.extend(_ek_uyarisi(k,h))
     return kritik, incele

@@ -21,3 +21,6 @@ __pycache__/
 /mv/
 /audio_in/
 /rap_video_*.mp4
+
+# Eğitim denemesi ortamı
+/.venv-egitim/

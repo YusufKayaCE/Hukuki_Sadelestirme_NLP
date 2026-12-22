@@ -1,12 +1,13 @@
 import hashlib, io, json, zipfile
 import pytest
+from calistir import yer
 from scripts.e5_pilot_drive import PILOT, OUT, KAYDET, YOL, AGIRLIK, MODEL_KAYDET
 from scripts.e5_pilot_agirlik import pilot_kontrol, pilot_yaz, pilot_geri_al
 
 def test_drive_okuma(tmp_path):
     c=[''.join(x['source']) for x in json.loads((OUT/'E5_pilot.ipynb').read_text(encoding='utf8'))['cells']]
     assert YOL in c[3] and 'drive.mount' in c[3] and 'files.upload' not in ''.join(c)
-    assert AGIRLIK.read_text(encoding="utf8") in c[3]
+    assert yer("scripts/"+AGIRLIK.name).read_text(encoding="utf8") in c[3]
     assert 'KAYITLI_MODEL = ""' in c[3]
     assert len(c)==11 and c[8]==MODEL_KAYDET and KAYDET in c[9]
     assert 'trainer.predict(val_ds' in c[9] and 'pilot_kontrol' in c[10]

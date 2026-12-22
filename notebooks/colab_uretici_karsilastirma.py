@@ -17,7 +17,7 @@
 # 6. Her üreticinin kabul ettiği çiftlerden 100'ü kör işaretleme dosyasına yazılır (üretici adı gizli).
 #
 # **Hazırlık:** Drive'da **MyDrive/hukuki_sadelestirme/** klasörüne yükleyin:
-# `scripts/sade_filtreler.py`, `scripts/sade_ornekler.py`, `scripts/vllm_uret.py`,
+# `src/sade_filtreler.py`, `src/metrics.py`, `src/preprocessor.py`, `scripts/sade_ornekler.py`, `scripts/vllm_uret.py`,
 # `data/processed/hakem_etiketli.csv`, `modern_cumle_havuzu.csv`, `modern_cumle_havuzu_ek.csv`.
 # Gemma modelleri Hugging Face'te lisans onayı ister: Colab'da "Secrets" bölümüne `HF_TOKEN` ekleyin
 # ve modelin sayfasında lisansı kabul edin.

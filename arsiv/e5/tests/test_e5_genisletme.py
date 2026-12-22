@@ -1,3 +1,4 @@
+from calistir import yer
 import csv
 import hashlib
 import json
@@ -8,7 +9,7 @@ from tokenizers import Tokenizer
 from scripts.e5_genisletme_kaynak import korunan_ve_mevcut_indeksle, nfc_norm
 from scripts.sade_filtreler import atesman, kopya_orani
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 GEN = ROOT / "data" / "processed" / "e5_aday" / "genisletme_v1"
 V2_PATH = ROOT / "data" / "processed" / "e5_aday" / "modern_380" / "egitim_e5_aday_v2.csv"
 TOKENIZER_PATH = ROOT / "hukuki_model_e3" / "tokenizer.json"
@@ -74,7 +75,7 @@ def test_genisletme_v1_dosyalari_ve_manifest():
     dosyalar = manifest.get("sha256", {})
     assert len(dosyalar) >= 13
     for rel_path, beklenen_hash in dosyalar.items():
-        p = ROOT / rel_path
+        p = yer(rel_path)
         assert p.exists(), f"manifest.json içinde eksik dosya: {rel_path}"
         assert _sha256(p) == beklenen_hash, f"SHA-256 uyuşmuyor: {rel_path}"
 

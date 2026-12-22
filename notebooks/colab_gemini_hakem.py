@@ -8,7 +8,7 @@
 #
 # **Çalışma zamanı:** GPU GEREKMEZ (CPU oturumu yeter); A100 defteriyle aynı anda çalışabilir.
 # **Önbellek:** Her cevap Drive'a anında yazılır (`asama2/gemini_onbellek.jsonl`); kopan oturum kaldığı yerden sürer.
-# **Hazırlık:** Drive'da güncel `sade_ornekler.py`, `sade_filtreler.py`, `hakem_etiketli.csv` (`4936017f6d1a`)
+# **Hazırlık:** Drive'da güncel `sade_ornekler.py`, `sade_filtreler.py`, `metrics.py`, `preprocessor.py`, `hakem_etiketli.csv` (`4936017f6d1a`)
 # ve dış üretim için `harici/harici_v2.csv`.
 # **Bilinmeyen:** kota, hız sınırı, sıcaklık/örneklem ayarı. Hücre 2 bunları küçük bir denemeyle gösterir.
 

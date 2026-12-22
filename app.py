@@ -6,20 +6,20 @@ Bu uygulama, karmaşık, ağdalı ve anlaşılması güç Türkçe hukuki metinl
 halkın rahatça anlayabileceği duru ve sade bir Türkçeye dönüştürmek amacıyla
 geliştirilmiş interaktif arayüzdür.
 
-Çok boyutlu değerlendirme sistemi (Ateşman Okunabilirlik İndeksi, ROUGE, BLEU,
-BERTScore) ve insan değerlendirmesi (Human Evaluation) modülü içerir.
+Sonucun yanında Ateşman okunabilirlik puanı, cümle cümle karşılaştırma, anlam uyarıları ve
+insan değerlendirmesi formu bulunur.
 """
 
 import csv
 import difflib
+import hashlib
 import html
-import io
 import os
-import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Tuple
 
 try:
     import plotly.express as px
@@ -38,322 +38,11 @@ CURRENT_DIR = Path(__file__).resolve().parent
 if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
 
-# Arayüzün yüklediği tek model (spec S21; app.py ile aynı klasörde). Yalnız deney sonucuna göre değiştirilir.
-# 2026-12-13: E3, kullanıcı kararıyla kayıtlı sapma olarak (S20'nin eski_yeni temiz SARI >= 50 koşulunda 46,80 ile
-# kaldı; diğer üç koşulu geçti). Ayrıntı: .scratch/modern-sadelestirme-deneyi/spec.md S38.
-AKTIF_MODEL = "hukuki_model_e3"
-MODEL_EGITILMIS = f"Eğitilmiş model ({AKTIF_MODEL})"
-MODEL_SOZLUK = "Yalnız sözlük (sözlük tabanlı, model yok)"
+MODEL_SOZLUK = "Yalnız sözlük (model yok)"
 MODEL_OZEL = "Özel model klasörü"
 
 # ==============================================================================
-# 1. MODÜL İÇE AKTARIMLARI VE GÜVENLİ YEDEK (FALLBACK) MEKANİZMASI
-# ==============================================================================
-SRC_AVAILABLE = False
-try:
-    from src.dictionary_helper import DictionaryHelper
-    from src.metrics import atesman_readability, full_evaluation
-    from src.model import HybridSimplifier, LegalTextSimplifier
-    from src.preprocessor import normalize_legal_text, read_document
-
-    SRC_AVAILABLE = True
-except (ImportError, ModuleNotFoundError) as import_err:
-    SRC_AVAILABLE = False
-
-
-# 'src' paketinin henüz yüklenmediği veya eksik olduğu durumlarda
-# uygulamanın kesintisiz ve hatasız çalışmasını sağlayan yerleşik yedek sınıflar:
-class _FallbackDictionaryHelper:
-    """Temel hukuki terim sözlüğü yedeği."""
-
-    TERMS_DB = {
-        "müteakip": {
-            "plain": "sonraki, ardından gelen",
-            "definition": "Bir olayın ya da durumun hemen arkasından gelen, birbirini izleyen süreç.",
-        },
-        "bililtizam": {
-            "plain": "özellikle, bilerek, kasten",
-            "definition": "Bir işi bilerek, isteyerek ve amaçlayarak yapma hali.",
-        },
-        "ihkak-ı hak": {
-            "plain": "kendi hakkını zorla alma",
-            "definition": "Bir kimsenin mahkemeye başvurmadan kendi hakkını bizzat kuvvet kullanarak elde etmeye çalışması (hukuken yasaktır).",
-        },
-        "müddeiumumi": {
-            "plain": "cumhuriyet savcısı",
-            "definition": "Kamu adına ceza davası açan ve yürüten yargı mensubu.",
-        },
-        "gayrimenkul": {
-            "plain": "taşınmaz mülk (arsa, ev vb.)",
-            "definition": "Bir yerden başka bir yere taşınması mümkün olmayan arazi, bina vb. mal varlığı.",
-        },
-        "muris": {
-            "plain": "miras bırakan kişi",
-            "definition": "Vefat ederek arkasında miras bırakan gerçek kişi.",
-        },
-        "verese": {
-            "plain": "mirasçılar",
-            "definition": "Miras bırakanın mal varlığında yasal veya atanmış pay sahibi olan kişiler.",
-        },
-        "muaccel": {
-            "plain": "vadesi gelmiş, hemen ödenmesi gereken borç",
-            "definition": "Borcun ifa zamanının gelmiş olması durumu.",
-        },
-        "müeccel": {
-            "plain": "vadesi henüz gelmemiş, ertelenmiş borç",
-            "definition": "İfası ileri bir tarihe veya şarta bağlanmış borç.",
-        },
-        "rücu": {
-            "plain": "geri dönme, ödenen parayı asıl borçludan isteme",
-            "definition": "Bir kişinin başkası adına ödediği tutarı asıl sorumludan talep etme hakkı.",
-        },
-        "feragat": {
-            "plain": "haktan vazgeçme",
-            "definition": "Davacının veya hak sahibinin talep sonucundan kısmen ya da tamamen vazgeçmesi.",
-        },
-        "haciz": {
-            "plain": "borçlunun malına el koyma",
-            "definition": "Ödenmeyen borcun tahsili için icra dairesince mallara hukuken el konulması.",
-        },
-        "tevdi": {
-            "plain": "teslim etme, bırakma, emanet etme",
-            "definition": "Bir eşya, para veya belgenin saklanmak ya da iletilmek üzere bir makama verilmesi.",
-        },
-        "zilyetlik": {
-            "plain": "bir eşyayı elinde bulundurma, fiili hakimiyet",
-            "definition": "Bir eşya üzerinde fiili kullanım ve egemenlik gücü.",
-        },
-        "müstecir": {
-            "plain": "kiracı",
-            "definition": "Bir taşınırı veya taşınmazı kira bedeli karşılığında kullanan kişi.",
-        },
-        "kiralayan": {
-            "plain": "ev veya mülk sahibi",
-            "definition": "Malını bir bedel karşılığı başkasına tahsis eden kimse.",
-        },
-        "muvazaa": {
-            "plain": "danışıklı işlem, gizli anlaşma",
-            "definition": "Tarafların üçüncü kişileri aldatmak amacıyla gerçek iradelerine uymayan işlem yapmaları.",
-        },
-        "butlan": {
-            "plain": "geçersizlik, hükümsüzlük",
-            "definition": "Bir hukuki işlemin kurucu veya geçerlilik unsurları eksik olduğu için baştan itibaren geçersiz sayılması.",
-        },
-        "icap": {
-            "plain": "sözleşme teklifi, öneri",
-            "definition": "Bir sözleşme akdetmek üzere karşı tarafa yapılan ilk bağlayıcı öneri.",
-        },
-        "istinaf": {
-            "plain": "bölge adliye mahkemesine yapılan ilk itiraz başvurusu",
-            "definition": "İlk derece mahkemesi kararlarının hem maddi hem hukuki yönden Bölge Adliye Mahkemesince denetlenmesi yolu.",
-        },
-        "temyiz": {
-            "plain": "yargıtay veya danıştaya son itiraz başvurusu",
-            "definition": "İstinaf mahkemesi kararlarının Yargıtay veya Danıştay nezdinde hukuka uygunluk yönünden denetlenmesi.",
-        },
-        "iştirak": {
-            "plain": "suça ortak olma",
-            "definition": "Birden fazla kişinin aynı suçun işlenişine kasten ve birlikte katılması.",
-        },
-        "meşru müdafaa": {
-            "plain": "yasal savunma, meşru savunma",
-            "definition": "Kendisine veya başkasına yönelik haksız saldırıyı orantılı olarak defetme hali.",
-        },
-        "velayet": {
-            "plain": "çocuğun bakım ve temsil hakkı",
-            "definition": "Reşit olmayan çocuğun korunması, yetiştirilmesi ve temsili konusunda anne-babanın yasal hakkı ve görevi.",
-        },
-        "vesayet": {
-            "plain": "kısıtlı kişiyi kanunen temsil etme yetkisi",
-            "definition": "Velayet altında bulunmayan küçüklerin veya kısıtlıların haklarını korumak üzere atanan yasal koruma düzeni.",
-        },
-        "nafaka": {
-            "plain": "geçim parası, bakım ödeneği",
-            "definition": "Yasa gereği bir kişinin diğerine geçimi için ödemekle yükümlü olduğu parasal tutar.",
-        },
-        "iptal davası": {
-            "plain": "idari kararın geçersiz kılınması davası",
-            "definition": "Hukuka aykırı idari işlemlerin geçmişe etkili olarak ortadan kaldırılması istemiyle açılan dava.",
-        },
-        "tam yargı davası": {
-            "plain": "idareden tazminat isteme davası",
-            "definition": "İdarenin eylem veya işlemlerinden dolayı hakkı muhtel olanların uğradıkları zararların tazmini için açtıkları dava.",
-        },
-        "yürütmenin durdurulması": {
-            "plain": "idari kararın uygulanmasının geçici olarak durdurulması",
-            "definition": "İdari işlemin uygulanması halinde telafisi güç zararlar doğacaksa işlemin dava sonuna kadar durdurulması kararı.",
-        },
-    }
-
-    def find_terms(self, text: str) -> List[Dict[str, str]]:
-        """Metin içerisindeki hukuki terimleri tespit eder."""
-        found = []
-        lower_text = text.lower()
-        for term, meta in self.TERMS_DB.items():
-            pattern = r"\b" + re.escape(term) + r"\b"
-            if re.search(pattern, lower_text):
-                found.append(
-                    {
-                        "term": term,
-                        "plain": meta["plain"],
-                        "definition": meta["definition"],
-                    }
-                )
-        return found
-
-    def replace_terms(self, text: str) -> str:
-        """Hukuki terimleri parantez içi açıklamalarla zenginleştirir."""
-        simplified = text
-        for term, meta in self.TERMS_DB.items():
-            pattern = re.compile(r"\b(" + re.escape(term) + r")\b", re.IGNORECASE)
-            simplified = pattern.sub(rf"\1 ({meta['plain']})", simplified)
-        return simplified
-
-
-def _fallback_atesman(text: str) -> Dict[str, Any]:
-    """Ateşman Türkçe Okunabilirlik İndeksi hesaplayıcısı."""
-    if not text or not text.strip():
-        return {
-            "score": 0.0,
-            "level": "Belirsiz",
-            "syllable_count": 0,
-            "word_count": 0,
-            "sentence_count": 0,
-        }
-
-    vowels = set("aeıioöuüAEIİOÖUÜ")
-    syllable_count = sum(1 for ch in text if ch in vowels)
-
-    words = re.findall(r"\b\w+\b", text)
-    word_count = len(words) if words else 1
-
-    sentences = re.split(r"[.!?]+", text)
-    sentences = [s.strip() for s in sentences if s.strip()]
-    sentence_count = len(sentences) if sentences else 1
-
-    score = 198.825 - 40.175 * (syllable_count / word_count) - 2.610 * (word_count / sentence_count)
-    score = round(max(0.0, min(100.0, score)), 2)
-
-    if score >= 90:
-        level = "Çok Kolay"
-    elif score >= 70:
-        level = "Kolay"
-    elif score >= 50:
-        level = "Orta Güçlükte"
-    elif score >= 30:
-        level = "Zor (Ağır Hukuki Dil)"
-    else:
-        level = "Çok Zor (Ağır Akademik / Teknik Metin)"
-
-    return {
-        "score": score,
-        "level": level,
-        "syllable_count": syllable_count,
-        "word_count": word_count,
-        "sentence_count": sentence_count,
-    }
-
-
-def _fallback_full_evaluation(original: str, simplified: str, **_: Any) -> Dict[str, Any]:
-    """src.metrics yüklenemediğinde yalnızca gerçekten hesaplanabilen değerleri döndürür.
-
-    Not: Eski sürüm ROUGE-2/BLEU/BERTScore değerlerini sabit katsayılarla *uyduruyordu*
-    (ör. f1 * 0.78). Bu değerler kaldırıldı; referans olmadan bu metrikler anlamsızdır.
-    """
-    ates_orig = _fallback_atesman(original)["score"]
-    ates_simp = _fallback_atesman(simplified)["score"]
-    orig_tokens = re.findall(r"\b\w+\b", original.lower())
-    simp_tokens = re.findall(r"\b\w+\b", simplified.lower())
-    src_set = set(orig_tokens)
-    return {
-        "atesman_original": ates_orig,
-        "atesman_simplified": ates_simp,
-        "atesman_delta": round(ates_simp - ates_orig, 2),
-        "compression_ratio": round(len(simp_tokens) / len(orig_tokens), 4) if orig_tokens else 0.0,
-        "copy_ratio": round(sum(t in src_set for t in simp_tokens) / len(simp_tokens), 4) if simp_tokens else 0.0,
-        "bert_f1": None,
-        "bert_available": False,
-    }
-
-
-def _fallback_read_document(file_obj) -> str:
-    """Yüklenen dosyayı okur."""
-    filename = getattr(file_obj, "name", "").lower()
-    content = ""
-
-    if filename.endswith(".txt"):
-        content = file_obj.read().decode("utf-8", errors="ignore")
-    elif filename.endswith(".docx"):
-        try:
-            import docx
-
-            doc = docx.Document(file_obj)
-            content = "\n".join([p.text for p in doc.paragraphs if p.text.strip()])
-        except Exception:
-            content = "DOCX dosyası python-docx kütüphanesi olmadan okunamadı."
-    elif filename.endswith(".pdf"):
-        try:
-            import pypdf
-
-            reader = pypdf.PdfReader(file_obj)
-            content = "\n".join([p.extract_text() or "" for p in reader.pages])
-        except Exception:
-            try:
-                import pdfplumber
-
-                with pdfplumber.open(file_obj) as pdf:
-                    content = "\n".join([p.extract_text() or "" for p in pdf.pages])
-            except Exception:
-                content = "PDF dosyası okunamadı (pypdf veya pdfplumber gereklidir)."
-    else:
-        try:
-            content = file_obj.read().decode("utf-8", errors="ignore")
-        except Exception:
-            content = ""
-    return content
-
-
-def _fallback_normalize(text: str) -> str:
-    """Temel metin temizleme."""
-    text = re.sub(r"\r\n", "\n", text)
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
-
-
-# Fallback atamaları
-if not SRC_AVAILABLE:
-    DictionaryHelper = _FallbackDictionaryHelper
-    atesman_readability = _fallback_atesman
-    full_evaluation = _fallback_full_evaluation
-    read_document = _fallback_read_document
-    normalize_legal_text = _fallback_normalize
-
-    class LegalTextSimplifier:  # type: ignore
-        def __init__(self, model_name: str = "default", **kwargs):
-            self.model_name = model_name
-
-        def simplify(self, text: str, **kwargs) -> str:
-            helper = _FallbackDictionaryHelper()
-            return helper.replace_terms(text)
-
-    class HybridSimplifier:  # type: ignore
-        def __init__(self, model_name: str = "default", **kwargs):
-            self.model_name = model_name
-            self.helper = _FallbackDictionaryHelper()
-
-        def simplify(self, text: str, **kwargs) -> Dict[str, Any]:
-            simplified = self.helper.replace_terms(text)
-            terms = self.helper.find_terms(text)
-            return {
-                "simplified_text": simplified,
-                "found_terms": terms,
-                "model_used": "Dictionary-Only Fallback",
-            }
-
-
-# ==============================================================================
-# 2. STREAMLIT SAYFA YAPILANDIRMASI VE ÖZEL STİLLER (CSS)
+# 1. SAYFA YAPILANDIRMASI, MODÜLLER VE STİLLER
 # ==============================================================================
 st.set_page_config(
     page_title="Hukuki Metin Sadeleştirici",
@@ -361,6 +50,22 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Çekirdek modüller olmadan uygulama çalışmaz: anlam koruması olmayan yedek bir sürüme geçmek yerine nedeni göster.
+try:
+    from src import nli
+    from src.dictionary_helper import DictionaryHelper
+    from src.metrics import calculate_bertscore, full_evaluation
+    from src.model import AKTIF_MODEL, HybridSimplifier
+    from src.preprocessor import read_document, turkish_lower, turkish_upper
+except Exception as import_err:
+    st.error(
+        f"Uygulama başlatılamadı: {import_err}\n\n"
+        "Gerekli paketleri proje klasöründe `pip install -r requirements.txt` komutuyla kurun."
+    )
+    st.stop()
+
+MODEL_EGITILMIS = f"Eğitilmiş model ({AKTIF_MODEL})"
 
 CUSTOM_CSS = """
 <style>
@@ -492,37 +197,12 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
 # ==============================================================================
-# 3. MODEL YÜKLEME VE CACHE MEKANİZMASI
-def _resolve_model_path(preset_or_path: str) -> str:
-    """
-    Kullanıcının seçtiği preset veya disk yolunu gerçek model yoluna yönlendirir.
-    """
-    if not preset_or_path:
-        return "google/mt5-base"
-
-    # Eğer doğrudan var olan bir klasör yolu verilmişse
-    if os.path.isdir(preset_or_path):
-        return preset_or_path
-
-    # Eğitilmiş model seçildiyse: klasör taraması yok, yalnız AKTIF_MODEL (spec S21).
-    # Klasör yoksa yol yine döner; yükleme başarısız olur ve arayüz sözlük moduna düşüp uyarır (sessizce başka
-    # bir modele geçmez).
-    if preset_or_path == MODEL_EGITILMIS:
-        return str(CURRENT_DIR / AKTIF_MODEL)
-
-    return preset_or_path
-
-
+# 2. YARDIMCILAR VE MODEL YÜKLEME
 def eski_terim_vurgula(metin: str, helper: Any) -> str:
     """Metni HTML'e çevirir; sözlükte sade karşılığı olan (ağır/eski) terimlerin altını çizer, açıklamayı ipucu yapar."""
     if not metin:
         return ""
-    bulunan = []
-    if hasattr(helper, "find_legal_terms"):
-        try:
-            bulunan = [m for m in helper.find_legal_terms(metin) if m.get("replace", True)]
-        except Exception:
-            bulunan = []
+    bulunan = [m for m in helper.find_legal_terms(metin) if m.get("replace", True)]
     parcalar, konum = [], 0
     for m in sorted(bulunan, key=lambda x: x["start"]):
         if m["start"] < konum:
@@ -554,6 +234,8 @@ def anlam_uyari_metni(uyarilar: dict) -> str:
         mesajlar.append(f"Taraf — {adlar} için kimin ne yaptığını kontrol edin")
     if uyarilar.get("inceleme"):
         mesajlar.append("Kaynakla karşılaştırın — " + ", ".join(uyarilar["inceleme"]))
+    if uyarilar.get("nli"):
+        mesajlar.append("Anlam farkı — " + ", ".join(uyarilar["nli"]))
     return " · ".join(mesajlar)
 
 
@@ -561,7 +243,7 @@ def sozcuk_farki_html(kaynak: str, cikti: str) -> Tuple[str, str]:
     """İki cümlenin sözcük düzeyinde farkı: kaynakta silinenler kırmızı, çıktıda eklenenler yeşil."""
     a, b = kaynak.split(), cikti.split()
     # Eşleştirme noktalama ve büyük/küçük harften bağımsız ("veren," = "veren"); gösterim özgün sözcüklerle.
-    anahtar = lambda xs: [x.strip(".,;:!?()\"'“”").lower() for x in xs]  # noqa: E731
+    anahtar = lambda xs: [turkish_lower(x.strip(".,;:!?()\"'“”")) for x in xs]  # noqa: E731
     sol, sag = [], []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=anahtar(a), b=anahtar(b), autojunk=False).get_opcodes():
         ka, cb = html.escape(" ".join(a[i1:i2])), html.escape(" ".join(b[j1:j2]))
@@ -582,64 +264,55 @@ def get_dictionary_helper_cached() -> Any:
     return DictionaryHelper()
 
 
-def flatten_metrics(eval_res: Dict[str, Any]) -> Dict[str, Any]:
-    """src.metrics.full_evaluation çıktısını arayüzün kullandığı düz sözlüğe çevirir."""
-    if "readability" not in eval_res:
-        return eval_res  # Yedek (_fallback_full_evaluation) zaten düz biçimde
-
-    readability = eval_res["readability"]
-    bert = eval_res.get("bertscore") or {}
-    length = eval_res.get("length_stats", {})
+def olcumler(kaynak: str, cikti: str) -> Dict[str, Any]:
+    """Arayüzde gösterilen ölçütler. BERTScore yavaş olduğu için ayrıca hesaplanır."""
+    r = full_evaluation(kaynak, cikti, compute_bertscore=False)
     return {
-        "atesman_original": readability["original_score"],
-        "atesman_simplified": readability["simplified_score"],
-        "atesman_delta": readability["score_delta"],
-        "compression_ratio": length.get("compression_ratio", 0.0),
-        "copy_ratio": length.get("copy_ratio", 0.0),
-        "bert_f1": bert.get("mean_f1") if bert else None,
-        "bert_available": bool(bert),
-        "bert_error": eval_res.get("bertscore_error"),
+        "atesman_original": r["readability"]["original_score"],
+        "atesman_simplified": r["readability"]["simplified_score"],
+        "atesman_delta": r["readability"]["score_delta"],
+        "compression_ratio": r["length_stats"]["compression_ratio"],
+        "copy_ratio": r["length_stats"]["copy_ratio"],
     }
 
 
-@st.cache_resource(show_spinner=False)
-def load_simplification_models(
-    model_choice: str,
-) -> Tuple[Any, Any, bool]:
-    """
-    Sadeleştirme modelini ve sözlük yardımcısını Streamlit önbelleğinde yükler.
-    Model henüz eğitilmemiş veya yerel ağırlıklar bulunamamışsa graceful fallback döner.
-    """
-    dict_helper = get_dictionary_helper_cached()
-    is_fallback = False
-    simplifier = None
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _modeli_yukle(klasor: str) -> Any:
+    """Modeli belleğe alır. Hata fırlatır; Streamlit yalnız başarılı yüklemeyi önbelleğe koyar."""
+    if not Path(klasor).is_dir():
+        raise FileNotFoundError(f"Model klasörü bulunamadı: {klasor}")
+    sadelestirici = HybridSimplifier(model_name_or_path=klasor, dictionary_helper=get_dictionary_helper_cached())
+    if not sadelestirici.simplifier.is_loaded:
+        raise RuntimeError(sadelestirici.simplifier.load_error or "model yüklenemedi")
+    return sadelestirici
 
-    if "sözlük tabanlı" in model_choice.lower():
-        simplifier = HybridSimplifier(model_name_or_path=None, dictionary_helper=dict_helper)
-        return simplifier, dict_helper, True
 
-    target_path = _resolve_model_path(model_choice)
+def sadelestirici_getir(secim: str, ozel_klasor: str = "") -> Tuple[Any, str, str]:
+    """(sadeleştirici, sonucu üreten modelin adı ve sürümü, yükleme hatası). Hata varsa sözlük modu döner."""
+    hata = ""
+    if secim != MODEL_SOZLUK:
+        klasor = ozel_klasor.strip() if secim == MODEL_OZEL else str(CURRENT_DIR / AKTIF_MODEL)
+        try:
+            model = _modeli_yukle(klasor)
+            kayit = Path(klasor) / "egitim_bilgisi.json"
+            surum = f" ({hashlib.sha256(kayit.read_bytes()).hexdigest()[:12]})" if kayit.is_file() else ""
+            return model, Path(klasor).name + surum, ""
+        except Exception as err:
+            hata = str(err)
+    return HybridSimplifier(model_name_or_path=None, dictionary_helper=get_dictionary_helper_cached()), "", hata
 
-    try:
-        if SRC_AVAILABLE:
-            simplifier = HybridSimplifier(model_name_or_path=target_path, dictionary_helper=dict_helper)
-            if hasattr(simplifier, "simplifier") and not simplifier.simplifier.is_loaded:
-                is_fallback = True
-        else:
-            simplifier = HybridSimplifier(model_name=target_path)
-            is_fallback = True
-    except Exception as err:
-        st.sidebar.warning(
-            f"Derin öğrenme modeli yüklenirken uyarı: {err}. Sözlük tabanlı sadeleştirici devrede."
-        )
-        simplifier = HybridSimplifier(model_name_or_path=None, dictionary_helper=dict_helper)
-        is_fallback = True
 
-    return simplifier, dict_helper, is_fallback
+def sure_yazisi(saniye: float) -> str:
+    return f"{saniye / 60:.0f} dakika" if saniye >= 90 else f"{max(1, saniye):.0f} saniye"
+
+
+def excel_guvenli(deger: Any) -> Any:
+    """Excel'in formül sanacağı metnin başına kesme işareti koyar."""
+    return "'" + deger if isinstance(deger, str) and deger.startswith(("=", "+", "-", "@", "\t", "\r")) else deger
 
 
 # ==============================================================================
-# 4. GERÇEK TÜRKÇE HUKUKİ METİN ÖRNEKLERİ (5 FARKLI HUKUK DALI)
+# 3. ÖRNEK METİNLER
 # ==============================================================================
 LEGAL_EXAMPLES: Dict[str, str] = {
     # Model modern kanun dili (TBK, TMK, TCK, CMK, HMK, İş K. ...) cümleleriyle eğitildi; örnekler bu türden.
@@ -672,7 +345,7 @@ LEGAL_EXAMPLES: Dict[str, str] = {
 }
 
 # ==============================================================================
-# 5. STREAMLIT YAN PANEL (SIDEBAR) BİLEŞENLERİ
+# 4. YAN PANEL
 # ==============================================================================
 st.sidebar.markdown("# ⚖️ Hukuki Sadeleştirici")
 st.sidebar.caption("Doğal Dil İşleme (NLP) & Makine Öğrenimi")
@@ -687,7 +360,7 @@ selected_model_preset = st.sidebar.selectbox(
     help="Eğitilmiş model cümleleri yeniden yazar. Sözlük modu yalnız eski terimlerin yanına sade karşılığını ekler.",
 )
 
-custom_model_path: Optional[str] = None
+custom_model_path = ""
 if selected_model_preset == MODEL_OZEL:
     custom_model_path = st.sidebar.text_input(
         "Model klasörü:",
@@ -696,19 +369,20 @@ if selected_model_preset == MODEL_OZEL:
     )
 
 # Üretim ayarları sabit: modelin test edildiği ayarlar (ışın 4, modelin generation_config'i; spec S6).
-# Sıcaklık ışın aramasında etkisizdi, uzunluk sınırı zaten girdiye göre ayarlanıyor; bu yüzden kaydırıcılar kaldırıldı.
-max_length, num_beams, temperature = 256, 4, 1.0
+MAX_LENGTH, NUM_BEAMS = 256, 4
+# Küçük parti, ilerleme çubuğunun ve Durdur düğmesinin birkaç saniyede bir yanıt vermesi için.
+PARTI = 4
 
 compute_bert = st.sidebar.checkbox(
     "Anlam korunumunu ölç (BERTScore, yavaş)",
     value=False,
-    help="Kaynak ile çıktı arasındaki anlamsal benzerliği ikinci bir BERT modeliyle hesaplar. "
-    "CPU'da her istekte birkaç saniye ekler.",
+    help="Kaynak ile çıktı arasındaki anlamsal benzerliği ikinci bir BERT modeliyle hesaplar. Ekrandaki sonuç için "
+    "hemen çalışır, birkaç saniye sürer. Model bu bilgisayarda yoksa ilk kullanımda internetten indirilir.",
 )
 
 # Örnek Metin Butonları
 st.sidebar.subheader("📚 Örnek Hukuki Metinler")
-st.sidebar.caption("Farklı hukuk alanlarından gerçek metin örneklerini tek tıkla yükleyin:")
+st.sidebar.caption("Bir örneği metin kutusuna yükleyin:")
 
 # Session state başlatma
 # Metin kutusunun içeriği yalnız kendi anahtarında tutulur ("main_legal_text_area"). Eskiden ayrı bir
@@ -717,23 +391,16 @@ st.sidebar.caption("Farklı hukuk alanlarından gerçek metin örneklerini tek t
 TEXT_KEY = "main_legal_text_area"
 if TEXT_KEY not in st.session_state:
     st.session_state[TEXT_KEY] = ""
-if "simplified_text" not in st.session_state:
-    st.session_state["simplified_text"] = ""
-if "found_terms" not in st.session_state:
-    st.session_state["found_terms"] = []
-if "metrics_data" not in st.session_state:
-    st.session_state["metrics_data"] = None
-if "sentence_details" not in st.session_state:
-    st.session_state["sentence_details"] = []
+# Son sadeleştirme tek kayıtta durur: hangi metne ait olduğu, onu üreten model ve ölçütler birlikte saklanır.
+#   kaynak, model ("" = sözlük modu), tamam, metrics ve HybridSimplifier.simplify çıktısının alanları
+if "sonuc" not in st.session_state:
+    st.session_state["sonuc"] = None
 
 
 def _metni_ayarla(metin: str) -> None:
     """Metin kutusunu doldurur ve önceki sonucu siler (düğme geri çağrısı: kutu çizilmeden önce çalışır)."""
     st.session_state[TEXT_KEY] = metin
-    st.session_state["simplified_text"] = ""
-    st.session_state["found_terms"] = []
-    st.session_state["metrics_data"] = None
-    st.session_state["sentence_details"] = []
+    st.session_state["sonuc"] = None
 
 
 for title, sample_text in LEGAL_EXAMPLES.items():
@@ -751,18 +418,14 @@ uploaded_file = st.sidebar.file_uploader(
 if uploaded_file is not None and st.session_state.get("yuklenen_dosya") != uploaded_file.file_id:
     st.session_state["yuklenen_dosya"] = uploaded_file.file_id
     try:
-        extracted_text = read_document(uploaded_file)
-        if extracted_text and extracted_text.strip():
-            _metni_ayarla(normalize_legal_text(extracted_text))
-            st.sidebar.success(f"'{uploaded_file.name}' okundu ve metin kutusuna yüklendi.")
-        else:
-            st.sidebar.warning("Yüklenen dosya boş veya metin çıkarılamadı.")
+        _metni_ayarla(read_document(uploaded_file))
+        st.sidebar.success(f"'{uploaded_file.name}' okundu ve metin kutusuna yüklendi.")
     except Exception as read_err:
-        st.sidebar.error(f"Dosya okunurken hata oluştu: {read_err}")
+        st.sidebar.error(f"'{uploaded_file.name}' okunamadı. {read_err}")
 
 
 # ==============================================================================
-# 6. ANA ALAN: BAŞLIK VE İKİ SÜTUNLU SADELEŞTİRME DÜZENİ
+# 5. ANA ALAN
 # ==============================================================================
 st.markdown('<div class="main-title">⚖️ Hukuki Metin Sadeleştirici</div>', unsafe_allow_html=True)
 st.markdown(
@@ -772,8 +435,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Model hedefi ve yardımcı sözlük
-model_target = custom_model_path if custom_model_path else selected_model_preset
 dictionary_helper_instance = get_dictionary_helper_cached()
 
 # İki Sütunlu Giriş - Çıkış Arayüzü
@@ -804,83 +465,83 @@ with col_input:
         chars_count = len(st.session_state[TEXT_KEY])
         st.caption(f"Kelime Sayısı: **{words_count}** | Karakter Sayısı: **{chars_count}**")
 
-# Sadeleştirme Butonu Tıklandığında Çalışacak Mantık
+# Sadeleştirme. Uzun sürebilir: sonuç her partiden sonra kaydedilir, "Durdur" o ana kadarki cümleleri ekranda bırakır.
+# (Düğme sayfayı yeniden çalıştırır; Streamlit süren işlemi sıradaki st çağrısında keser.)
 if simplify_clicked:
+    st.session_state["sonuc"] = None
     raw_text = st.session_state[TEXT_KEY].strip()
     if not raw_text:
         st.warning("Lütfen sadeleştirmek için bir hukuki metin girin veya soldaki örneklerden birini seçin.")
     else:
-        with st.spinner("⏳ Hukuki yapay zeka modeli hazırlanıyor ve metin sadeleştiriliyor..."):
-            try:
-                # Modeli ilk kullanımda belleğe al (Lazy Loading & Cache)
-                simplifier_instance, dict_inst, is_model_fallback = load_simplification_models(model_target)
-                st.session_state["is_fallback"] = is_model_fallback
-                load_err = getattr(getattr(simplifier_instance, "simplifier", None), "load_error", None)
-                if is_model_fallback and load_err and "sözlük tabanlı" not in model_target.lower():
-                    st.warning(f"Model yüklenemedi, sözlük moduna geçildi. Hata: {load_err[:300]}")
+        with col_output:
+            durum = st.empty()
+            with durum.container():
+                cubuk = st.progress(0.0, text="⏳ Model hazırlanıyor...")
+                st.button("⏹️ Durdur", key="durdur", help="Süren cümleler bitince durur. Biten cümleler ekranda kalır.")
+                onizleme = st.empty()
+        try:
+            sadelestirici, uretici, yukleme_hatasi = sadelestirici_getir(selected_model_preset, custom_model_path)
+            if yukleme_hatasi:
+                st.warning(f"Model yüklenemedi, sözlük moduna geçildi. Neden: {yukleme_hatasi[:300]}")
+            cubuk.progress(0.0, text="⏳ Metin sadeleştiriliyor...")
+            basla = time.monotonic()
 
-                # Metni ön işlemeden geçir
-                clean_text = normalize_legal_text(raw_text)
+            def ilerle(toplam: int, ara: Dict[str, Any]) -> None:
+                biten = len(ara["sentence_details"])
+                st.session_state["sonuc"] = {
+                    **ara, "kaynak": raw_text, "model": uretici, "tamam": biten == toplam, "toplam": toplam,
+                    "metrics": None, "yukleme_hatasi": yukleme_hatasi,
+                }
+                kalan = (time.monotonic() - basla) / biten * (toplam - biten)
+                cubuk.progress(biten / toplam, text=f"⏳ {biten}/{toplam} cümle bitti"
+                               + (f" • yaklaşık {sure_yazisi(kalan)} kaldı" if biten < toplam else ""))
+                if biten < toplam:
+                    onizleme.html(f'<div class="output-container">{html.escape(ara["simplified_text"])} …</div>')
 
-                # Sadeleştirme motorunu çağır
-                if hasattr(simplifier_instance, "simplify"):
-                    result = simplifier_instance.simplify(
-                        clean_text,
-                        max_length=max_length,
-                        num_beams=num_beams,
-                        temperature=temperature,
-                    )
-                else:
-                    result = dictionary_helper_instance.replace_terms(clean_text)
+            sadelestirici.simplify(raw_text, max_length=MAX_LENGTH, num_beams=NUM_BEAMS, batch_size=PARTI, ilerleme=ilerle)
+        except Exception as proc_err:
+            st.error(f"Sadeleştirme tamamlanamadı: {proc_err}")
+        durum.empty()
 
-                # Sonuç ayrıştırma
-                if isinstance(result, dict):
-                    simplified_res = result.get("simplified_text", "")
-                    terms_res = result.get("found_terms", [])
-                    st.session_state["sentence_details"] = result.get("sentence_details", [])
-                else:
-                    st.session_state["sentence_details"] = []
-                    simplified_res = str(result)
-                    terms_res = dictionary_helper_instance.find_terms(clean_text)
-
-                # Terimler boş kalmışsa sözlükten doğrudan tara
-                if not terms_res:
-                    terms_res = dictionary_helper_instance.find_terms(clean_text)
-
-                st.session_state["simplified_text"] = simplified_res
-                st.session_state["found_terms"] = terms_res
-
-                # Metrikleri hesapla
-                eval_scores = full_evaluation(clean_text, simplified_res, compute_bertscore=compute_bert)
-                st.session_state["metrics_data"] = flatten_metrics(eval_scores)
-
-            except Exception as proc_err:
-                st.error(f"Sadeleştirme sırasında bir hata meydana geldi: {proc_err}")
+sonuc = st.session_state["sonuc"]
+if sonuc and sonuc.get("metrics") is None and sonuc["simplified_text"]:
+    biten_kaynak = "".join(a + d["original"] for a, d in zip(sonuc["separators"], sonuc["sentence_details"]))
+    sonuc["metrics"] = olcumler(biten_kaynak, sonuc["simplified_text"])
+if sonuc and compute_bert and sonuc["metrics"] and "bert_f1" not in sonuc["metrics"]:
+    # Uzun metin BERT'in sınırını aşar; cümle cümle ölçülüp ortalaması alınır.
+    with st.spinner("Anlam korunumu ölçülüyor..."):
+        try:
+            ayr = sonuc["sentence_details"]
+            sonuc["metrics"]["bert_f1"] = calculate_bertscore([d["original"] for d in ayr], [d["output"] for d in ayr])["mean_f1"]
+        except Exception as bert_err:
+            sonuc["metrics"].update(bert_f1=None, bert_error=str(bert_err))
+sozluk_modu = bool(sonuc) and not sonuc["model"]
+simplified_content = sonuc["simplified_text"] if sonuc else ""
 
 # Çıktı Sütunu
 with col_output:
     st.markdown("### 🕊️ Sadeleştirilmiş Türkçe Metin")
 
-    is_fb = st.session_state.get("is_fallback", False)
-    status_badge_html = (
-        '<span class="warning-badge">Sözlük Tabanlı Mod</span>'
-        if is_fb
-        else '<span class="model-badge">Sinirsel Model + Sözlük</span>'
-    )
-    st.markdown(
-        f'<div class="output-header"><span>Sonuç</span>{status_badge_html}</div>',
-        unsafe_allow_html=True,
-    )
-
-    simplified_content = st.session_state.get("simplified_text", "")
+    rozet = ""
     if simplified_content:
-        st.markdown(
-            f'<div class="output-container">{eski_terim_vurgula(simplified_content, dictionary_helper_instance)}</div>',
-            unsafe_allow_html=True,
-        )
-        if not is_fb:
+        rozet = (f'<span class="model-badge">{html.escape(sonuc["model"])}</span>' if not sozluk_modu
+                 else '<span class="warning-badge">Yalnız sözlük, model kullanılmadı</span>')
+    st.html(f'<div class="output-header"><span>Sonuç</span>{rozet}</div>')
+
+    if simplified_content:
+        if sonuc["kaynak"] != st.session_state[TEXT_KEY].strip():
+            st.warning("Bu sonuç önceki metne ait. Kutudaki yeni metin için “Metni Sadeleştir” düğmesine basın.")
+        if not sonuc["tamam"]:
+            st.warning(f"İşlem yarıda kaldı: {sonuc['toplam']} cümlenin ilk {len(sonuc['sentence_details'])} tanesi sadeleştirildi.")
+        # st.html: metin Markdown olarak yorumlanmaz; *, _ ve boş satırlar olduğu gibi görünür.
+        st.html(f'<div class="output-container">{eski_terim_vurgula(simplified_content, dictionary_helper_instance)}</div>')
+        if not sozluk_modu:
             st.caption("Altı noktalı çizili sözcükler hâlâ ağır hukuk terimi: üzerine gelince sade anlamı görünür.")
-        ayrintilar = st.session_state.get("sentence_details", [])
+            st.caption(
+                "Denetimler her anlam hatasını yakalayamaz. Uyarı çıkmaması metnin doğru olduğunu göstermez."
+                + (f" ℹ️ {nli.durum()}" if nli.durum() else "")
+            )
+        ayrintilar = sonuc["sentence_details"]
         tekrarlar = [d for d in ayrintilar if d.get("yeniden_uretildi")]
         if tekrarlar:
             st.caption(f"{len(tekrarlar)} cümle için ikinci bir model üretimi denendi.")
@@ -895,7 +556,7 @@ with col_output:
                 "Ayrıntıları aşağıdaki cümle karşılaştırmasında görebilirsiniz."
             )
         uyarilar = [
-            f"- {no}. cümle · {anlam_uyari_metni(d['warnings'])}"
+            f"- Cümle {no} · {anlam_uyari_metni(d['warnings'])}"
             for no, d in enumerate(ayrintilar, 1) if d.get("warnings")
         ]
         if uyarilar:
@@ -927,8 +588,7 @@ with col_output:
         )
 
     # Cümle cümle karşılaştırma: okur her cümlede neyin değiştiğini görüp anlamı kendisi denetleyebilsin.
-    ayrintilar = st.session_state.get("sentence_details", [])
-    if simplified_content and ayrintilar and not is_fb:
+    if simplified_content and not sozluk_modu:
         with st.expander("🔍 Cümle cümle karşılaştırma (değişen sözcükler işaretli)", expanded=False):
             st.caption(
                 "Model hukuki anlamı bozabilir. Önemli bir metinde her cümleyi orijinaliyle karşılaştırın; "
@@ -955,43 +615,39 @@ with col_output:
                         sag += "<br><span class='korundu-not'>⚠️ Çıkarılan ifade: " + html.escape(
                             "; ".join(d["dropped"])) + "</span>"
                 satirlar.append(f"<tr><td><b>{no}.</b> {sol}</td><td>{sag}</td></tr>")
-            st.markdown(
-                "<table class='fark-tablo'><tr><th>Orijinal</th><th>Sade</th></tr>" + "".join(satirlar) + "</table>",
-                unsafe_allow_html=True,
-            )
+            st.html("<table class='fark-tablo'><tr><th>Orijinal</th><th>Sade</th></tr>" + "".join(satirlar) + "</table>")
 
     # Tespit Edilen Hukuki Terimler Bölümü
-    found_terms_list = st.session_state.get("found_terms", [])
+    found_terms_list = sonuc["found_terms"] if sonuc else []
     term_count_str = f" ({len(found_terms_list)} Adet)" if found_terms_list else ""
     with st.expander(f"📚 Tespit Edilen Hukuki Terimler{term_count_str}", expanded=bool(found_terms_list)):
         if found_terms_list:
-            st.caption("Metinde tespit edilen ağdalı hukuk kavramları ve halk dilindeki karşılıkları:")
+            st.caption("Metinde bulunan hukuk terimleri ve sade açıklamaları:")
             for item in found_terms_list:
-                term_name = html.escape(item.get("term", ""))
+                term_name = html.escape(turkish_upper(item.get("term", "")))
                 plain_name = html.escape(item.get("plain", ""))
                 desc_text = html.escape(item.get("definition", ""))
-                st.markdown(
+                st.html(
                     f"""
                     <div class="term-card">
-                        <div class="term-title">⚖️ {term_name.upper()}</div>
+                        <div class="term-title">⚖️ {term_name}</div>
                         <div class="term-plain">👉 Sade Karşılığı: {plain_name}</div>
                         <div class="term-desc">{desc_text}</div>
                     </div>
-                    """,
-                    unsafe_allow_html=True,
+                    """
                 )
         else:
             st.info("Henüz analiz edilmiş metin yok veya bilinen spesifik bir hukuki terim tespit edilemedi.")
 
 
 # ==============================================================================
-# 7. METRİKLER BÖLÜMÜ (ÜÇ BOYUTLU DEĞERLENDİRME)
+# 6. ÖLÇÜTLER
 # ==============================================================================
-st.markdown('<div class="metric-section-title">📊 Çok Boyutlu Değerlendirme ve Karşılaştırma Metrikleri</div>', unsafe_allow_html=True)
+st.markdown('<div class="metric-section-title">📊 Ölçütler</div>', unsafe_allow_html=True)
 
-metrics = st.session_state.get("metrics_data")
+metrics = sonuc["metrics"] if sonuc else None
 
-if metrics is not None:
+if metrics:
     col_m1, col_m2, col_m3 = st.columns([1.2, 1, 1], gap="medium")
 
     # 1. Okunabilirlik Karşılaştırması (Ateşman İndeksi)
@@ -1012,8 +668,8 @@ if metrics is not None:
             st.metric(
                 label="Sadeleştirilmiş Metin",
                 value=f"{simp_score:.1f} / 100",
-                delta=f"+{delta_score:.1f} Puan Artış" if delta_score >= 0 else f"{delta_score:.1f} Puan",
-                delta_color="normal",
+                delta=f"{delta_score:+.1f} puan" if abs(delta_score) >= 0.05 else "değişmedi",
+                delta_color="normal" if abs(delta_score) >= 0.05 else "off",
             )
 
         # Bar Grafik Karşılaştırması
@@ -1067,7 +723,7 @@ if metrics is not None:
         if copy_ratio >= 0.9:
             st.caption("⚠️ Çıktı orijinale çok yakın; model metni büyük ölçüde kopyalamış olabilir.")
         st.caption(
-            "ℹ️ Model kalitesi (SARI) yalnızca insan referansı olan test kümesinde ölçülür: "
+            "ℹ️ Bu sayılar sadeliğin kalitesini ölçmez. Model kalitesi, insan referansı olan test kümesinde ölçülür: "
             "`python scripts/modeli_degerlendir.py`"
         )
 
@@ -1079,7 +735,7 @@ if metrics is not None:
             if metrics.get("bert_error"):
                 st.caption(f"⚠️ BERTScore hesaplanamadı: {metrics['bert_error'][:200]}")
             else:
-                st.caption("Kenar çubuğundaki 'Anlam korunumunu ölç' seçeneğini açarak hesaplayabilirsiniz.")
+                st.caption("Kenar çubuğundaki “Anlam korunumunu ölç” seçeneğini açın; ekrandaki sonuç için hesaplanır.")
         else:
             st.metric(
                 label="BERTScore F1 (kaynak ↔ çıktı)",
@@ -1116,122 +772,82 @@ else:
 
 
 # ==============================================================================
-# 8. İNSAN DEĞERLENDİRME BÖLÜMÜ (HUMAN EVALUATION SECTION)
+# 7. İNSAN DEĞERLENDİRMESİ
 # ==============================================================================
-st.markdown('<div class="metric-section-title">⚖️ İnsan Değerlendirme Modülü (Human Evaluation)</div>', unsafe_allow_html=True)
+st.markdown('<div class="metric-section-title">⚖️ İnsan Değerlendirmesi</div>', unsafe_allow_html=True)
 st.caption(
-    "NLP modellerinin hukuki alandaki başarısını yalnızca otomatik metriklerle değil, "
-    "hukukçuların ve kullanıcıların doğrudan geri bildirimiyle ölçüyoruz. Lütfen üretilen sonucu puanlayınız:"
+    "Otomatik ölçütler anlamın korunduğunu göstermez. Yukarıdaki sonucu özgün metinle karşılaştırıp puanlayın. "
+    "Kayıt yalnız bu bilgisayarda tutulur; metnin tamamı, çıktı ve modelin sürümü birlikte yazılır."
 )
 
-# Değerlendirme kayıt dosyası yolu
-DATA_DIR = CURRENT_DIR / "data"
-EVAL_CSV_PATH = DATA_DIR / "human_eval_results.csv"
+EVAL_CSV_PATH = Path(os.environ.get("HUKUK_DEGERLENDIRME_DOSYASI") or CURRENT_DIR / "data" / "human_eval_results.csv")
+EVAL_ALANLARI = ["zaman", "model", "kaynak", "cikti", "anlasilirlik", "anlam_korunumu", "yorum"]
 
 with st.form(key="human_eval_form"):
     form_col1, form_col2 = st.columns(2)
-
+    # Başlangıçta seçili puan yok: dokunmadan kaydeden kişi puan vermiş sayılmaz.
     with form_col1:
-        intelligibility = st.slider(
-            label="Anlaşılabilirlik ve Akıcılık (1-5):",
-            min_value=1,
-            max_value=5,
-            value=4,
-            help="1: Çok Ağır ve Anlaşılmaz, 5: Son Derece Akıcı, Duru ve Sade",
+        intelligibility = st.radio(
+            "Anlaşılabilirlik ve akıcılık", options=[1, 2, 3, 4, 5], index=None, horizontal=True,
+            help="1: çok ağır ve anlaşılmaz, 5: akıcı ve sade",
         )
-
     with form_col2:
-        meaning_preservation = st.slider(
-            label="Hukuki Anlam Korunumu (1-5):",
-            min_value=1,
-            max_value=5,
-            value=4,
-            help="1: Hukuki Hak ve Anlam Kaybolmuş, 5: Orijinal Anlam Eksiksiz Korunmuş",
+        meaning_preservation = st.radio(
+            "Hukuki anlamın korunması", options=[1, 2, 3, 4, 5], index=None, horizontal=True,
+            help="1: hukuki anlam kaybolmuş, 5: anlam eksiksiz korunmuş",
         )
-
     eval_comments = st.text_area(
-        label="Genel Değerlendirme & Hukuki Görüş:",
-        placeholder="Varsa korunamayan kritik bir hukuki ayrıntıyı, beğendiğiniz yönleri veya önerilerinizi belirtiniz...",
+        label="Görüşünüz (isteğe bağlı):",
+        placeholder="Korunamayan bir hukuki ayrıntı, hata ya da öneri...",
         height=100,
     )
-
     submit_eval = st.form_submit_button("💾 Değerlendirmeyi Kaydet", type="primary", width="stretch")
 
 if submit_eval:
-    current_orig = st.session_state.get(TEXT_KEY, "").strip()
-    current_simp = st.session_state.get("simplified_text", "").strip()
-
-    if not current_orig or not current_simp:
-        st.error("Lütfen önce bir metin sadeleştirin, ardından değerlendirme gönderin.")
+    if not sonuc or not sonuc["tamam"]:
+        st.error("Önce bir metni sonuna kadar sadeleştirin, ardından değerlendirin.")
+    elif intelligibility is None or meaning_preservation is None:
+        st.error("Kaydetmek için iki puanı da seçin.")
     else:
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        file_exists = EVAL_CSV_PATH.is_file()
-
-        row_data = {
-            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "model_name": custom_model_path or selected_model_preset,
-            "original_preview": current_orig[:120].replace("\n", " "),
-            "simplified_preview": current_simp[:120].replace("\n", " "),
-            "intelligibility": intelligibility,
-            "meaning_preservation": meaning_preservation,
-            "comments": eval_comments.strip(),
+        satir = {
+            "zaman": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "model": sonuc["model"] or "yalnız sözlük",
+            "kaynak": sonuc["kaynak"],
+            "cikti": sonuc["simplified_text"],
+            "anlasilirlik": intelligibility,
+            "anlam_korunumu": meaning_preservation,
+            "yorum": eval_comments.strip(),
         }
-
         try:
-            with open(EVAL_CSV_PATH, mode="a", newline="", encoding="utf-8") as f:
-                writer = csv.DictWriter(
-                    f,
-                    fieldnames=[
-                        "timestamp",
-                        "model_name",
-                        "original_preview",
-                        "simplified_preview",
-                        "intelligibility",
-                        "meaning_preservation",
-                        "comments",
-                    ],
-                )
-                if not file_exists:
-                    writer.writeheader()
-                writer.writerow(row_data)
+            EVAL_CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
+            yeni_dosya = not EVAL_CSV_PATH.is_file()
+            with open(EVAL_CSV_PATH, mode="a", newline="", encoding="utf-8-sig" if yeni_dosya else "utf-8") as f:
+                yazici = csv.DictWriter(f, fieldnames=EVAL_ALANLARI)
+                if yeni_dosya:
+                    yazici.writeheader()
+                yazici.writerow({k: excel_guvenli(v) for k, v in satir.items()})
+            st.success(f"✅ Değerlendirmeniz {EVAL_CSV_PATH.name} dosyasına kaydedildi. Teşekkür ederiz.")
+        except OSError as save_err:
+            st.error(f"Değerlendirme kaydedilemedi (dosya Excel'de açık olabilir): {save_err}")
 
-            st.success("✅ Değerlendirmeniz 'data/human_eval_results.csv' dosyasına başarıyla kaydedildi! Teşekkür ederiz.")
-
-        except Exception as save_err:
-            st.error(f"Değerlendirme kaydedilirken hata oluştu: {save_err}")
-
-# Kayıtlı Değerlendirme İstatistikleri
 if EVAL_CSV_PATH.is_file():
     try:
-        df_eval = pd.read_csv(EVAL_CSV_PATH, encoding="utf-8")
-        if not df_eval.empty:
-            with st.expander(f"📈 Bugüne Kadarki İnsan Değerlendirme İstatistikleri ({len(df_eval)} Değerlendirme)", expanded=False):
-                stat_col1, stat_col2, stat_col3 = st.columns(3)
-                avg_intel = df_eval["intelligibility"].mean()
-                avg_mean = df_eval["meaning_preservation"].mean()
-                total_cnt = len(df_eval)
-
-                stat_col1.metric("Toplam Değerlendirme", f"{total_cnt} Adet")
-                stat_col2.metric("Ortalama Anlaşılabilirlik", f"{avg_intel:.2f} / 5.0")
-                stat_col3.metric("Ortalama Anlam Korunumu", f"{avg_mean:.2f} / 5.0")
-
-                st.dataframe(
-                    df_eval.tail(10)[
-                        ["timestamp", "model_name", "intelligibility", "meaning_preservation", "comments"]
-                    ],
-                    width="stretch",
-                )
-    except Exception:
-        pass
+        df_eval = pd.read_csv(EVAL_CSV_PATH, encoding="utf-8-sig")
+        with st.expander(f"📈 Kayıtlı değerlendirmeler ({len(df_eval)})", expanded=False):
+            stat_col1, stat_col2 = st.columns(2)
+            stat_col1.metric("Ortalama anlaşılabilirlik", f"{df_eval['anlasilirlik'].mean():.2f} / 5")
+            stat_col2.metric("Ortalama anlam korunumu", f"{df_eval['anlam_korunumu'].mean():.2f} / 5")
+            st.dataframe(df_eval.tail(10)[["zaman", "model", "anlasilirlik", "anlam_korunumu", "yorum"]], width="stretch")
+    except Exception as oku_err:
+        st.caption(f"⚠️ Kayıtlı değerlendirmeler okunamadı: {oku_err}")
 
 # ==============================================================================
-# 9. ALT BİLGİ (FOOTER)
+# 8. ALT BİLGİ
 # ==============================================================================
 st.markdown("---")
 st.markdown(
     "<div style='text-align: center; color: #64748B; font-size: 0.88rem; padding-bottom: 2rem;'>"
-    "⚖️ <b>Hukuki Metin Sadeleştirici NLP Projesi</b> | Açık Kaynak Türkçe Doğal Dil İşleme | "
-    "Ateşman Okunabilirlik İndeksi & Semantik Korunum Analitiği"
+    "⚖️ <b>Hukuki Metin Sadeleştirici</b> • Sonuç bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez."
     "</div>",
     unsafe_allow_html=True,
 )

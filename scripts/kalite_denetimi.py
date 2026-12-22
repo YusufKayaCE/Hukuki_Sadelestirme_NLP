@@ -33,6 +33,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from guvenli_yaz import csv_yaz  # noqa: E402
 from sade_filtreler import kucuk  # noqa: E402
 
 if sys.platform == "win32":
@@ -102,7 +103,7 @@ def hazirla(args) -> None:
     DENETIM, ANAHTAR = y["denetim"], y["anahtar"]
     if os.path.exists(DENETIM) and not args.uzerine_yaz:
         raise SystemExit(f"{DENETIM} zaten var (işaretlemeniz silinmesin diye yazılmadı). "
-                         "Bilerek yeniden üretmek için --uzerine-yaz kullanın.")
+                         "Bilerek yeniden üretmek için --uzerine-yaz kullanın (eskisi tarihli kopyada kalır).")
     kabul = pd.read_csv(os.path.join(P, args.kabul_dosyasi))
     if args.orneklem == "rastgele":   # veri setinin kanun dağılımını yansıtır (genel hata oranı tahmini)
         k = kabul.sample(min(args.kabul, len(kabul)), random_state=args.seed)
@@ -127,10 +128,10 @@ def hazirla(args) -> None:
     secim["hata"] = ""
     secim["not"] = ""
     # utf-8-sig: Excel ve Google Sheets Türkçe karakterleri doğru açsın
-    secim[["id", "kanun", "madde", "original", "simplified", "hata", "not"]].to_csv(
-        DENETIM, index=False, encoding="utf-8-sig")
+    csv_yaz(secim[["id", "kanun", "madde", "original", "simplified", "hata", "not"]], DENETIM, args.uzerine_yaz,
+            encoding="utf-8-sig")
     anahtar_sutun = ["id", "grup", "red_nedeni", "kanun", "madde"] + (["kopya_orani"] if "kopya_orani" in secim else [])
-    secim[anahtar_sutun].to_csv(ANAHTAR, index=False)
+    csv_yaz(secim[anahtar_sutun], ANAHTAR, args.uzerine_yaz)
 
     print(f"Yazıldı: {DENETIM} ({len(secim)} satır)\nAnahtar: {ANAHTAR}")
     print(pd.crosstab(secim["kanun"], secim["grup"], margins=True).to_string())

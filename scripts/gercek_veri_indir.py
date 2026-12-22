@@ -7,7 +7,7 @@ kaynak -> sade/ozet ciftlerini toplar:
 1. Yargitay karar ozetleri (altaidevorg/turkish-yargitay-ruling-summarizations, ~5.5K)
    Kararin tam metni -> hukukcularin yazdigi "OZET" paragrafi. Ozetler kisa ve
    cogunlukla oz Turkce ile yazilmistir (orn. "basit yargilama yontemi").
-2. Altin standart kanun maddesi ciftleri (src/data_collector.py icindeki 17 cift).
+2. Altin standart kanun maddesi ciftleri (src/altin_ciftler.py icindeki 17 cift).
 3. Hukuk terimleri sozlugu (istaken/turkish-legal-terms-dictionary, CC0) - egitim
    cifti degil; terim aciklamalarini zenginlestirmek icin data/external altina indirilir.
 
@@ -36,6 +36,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+from scripts.guvenli_yaz import YARDIM, csv_yaz
 from src.metrics import atesman_readability
 
 SOURCES = {
@@ -135,17 +136,16 @@ def build_yargitay_pairs(path: str, max_source_words: int) -> List[Dict]:
 
 
 def build_gold_pairs() -> List[Dict]:
-    from src.data_collector import LegalDatasetDownloader
+    from src.altin_ciftler import CIFTLER
 
-    gold = LegalDatasetDownloader.get_verified_canonical_pairs()
     return [{
-        "original": g["original"],
-        "simplified": g["simplified"],
-        "source": g["source"],
-        "category": g["category"],
+        "original": ozgun,
+        "simplified": sade,
+        "source": "Altin Standart (Dogrulanmis Kanun Cifti)",
+        "category": alan,
         "pair_type": "insan_yazimi",
         "task": "cumle_sadelestirme",
-    } for g in gold]
+    } for ozgun, sade, alan, _ in CIFTLER]
 
 
 def main():
@@ -153,6 +153,7 @@ def main():
     parser.add_argument("--max-source-words", type=int, default=0,
                         help="Bu kelime sayisindan uzun kararlari ele (0 = eleme yok). "
                              "mT5 icin ~400 kelime yaklasik 512-768 token eder.")
+    parser.add_argument("--yenile", action="store_true", help=YARDIM)
     args = parser.parse_args()
 
     os.makedirs(EXTERNAL_DIR, exist_ok=True)
@@ -168,7 +169,7 @@ def main():
     df["readability_simplified"] = df["simplified"].map(lambda t: atesman_readability(t)["score"])
     df["readability_gain"] = (df["readability_simplified"] - df["readability_original"]).round(2)
 
-    df.to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
+    csv_yaz(df, OUTPUT_CSV, args.yenile, encoding="utf-8-sig")
 
     print("=" * 60)
     print(f"[KAYDEDILDI] {OUTPUT_CSV}")

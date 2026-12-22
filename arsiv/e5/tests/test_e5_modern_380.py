@@ -1,3 +1,4 @@
+from calistir import yer
 import json
 from scripts.e5_modern_380 import (BASE, NEW, OUT, ROOT, D, anahtar, cakisma, havuz,
                                     korunan, oku, sha, kimlik)
@@ -38,4 +39,4 @@ def test_380_egitim():
 
 def test_380_ozet():
     for p,digest in json.loads((OUT/'manifest.json').read_text(encoding='utf8')).items():
-        assert sha(ROOT/p)==digest
+        assert sha(yer(p))==digest

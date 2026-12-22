@@ -1,0 +1,16 @@
+# E5 eğitim paketinin (Colab) sabit sürümleri. Uygulamanın ortamına kurmayın: transformers sürümü farklıdır.
+# Bilgisayarda kuru deneme için ayrı bir ortam açın:
+#   python -m venv .venv-egitim
+#   .venv-egitim\Scripts\python -m pip install -r requirements-egitim.txt
+# transformers, datasets, huggingface-hub ve tokenizers sürümleri 2026-12 kuru denemesinde kullanıldı.
+transformers==4.57.3
+tokenizers==0.22.1
+huggingface-hub==0.36.0
+datasets==3.6.0
+accelerate>=1.1,<2
+torch>=2.2,<3
+sentencepiece>=0.2.0
+protobuf>=4.25
+onnxruntime>=1.17,<2
+pandas>=2.0,<3
+numpy>=1.26

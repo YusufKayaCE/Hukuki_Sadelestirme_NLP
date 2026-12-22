@@ -9,11 +9,12 @@ geliştirilmiş kapsamlı bir ön işleme kütüphanesidir.
 
 from __future__ import annotations
 
+import io
 import os
 import re
 import unicodedata
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import BinaryIO, List, Optional, Tuple, Union
 
 
 # Türkçe karakter dönüşüm tabloları ve sabitler
@@ -25,14 +26,6 @@ TURKISH_LOWER_MAP = {
 TURKISH_UPPER_MAP = {
     ord("i"): "İ",
     ord("ı"): "I",
-}
-
-# Yaygın hukuki ve genel kısaltmalar listesi (küçük harfli eşleşme için)
-LEGAL_ABBREVIATIONS = {
-    "m.", "md.", "mad.", "f.", "b.", "vb.", "vs.", "vd.", "s.", "c.",
-    "e.", "k.", "no.", "söz.", "kan.", "tmk.", "tbk.", "tck.", "cmk.",
-    "hmk.", "iik.", "i̇ik.", "av.", "dr.", "prof.", "doç.", "doc.",
-    "sf.", "sn.", "bkz.", "t.c.", "a.ş.", "ltd.", "org.", "say.", "bşk."
 }
 
 # Hukuki cümle bölme bağlaçları (öncelik sırasına göre)
@@ -92,11 +85,51 @@ def turkish_upper(text: str) -> str:
     return text.translate(TURKISH_UPPER_MAP).upper()
 
 
+# UTF-8 metnin yanlış kodlamayla okunmasından doğan bozulmalar
+_KODLAMA_ONARIMI = {
+    # UTF-8'in Windows-1252 / ISO-8859-1 olarak yanlış yorumlanması
+    "Ã§": "ç", "Ã‡": "Ç",
+    "ÄŸ": "ğ", "Äž": "Ğ",
+    "Ä±": "ı", "Ä°": "İ",
+    "Ã¶": "ö", "Ã–": "Ö",
+    "Ã¼": "ü", "Ãœ": "Ü",
+    "ÅŸ": "ş", "Åž": "Ş",
+    # ISO-8859-9 / Windows-1254 bozuklukları
+    "Ý": "İ", "ý": "ı",
+    "Þ": "Ş", "þ": "ş",
+    "Ð": "Ğ", "ð": "ğ",
+}
+_GORUNMEZ = re.compile("[\xad\u200b\u200c\u200d\ufeff\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_TIPOGRAFI = str.maketrans({
+    "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
+    "‘": "'", "’": "'", "′": "'", "‚": "'", "`": "'",
+    "—": "-", "–": "-", "―": "-", "−": "-",
+})
+
+
+def onar(text: str) -> str:
+    """Yalnız bozulmayı giderir: yanlış kodlama, görünmez karakterler, satır sonu biçimi.
+
+    Kullanıcının yazımına (tırnak, tire, m², ½, büyük/küçük harf, paragraf) dokunmaz.
+    """
+    if not isinstance(text, str):
+        raise TypeError(f"Girdi bir metin (str) olmalıdır, alınan tip: {type(text).__name__}")
+    text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n")
+    for bozuk, dogru in _KODLAMA_ONARIMI.items():
+        text = text.replace(bozuk, dogru)
+    return _GORUNMEZ.sub("", text)
+
+
+def _uyumluluk(text: str) -> str:
+    """NFKC, ama üst/alt simge ve kesirler olduğu gibi kalır (m² -> m2 ve ½ -> 1⁄2 anlamı bozar)."""
+    return "".join(c if c.isascii() or unicodedata.decomposition(c).startswith(("<super>", "<sub>", "<fraction>"))
+                   else unicodedata.normalize("NFKC", c) for c in text)
+
+
 def clean_text(text: str) -> str:
     """
-    Hukuki metinlerdeki fazla boşlukları kaldırır, unicode normalizasyonu yapar
-    ve Türkçe hukuki belgelerde sıkça karşılaşılan karakter kodlama (mojibake)
-    hatalarını düzeltir.
+    Metni modelin ve ölçütlerin kullandığı ortak biçime getirir: kodlama onarımı, düz tırnak/tire, tek boşluk,
+    en fazla bir boş satır. Kullanıcıya gösterilen özgün metin için `onar` kullanın.
 
     Args:
         text (str): Temizlenecek ham hukuki metin.
@@ -104,68 +137,97 @@ def clean_text(text: str) -> str:
     Returns:
         str: Temizlenmiş ve normalize edilmiş metin.
     """
-    if not isinstance(text, str):
-        raise TypeError(f"Girdi bir metin (str) olmalıdır, alınan tip: {type(text).__name__}")
-
-    if not text.strip():
+    cleaned = onar(text)
+    if not cleaned.strip():
         return ""
-
-    # 1. Unicode Ayrıştırma / Normalizasyon (NFKC)
-    cleaned = unicodedata.normalize("NFKC", text)
-
-    # 2. Türkçe Karakter Kodlama (Mojibake / Latin5 / ISO-8859-9 bozulmaları) Düzeltmeleri
-    encoding_fixes = {
-        # UTF-8'in Windows-1252 / ISO-8859-1 olarak yanlış yorumlanması
-        "Ã§": "ç", "Ã‡": "Ç",
-        "ÄŸ": "ğ", "Äž": "Ğ",
-        "Ä±": "ı", "Ä°": "İ",
-        "Ã¶": "ö", "Ã–": "Ö",
-        "Ã¼": "ü", "Ãœ": "Ü",
-        "ÅŸ": "ş", "Åž": "Ş",
-        # ISO-8859-9 / Windows-1254 bozuklukları
-        "Ý": "İ", "ý": "ı",
-        "Þ": "Ş", "þ": "ş",
-        "Ð": "Ğ", "ð": "ğ",
-        # Tipografik tırnaklar ve özel işaretler
-        "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
-        "‘": "'", "’": "'", "′": "'", "‚": "'", "`": "'",
-        "—": "-", "–": "-", "―": "-", "−": "-",
-        "\xad": "",  # Yumuşak tire (soft hyphen)
-        "\u200b": "",  # Sıfır genişlikli boşluk
-        "\u200c": "",  # Sıfır genişlikli ayrıcı
-        "\u200d": "",  # Sıfır genişlikli bağlayıcı
-        "\ufeff": "",  # Byte order mark
-        "\u00a0": " ",  # Kırılmaz boşluk (nbsp)
-        "\u202f": " ",  # Dar kırılmaz boşluk
-    }
-    for bad_seq, good_char in encoding_fixes.items():
-        if bad_seq in cleaned:
-            cleaned = cleaned.replace(bad_seq, good_char)
-
-    # 3. Kontrol karakterlerinin temizlenmesi (satır sonu ve tab hariç)
-    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", cleaned)
-
-    # 4. Satır içi ardışık boşlukların tek boşluğa indirilmesi
-    cleaned = re.sub(r"[^\S\r\n]+", " ", cleaned)
-
-    # 5. Satır sonlarındaki gereksiz boşlukların temizlenmesi
+    cleaned = _uyumluluk(cleaned).translate(_TIPOGRAFI)
+    cleaned = re.sub(r"[^\S\n]+", " ", cleaned)
     cleaned = re.sub(r" +(?=\n)", "", cleaned)
-
-    # 6. Üç veya daha fazla ardışık satır sonunun en fazla ikiye indirilmesi
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
-
     return cleaned.strip()
+
+
+def yazimi_koru(kaynak: str, cikti: str) -> str:
+    """Çıktıdaki sözcüklere kaynaktaki yazımını geri verir (m2 -> m², Ayşe'nin -> Ayşe’nin, "Şirket" -> “Şirket”).
+
+    Yalnız temizlenince aynı olan sözcük ve işaretler değişir; sözcük eklemez ya da silmez.
+    """
+    for sozcuk in dict.fromkeys(kaynak.split()):
+        sozcuk = sozcuk.strip(".,;:!?()\"“”„«»")
+        duz = unicodedata.normalize("NFKC", sozcuk).translate(_TIPOGRAFI)
+        if duz != sozcuk and re.search(r"\w", duz):
+            cikti = re.sub(rf"(?<!\w){re.escape(duz)}(?!\w)", lambda _, yeni=sozcuk: yeni, cikti)
+    # Tırnak ve tek başına duran tireler: iki metinde de aynı sayıdaysa sırayla kaynaktaki biçimine döner
+    for desen in ('["“”„«»]', r"(?<!\S)[-–—―−](?!\S)"):
+        isaretler = re.findall(desen, kaynak)
+        if len(re.findall(desen, cikti)) == len(isaretler):
+            sira = iter(isaretler)
+            cikti = re.sub(desen, lambda _: next(sira), cikti)
+    return cikti
+
+
+_NOKTA = "\uE000"  # Cümle bitirmeyen noktanın yer tutucusu; uzunluğu değiştirmez.
+_HARF = "a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ"
+_BUYUK = "A-ZÇĞİÖŞÜÂÎÛ"
+# Arkasından özel ad, sayı ya da madde gelen kısaltmalar: noktası hiçbir zaman cümle bitirmez.
+_ON_KISALTMA = ("m", "md", "mad", "f", "b", "s", "c", "e", "k", "sf", "tmk", "tbk", "tck", "cmk", "hmk", "iik", "i̇ik",
+                "av", "dr", "prof", "doç", "doc", "sn", "bkz", "bşk", "ltd", "şti", "tic", "san", "nak", "inş", "paz", "mah", "cad", "sok")
+# Cümle sonunda da bulunabilenler: arkasından büyük harfli sözcük gelirse cümle biter ("Bu bir söz. Taraflar ...").
+_SON_KISALTMA = ("vb", "vs", "vd", "söz", "kan", "say", "org", "no")
+_NOKTA_KURALLARI = [re.compile(d, re.I if buyukluk else 0) for d, buyukluk in (
+    (r"\b\d{1,2}\.\d{1,2}\.\d{2,4}\b", True),                      # 01.01.2024
+    (r"\b[EK]\.\s*\d{4}/\d+\b", True),                            # E. 2021/1234
+    (r"\b\d+\.\d+\b", True),                                      # 1.500
+    (r"\bt\.\s?c\.|\ba\.\s?ş\.", True),
+    (rf"(?<![{_HARF}])(?:{'|'.join(_ON_KISALTMA)})\.", True),
+    (rf"\b(?:fikra|fıkra|bent|bendi|cilt|sayi|sayı|no|kan|söz)\.\s*\d", True),   # sayı. 5
+    (rf"\b(?:kan|söz)\.\s*(?:m|md|mad)\b", True),
+    # Madde/bent başı: metin ya da satır başında, ayraçtan veya cümle sonundan sonra "1. ", "b. ", "IV. "
+    (rf"(?:(?<=^)|(?<=\n)|(?<=[;,:.!?]\s))(?:\d+|[{_HARF}]|[IVXLCDM]+)\.(?=\s)", False),
+    # Sıra sayısı: "3. İş Mahkemesi", "II. Bölüm". Yıl ya da "madde 5." gibi bir atıf sayısı cümleyi bitirebilir.
+    (r"(?<=\s)(?!(?:1[89]|20)\d\d\.)\d+\.(?=\s)", False),
+    (rf"(?<=\s)(?:[{_HARF}]|[IVXLCDM]+)\.(?=\s)", False),
+)]
+_ATIF_SONU = re.compile(r"\b(?:madde(?:si|nin)?|m\uE000|md\uE000|mad\uE000|fıkra(?:sı)?|bent|bendi|sayfa|sayı|no)\s*$", re.I)
+_CUMLE_SONU = re.compile(rf"(?<=[.!?…])\s+(?=[{_BUYUK}\"'“”‘„«(\d])|\n\s*\n\s*")
+
+
+def _noktalari_maskele(text: str) -> str:
+    """Cümle bitirmeyen noktaları aynı uzunlukta bir yer tutucuyla değiştirir."""
+    for desen in _NOKTA_KURALLARI:
+        def degistir(m):
+            sira_sayisi = m[0][:-1].isdigit() and m.start() and text[m.start() - 1] != "\n"
+            if sira_sayisi and _ATIF_SONU.search(text[max(0, m.start() - 12):m.start()]):
+                return m[0]
+            return m[0].replace(".", _NOKTA)
+        text = desen.sub(degistir, text)
+    for kisa in _SON_KISALTMA:
+        text = re.sub(rf"(?<![{_HARF}])({kisa})\.(?!\s+[{_BUYUK}]|\s*$)", rf"\1{_NOKTA}", text,
+                      flags=re.I if kisa != "no" else 0)
+    return text
+
+
+def cumle_araliklari(text: str) -> List[Tuple[int, int]]:
+    """Cümlelerin `text` içindeki (başlangıç, bitiş) konumları. Metnin kendisi değişmez; aralıkların arasında
+    yalnız boşluk ve satır sonu kalır."""
+    maskeli = _noktalari_maskele(text)
+    sinirlar, bas = [], 0
+    for m in _CUMLE_SONU.finditer(maskeli):
+        sinirlar.append((bas, m.start()))
+        bas = m.end()
+    sinirlar.append((bas, len(text)))
+    sonuc = []
+    for a, b in sinirlar:
+        parca = text[a:b]
+        if parca.strip():
+            sonuc.append((a + len(parca) - len(parca.lstrip()), b - len(parca) + len(parca.rstrip())))
+    return sonuc
 
 
 def split_sentences(text: str) -> List[str]:
     """
-    Türkçe ve hukuki kurallara duyarlı cümle bölücü.
-    Aşağıdaki özel yapıları tespit ederek yanlış cümle bölünmelerini engeller:
-      - Hukuki kısaltmalar (m., md., f., b., vb., vs., vd., s., C., E., K., No., Söz., Kan., TMK., TBK., TCK., CMK., HMK., İİK.)
-      - Madde ve fıkra atıfları (m.123/2, madde 5, md. 15)
-      - Tarih formatları (01.01.2024, 15.03.2021)
-      - Numaralı listeler (1., 2., a), b), I., II.)
-      - Ondalıklı sayılar ve mahkeme esas/karar numaraları (E. 2021/123, K. 2022/456)
+    Türkçe ve hukuki kurallara duyarlı cümle bölücü. Kısaltma, atıf, tarih, sıra sayısı ve madde başındaki
+    noktalar cümle sonu sayılmaz; kısaltmaların yazımı korunur.
 
     Args:
         text (str): Cümlelerine ayrılacak hukuki metin.
@@ -175,524 +237,137 @@ def split_sentences(text: str) -> List[str]:
     """
     if not isinstance(text, str) or not text.strip():
         return []
-
-    clean_inp = clean_text(text)
-
-    # Cümle içi noktaların geçici olarak maskelenmesi için kullanılacak özel yer tutucu
-    DOT_MASK = "\uE000"
-    SLASH_MASK = "\uE001"
-
-    masked = clean_inp
-
-    # 1. Tarih formatları: 01.01.2024, 1.1.2020 vb.
-    def _mask_dates(match: re.Match) -> str:
-        return match.group(0).replace(".", DOT_MASK)
-
-    masked = re.sub(r"\b\d{1,2}\.\d{1,2}\.\d{2,4}\b", _mask_dates, masked)
-
-    # 2. Mahkeme Esas ve Karar numaraları: E. 2021/1234, K. 2022/567, E.2020/1 vb.
-    def _mask_court_cases(match: re.Match) -> str:
-        return match.group(0).replace(".", DOT_MASK)
-
-    masked = re.sub(r"\b[EeKk]\.\s*\d{4}/\d+\b", _mask_court_cases, masked)
-
-    # 3. Ondalıklı sayılar: 3.14, %12.5, 1.500.000 TL
-    def _mask_numbers(match: re.Match) -> str:
-        return match.group(0).replace(".", DOT_MASK)
-
-    masked = re.sub(r"\b\d+\.\d+\b", _mask_numbers, masked)
-
-    # 4. Madde / Fıkra atıfları: m. 123/2, md. 15, m.12, f. 3, b. 1, madde 5 vb.
-    def _mask_article_refs(match: re.Match) -> str:
-        return match.group(0).replace(".", DOT_MASK)
-
-    masked = re.sub(
-        r"\b(?:m|md|mad|f|fikra|fıkra|b|bent|bendi|c|cilt|s|sayi|sayı|no|kan|söz)\.\s*(?:\d+|[a-zA-ZçğıöşüÇĞİÖŞÜ])",
-        _mask_article_refs,
-        masked,
-        flags=re.IGNORECASE,
-    )
-
-    # 5. Bilinen hukuki ve genel kısaltmalar (TMK., TBK., TCK., CMK., HMK., İİK., vb., vs., vd.)
-    # Noktadan sonra küçük harf veya rakam geliyorsa ya da parantez/virgül içindeyse kesinlikle kısaltmadır.
-    for abbr in LEGAL_ABBREVIATIONS:
-        abbr_core = abbr[:-1]  # Noktayı hariç tut
-        pattern = rf"(?i)\b{re.escape(abbr_core)}\."
-        masked = re.sub(pattern, f"{abbr_core}{DOT_MASK}", masked)
-
-    # 6. Çok harfli diğer kısaltmalar (T.C., A.Ş., Ltd. vb.)
-    masked = re.sub(r"(?i)\bt\.c\.", f"T{DOT_MASK}C{DOT_MASK}", masked)
-    masked = re.sub(r"(?i)\ba\.ş\.", f"A{DOT_MASK}Ş{DOT_MASK}", masked)
-
-    # 7. Numaralandırılmış liste başları ve alt bentler: "1. ", "2. ", "a) ", "b. ", "I. "
-    # Hem satır başı hem de satır içi (ör. "; 1. Ateşli silahlar") durumlarını koru
-    # Not: Romen rakamları yalnızca büyük harfle aranır; küçük harfli [ivxlcdm]+ deseni
-    # "dil.", "ciddi.", "mil." gibi sıradan kelimelerle biten cümlelerin bölünmesini engelliyordu.
-    def _mask_list_bullets(match: re.Match) -> str:
-        return match.group(0).replace(".", DOT_MASK)
-
-    masked = re.sub(
-        r"(?:^|(?<=[\n;,\s]))(?:\d+|[a-zA-ZçğıöşüÇĞİÖŞÜ]|[IVXLCDM]+)\.\s+",
-        _mask_list_bullets,
-        masked,
-    )
-
-    # 8. Cümle bitiş işaretlerinden bölme: ., !, ?, üç nokta (...)
-    # Noktalı virgül (;) sonrası büyük harf geliyorsa veya bağımsız fıkra ise böl
-    sentence_split_regex = re.compile(
-        r"(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ\"'“\(0-9])|(?:\n\s*\n+)"
-    )
-
-    raw_sentences = sentence_split_regex.split(masked)
-
-    sentences: List[str] = []
-    for s in raw_sentences:
-        # Maskelenmiş noktaları geri aç
-        restored = s.replace(DOT_MASK, ".").replace(SLASH_MASK, "/").strip()
-        if restored:
-            sentences.append(restored)
-
-    return sentences if sentences else [clean_inp]
-
-
-def strip_legal_headers(text: str) -> str:
-    """Metnin başındaki mevzuat başlığı, madde ve fıkra numaralarını temizler.
-    
-    Örnek:
-        'Türk Ceza Kanunu | MADDE 6 (1) Ceza kanunlarının...' -> 'Ceza kanunlarının...'
-    """
-    if not isinstance(text, str):
-        return ""
-    # 'Kanun Adı | MADDE X' veya 'MADDE X -' veya 'Ek Madde X'
-    cleaned = re.sub(r"^[^|\n]+?\|\s*MADDE\s*\d+\s*(?:\([^)]+\))?\s*", "", text, flags=re.IGNORECASE)
-    cleaned = re.sub(r"^MADDE\s*\d+\s*(?:[-–:]|\([^)]+\))\s*", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"^\(\d+\)\s*", "", cleaned)  # '(1) ' gibi fıkra başlarını temizle
-    return cleaned.strip()
-
-
-def syntactic_simplification(sentence: str, max_words_threshold: int = 35) -> str:
-    """Aşırı uzun, çok eylemli hukuki cümleleri sentaktik olarak sadeleştirir.
-    
-    Noktalı virgüllerle ve bağlaçlarla uzatılmış fıkraları doğal kısa cümlelere dönüştürür.
-    """
-    words = sentence.split()
-    if len(words) <= max_words_threshold:
-        return sentence
-
-    # Noktalı virgüller (;) genellikle bağımsız hüküm cümleleridir
-    if ";" in sentence:
-        parts = [p.strip() for p in sentence.split(";") if len(p.strip().split()) >= 4]
-        if len(parts) >= 2:
-            return ". ".join(p[0].upper() + p[1:] if len(p) > 1 else p for p in parts) + "."
-
-    return sentence
-
-
-def split_long_sentences(text: str, max_words: int = 40) -> List[str]:
-    """
-    Aşırı uzun hukuki cümleleri, anlam bütünlüğünü koruyacak şekilde doğal kırılma
-    noktalarından (noktalı virgül, 'ancak', 'fakat', 'bununla birlikte', 'ayrıca',
-    've', 'veya' vb. bağlaçlar) böler.
-
-    Args:
-        text (str): Bölünecek uzun cümle veya metin.
-        max_words (int, optional): Bir cümlenin izin verilen azami kelime sayısı.
-            Varsayılan değer: 40.
-
-    Returns:
-        List[str]: Sadeleştirilmiş ve daha kısa parçalara bölünmüş cümleler listesi.
-    """
-    if not isinstance(text, str) or not text.strip():
-        return []
-
-    initial_sentences = split_sentences(text)
-    final_sentences: List[str] = []
-
-    for sentence in initial_sentences:
-        words = sentence.split()
-        if len(words) <= max_words:
-            final_sentences.append(sentence)
-            continue
-
-        chunks = _break_single_long_sentence(sentence, max_words)
-        final_sentences.extend(chunks)
-
-    return final_sentences
-
-
-def _break_single_long_sentence(sentence: str, max_words: int) -> List[str]:
-    """
-    Tek bir uzun cümleyi öncelikli bağlaçlar ve noktalama işaretlerini kullanarak
-    daha kısa ve bağımsız parçalara böler.
-    """
-    # 1. Noktalı virgül (;) kontrolü
-    if ";" in sentence:
-        semicolon_parts = [p.strip() for p in sentence.split(";") if p.strip()]
-        result: List[str] = []
-        for part in semicolon_parts:
-            if not part.endswith((".", "!", "?")):
-                part = part + "."
-            part = _capitalize_first(part)
-            if len(part.split()) > max_words:
-                result.extend(_break_by_conjunctions(part, max_words))
-            else:
-                result.append(part)
-        return result
-
-    # 2. Bağlaçlarla bölme
-    return _break_by_conjunctions(sentence, max_words)
-
-
-def _break_by_conjunctions(sentence: str, max_words: int) -> List[str]:
-    """
-    Cümleyi birincil ve ikincil hukuki bağlaçlar üzerinden böler.
-    """
-    words = sentence.split()
-    if len(words) <= max_words:
-        return [sentence]
-
-    ending_punct = "."
-    if sentence.endswith((".", "!", "?")):
-        ending_punct = sentence[-1]
-        raw_sentence = sentence[:-1].strip()
-    else:
-        raw_sentence = sentence.strip()
-
-    # Öncelikli bağlaçları ara
-    for conj in PRIMARY_BREAK_CONJUNCTIONS:
-        pattern = rf"(?:,\s*)?\b({re.escape(conj)})\b"
-        match = re.search(pattern, raw_sentence, flags=re.IGNORECASE)
-        if match:
-            start_idx = match.start()
-
-            part1 = raw_sentence[:start_idx].strip()
-            part2 = raw_sentence[start_idx:].strip()
-
-            if part1.endswith(","):
-                part1 = part1[:-1].strip()
-
-            if len(part1.split()) >= 4 and len(part2.split()) >= 4:
-                p1_formatted = _capitalize_first(part1) + "."
-                p2_formatted = _capitalize_first(part2) + ending_punct
-
-                res: List[str] = []
-                if len(p1_formatted.split()) > max_words:
-                    res.extend(_break_by_conjunctions(p1_formatted, max_words))
-                else:
-                    res.append(p1_formatted)
-
-                if len(p2_formatted.split()) > max_words:
-                    res.extend(_break_by_conjunctions(p2_formatted, max_words))
-                else:
-                    res.append(p2_formatted)
-                return res
-
-    # İkincil bağlaçlar (örneğin ', ve ' veya ', veya ')
-    for conj in SECONDARY_BREAK_CONJUNCTIONS:
-        pattern = rf",\s*({re.escape(conj)})\b"
-        match = re.search(pattern, raw_sentence, flags=re.IGNORECASE)
-        if match:
-            start_idx = match.start()
-            end_idx = match.end()
-
-            part1 = raw_sentence[:start_idx].strip()
-            part2 = raw_sentence[end_idx:].strip()
-
-            if len(part1.split()) >= 4 and len(part2.split()) >= 4:
-                p1_formatted = _capitalize_first(part1) + "."
-                p2_formatted = f"Ayrıca {_lowercase_first(part2)}{ending_punct}"
-
-                res: List[str] = []
-                if len(p1_formatted.split()) > max_words:
-                    res.extend(_break_by_conjunctions(p1_formatted, max_words))
-                else:
-                    res.append(p1_formatted)
-
-                if len(p2_formatted.split()) > max_words:
-                    res.extend(_break_by_conjunctions(p2_formatted, max_words))
-                else:
-                    res.append(p2_formatted)
-                return res
-
-    return [sentence]
-
-
-def _capitalize_first(text: str) -> str:
-    """Metnin ilk harfini Türkçe kurallarına göre büyütür."""
-    if not text:
-        return ""
-    first_char = text[0]
-    return turkish_upper(first_char) + text[1:]
-
-
-def _lowercase_first(text: str) -> str:
-    """Metnin ilk harfini Türkçe kurallarına göre küçültür."""
-    if not text:
-        return ""
-    first_char = text[0]
-    return turkish_lower(first_char) + text[1:]
-
-
-def extract_articles(text: str) -> List[Dict[str, str]]:
-    """
-    Mevzuat veya hukuki belgelerdeki madde numaralarını, başlıklarını ve
-    madde içeriklerini tespit ederek yapılandırılmış bir liste olarak çıkarır.
-
-    Desteklenen madde formatları:
-      - MADDE 1 – ...
-      - Madde 2 - ...
-      - Madde 3: ...
-      - Madde 4. ...
-      - Ek Madde 1 – ...
-      - Geçici Madde 2 – ...
-      - m. 1 – ...
-
-    Args:
-        text (str): Hukuki kanun, tüzük, yönetmelik veya sözleşme metni.
-
-    Returns:
-        List[Dict[str, str]]: Her bir madde için şu anahtarları içeren sözlük listesi:
-            - 'article_no': Madde numarası (örn: "MADDE 1", "Ek Madde 2")
-            - 'title': Madde başlığı (varsa parantez veya tire sonrası başlık)
-            - 'content': Maddenin tam metin içeriği
-            - 'raw_text': Maddenin başlığıyla birlikte ham metni
-    """
-    if not isinstance(text, str) or not text.strip():
-        return []
-
-    cleaned = clean_text(text)
-
-    article_header_regex = re.compile(
-        r"(?:^|\n)\s*"
-        r"(?P<article_no>(?:Ek\s+|Geçici\s+)?(?:MADDE|Madde|m\.|md\.)\s*\d+[a-zA-ZçğıöşüÇĞİÖŞÜ]?)"
-        r"(?:\s*[-–—:\.]\s*|\s+)"
-        r"(?P<header_rest>[^\n\r]*)",
-        flags=re.IGNORECASE,
-    )
-
-    matches = list(article_header_regex.finditer(cleaned))
-    if not matches:
-        return []
-
-    articles: List[Dict[str, str]] = []
-
-    for i, match in enumerate(matches):
-        article_no = match.group("article_no").strip()
-        header_rest = match.group("header_rest").strip()
-
-        start_pos = match.start()
-        end_pos = matches[i + 1].start() if i + 1 < len(matches) else len(cleaned)
-
-        raw_block = cleaned[start_pos:end_pos].strip()
-
-        title = ""
-        content = ""
-
-        # Parantez içi başlık kontrolü: "(Amaç)"
-        paren_title_match = re.match(r"^\((?P<title>[^\)]+)\)\s*(?P<content>[\s\S]*)$", header_rest)
-        if paren_title_match:
-            title = paren_title_match.group("title").strip()
-            subsequent_text = cleaned[match.end():end_pos].strip()
-            inline_content = paren_title_match.group("content").strip()
-            content = f"{inline_content}\n{subsequent_text}".strip() if inline_content else subsequent_text
-        else:
-            dash_title_match = re.match(r"^(?P<title>[^–—\n]+?)\s*[-–—]\s*(?P<content>.*)$", header_rest)
-            if dash_title_match and len(dash_title_match.group("title").split()) <= 6:
-                title = dash_title_match.group("title").strip()
-                subsequent_text = cleaned[match.end():end_pos].strip()
-                inline_content = dash_title_match.group("content").strip()
-                content = f"{inline_content}\n{subsequent_text}".strip() if inline_content else subsequent_text
-            else:
-                subsequent_text = cleaned[match.end():end_pos].strip()
-                content = f"{header_rest}\n{subsequent_text}".strip() if header_rest else subsequent_text
-
-        articles.append({
-            "article_no": article_no,
-            "title": title,
-            "content": content,
-            "raw_text": raw_block,
-        })
-
-    return articles
+    temiz = clean_text(text)
+    return [temiz[a:b] for a, b in cumle_araliklari(temiz)] or [temiz]
 
 
 def normalize_legal_text(text: str) -> str:
-    """
-    Hukuki metin için tam ön işleme hattı (pipeline):
-      1. Karakter temizleme ve unicode normalizasyonu
-      2. Hukuki atıf biçimlerinin standartlaştırılması (örn: 'm.12' -> 'm. 12')
-      3. Cümle tespiti ve düzenli biçimde birleştirilmesi
+    """Metni ortak biçime getirir ve atıf boşluğunu düzeltir ('m.12' -> 'm. 12'). Paragraflar korunur.
 
     Args:
         text (str): Normalize edilecek ham hukuki metin.
 
     Returns:
-        str: Normalize edilmiş ve temizlenmiş nihai metin.
+        str: Normalize edilmiş metin.
     """
     if not isinstance(text, str) or not text.strip():
         return ""
-
-    # 1. Temel temizlik
-    cleaned = clean_text(text)
-
-    # 2. Hukuki atıflarda boşluk standardizasyonu
-    standardized = re.sub(
-        r"\b(m|md|mad|f|b)\.(\d+)",
-        r"\1. \2",
-        cleaned,
-        flags=re.IGNORECASE,
-    )
-
-    standardized = re.sub(
-        r"\b(madde|mad\.)\s+(\d+)",
-        r"Madde \2",
-        standardized,
-        flags=re.IGNORECASE,
-    )
-
-    # 3. Cümleleri ayır ve temiz biçimde birleştir
-    sentences = split_sentences(standardized)
-    normalized = " ".join(sentences)
-
-    return normalized.strip()
+    return re.sub(r"\b(m|md|mad|f|b)\.(\d+)", r"\1. \2", clean_text(text), flags=re.IGNORECASE)
 
 
-def read_document(file_path: Union[str, Path]) -> str:
+class BelgeOkunamadi(ValueError):
+    """Dosya açıldı ama içinden kullanılabilir metin çıkmadı. İleti doğrudan kullanıcıya gösterilir."""
+
+
+def read_document(kaynak: Union[str, Path, BinaryIO], ad: Optional[str] = None) -> str:
     """
-    PDF, DOCX veya TXT biçimindeki hukuki belgeleri okur ve düz metin olarak döndürür.
-    Farklı karakter kodlamalarını (UTF-8, UTF-8-SIG, CP1254, ISO-8859-9) otomatik dener.
+    TXT, DOCX veya PDF belgesinin metnini paragraf düzeniyle döndürür.
 
     Args:
-        file_path (Union[str, Path]): Okunacak belgenin tam dosya yolu.
+        kaynak: Dosya yolu ya da açık ikili dosya nesnesi (ör. Streamlit UploadedFile).
+        ad: Dosya nesnesinin adı; verilmezse nesnenin `name` alanı kullanılır. Biçim uzantıdan anlaşılır.
 
     Raises:
-        FileNotFoundError: Belirtilen dosya mevcut değilse.
-        ValueError: Desteklenmeyen bir dosya uzantısı verilmişse.
-        ImportError: PDF veya DOCX kütüphaneleri eksikse.
-        RuntimeError: Belge okunurken beklenmeyen bir hata oluşursa.
-
-    Returns:
-        str: Belgeden okunan ve temizlenen düz metin.
+        FileNotFoundError: Dosya yolu yoksa.
+        BelgeOkunamadi: Biçim desteklenmiyorsa, belge bozuk, şifreli ya da metinsizse.
+        ImportError: DOCX veya PDF kitaplığı kurulu değilse.
     """
-    path = Path(file_path)
-
-    if not path.is_file():
-        raise FileNotFoundError(f"Belirtilen dosya bulunamadı: {file_path}")
-
-    suffix = path.suffix.lower()
-
-    if suffix in [".txt", ".text"]:
-        return _read_txt_file(path)
-    elif suffix in [".docx"]:
-        return _read_docx_file(path)
-    elif suffix in [".pdf"]:
-        return _read_pdf_file(path)
+    if isinstance(kaynak, (str, os.PathLike)):
+        yol = Path(kaynak)
+        if not yol.is_file():
+            raise FileNotFoundError(f"Belirtilen dosya bulunamadı: {kaynak}")
+        veri, ad = yol.read_bytes(), ad or yol.name
     else:
-        raise ValueError(
-            f"Desteklenmeyen dosya formatı: '{suffix}'. "
-            f"Yalnızca .txt, .docx ve .pdf dosyaları desteklenmektedir."
-        )
+        ad = ad or getattr(kaynak, "name", "")
+        if hasattr(kaynak, "seek"):
+            kaynak.seek(0)
+        veri = kaynak.read()
+
+    okuyucu = {".txt": _txt_oku, ".text": _txt_oku, ".docx": _docx_oku, ".pdf": _pdf_oku}.get(Path(ad).suffix.lower())
+    if okuyucu is None:
+        raise BelgeOkunamadi(f"Desteklenmeyen dosya biçimi: '{Path(ad).suffix or ad}'. TXT, DOCX ya da PDF yükleyin.")
+    metin = re.sub(r"\n{3,}", "\n\n", re.sub(r"[^\S\n]+(?=\n)", "", onar(okuyucu(veri)))).strip()
+    if not metin:
+        raise BelgeOkunamadi("Belge boş; okunacak metin bulunamadı.")
+    return metin
 
 
-def _read_txt_file(path: Path) -> str:
-    """Metin dosyasını Türkçe karakter kodlamalarını deneyerek okur."""
-    encodings = ["utf-8", "utf-8-sig", "cp1254", "iso-8859-9", "latin1"]
-    last_error: Optional[Exception] = None
-
-    for enc in encodings:
+def _txt_oku(veri: bytes) -> str:
+    """BOM varsa ona, yoksa UTF-8'e, o da olmazsa Windows Türkçesine göre çözer."""
+    if veri.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return veri.decode("utf-16")
+    if veri.count(0) > len(veri) // 5:  # BOM'suz UTF-16: Latin harflerin üst baytı sıfırdır
+        return veri.decode("utf-16-le" if veri[1::2].count(0) >= veri[::2].count(0) else "utf-16-be")
+    for kodlama in ("utf-8-sig", "cp1254"):
         try:
-            with open(path, "r", encoding=enc) as f:
-                content = f.read()
-            return clean_text(content)
-        except (UnicodeDecodeError, UnicodeError) as err:
-            last_error = err
+            return veri.decode(kodlama)
+        except UnicodeDecodeError:
             continue
-
-    raise RuntimeError(
-        f"'{path.name}' dosyası desteklenen kodlamalarla okunamadı. "
-        f"Son hata: {last_error}"
-    )
+    return veri.decode("iso-8859-9")
 
 
-def _read_docx_file(path: Path) -> str:
-    """DOCX dosyasını python-docx kütüphanesi kullanarak okur."""
+def _docx_oku(veri: bytes) -> str:
+    """Paragraf ve tabloları belgedeki sırayla okur."""
     try:
         import docx
-    except ImportError:
-        raise ImportError(
-            "DOCX dosyalarını okumak için 'python-docx' kütüphanesi gereklidir. "
-            "Lütfen 'pip install python-docx' komutunu çalıştırınız."
-        )
-
+        from docx.table import Table
+    except ImportError as hata:
+        raise ImportError("DOCX okumak için 'python-docx' gerekli: pip install python-docx") from hata
     try:
-        doc = docx.Document(str(path))
-        paragraphs: List[str] = []
+        belge = docx.Document(io.BytesIO(veri))
+    except Exception as hata:
+        raise BelgeOkunamadi(f"DOCX dosyası açılamadı, bozuk ya da şifreli olabilir ({type(hata).__name__}).") from hata
+    parcalar = []
+    for oge in belge.iter_inner_content():
+        if isinstance(oge, Table):
+            satirlar = []
+            for satir in oge.rows:
+                hucreler = []  # Birleştirilmiş hücre her sütunda yinelenir; bir kez al
+                for hucre in satir.cells:
+                    if not hucreler or hucre._tc is not hucreler[-1]._tc:
+                        hucreler.append(hucre)
+                satirlar.append(" | ".join(h.text.strip() for h in hucreler if h.text.strip()))
+            parcalar.append("\n".join(s for s in satirlar if s))
+        else:
+            parcalar.append(oge.text.strip())
+    return "\n\n".join(p for p in parcalar if p)
 
-        for p in doc.paragraphs:
-            text = p.text.strip()
-            if text:
-                paragraphs.append(text)
 
-        for table in doc.tables:
-            for row in table.rows:
-                row_texts = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-                if row_texts:
-                    paragraphs.append(" | ".join(row_texts))
-
-        full_text = "\n\n".join(paragraphs)
-        return clean_text(full_text)
-    except Exception as err:
-        raise RuntimeError(f"DOCX dosyası okunurken hata oluştu: {err}")
-
-
-def _read_pdf_file(path: Path) -> str:
-    """PDF dosyasını pypdf, pdfplumber veya PyPDF2 kullanarak okur."""
+def _pdf_oku(veri: bytes) -> str:
     try:
         import pypdf
-        reader = pypdf.PdfReader(str(path))
-        pages_text: List[str] = []
-        for page in reader.pages:
-            extracted = page.extract_text()
-            if extracted:
-                pages_text.append(extracted)
-        if pages_text:
-            return clean_text("\n\n".join(pages_text))
-    except ImportError:
-        pass
-    except Exception:
-        pass
-
+    except ImportError as hata:
+        raise ImportError("PDF okumak için 'pypdf' gerekli: pip install pypdf") from hata
     try:
-        import pdfplumber
-        pages_text = []
-        with pdfplumber.open(str(path)) as pdf:
-            for page in pdf.pages:
-                extracted = page.extract_text()
-                if extracted:
-                    pages_text.append(extracted)
-        if pages_text:
-            return clean_text("\n\n".join(pages_text))
-    except ImportError:
-        pass
-    except Exception:
-        pass
+        okuyucu = pypdf.PdfReader(io.BytesIO(veri))
+        if okuyucu.is_encrypted and not okuyucu.decrypt(""):
+            raise BelgeOkunamadi("PDF parola korumalı. Parolasını kaldırıp yeniden yükleyin.")
+        sayfalar = [sayfa.extract_text() or "" for sayfa in okuyucu.pages]
+    except BelgeOkunamadi:
+        raise
+    except Exception as hata:
+        raise BelgeOkunamadi(f"PDF dosyası okunamadı, bozuk olabilir ({type(hata).__name__}).") from hata
+    if not any(s.strip() for s in sayfalar):
+        raise BelgeOkunamadi("Bu PDF'te seçilebilir metin yok; taranmış bir belge olabilir. "
+                             "Önce metin tanıma (OCR) uygulayın ya da metni yapıştırın.")
+    return satirlari_birlestir("\n".join(s.strip("\n") for s in sayfalar))
 
-    try:
-        import PyPDF2
-        reader = PyPDF2.PdfReader(str(path))
-        pages_text = []
-        for page in reader.pages:
-            extracted = page.extract_text()
-            if extracted:
-                pages_text.append(extracted)
-        if pages_text:
-            return clean_text("\n\n".join(pages_text))
-    except ImportError:
-        pass
-    except Exception:
-        pass
 
-    raise ImportError(
-        "PDF dosyasını okumak için 'pypdf' veya 'pdfplumber' kütüphanesi kurulu olmalıdır. "
-        "Lütfen 'pip install pypdf' veya 'pip install pdfplumber' komutunu çalıştırınız."
-    )
+_YENI_SATIR = re.compile(rf"^\s*(?:\(?\d+[.)]|\(?[{_HARF}]\)|[IVXLC]+\s*[.)-]|[-•*]\s|(?:EK\s+|GEÇİCİ\s+)?MADDE\b|Madde\s+\d+)")
+
+
+def satirlari_birlestir(text: str) -> str:
+    """PDF satır kaydırmasını geri alır: cümlesi bitmemiş satırı sonrakine bağlar; başlık, madde ve bentleri ayırır."""
+    satirlar = onar(text).split("\n")
+    sonuc: List[str] = []
+    for satir in (s.strip() for s in satirlar):
+        onceki = sonuc[-1] if sonuc else ""
+        if not satir or not onceki or _YENI_SATIR.match(satir) or onceki.endswith((".", "!", "?", "…", ":", ";")):
+            sonuc.append(satir)
+        elif onceki.endswith("-") and satir[0].islower() and len(onceki) > 1 and onceki[-2].isalpha():
+            sonuc[-1] = onceki[:-1] + satir
+        elif satir[0].islower() or satir[0].isdigit() or not onceki.isupper():
+            sonuc[-1] = onceki + " " + satir
+        else:
+            sonuc.append(satir)
+    return "\n".join(sonuc)

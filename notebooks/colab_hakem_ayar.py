@@ -20,7 +20,7 @@
 # Ölçüm yalnız **geliştirme** bölümünde. **Ayrılmış** bölüm burada da kullanılmaz.
 #
 # **Hazırlık:** Drive'da **MyDrive/hukuki_sadelestirme/** klasörüne güncel dosyaları yükleyin:
-# `scripts/sade_filtreler.py`, `scripts/sade_ornekler.py`, `scripts/vllm_uret.py`,
+# `src/sade_filtreler.py`, `src/metrics.py`, `src/preprocessor.py`, `scripts/sade_ornekler.py`, `scripts/vllm_uret.py`,
 # `data/processed/hakem_etiketli.csv` (etiket hakemliğinden sonra yeniden üretilmiş).
 # `asama1/` klasörü Aşama 1'den Drive'da duruyor olmalı.
 #

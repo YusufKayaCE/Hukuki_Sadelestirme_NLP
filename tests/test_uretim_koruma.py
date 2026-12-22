@@ -1,17 +1,17 @@
 """Üretim ve hüküm bütünlüğü, ağ ve model indirmesi olmadan."""
 import csv
-import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 import torch
 from transformers import BatchEncoding
 
-from scripts.e5_pilot import BASE
-from scripts.e5_pilot_drive import OUT
-from scripts.e5_secim import satir
+from src.nli import satir
 from src.model import HybridSimplifier, LegalTextSimplifier, anlam_denetimi
 from src.uretim_koruma import KaynakTekrarSiniri, bitis, riskler
+
+E5 = Path(__file__).resolve().parents[1]/"data/processed/e5_aday"
 
 
 def test_isinlar_ve_kaynaktaki_tekrar():
@@ -150,7 +150,7 @@ def test_alt_bentler_ve_fikralar_kaybolmaz():
 
 
 def test_hukuki_terim_tekrari_pilot_ve_referans():
-    with (BASE.parent/"pilot_analiz/esleme.csv").open(encoding="utf-8-sig") as f:
+    with (E5/"pilot_analiz/esleme.csv").open(encoding="utf-8-sig") as f:
         rows={int(r["no"]):r for r in csv.DictReader(f)}
     for tur,ids in [("tekrar",[213,224,369,428,430]),("eksik",[139,141,171,187,219,351,372]),
                     ("kesik",[213,369,430])]:
@@ -161,8 +161,26 @@ def test_hukuki_terim_tekrari_pilot_ve_referans():
         assert not riskler(rows[i]["original"],rows[i]["simplified"]),i
 
 
-def test_iki_defterde_uretim_korumasi():
-    for dizin,ad in [(OUT,"E5_pilot"),(BASE,"E5_deney")]:
-        cells=json.loads((dizin/(ad+".ipynb")).read_text(encoding="utf8"))["cells"]
-        assert "korumali_trainer(Seq2SeqTrainer)" in "".join(cells[7]["source"])
-        assert '"uretim_riski"' in "".join(cells[6]["source"])
+def test_bir_cumlenin_hatasi_grubu_dusurmez():
+    m = sahte()
+
+    def generate(input_ids, **kw):
+        m.calls.append(input_ids.shape)
+        if input_ids.shape[0] > 1 or input_ids.shape[1] == 5:  # toplu üretim ve 4 sözcüklü cümle hata verir
+            raise RuntimeError("bellek yetmedi")
+        key = 10 + len(m.tokenizer.rows)
+        m.tokenizer.rows[key] = "Bedeli öder."
+        return torch.tensor([[0, key, 1]])
+    m.model = SimpleNamespace(generate=generate)
+    iyi, hatali = "Bedeli ifa eder.", "Dört sözcüklü cümle budur."
+    m.task_prefix = ""
+    a, b, c = m.simplify_batch([iyi, hatali, iyi], _detay=True)
+    assert a.metin == c.metin == "Bedeli öder." and not a.neden
+    assert b.metin == hatali and b.neden == "üretim hatası"
+
+
+def test_model_sinirini_asan_cumle_nedeniyle_bildirilir():
+    uzun = "hüküm " * 300 + "saklıdır."
+    m = sahte()
+    d, = HybridSimplifier(simplifier=m).simplify(uzun, max_length=256)["sentence_details"]
+    assert d["status"] == "korundu" and "çok uzun" in d["reason"] and "256" in d["reason"] and not m.calls

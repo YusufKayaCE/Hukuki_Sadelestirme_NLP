@@ -1,4 +1,5 @@
 """E5 veri incelemesi. Testler ağ veya model çalıştırması gerektirmez."""
+from calistir import yer
 import json
 from collections import Counter
 
@@ -109,4 +110,4 @@ def test_madde_ve_metin():
 def test_manifest():
     meta = json.loads((D/'manifest.json').read_text(encoding='utf-8'))
     for ad, digest in meta['sha256'].items():
-        assert sha(ROOT/ad) == digest
+        assert sha(yer(ad)) == digest

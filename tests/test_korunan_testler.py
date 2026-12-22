@@ -1,0 +1,36 @@
+"""Korunan testler tek listeden gelir; bugünkü eğitim verisinde hiçbiri yoktur."""
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+KOK = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KOK / "scripts"))
+import korunan_testler as kt  # noqa: E402
+import sentetik_birlestir as sb  # noqa: E402
+
+
+def test_maddeler_iki_bicimden_okunur():
+    assert kt.maddeler(pd.DataFrame({"kanun": ["4721", ""], "madde": ["384", ""]})) == {(4721, 384)}
+    assert kt.maddeler(pd.DataFrame({"source": ["Kanun 818-6098 (md. 2 -> 27)", "Altin Standart"]})) == {(6098, 27)}
+
+
+def test_klasordeki_her_test_listede():
+    var = {p.name for p in kt.P.glob("test_*.csv")} - {"test_modern_insan_v2_taslak.csv"}
+    assert var == set(kt.TESTLER + kt.KAYNAKLAR)
+
+
+def test_eksik_test_dosyasi_durdurur(tmp_path):
+    with pytest.raises(SystemExit, match="test_gercek.csv"):
+        kt.korunan(tmp_path)
+
+
+@pytest.mark.parametrize("ad", ["sentetik_modern_sade.csv", "egitim_gercek_v2.csv", "e5_aday/deney_v5/egitim.csv",
+                                "e5_aday/deney_v5/dogrulama.csv"])
+def test_egitim_verisinde_sizinti_yok(ad):
+    df = pd.read_csv(kt.P / ad, keep_default_na=False, dtype=str)
+    df["original"] = df["original"].str.strip()
+    for s in ("kanun", "madde"):
+        df[s] = df.get(s, "")
+    assert sb.test_disi(df, kt.korunan())[1] == 0

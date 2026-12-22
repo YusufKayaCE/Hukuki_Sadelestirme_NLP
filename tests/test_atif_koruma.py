@@ -1,7 +1,7 @@
 """Sayı kümesi aynı kalan değişimler ve eşdeğer yazımlar."""
 import pytest
 
-from scripts.e5_secim import satir
+from src.nli import satir
 from src.anlam_koruma import ek_denetim, _sira_atiflari, kucuk
 from src.model import anlam_denetimi
 

@@ -1,22 +1,24 @@
 """
-Sadeleştirme modelini eğitime hiç girmemiş gerçek test kümesinde (data/processed/test_gercek.csv)
-değerlendirir. Sonuçlar test türüne göre ayrı ayrı da verilir (eski_yeni_kanun / altin_modern).
+Uygulamanın kullandığı modeli, eğitime hiç girmemiş testlerde ölçer.
 
-Metrikler:
-  - SARI (ana metrik, 0-100): kaynak + çıktı + insan referansı birlikte. Kopyalama düşük puan alır.
-  - Ateşman okunabilirliği: kaynak -> çıktı (referansın değeri de gösterilir)
-  - Kopyalama oranı: çıktı kelimelerinin kaynakta aynen geçme oranı
-  - Uzunluk oranı
-  - (isteğe bağlı) BERTScore: çıktı <-> referans
+Her testte dört sistem yan yana verilir:
+  - "kopya"    : girdiyi aynen döndürmek (taban)
+  - "sozluk"   : yalnız sözlük açıklaması (taban)
+  - "ham"      : modelin ilk çıktısı
+  - "korumalı" : kullanıcının ekranda gördüğü metin (anlam koruması, alternatif ve son koruma açık)
 
-Karşılaştırma için iki taban çizgisi de hesaplanır:
-  - "kopya": girdiyi aynen döndürmek
-  - "sozluk": yalnızca sözlük açıklama modu
+Ölçüler: SARI (0-100, ana ölçü; kopyalama düşük puan alır), Ateşman okunabilirliği, kopyalama oranı, uzunluk oranı,
+isteğe bağlı BERTScore. Korumalı sistem için kaynağa döndürülen cümle oranı da yazılır. Bu sayılar anlamın doğru
+kaldığını göstermez.
 
 Kullanım:
-  python scripts/modeli_degerlendir.py                          # hukuki_model_v4 > v3 > v2 > hukuki_model
-  python scripts/modeli_degerlendir.py --model hukuki_model --bertscore
-  python scripts/modeli_degerlendir.py --sadece-taban            # model yüklemeden yalnızca taban çizgileri
+  python scripts/modeli_degerlendir.py                       # insan testleri (v1 ve v2)
+  python scripts/modeli_degerlendir.py --test hepsi          # eski-yeni kanun testleri de
+  python scripts/modeli_degerlendir.py --sinir 20            # her testten rastgele 20 çift, hızlı deneme
+  python scripts/modeli_degerlendir.py --sadece-taban        # model yüklemeden
+  python scripts/modeli_degerlendir.py --model hukuki_model_v2
+
+Testler: tests/test_modeli_degerlendir.py
 """
 import argparse
 import os
@@ -34,10 +36,26 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+from scripts.guvenli_yaz import csv_yaz  # noqa: E402
 from src.dictionary_helper import LegalDictionaryHelper  # noqa: E402
 from src.metrics import atesman_readability, calculate_sari, corpus_sari, _tokenize  # noqa: E402
+from src.model import AKTIF_MODEL, HybridSimplifier  # noqa: E402
 
-TEST = os.path.join(ROOT, "data", "processed", "test_gercek.csv")
+P = os.path.join(ROOT, "data", "processed")
+TESTLER = {
+    "insan": ["test_modern_insan.csv", "test_modern_insan_v2.csv"],
+    "kanun": ["test_gercek.csv", "test_eski_yeni_v2.csv"],
+}
+TESTLER["hepsi"] = TESTLER["insan"] + TESTLER["kanun"]
+
+
+def testleri_oku(dosyalar, sinir: int = 0, seed: int = 42) -> pd.DataFrame:
+    parcalar = []
+    for f in dosyalar:
+        d = pd.read_csv(os.path.join(P, f), keep_default_na=False)
+        d["test"] = d["test_turu"] if "test_turu" in d else os.path.splitext(f)[0]
+        parcalar += [g.sample(min(sinir, len(g)), random_state=seed) if sinir else g for _, g in d.groupby("test")]
+    return pd.concat(parcalar, ignore_index=True)[["test", "original", "simplified"]]
 
 
 def summarize(name: str, src, preds, refs, bertscore: bool = False) -> dict:
@@ -48,6 +66,7 @@ def summarize(name: str, src, preds, refs, bertscore: bool = False) -> dict:
         copy.append(sum(t in st for t in pt) / len(pt) if pt else 0.0)
     row = {
         "sistem": name,
+        "cift": len(src),
         "SARI": sari["sari"],
         "SARI_ekle": sari["add"],
         "SARI_koru": sari["keep"],
@@ -62,68 +81,71 @@ def summarize(name: str, src, preds, refs, bertscore: bool = False) -> dict:
     return row
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=None, help="Model klasörü (varsayılan: hukuki_model_v4 > v3 > v2 > hukuki_model)")
+def uret(sadelestirici, kaynaklar, beams: int = 4) -> pd.DataFrame:
+    """Kaynak başına ham ve korumalı çıktı. İkisi tek üretimden gelir."""
+    satirlar, basla = [], time.monotonic()
+    for i, kaynak in enumerate(kaynaklar, 1):
+        r = sadelestirici.simplify(kaynak, max_length=256, num_beams=beams)
+        d = r["sentence_details"]
+        satirlar.append({
+            "ham": "".join(a + (x["model_output"] or x["original"]) for a, x in zip(r["separators"], d)).strip(),
+            "korumali": r["simplified_text"],
+            "birim": len(d),
+            "korunan": sum(x["status"] == "korundu" for x in d),
+            "neden": " | ".join(x["reason"] for x in d if x["reason"]),
+        })
+        gecen = time.monotonic() - basla
+        print(f"\r{i}/{len(kaynaklar)}  kalan ~{gecen / i * (len(kaynaklar) - i) / 60:.1f} dk ", end="", flush=True)
+    print()
+    return pd.DataFrame(satirlar)
+
+
+def main(argv=None) -> pd.DataFrame:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", default=AKTIF_MODEL, help=f"Model klasörü (varsayılan: uygulamadaki {AKTIF_MODEL})")
+    ap.add_argument("--test", choices=TESTLER, default="insan")
+    ap.add_argument("--sinir", type=int, default=0, help="Her testten en fazla bu kadar çift (0: hepsi)")
     ap.add_argument("--beams", type=int, default=4)
-    ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--bertscore", action="store_true")
     ap.add_argument("--sadece-taban", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
-    if not os.path.exists(TEST):
-        raise SystemExit("test_gercek.csv yok. Önce: python scripts/kanun_paralel_veri_indir.py && python scripts/sade_veri_hazirla.py")
-    df = pd.read_csv(TEST)
-    if "test_turu" not in df:
-        df["test_turu"] = "hepsi"
-    src, refs = df["original"].tolist(), df["simplified"].tolist()
-    print(f"Test kümesi: {len(df)} çift | Kaynak Ateşman ort.: "
-          f"{sum(atesman_readability(s)['score'] for s in src) / len(src):.1f} | Referans Ateşman ort.: "
-          f"{sum(atesman_readability(r)['score'] for r in refs) / len(refs):.1f}")
-
+    df = testleri_oku(TESTLER[args.test], args.sinir)
     helper = LegalDictionaryHelper()
-    turler = df["test_turu"].tolist()
-    results = []
-
-    def ekle(name, preds):
-        results.append({"test": "TÜMÜ", **summarize(name, src, preds, refs, args.bertscore)})
-        for t in sorted(set(turler)):
-            idx = [i for i, x in enumerate(turler) if x == t]
-            if len(set(turler)) > 1:
-                results.append({"test": t, **summarize(name, [src[i] for i in idx], [preds[i] for i in idx],
-                                                       [refs[i] for i in idx], args.bertscore)})
-
-    ekle("kopya (taban)", src)
-    ekle("sozluk (taban)", [helper.replace_terms(s) for s in src])
+    df["kopya"] = df["original"]
+    df["sozluk"] = [helper.replace_terms(s) for s in df["original"]]
+    sistemler = ["kopya", "sozluk"]
 
     if not args.sadece_taban:
-        from src.model import LegalTextSimplifier
-
-        path = args.model
-        if path is None:
-            for aday in ("hukuki_model_v4", "hukuki_model_v3", "hukuki_model_v2", "hukuki_model"):
-                path = os.path.join(ROOT, aday)
-                if os.path.isdir(path):
-                    break
-        model = LegalTextSimplifier(model_name_or_path=path)
-        if not model.is_loaded:
-            raise SystemExit(f"Model yüklenemedi: {model.load_error}")
-        t0 = time.time()
-        # Cümle cümle sadeleştir (çok cümleli girdilerde cümle düşmesin)
-        preds = model.simplify_sentencewise(src, batch_size=args.batch, num_beams=args.beams)
-        dt = time.time() - t0
-        print(f"Üretim süresi: {dt:.1f} sn ({dt / len(src):.2f} sn/cümle, cihaz: {model.device})")
-        ekle(f"model ({os.path.basename(path.rstrip('/'))})", preds)
-
-        out = os.path.join(ROOT, "data", "processed", f"tahminler_{os.path.basename(path.rstrip('/'))}.csv")
-        pd.DataFrame({
-            "test_turu": turler, "original": src, "reference": refs, "prediction": preds,
-            "sari": [calculate_sari(s, p, [r])["sari"] for s, p, r in zip(src, preds, refs)],
-        }).to_csv(out, index=False)
+        path = args.model if os.path.isabs(args.model) else os.path.join(ROOT, args.model)
+        if not os.path.isdir(path):
+            raise SystemExit(f"Model klasörü yok: {path}")
+        h = HybridSimplifier(model_name_or_path=path, dictionary_helper=helper)
+        if not h.simplifier.is_loaded:
+            raise SystemExit(f"Model yüklenemedi: {h.simplifier.load_error}")
+        ad = os.path.basename(os.path.normpath(path))
+        print(f"Model: {ad}")
+        df = pd.concat([df, uret(h, df["original"], args.beams)], axis=1)
+        sistemler += ["ham", "korumali"]
+        for s in ("ham", "korumali"):
+            df[f"sari_{s}"] = [calculate_sari(k, c, [r])["sari"] for k, c, r in zip(df["original"], df[s], df["simplified"])]
+        out = os.path.join(P, f"tahminler_{ad}_{args.test}{f'_ilk{args.sinir}' if args.sinir else ''}.csv")
+        csv_yaz(df.drop(columns=["kopya", "sozluk"]), out, yenile=True)  # önceki ölçüm tarihli kopyada kalır
         print(f"Tahminler: {out}")
 
+    sonuc = []
+    for test, g in df.groupby("test", sort=False):
+        kaynak, ref = g["original"].tolist(), g["simplified"].tolist()
+        for s in sistemler:
+            satir = {"test": test, **summarize(s, kaynak, g[s].tolist(), ref, args.bertscore)}
+            if s == "korumali":
+                satir["kaynakta_kalan_%"] = round(100 * g["korunan"].sum() / g["birim"].sum(), 1)
+            sonuc.append(satir)
+        sonuc.append({"test": test, **summarize("(insan referansı)", kaynak, ref, ref)})
+    tablo = pd.DataFrame(sonuc)
     print()
-    print(pd.DataFrame(results).sort_values(["test", "sistem"], kind="stable").to_string(index=False))
+    print(tablo.to_string(index=False, na_rep="-"))
+    return tablo
 
 
 if __name__ == "__main__":

@@ -1,7 +1,6 @@
 import pytest
 from src import alternatif as alt
 from src.model import HybridSimplifier, _Uretim
-from scripts.e5_alternatif import OUT, OLD, oku, sf
 
 A = "Bu mukavele yazılı olmadıkça muteber olmaz."
 B = "Bu sözleşme yazılı olmadıkça muteber olmaz."
@@ -58,12 +57,15 @@ class Model:
         return [_Uretim(s,"Yanlış metin.","sayı değişti",True) for s in texts]
 
 
+def sadelestir(metin, model=None, **kwargs):
+    return HybridSimplifier(simplifier=model or Model(),dictionary_helper=object()).simplify(metin,nli=False,**kwargs)
+
+
 def test_uygulama(monkeypatch):
-    h=HybridSimplifier(simplifier=Model(),dictionary_helper=object())
     monkeypatch.setattr(alt,"yerel_nli",lambda:olumlu)
-    eski=h.simplify(A,alternatif=False)
+    eski=sadelestir(A,alternatif=False)
     assert eski["simplified_text"]==A
-    yeni=h.simplify(A)
+    yeni=sadelestir(A)
     d=yeni["sentence_details"][0]
     assert d["alternatif"] and d["model_ret"]=="sayı değişti"
     assert yeni["simplified_text"]==d["output"]!=A
@@ -71,25 +73,26 @@ def test_uygulama(monkeypatch):
     def hata():
         raise FileNotFoundError()
     monkeypatch.setattr(alt,"yerel_nli",hata)
-    assert h.simplify(A)==eski
+    assert sadelestir(A)==eski
 
 
-def test_birlesik(monkeypatch):
+def test_komsu_cumleyle_celisen_alternatif_kullanilmaz(monkeypatch):
+    # Tek başına doğru görünen değişiklik, sonraki cümleyle birlikte ölçülünce reddedilir.
     monkeypatch.setattr(alt,"yerel_nli",lambda:lambda a,b: (0,0,1,1) if a!=A else olumlu(a,b))
-    h=HybridSimplifier(simplifier=Model(),dictionary_helper=object())
     a=A+" Karar kesindir."
-    assert h.simplify(a)["simplified_text"]==a
+    assert sadelestir(a)["simplified_text"]==a
 
 
-def test_esli_arsiv():
-    x=oku(OUT/"denetim_436.csv")
-    assert len(x)==436 and sum(int(r["eski_ayni"]) for r in x)==106
-    assert sum(int(r["yeni_ayni"]) for r in x)<106
-    for r,t in zip(x,oku(OLD/"denetim_436.csv"),strict=True):
-        assert (r["no"],r["kaynak"],r["once"])==(t["no"],t["kaynak"],t["sonra"])
-        assert r["yeni_kritik"]==t["yeni_kritik"] and r["yeni_nli"]==t["yeni_nli"]
-        if r["sonra"]!=r["once"]:
-            assert r["once"]==r["kaynak"] and r["secim"]
-            assert min(float(r[k]) for k in ("ileri","geri"))>=.60
-            assert max(float(r[k]) for k in ("celiski_ileri","celiski_geri"))<.10
-            assert sf.atesman(r["sonra"])>=sf.atesman(r["once"])
+def test_paragrafli_ve_baska_cumlesi_sadelesmis_metinde_de_calisir(monkeypatch):
+    class Karisik(Model):
+        def simplify_sentencewise(self,texts,**kwargs):
+            return [_Uretim(s,"Yanlış metin.","sayı değişti",True) if s==A else _Uretim("Karar nihaidir.","","",False)
+                    for s in texts]
+    monkeypatch.setattr(alt,"yerel_nli",lambda:olumlu)
+    d=sadelestir("Karar kesindir.\n\n"+A,Karisik())
+    assert [x["status"] for x in d["sentence_details"]]==["sade","sade"]
+    assert d["simplified_text"].startswith("Karar nihaidir.\n\n") and not d["simplified_text"].endswith(A)
+
+
+def test_yararsiz_esleme_yok():
+    assert not list(alt.adaylar("Kiraya ilişkin hükümler uygulanır."))

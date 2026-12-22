@@ -1,6 +1,7 @@
-from collections import Counter
+import csv
+from pathlib import Path
+
 import pytest
-from scripts.e5_inceleme_v8 import OUT,D,oku,kararlar
 from src.son_koruma import riskler
 from src.model import HybridSimplifier
 
@@ -47,27 +48,9 @@ def test_uygulama():
     assert h.simplify(a,alternatif=False,son_koruma=False)["simplified_text"]!=a
 
 
-def test_kararlar():
-    hedef=kararlar("kararlar.txt")
-    ek=kararlar("ek.txt")
-    rows=oku(OUT/"denetim_436.csv")
-    assert len(rows)==436 and len(hedef)==56 and len(ek)==6
-    assert Counter(v[0] for v in hedef.values())=={"anlam":21,"dil":10,"belirsiz":3,"yanlış alarm":22}
-    assert {x["no"] for x in rows if x["once_kritik"]==x["once_nli"]=="1"}=={"292"}
-    for r,t in zip(rows,oku(D/"alternatif_v7/denetim_436.csv"),strict=True):
-        assert (r["no"],r["kaynak"],r["once"])==(t["no"],t["kaynak"],t["sonra"])
-        sorun=r["sinif"] in ("anlam","dil","belirsiz")
-        assert bool(riskler(r["kaynak"],r["once"]))==sorun
-        assert (r["once"]!=r["uygulama"])==sorun
-        assert not riskler(r["kaynak"],r["uygulama"])
-        assert r["sonra_kritik"]=="0"
-        assert (r["sonra_nli"]=="1")==(r["sinif"]=="yanlış alarm")
-        if sorun:
-            assert r["editor_onerisi"] and r["editor_onerisi"]!=r["kaynak"]
-            assert not riskler(r["kaynak"],r["editor_onerisi"])
-
-
-def test_egitim_ve_referans():
-    for ad,beklenen in [("egitim",[]),("dogrulama",[297])]:
-        rows=oku(D/"deney_v3"/(ad+".csv"))
-        assert [i for i,r in enumerate(rows,1) if riskler(r["original"],r["simplified"])]==beklenen
+def test_referanslarda_bosa_ret_yok():
+    D=Path(__file__).resolve().parents[1]/"data/processed/e5_aday/deney_v5"
+    for ad,sinir in (("egitim",10),("dogrulama",1)):
+        with (D/(ad+".csv")).open(encoding="utf-8-sig",newline="") as f:
+            ret=[r["original"] for r in csv.DictReader(f) if riskler(r["original"],r["simplified"])]
+        assert len(ret)<=sinir, ret

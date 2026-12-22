@@ -1,13 +1,14 @@
-# HANDOFF — Hukuki Dil Sadeleştirme (2026-12-17)
+# HANDOFF — Hukuki Dil Sadeleştirme (2026-12-22)
 
-Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). Bu dosya özettir; çelişkide spec geçerlidir.
+Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 37. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
 
 ## 1. Proje amacı ve mevcut durum
 
 - Amaç: Türkçe hukuki metni (özellikle günümüz kanun dili) mT5-base ile sade Türkçeye çevirmek; Streamlit arayüzü `app.py`.
 - Eğitim verisi: sentetik modern→sade çiftleri (hakem zinciriyle süzülmüş, `data/processed/sentetik_modern_sade.csv`, 2.695 çift) + gerçek eski→yeni kanun çiftleri.
-- **Durum: deney turu kapandı, proje şimdilik bitti.** Aktif model `hukuki_model_e3` (proje kökünde; `app.py` içinde `AKTIF_MODEL`). Arayüz düzeltildi ve test edildi.
-- Açık kalan tek iş isteğe bağlı: hakem zincirinin ayrılmış setle tek seferlik ölçümü (bkz. 5).
+- **Durum:** Etkin model `hukuki_model_e3` (proje kökünde; `src/model.py` içinde `AKTIF_MODEL`). İnsan değerlendirmesi v3'te üç hedeften yalnız dil geçti: anlamı bozulan çıktı %20 (hedef en çok %10), sadelik 2,50/5 (en az 3), dil 2,58/3 (en az 2,5). Bu ölçümden sonra koruma kuralları sıkılaştırıldı; yeni hâli insanlarla ölçülmedi.
+- **E5 hazır, eğitilmedi.** 3.090 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v6` (veri `deney_v5` ile aynı, kurallar yeni), Drive klasörü `e5_deney_v9`. Drive'a yüklenmedi.
+- 2026-12-22 incelemesinin 53 maddesi (`INCELEME_BULGULARI.txt`) uygulandı; kullanıcıya ya da hukukçuya kalanlar bölüm 5'te.
 
 ## 2. Tamamlanan işler ve değiştirilen dosyalar
 
@@ -23,7 +24,9 @@ Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratc
 
 - Hiçbir deney kurala göre kazanmadı. E3, kullanıcı kararıyla **kayıtlı sapma** olarak aktif. E4 ön kayıtlı kuralda kaldı (eski_yeni_v2 temiz ≥ E3+3 tutmadı). Modeller Drive'da: `hukuki_sadelestirme/hukuki_model_e1..e4`.
 
-### Dosyalar
+### Dosyalar (E0-E4 dönemi, 2026-12-17 itibarıyla)
+
+Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `src/`'ye taşındı (`src/sade_filtreler.py`; `scripts/sade_filtreler.py` yalnız köprü), `AKTIF_MODEL` `src/model.py` içinde, `app.py` baştan düzenlendi, `hukuki_model_v3` klasörü bu bilgisayarda yok (Drive'da).
 
 - `notebooks/colab_egitim_sade_v2.py` / `.ipynb`: eğitim defteri. `DENEY` ∈ E1–E4; `ESKI_YENI_ORANI` (E4: None = sınırsız), `ESKI_YENI_DOSYA`, `ESKI_YENI_ONEK`, `ESKI_YENI_SUZ`; iki yönlü `olumsuzluk_degisen` ölçüsü; v2 testleri SHA ile yüklenir; hücre 9 tahmin önbelleği cümle düzeyinde (`test_tahminleri_<model>.csv`, yalnız yeni cümleler üretilir); E4 kural bloğu. Drive kopyaları: `Colab Notebooks/colab_egitim_sade_v2_e3.ipynb`, `colab_egitim_sade_v2_e4.ipynb`. `.py` → `.ipynb` dönüşümü scratchpad'deki `py2nb.py` ile yapılıyordu (geçici; gerekirse yeniden yazılmalı).
 - `app.py`: `AKTIF_MODEL = "hukuki_model_e3"`; model seçenekleri `MODEL_EGITILMIS` / `MODEL_SOZLUK` / `MODEL_OZEL` (eğitilmemiş `google/mt5-small` kaldırıldı); sıcaklık/uzunluk/ışın kaydırıcıları kaldırıldı (sabit 256/4); metin kutusu yalnız `TEXT_KEY="main_legal_text_area"` durumunu kullanır, örnek/Temizle `on_click=_metni_ayarla` geri çağrısıyla (eski hata: kutu güncellenmiyordu); dosya yalnız ilk yüklemede okunur (`file_id`); `eski_terim_vurgula` (çıktıda kalan ağır terimler altı çizili + ipucu); `sozcuk_farki_html` + "Cümle cümle karşılaştırma" bölümü; anlam uyarıları; örnekler modern kanun maddeleri (TBK 49, TBK 315, TMK 166, TCK 25) + "eski dil (model burada zayıf)"; `use_container_width` → `width="stretch"`.
@@ -36,6 +39,12 @@ Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratc
 - `data/external/kanunlar/551.txt, 554.txt, 556.txt`: WIPO Lex'ten (kullanıcı onayıyla) indirildi.
 - Testler (yeni/eklenen): `tests/test_insan_test_v2.py`, `tests/test_eski_yeni_test_v2.py`, `tests/test_temel.py` (anlam denetimi ve düşen ifade testleri).
 - `spec.md` S20 ve S38: tüm sonuçlar, ön kayıtlar ve kararlar.
+
+### Güncel yapı (2026-12-22)
+
+- `src/`: `preprocessor` (onarma, cümle bölme, belge okuma), `model` (üretim, `HybridSimplifier`), koruma katmanları `anlam_koruma`, `uretim_koruma`, `sade_filtreler`, `son_koruma`, `alternatif`, `nli`; `metrics` (tek Ateşman hesabı), `dictionary_helper`, `altin_ciftler`.
+- `scripts/modeli_degerlendir.py` (etkin modeli ölçer), `inceleme_listeleri.py` (hukukçu listeleri), `e5_paketle.py` (E5 paketi), `korunan_testler.py` (test sızıntısı engeli), `guvenli_yaz.py` (üzerine yazma engeli).
+- `arsiv/e5/`: bitmiş E5 aşamalarının betikleri, 2026-12-21 kuralları ve testleri; değiştirilmez. `arsiv/defterler/`: eski Colab defterleri.
 
 ## 3. Alınan kararlar (yeniden tartışma)
 
@@ -51,8 +60,9 @@ Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratc
 ## 4. Bilinen sorunlar ve kısıtlar
 
 - Model Osmanlıca ağırlıklı eski metinlerde ve mahkeme kararlarında zayıf: eski sözcükleri bırakıyor, bazen anlamı bozuyor. Yalnız yeni veriyle yeniden eğitim düzeltir.
-- Tek sözcüklük anlam hataları hiçbir denetimde yakalanmıyor ("kurulduğu tarihte" → "kurulduktan sonra", "İlk" → "İkinci"). Kullanıcı yalnız karşılaştırma bölümünde görebilir.
-- CPU'da paragraf başına 5–15 sn.
+- Kurallar ve NLI her anlam hatasını yakalamaz; uyarı çıkmaması doğruluk kanıtı değildir. NLI doğru cümlelerde de uyarabilir ("ispat yükü altındadır" → "kanıtlamak zorundadır").
+- Kurallar doğru sadeleştirmelerin bir bölümünü de reddeder; bilinen örnek: "ödemekten kaçındı" → "ödemedi" (bilerek bırakıldı).
+- CPU'da cümle başına 2-6 sn.
 - `dusen_ifadeler` insan referanslarında da %7 tetikleniyor (uyarı, ret değil).
 - **Kısıtlar:**
   - `kalite_denetimi.csv` ve `kalite_denetimi_v3.csv` asla üzerine yazılmaz.
@@ -61,23 +71,26 @@ Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratc
   - Hakem ajanları etiket dosyalarını, diğer geçişlerin CSV'lerini ve `.scratch/` klasörünü okumaz.
   - Dış kaynaktan indirme, OAuth ve Drive izin pencereleri için kullanıcı onayı gerekir.
   - Kullanıcının kişisel bilgileri dış servislere gönderilmez.
-  - Git deposu değil; commit yok.
-- Repo kökünden `pytest` çalıştırma: `_yedek_20261117/` içindeki test dosyası ad çakışması yapar; `pytest tests` kullan.
+  - Git deposu 2026-12-22'de açıldı (`main`, yalnız yerel). Model ağırlıkları ve büyük ham veriler `.gitignore` içindedir. Commit ve push yalnız kullanıcı isterse.
+- Güncel ve arşiv testleri aynı süreçte çalıştırılmaz (aynı modül adları, farklı sürümler).
 
 ## 5. Sıradaki adımlar
 
-1. (İsteğe bağlı, rapor/tez için) Hakem zincirinin ayrılmış sette ölçümü. Altyapı yok. Önce hangi çerçeve hakeminin ölçüleceğine kullanıcıyla karar ver; sonra 199 çift için Gemma liste hakemi (Colab, `colab_hakem_ayar` benzeri ama ayrılmış bölüm) ve çerçeve hakemi oylaması (`dis_hakem_kaydet.py` benzeri, kullanıcı çalıştırır). Sonucu S38'e yaz.
-2. Kullanıcı arayüzde hatalı çıktı bildirirse: `src/model.py` denetimleri ve `app.py` gösterimiyle sınırlı kal; model davranışı yalnız yeniden eğitimle değişir.
-3. İleride model iyileştirme: eski dil için daha çok ve çeşitli eski→yeni verisi (TTK dışı); yeni deney yine spec S38'de ön kayıtla, v2 testleriyle.
+1. **E5 pilotu, sonra tam eğitim** (kullanıcı): `deney_v6/BASLA.txt`. Yeni model, v3'te kullanılmamış kaynaklarla insanlara puanlatılmadan etkin yapılmaz.
+2. **Hukukçu kararları:** `data/processed/inceleme_listeleri/hukukcu_listesi.csv` (201 satır, 41'i öncelikli): sözlük açıklamaları, 17 altın çift, E5'in tartışmalı kabulleri.
+3. **Zayıf onaylı çiftler:** `tek_hakem_ornek.csv` içindeki 100 çift elle işaretlenir, `python scripts/inceleme_listeleri.py --rapor` hata oranını yazar.
+4. (İsteğe bağlı) Hakem zincirinin ayrılmış sette tek seferlik ölçümü. Önce hangi çerçeve hakeminin ölçüleceğine kullanıcıyla karar ver; sonucu spec S38'e yaz.
+5. Kullanıcı arayüzde hatalı çıktı bildirirse önce `tests/` içine örneği ekle, sonra `src/` kurallarını düzelt. Kural değişince `python scripts/e5_paketle.py --denetle` çalıştır.
+6. Proje lisansı seçimi ve ilgisiz büyük dosyaların taşınması (README "Lisanslar"; `INCELEME_BULGULARI.txt` 49. madde).
 
 ## 6. Komutlar ve ortam
 
 - Windows 11, Git Bash + PowerShell, Python 3.11. Proje kökü: `C:\Users\Casper\Desktop\Yazılım\Projeler\NLP-HUKUKİ DİL SADELEŞTİRME`.
 - Arayüz: `streamlit run app.py` (Streamlit 1.54).
-- Testler: `python -m pytest -q tests` (son durum 212 geçti).
+- Testler: `python -m pytest -q` (614 geçti, 2026-12-22) ve ayrı süreçte `python -X utf8 -m pytest arsiv/e5/tests -q` (256 geçti).
 - Model yükleme denemesi: `python -c "from src.model import LegalTextSimplifier; m=LegalTextSimplifier('hukuki_model_e3', device='cpu'); print(m.is_loaded)"`.
 - Arayüz otomatik testi: `streamlit.testing.v1.AppTest.from_file("app.py", default_timeout=600)`.
 - İnsan testi v2 dondurma (yapıldı, üzerine yazmaz): `python scripts/insan_test_v2.py --dondur`.
 - Google Drive yerelde `G:/Drive'ım/` olarak bağlı; Colab verisi `hukuki_sadelestirme/`, defterler `Colab Notebooks/`.
-- Colab: A100/GPU, `DRIVE_DIR=/content/drive/MyDrive/hukuki_sadelestirme`; tokenizer `hukuki_model_v3/tokenizer.json`'dan yüklenir (protobuf/sentencepiece uyumsuzluğu nedeniyle).
+- Colab: A100/GPU, `DRIVE_DIR=/content/drive/MyDrive/hukuki_sadelestirme`; E1-E4'te tokenizer Drive'daki `hukuki_model_v3/tokenizer.json`'dan yüklendi (protobuf/sentencepiece uyumsuzluğu nedeniyle).
 - Windows'ta Türkçe çıktı için `PYTHONIOENCODING=utf-8`.

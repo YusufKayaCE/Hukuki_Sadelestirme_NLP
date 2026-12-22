@@ -1,4 +1,5 @@
 """Yapay karşıt çiftler gerçek doğrulama veya eğitim kümelerine eklenmez."""
+from calistir import yer
 from types import SimpleNamespace
 import json
 from zipfile import ZipFile
@@ -103,20 +104,12 @@ def test_hesaplanan_alanlar():
 
 
 def test_uygulama_kritik_ve_inceleme():
-    from streamlit.testing.v1 import AppTest
     model=SimpleNamespace(is_loaded=True,simplify_sentencewise=lambda *a,**kw:["Suç gerçekleşir.","Yazlı bildirim yapılır."])
     sonuc=HybridSimplifier(simplifier=model).simplify("Sulh gerçekleşir. Yazılı bildirim yapılır.")
     ilk,ikinci=sonuc["sentence_details"]
     assert ilk["status"]=="korundu" and ilk["output"]==ilk["original"]
     assert ikinci["status"]=="sade" and ikinci["warnings"]["inceleme"]
-    at=AppTest.from_file("app.py",default_timeout=30)
-    for k in ("simplified_text","sentence_details"):
-        at.session_state[k]=sonuc[k]
-    at.session_state["is_fallback"]=False
-    at.run()
-    assert not at.exception
-    assert any("yazılı / yazlı" in w.value for w in at.warning)
-    assert any("sulh" in w.value for w in at.warning)
+    # Uyarıların arayüzde görünmesi güncel app.py ile tests/test_anlam_uyarilari.py içinde sınanır.
 
 
 @pytest.mark.parametrize("tahmin",[[""],["Fazla.","Çıktı."]])
@@ -135,5 +128,5 @@ def test_defterler_ve_paketler():
         assert ("e5_deney_v6" if dizin==BASE else YOL) in "".join(cells[3]["source"])
     with ZipFile(OUT/"E5_pilot_veri.zip") as z:
         for filename in ("anlam_koruma.py","e5_secim.py"):
-            kaynak=BASE.parents[3]/("src" if filename=="anlam_koruma.py" else "scripts")/filename
+            kaynak=yer(("src/" if filename=="anlam_koruma.py" else "scripts/")+filename)
             assert z.read(filename)==kaynak.read_bytes()

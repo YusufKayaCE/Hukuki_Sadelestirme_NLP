@@ -3,7 +3,7 @@ Türkçe Metin Sadeleştirme Değerlendirme Metrikleri Modülü (src/metrics.py)
 ========================================================================
 Bu modül, Türkçe hukuki metinlerin sadeleştirilme kalitesini ve okunabilirliğini
 ölçmek için gerekli tüm nicel metrikleri (Ateşman Okunabilirlik İndeksi,
-Türkçe hece sayımı, ROUGE-1/2/L, BLEU, BERTScore ve toplu değerlendirme) içerir.
+Türkçe hece sayımı, SARI, ROUGE-1/2/L, BLEU, BERTScore) içerir. Projedeki tek Ateşman hesabı buradadır.
 """
 
 from __future__ import annotations
@@ -13,23 +13,10 @@ import re
 from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
-# Proje içi ön işleme fonksiyonlarının içe aktarılması
 try:
-    from .preprocessor import clean_text, split_sentences
-except ImportError:
-    try:
-        from preprocessor import clean_text, split_sentences
-    except ImportError:
-        def clean_text(text: str) -> str:
-            """Yedek basit metin temizleyici."""
-            return " ".join(text.split())
-
-        def split_sentences(text: str) -> List[str]:
-            """Yedek basit cümle bölücü."""
-            cleaned = clean_text(text)
-            parts = re.split(r"(?<=[.!?])\s+", cleaned)
-            return [p.strip() for p in parts if p.strip()]
-
+    from .preprocessor import split_sentences
+except ImportError:  # Colab'da dosyalar tek klasöre kopyalanır
+    from preprocessor import split_sentences
 
 # Türkçe ünlü harfler (büyük, küçük ve şapkalı ünlüler dahil)
 TURKISH_VOWELS = set("aeıioöuüâîûAEIİOÖUÜÂÎÛ")
@@ -757,81 +744,3 @@ def full_evaluation(
         },
         "has_reference": has_reference,
     }
-
-
-def batch_evaluation(pairs: List[Dict[str, str]]) -> Any:
-    """
-    Birden fazla hukuki metin çiftini değerlendirir ve sonuçları bir pandas
-    DataFrame tablosu olarak döndürür.
-
-    Her girdi sözlüğü 'original', 'simplified' ve isteğe bağlı 'reference'
-    anahtarlarını içermelidir.
-
-    Args:
-        pairs (List[Dict[str, str]]): Değerlendirilecek metin çiftleri listesi.
-
-    Raises:
-        ValueError: pairs boşsa veya beklenen anahtarları içermiyorsa.
-
-    Returns:
-        pd.DataFrame: Her satırında bir metin çiftinin ayrıntılı metriklerinin
-        bulunduğu pandas veri çerçevesi.
-    """
-    if not isinstance(pairs, list) or not pairs:
-        raise ValueError("pairs parametresi en az bir metin çifti içeren bir liste olmalıdır.")
-
-    try:
-        import pandas as pd
-    except ImportError:
-        raise ImportError(
-            "batch_evaluation fonksiyonu için 'pandas' kütüphanesi gereklidir. "
-            "Lütfen 'pip install pandas' komutunu çalıştırınız."
-        )
-
-    rows: List[Dict[str, Any]] = []
-
-    for idx, pair in enumerate(pairs, start=1):
-        if not isinstance(pair, dict):
-            continue
-
-        original = pair.get("original", "")
-        simplified = pair.get("simplified", "")
-        reference = pair.get("reference")
-
-        eval_res = full_evaluation(
-            original=original,
-            simplified=simplified,
-            reference=reference,
-            compute_bertscore=pair.get("compute_bertscore", True),
-        )
-
-        readability = eval_res["readability"]
-        rouge = eval_res["rouge"]
-        bleu = eval_res["bleu"]
-        bertscore = eval_res.get("bertscore")
-        length_stats = eval_res["length_stats"]
-
-        row = {
-            "id": idx,
-            "original_atesman": readability["original_score"],
-            "simplified_atesman": readability["simplified_score"],
-            "atesman_delta": readability["score_delta"],
-            "atesman_improvement_pct": readability["percentage_improvement"],
-            "original_difficulty": readability["original_interpretation"],
-            "simplified_difficulty": readability["simplified_interpretation"],
-            "rouge1_f1": rouge["rouge1"]["fmeasure"],
-            "rouge2_f1": rouge["rouge2"]["fmeasure"],
-            "rougeL_f1": rouge["rougeL"]["fmeasure"],
-            "bleu": bleu["bleu"],
-            "sari": eval_res["sari"]["sari"] if eval_res.get("sari") else None,
-            "copy_ratio": length_stats["copy_ratio"],
-            "bertscore_f1": bertscore["mean_f1"] if bertscore else None,
-            "original_word_count": length_stats["original_word_count"],
-            "simplified_word_count": length_stats["simplified_word_count"],
-            "compression_ratio": length_stats["compression_ratio"],
-            "length_reduction_pct": length_stats["length_reduction_pct"],
-            "has_human_reference": eval_res["has_reference"],
-        }
-        rows.append(row)
-
-    return pd.DataFrame(rows)

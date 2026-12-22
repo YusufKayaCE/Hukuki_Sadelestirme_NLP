@@ -12,7 +12,7 @@
 # **Hazırlık (bilgisayarınızda):**
 # 1. `python scripts/modern_cumle_havuzu.py` → `data/processed/test_modern_kaynak.csv`
 # 2. Drive'da **MyDrive/hukuki_sadelestirme/** klasörüne yükleyin:
-#    `test_modern_kaynak.csv`, `scripts/sade_filtreler.py`, `scripts/sade_ornekler.py`
+#    `test_modern_kaynak.csv`, `src/sade_filtreler.py`, `src/metrics.py`, `src/preprocessor.py`, `scripts/sade_ornekler.py`
 #
 # **Akış:** Hücre 1–6 taslak üretir → `test_modern_taslak.csv` dosyasını düzeltirsiniz (Hücre 7'deki talimat) →
 # Hücre 8 onaylanan çiftleri dondurur.

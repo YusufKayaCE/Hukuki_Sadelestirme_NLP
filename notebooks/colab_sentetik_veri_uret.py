@@ -11,7 +11,7 @@
 #   Test/doğrulama maddeleri, altın çiftlerin maddeleri, insan test setinin kaynak maddeleri
 #   (`test_modern_kaynak.csv`) ve few-shot örneklerinin maddeleri havuza hiç alınmaz.
 # - **Ortak kod:** İstem (`SISTEM_ISTEMI`, 8 few-shot örneği) `scripts/sade_ornekler.py`, filtreler
-#   `scripts/sade_filtreler.py` dosyasından Drive üzerinden import edilir (testli tek kaynak:
+#   `src/sade_filtreler.py`, `src/metrics.py`, `src/preprocessor.py` dosyasından Drive üzerinden import edilir (testli tek kaynak:
 #   `tests/test_sade_filtreler.py`). Spec: `.scratch/modern-sadelestirme-deneyi/spec.md`.
 # - **Model:** Açık ağırlıklı ve çok dilli bir talimat modeli (Gemma 4, Apache 2.0) vLLM ile çalıştırılır.
 #   Model, GPU belleğine göre otomatik seçilir (Hücre 3).
@@ -40,7 +40,7 @@
 #   yeniden kullanılır. Ek havuz dosyası yoksa yalnız ana havuz kullanılır.
 #
 # **Hazırlık:** Drive'da **MyDrive/hukuki_sadelestirme/** klasörüne yükleyin: `modern_cumle_havuzu.csv`,
-# `modern_cumle_havuzu_ek.csv`, `test_modern_kaynak.csv`, `hakem_kalibrasyon.csv`, `scripts/sade_filtreler.py`,
+# `modern_cumle_havuzu_ek.csv`, `test_modern_kaynak.csv`, `hakem_kalibrasyon.csv`, `src/sade_filtreler.py`, `src/metrics.py`, `src/preprocessor.py`,
 # `scripts/sade_ornekler.py`.
 # (Aynı dosyalar insan test seti taslağı için `colab_test_taslak_qwen.ipynb` defterinde de kullanılır.)
 #

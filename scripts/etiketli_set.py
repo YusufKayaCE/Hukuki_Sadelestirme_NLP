@@ -32,6 +32,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from guvenli_yaz import csv_yaz  # noqa: E402
 from sade_filtreler import kucuk  # noqa: E402
 
 if sys.platform == "win32":
@@ -143,7 +144,7 @@ def main() -> None:
             print(f"Düzeltme uygulandı: {int((b['hata'] != b['ilk_hata']).sum()) - onceki} etiket değişti ({yol})")
     sutun = ["kaynak_set", "kaynak_id", "kanun", "madde", "original", "simplified", "hata", "not", "bolum", "ilk_hata",
              "uretici"]
-    b[sutun].to_csv(CIKTI, index=False)
+    csv_yaz(b[sutun], CIKTI, "--yenile" in sys.argv[1:])
     print(f"Yazıldı: {CIKTI} ({len(b)} çift)")
     print(pd.crosstab([b["bolum"], b["kaynak_set"]], b["hata"], margins=True).to_string())
 

@@ -49,6 +49,8 @@ if sys.platform == "win32":
         pass
 
 from kanun_paralel_veri_indir import maddelere_bol, cumlelere_bol, cumle_temizle  # noqa: E402
+from guvenli_yaz import YARDIM, csv_yaz  # noqa: E402
+from korunan_testler import korunan, maddeler as korunan_maddeler  # noqa: E402
 from sade_filtreler import atesman, kucuk  # noqa: E402
 from sade_ornekler import FEW_SHOT_MADDELERI  # noqa: E402
 
@@ -192,6 +194,7 @@ def main() -> None:
     ap.add_argument("--ek-kanun-basina", type=int, default=0,
                     help="Mevcut havuza dokunmadan ek havuz üret: her kanunda mevcut + ek en fazla bu kadar "
                          "(ör. 1250). Çıktı: modern_cumle_havuzu_ek.csv")
+    ap.add_argument("--yenile", action="store_true", help=YARDIM)
     args = ap.parse_args()
 
     if not os.path.exists(JSONL):
@@ -238,13 +241,19 @@ def main() -> None:
         print(f"Var olan test kaynakları korundu: {len(test)} cümle ({TEST_KAYNAK})")
     else:
         test = test_kaynaklarini_sec(df, args.test_kanun_basina, args.seed)
-        test.to_csv(TEST_KAYNAK, index=False)
+        csv_yaz(test, TEST_KAYNAK, args.testi_yenile)
         print(f"Test kaynakları seçildi: {len(test)} cümle -> {TEST_KAYNAK}")
         print(pd.crosstab(test["kanun"], test["zorluk"]).to_string())
     test_maddeleri = set(zip(test["kanun"].astype(int), test["madde"].astype(int)))
     if test_maddeleri & FEW_SHOT_MADDELERI:
         raise SystemExit(f"Test kaynakları few-shot maddeleriyle çakışıyor: {test_maddeleri & FEW_SHOT_MADDELERI}")
-    df = df[[(k, m) not in test_maddeleri for k, m in zip(df["kanun"], df["madde"])]]
+    # Bu komutun ayırdığı testin yanında, sonradan eklenen bütün korunan testler de havuzdan çıkar
+    korunan_cumleler = set()
+    for t in korunan():
+        test_maddeleri |= korunan_maddeler(t)
+        korunan_cumleler |= set(t["original"].astype(str).str.strip())
+    df = df[[(k, m) not in test_maddeleri for k, m in zip(df["kanun"], df["madde"])]
+            & ~df["original"].str.strip().isin(korunan_cumleler)]
     print(f"Test maddeleri çıkarıldıktan sonra aday cümle: {len(df)}")
 
     if args.ek_kanun_basina:
@@ -256,8 +265,7 @@ def main() -> None:
             raise SystemExit("Ek havuz, test ya da few-shot maddeleriyle çakışıyor!")
         if set(ek["original"]) & set(mevcut["original"]):
             raise SystemExit("Ek havuz mevcut havuzla çakışıyor!")
-        os.makedirs(os.path.dirname(EK_CIKTI), exist_ok=True)
-        ek.to_csv(EK_CIKTI, index=False)
+        csv_yaz(ek, EK_CIKTI, args.yenile)
         print(f"\nEk havuz: {len(ek)} cümle -> {EK_CIKTI} (mevcut havuz {len(mevcut)} cümle, değişmedi)")
         print(pd.DataFrame({"mevcut": mevcut.groupby("kanun").size(), "ek": ek.groupby("kanun").size()})
               .fillna(0).astype(int).rename(index=KANUNLAR).to_string())
@@ -272,8 +280,7 @@ def main() -> None:
     havuz_maddeleri = set(zip(havuz["kanun"], havuz["madde"]))
     if havuz_maddeleri & (test_maddeleri | FEW_SHOT_MADDELERI):
         raise SystemExit("Havuz, test ya da few-shot maddeleriyle çakışıyor!")
-    os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
-    havuz.to_csv(CIKTI, index=False)
+    csv_yaz(havuz, CIKTI, args.yenile)
     print(f"\nHavuz: {len(havuz)} cümle -> {CIKTI}")
     print(havuz["kanun"].map(KANUNLAR).value_counts().to_string())
     print(f"Ortalama kelime: {havuz['kelime'].mean():.1f} | ortalama Ateşman: {havuz['atesman'].mean():.1f}")

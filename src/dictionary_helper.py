@@ -9,29 +9,11 @@ eşleştirilmesini ve sadeleştirilmesini sağlar.
 from __future__ import annotations
 
 import json
-import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional
 
-
-def turkish_lower(text: str) -> str:
-    """Türkçe harf kurallarına uygun olarak metni küçük harfe dönüştürür.
-    
-    Python standart lower() metodu büyük 'I' harfini İngilizce 'i' harfine
-    çevirdiğinden, Türkçeye özgü 'I' -> 'ı' ve 'İ' -> 'i' dönüşümleri
-    açık bir şekilde ele alınır.
-    
-    Args:
-        text: Dönüştürülecek kaynak metin.
-        
-    Returns:
-        Küçük harfe dönüştürülmüş metin.
-    """
-    if not text:
-        return ""
-    text = text.replace("İ", "i").replace("I", "ı")
-    return text.lower()
+from .preprocessor import turkish_lower
 
 
 def is_turkish_alnum(char: str) -> bool:
@@ -83,6 +65,16 @@ VERB_SUFFIX_PATTERN = re.compile(
 AUX_VERB_FOLLOW_PATTERN = re.compile(
     r"^\s+(?:et|ed|eyle|kıl|olun)(?!ki|raf|ik|eb|in)\w*",
     re.IGNORECASE,
+)
+
+
+# Terime benzeyen ama başka anlam taşıyan sözcükler ve kalıplar (7.001 cümlelik kanun havuzunun taramasından).
+# Eşleşme bunlardan birinin başına denk gelirse sayılmaz.
+_BASKA_ANLAM = re.compile(
+    r"ifade|defin(?!in\b)|rehine|cariye|kabile|icrai|tazminat|kararl[ıi]|kararsız"
+    r"|hükümlü|hükümsüz"                                    # cezası kesinleşen kişi; geçersiz
+    r"|sulh (?:hukuk|ceza|h[âa]kim|mahkeme)|tetkik h[âa]kim"  # mahkeme ve görev adı
+    r"|menkul kıymet|cari hesa[pb]|tasarruf (?:mevduat|sahi)"
 )
 
 
@@ -290,7 +282,10 @@ class LegalDictionaryHelper:
                     word_starts.append(i)
 
         # 2. Her başlangıç noktasından itibaren Trie üzerinde arama yap
+        kucuk = turkish_lower(text)
         for start_idx in word_starts:
+            if _BASKA_ANLAM.match(kucuk, start_idx):
+                continue
             curr_node = self.trie.root
             idx = start_idx
             best_match_for_start: Optional[Dict[str, Any]] = None
@@ -528,99 +523,6 @@ class LegalDictionaryHelper:
         # Metinde en çok geçenden en aza, ardından terim adına göre alfabetik sırala
         result.sort(key=lambda x: (-x["count"], x["term"]))
         return result
-
-    def get_term_info(self, term: str) -> Optional[Dict[str, Any]]:
-        """Belirtilen hukuki terimin sözlük bilgilerini döndürür.
-        
-        Args:
-            term: Sorgulanan terim adı.
-            
-        Returns:
-            Terim bilgileri sözlüğü veya bulunamazsa None.
-        """
-        return self.terms_by_name.get(turkish_lower(term.strip()))
-
-    def get_all_terms(self) -> List[Dict[str, Any]]:
-        """Sözlükteki tüm hukuki terimlerin listesini döndürür.
-        
-        Returns:
-            Tüm terim kayıtlarını içeren liste.
-        """
-        return list(self.terms)
-
-    def get_terms_by_category(self, category: str) -> List[Dict[str, Any]]:
-        """Belirli bir kategoriye ait hukuki terimleri listeler.
-        
-        Args:
-            category: Kategori adı (genel, sözleşme, ceza, idare, aile vb.).
-            
-        Returns:
-            İlgili kategorideki terimlerin listesi.
-        """
-        cat_clean = turkish_lower(category.strip())
-        return [t for t in self.terms if turkish_lower(t.get("category", "")) == cat_clean]
-
-
-# Modül düzeyinde tekil (singleton) yardımcı nesne
-_default_helper: Optional[LegalDictionaryHelper] = None
-
-
-def get_dictionary_helper(dictionary_path: Optional[str | Path] = None) -> LegalDictionaryHelper:
-    """Varsayılan LegalDictionaryHelper örneğini getirir veya yeniden yükler.
-    
-    Args:
-        dictionary_path: İsteğe bağlı sözlük dosya yolu.
-        
-    Returns:
-        LegalDictionaryHelper örneği.
-    """
-    global _default_helper
-    if _default_helper is None or dictionary_path is not None:
-        _default_helper = LegalDictionaryHelper(dictionary_path)
-    return _default_helper
-
-
-def find_legal_terms(text: str, dictionary_path: Optional[str | Path] = None) -> List[Dict[str, Any]]:
-    """Metin içerisindeki tüm hukuki terimleri tespit eder.
-    
-    Args:
-        text: İncelenecek metin.
-        dictionary_path: İsteğe bağlı sözlük dosya yolu.
-        
-    Returns:
-        Bulunan terimlerin listesi.
-    """
-    helper = get_dictionary_helper(dictionary_path)
-    return helper.find_legal_terms(text)
-
-
-def annotate_text(text: str, mode: str = "replace", dictionary_path: Optional[str | Path] = None) -> str:
-    """Metin içindeki hukuki terimleri sade karşılıklarıyla değiştirir.
-    
-    Args:
-        text: Sadeleştirilecek metin.
-        mode: Değiştirme biçimi ('replace', 'bracket', 'html').
-        dictionary_path: İsteğe bağlı sözlük dosya yolu.
-        
-    Returns:
-        Sadeleştirilmiş metin.
-    """
-    helper = get_dictionary_helper(dictionary_path)
-    return helper.annotate_text(text, mode=mode)
-
-
-def generate_glossary(text: str, dictionary_path: Optional[str | Path] = None) -> List[Dict[str, Any]]:
-    """Metinde geçen benzersiz terimleri ve açıklamalarını sözlük listesi olarak döndürür.
-    
-    Args:
-        text: İncelenecek metin.
-        dictionary_path: İsteğe bağlı sözlük dosya yolu.
-        
-    Returns:
-        Terim ve açıklama sözlüğü listesi.
-    """
-    helper = get_dictionary_helper(dictionary_path)
-    return helper.generate_glossary(text)
 
 
 # Geriye dönük uyumluluk alias'ları

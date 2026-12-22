@@ -1,7 +1,7 @@
 """Kapsam değişimlerini önceki üretimden bağımsız, karşıt örneklerle sına."""
 import pytest
 
-from scripts.e5_secim import satir
+from src.nli import satir
 from src.model import _hukumler, anlam_denetimi, LegalTextSimplifier
 from src.uretim_koruma import riskler
 from src.anlam_koruma import ek_denetim, etiketleri_koru

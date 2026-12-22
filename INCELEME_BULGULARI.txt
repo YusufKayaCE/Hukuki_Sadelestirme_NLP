@@ -1,7 +1,9 @@
 PROJE İNCELEMESİ: DEĞİŞMESİ GEREKEN YERLER
 Tarih: 22.12.2026
 
-Bu dosya yalnızca bulguları içerir. Projede başka hiçbir dosya değiştirilmedi.
+DURUM (22.12.2026): Maddeler uygulandı. Sonuçlar ve size kalan işler DEGISIKLIK_NOTLARI.txt sonunda, 37. aşamada.
+
+Bu dosya yalnızca bulguları içerir. Yazıldığı sırada projede başka hiçbir dosya değiştirilmemişti.
 Yapılmasını istediğiniz maddeleri numarasıyla söylemeniz yeterli. Örnek: "1-9, 18 ve 28".
 
 Her maddede bulgunun nasıl elde edildiği yazılı:

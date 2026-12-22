@@ -1,0 +1,8 @@
+[server]
+# Yalnız bu bilgisayardan erişilir. Ağa açmak için "0.0.0.0" yazmadan önce parola koruması ekleyin.
+address = "localhost"
+# Megabayt
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false

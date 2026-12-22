@@ -50,6 +50,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from guvenli_yaz import YARDIM, csv_yaz, yaz  # noqa: E402
 from sade_filtreler import icerik_korunumu, kopya_orani, sayilar  # noqa: E402
 
 if sys.platform == "win32":
@@ -105,6 +106,7 @@ def main() -> None:
     ap.add_argument("--egitim-cikti", default=None,
                     help="Verilirse yalnız eğitim kümesi bu dosyaya yazılır; egitim_gercek/dogrulama_gercek/"
                          "test_gercek dosyalarına dokunulmaz (ör. E4 için ayrı veri sürümü)")
+    ap.add_argument("--yenile", action="store_true", help=YARDIM)
     args = ap.parse_args()
 
     if not os.path.exists(PARALEL):
@@ -178,12 +180,10 @@ def main() -> None:
         print(f"Eğitim    : {len(egitim)} çift -> {args.egitim_cikti} (diğer dosyalara dokunulmadı)")
         return
 
-    os.makedirs(OUT_DIR, exist_ok=True)
-    egitim.to_csv(os.path.join(OUT_DIR, "egitim_gercek.csv"), index=False)
-    dogrulama.to_csv(os.path.join(OUT_DIR, "dogrulama_gercek.csv"), index=False)
-    test.to_csv(os.path.join(OUT_DIR, "test_gercek.csv"), index=False)
-    with open(os.path.join(OUT_DIR, "test_haric_tutulacak.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(test["original"]))
+    csv_yaz(egitim, os.path.join(OUT_DIR, "egitim_gercek.csv"), args.yenile)
+    csv_yaz(dogrulama, os.path.join(OUT_DIR, "dogrulama_gercek.csv"), args.yenile)
+    csv_yaz(test, os.path.join(OUT_DIR, "test_gercek.csv"), args.yenile)
+    yaz(os.path.join(OUT_DIR, "test_haric_tutulacak.txt"), "\n".join(test["original"]).encode("utf-8"), args.yenile)
 
     print(f"Eğitim    : {len(egitim)} çift -> data/processed/egitim_gercek.csv")
     print(f"Doğrulama : {len(dogrulama)} çift -> data/processed/dogrulama_gercek.csv")

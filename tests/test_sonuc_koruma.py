@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.e5_secim import satir
+from src.nli import satir
 from src.model import anlam_denetimi
 
 

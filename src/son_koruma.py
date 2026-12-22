@@ -18,6 +18,7 @@ _KORU = (
     (r"hak sahib\w*",r"hak sahip\w*|hak sahib\w*|hakkın sahib\w*|hak kazan\w*","hak sahibi"),
     (r"lehine",r"lehine\w*|yararına\w*","lehtar"),
     (r"verilmesi zorunludur",r"zorunlu\w*|gerekir|zorunda\w*|verilmelidir|yükümlü\w*|şarttır","açık zorunluluk"),
+    (r"müteselsil\w*",r"müteselsil\w*|zincirleme\w*|birlikte|dayanışma\w*|(?:tamamı|tümü|hepsi)\w*","müteselsil sorumluluk"),
     (r"devlet ödediği",r"devlet\w*","Devletin işlemdeki rolü"),
 )
 # Olumlu bir karşılığa izin verilir. Yalnız bozucu biçim sonradan geldiyse engelle.

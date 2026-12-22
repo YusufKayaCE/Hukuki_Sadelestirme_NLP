@@ -60,6 +60,7 @@ def sec(toplam: int = 100, seed: int = 2027) -> pd.DataFrame:
 
 
 def uret(ad: str, model_yolu: str) -> None:
+    from scripts.guvenli_yaz import csv_yaz
     from src.model import HybridSimplifier
     hs = HybridSimplifier(model_name_or_path=model_yolu, device="cpu")
     if not hs.simplifier.is_loaded:
@@ -74,7 +75,7 @@ def uret(ad: str, model_yolu: str) -> None:
                          "status": ";".join(d.get("status", "") for d in dt)})
         print(f"\r{i}/{len(k)}", end="", flush=True)
     yol = os.path.join(P, f"insan_v3_cikti_{ad}.csv")
-    pd.DataFrame(satirlar).to_csv(yol, index=False)
+    csv_yaz(pd.DataFrame(satirlar), yol, yenile=True)  # önceki çıktı tarihli kopyada kalır
     print(f"\n-> {yol}")
 
 

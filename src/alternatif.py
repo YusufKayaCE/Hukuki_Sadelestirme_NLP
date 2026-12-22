@@ -1,8 +1,8 @@
 """Kaynak aynen kaldığında sınırlı, izlenebilir ifade değişiklikleri."""
 import logging
 import re
-from functools import lru_cache
-from pathlib import Path
+
+from .nli import satir, sf, yerel_nli
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +31,6 @@ _KARSILIK = {
     "ayrık durumlar": "istisnalar",
     "atanan kimse": "atanan kişi",
     "bakımından bir tehlikeye": "için bir tehlikeye",
-    "ilişkin": "dair",
     "yerine getirmekle yükümlüdür": "yerine getirmek zorundadır",
     "ödemekle yükümlüdür": "ödemek zorundadır",
 }
@@ -92,22 +91,9 @@ def adaylar(kaynak, ek=False):
         yield metin, [f"{x} → {y}" for _,_,x,y in grup]
 
 
-@lru_cache(maxsize=1)
-def yerel_nli():
-    from scripts.e5_secim import NLI, REV
-    # İndirme yok. Uygulama boyunca bellek tüketimi sınırlı kalsın.
-    model = NLI(Path.home()/".cache"/"hukuk_e5_nli"/REV)
-    def olc(a,b):
-        if len(model.cache) >= 128:
-            model.cache.clear()
-        return model(a,b)
-    return olc
-
-
 def sec(kaynak, olc=None, ek=False):
     from .model import anlam_denetimi, anlam_uyarilari
     from .anlam_koruma import kucuk
-    from scripts.e5_secim import satir, sf
     uygun = []
     from .son_koruma import riskler
     for metin, degisim in (adaylar(kaynak,True) if ek else adaylar(kaynak)):
@@ -129,33 +115,33 @@ def sec(kaynak, olc=None, ek=False):
     return max(uygun,default=None)
 
 
-def uygula(kaynak, detaylar, olc=None):
-    """Yalnız tümü korunmuş metinlerde çalış. Birleşik metni de doğrula."""
-    if not detaylar or " ".join(x["output"] for x in detaylar) != kaynak:
-        return detaylar
-    if any(x["status"] not in ("ayni","korundu") or not x["model_output"].strip()
-           or x["original"] != x["output"] for x in detaylar):
-        return detaylar
-    try:
-        yeni = []
-        for x in detaylar:
-            aday = sec(x["original"],olc,ek=bool(x.get("son_koruma")))
+def uygula(detaylar, olc=None):
+    """Aynen kalan her cümle için, NLI ve kurallardan geçen bir alternatif varsa onu kullan.
+
+    Değişen cümle komşularıyla birlikte bir kez daha ölçülür: tek başına doğru görünen değişiklik, önceki cümlenin
+    terimiyle çelişebilir. Hata olursa kaynak korunur.
+    """
+    sonuc = list(detaylar)
+    for n, x in enumerate(detaylar):
+        if (x["status"] not in ("ayni", "korundu") or not x["model_output"].strip() or x["original"] != x["output"]):
+            continue
+        try:
+            aday = sec(x["original"], olc, ek=bool(x.get("son_koruma")))
             if not aday:
-                yeni.append(x)
                 continue
-            _,metin,degisim = aday
-            yeni.append(dict(x,output=metin,status="sade",alternatif=degisim,
-                             model_ret=x["reason"],reason="",warnings={},dropped=[]))
-        birlesik = " ".join(x["output"] for x in yeni)
-        if len(yeni)>1 and birlesik != kaynak:
-            from .model import anlam_denetimi, anlam_uyarilari
-            from scripts.e5_secim import satir
-            if anlam_denetimi(kaynak,birlesik) or anlam_uyarilari(kaynak,birlesik):
-                return detaylar
-            p = (olc or yerel_nli())(kaynak,birlesik)
-            if min(p[:2]) < .60 or max(p[2:]) >= .10 or satir(kaynak,birlesik,p)["kritik"]:
-                return detaylar
-        return yeni
-    except Exception as hata:
-        logger.warning("Alternatif doğrulanamadı, kaynak korundu. %s",hata)
-        return detaylar
+            _, metin, degisim = aday
+            once = [d["original"] for d in detaylar[max(0, n-1):n]]
+            sonra = [d["original"] for d in detaylar[n+1:n+2]]
+            if once or sonra:
+                a, b = (" ".join(once + [s] + sonra) for s in (x["original"], metin))
+                p = (olc or yerel_nli())(a, b)
+                if min(p[:2]) < .60 or max(p[2:]) >= .10 or satir(a, b, p)["kritik"]:
+                    continue
+            sonuc[n] = dict(x, output=metin, status="sade", alternatif=degisim,
+                            model_ret=x["reason"], reason="", warnings={}, dropped=[])
+        except FileNotFoundError as hata:
+            logger.info("Alternatif aranmadı: %s", hata)
+            return list(detaylar)
+        except Exception as hata:
+            logger.warning("Alternatif doğrulanamadı, kaynak korundu. %s", hata)
+    return sonuc
