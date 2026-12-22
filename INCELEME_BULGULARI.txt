@@ -2,7 +2,9 @@ PROJE İNCELEMESİ: DEĞİŞMESİ GEREKEN YERLER
 Tarih: 22.12.2026
 
 DURUM (22.12.2026) — İlk incelemenin 53 bulgusu aşağıda tarihsel biçimiyle korunmuştur.
-Uygulamalar ve açık işler DEGISIKLIK_NOTLARI.txt içinde 37, 38, 39 ve 40. aşamalarda kayıtlıdır.
+Uygulamalar ve açık işler DEGISIKLIK_NOTLARI.txt içinde 37–41. aşamalarda kayıtlıdır.
+41. aşamada 51 kritik uyarı incelendi. 12 hedef düzeltildi, 39 hedef korundu. 23 otomatik uyarı
+sürüyor. Satır gerekçeleri ve ikinci okuma formu data/processed/e5_aday/inceleme_41 altında.
 40. aşamada 141 kayıt incelendi. Yapay zekâ kararları ve ayrı referans adayları
 data/processed/e5_aday/inceleme_40 altında. Bağımsız insan puanları henüz alınmadı.
 İkinci incelemede 10. maddedeki 7/41 ve 6/97 sonucu tekrarlandı. 40 ve 41. maddeler için ham üretim

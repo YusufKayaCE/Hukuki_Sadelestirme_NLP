@@ -1,7 +1,7 @@
 ﻿GÜNCEL DURUM | 22 Aralık 2026
 - Etkin model hukuki_model_e3. İnsan değerlendirmesinde üç hedeften yalnız dil hedefini geçti.
-- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v9, Drive klasör adı e5_deney_v12. Drive'a yüklenmedi.
-- Son yapılanlar bu dosyanın sonunda, 40. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
+- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v10, Drive klasör adı e5_deney_v13. Drive'a yüklenmedi.
+- Son yapılanlar bu dosyanın sonunda, 41. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
 - 35. ve 36. aşamanın başındaki işaretsiz listeler iş planıdır. Yapılanlar aynı aşamaların ikinci bölümünde
   işaretlidir.
 - Aşağıdaki metin tarihsel kayıttır, değiştirilmedi. Betik yolları o günkü yerlerdir. E5 betiklerinin çoğu artık
@@ -2070,3 +2070,77 @@ Açık işler ve önerilen sıra
 [ ] Kısa pilot öncesi eski çıktıları güncel doğrulama hedefleriyle karşılaştırılabilir hâle getir.
     Sonra ayrı kısa pilot, ilk üretim ve korumalı çıktı karşılaştırması, tam eğitim kararı ve
     yeni kör insan testi. Bu aşamada Drive'a yükleme, eğitim veya etkin model değişikliği yapılmadı.
+
+
+======================================================================
+41. AŞAMA | 22 Aralık 2026 | 51 kritik uyarının tek tek incelenmesi
+Kod, veri, kural, paket ve testler Git kaydı 1f4a72d.
+Yeni paket data/processed/e5_aday/deney_v10, kimlik b3e142ceb052.
+E5_deney.zip SHA-256 4a4d120fca70c3e89d9ac7a95c9c2a396701180591a0c3803222c981fbbb37fe
+
+Kayıt kararları
+[x] V9 eğitimdeki 3.081 çifti V9 kurallarıyla tekrar taradım. Uyarı alan 51 kaydın kimliği,
+    kaynak ve hedefi inceleme_39/inceleme_51.csv ile eşleşti. Sekiz kanundan gelen kayıtların
+    her birini yeniden okudum. İlk insan formunu değiştirmedim.
+[x] data/processed/e5_aday/inceleme_41/kararlar.csv içinde her kaydın özgün ve son metinleri,
+    sınıfı, gerekçesi, kanun bağlantısı, eski ve yeni kural sonuçları, NLI puanları, kopya oranı ve
+    Ateşman farkı var. RAPOR.txt sonuçları ve sınırları, ikinci_okuma.csv son 51 çifti karar ve
+    gerekçeler olmadan içeriyor. İnsan değerlendirmesi bağımsız yapılmalı.
+[x] İki anlam ayrıntısı kaybını giderdim. M0348'de on yıllık sınırın başlangıcı için olay sözü
+    yerine yeni arazinin oluşması belirtildi. Bir yıllık süre öğrenmeden başlıyor (TMK 708).
+    M0384'te takip sırasında kesin aciz belgesi alınması yerine takibin bu belgenin alınmasıyla
+    sonuçlanması açıkça yazıldı. Doğrudan başvurunun üç alternatifi korundu (TBK 585).
+    https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf
+    https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf
+[x] On belirsizliği giderdim. M0214, M2180, M2265 ve E5N_DC7AF66698E4 yaptırım ve tekerrür,
+    M1035 ve M1383 bildirim veya açıklama zamanı, M1690 çalışamama süresi, M2249, M2299 ve
+    M2375 dava hakkı, süre başlangıcı veya istisna kapsamı. Bu on kaydı kesin anlam hatası saymadım.
+[x] Kalan 39 hedefi eşdeğer buldum. 16'sında yeni kurallar yanlış alarmı kaldırdı. 23'ünde uyarı
+    sürüyor. Bunlardan 10'u olumsuz koşul, 4'ü taraf rolü, 3'ü süre, 2'si olumsuzluk, 2'si bent,
+    biri dışlama, biri saklı hüküm. Satır kimliğiyle susturma veya eşik gevşetmesi yapılmadı.
+
+Kod ve paket
+[x] src/anlam_koruma.py içinde ortak süre birimini, başlangıç olayını, en erken/en geç yönünü,
+    kesin aciz belgesiyle sonuçlanma koşulunu, isteğin sahibini ve talebin kaybını denetledim.
+    Coğrafi yer ile istisna, -den başka ile dışında, olumsuz koşul ekleri, rücu hakkı, ceza
+    fiilleri, karşıtlık ve ters düşmedikçe anlatımları için karşılıklı kontroller eklendi.
+[x] Deneme taramasında M0068, M0478, M0716, M2665 ve M2689'da yeni yanlış alarmlar saptandı.
+    Yer, iyelik ve zaman eklerini düzelttim. Karşıt örnekler dört istisna kaybını, en erken/en geç
+    değişimini ve istem şartının düşmesini açığa çıkardı. Bu açıkları kapatıp tekrar sınadım.
+[x] scripts/e5_v9_kurallari.py, özeti sabit V9 arşivindeki kuralları ayrı adla yüklüyor.
+    scripts/e5_inceleme_39.py ve scripts/e5_inceleme_40.py geçmiş ölçümleri o kurallarla okuyor.
+    scripts/e5_inceleme_41.py taban özeti, kaynak kimliği, kararlar, iki yönlü NLI ve üç taramayı
+    kontrol ediyor. scripts/e5_paketle.py V10 için defteri, klasör adını ve dosya özetlerini yeniledi.
+    Aynı sıradaki 3.081 eğitim çiftinin yalnız 12 hedefi ve ilgili düzeltme işaretleri güncellendi.
+    436 doğrulama satırı, önceki sürümler ve mühürlü testler değişmedi. Eğitim ve doğrulama
+    arasında veya korunan kümelerle kayıtlı madde ya da tam metin çakışması bulunmadı.
+[x] tests/test_e5_inceleme_41.py içinde 43 yeni test yer alıyor. Bunların 29'u düzeltilmiş veya
+    eşdeğer bulunan metni kabul edip anlamı bozulmuş karşılığını reddetmeyi birlikte sınıyor.
+    README.md, HANDOFF.md, notebooks/README.md ve INCELEME_BULGULARI.txt güncellendi.
+
+Ölçüm ve sınırlar
+[x] python -X utf8 -B scripts/e5_inceleme_41.py --nli geçti. V9 metni ve eski kurallar 51,
+    V9 metni ve yeni kurallar 34, V10 metni ve yeni kurallar 23 kritik uyarı verdi. M2180 hem
+    kural hem metin değişikliği gördüğü için iki kez sayılmadı. 436 doğrulama çiftinde aynı 39
+    kayıt uyarı verdi. Bu 39 kayıt, eğitimdeki 39 eşdeğer hedefle karıştırılmamalı.
+[x] 51 eski ve 51 son hedefin NLI uyarı sayısı sıfır. NLI tek başına iki anlam kaybını yakalayamadı.
+    12 hedefte ortalama Ateşman artışı +27,77'den +20,11'e indi. Kopya oranı ortalama 0,650'den
+    0,713'e yükseldi. Ayrıntıları korumak için bazı hedefler uzadı. 12 düzeltmenin hiçbirinde kritik
+    uyarı, inceleme uyarısı veya üretim riski kalmadı.
+[x] python -X utf8 -B scripts/koruma_olc.py ile geçmiş E1/E3 çıktıları tekrar incelendi.
+    41 ağır hatanın 7'sinde ret veya NLI, 8'inde herhangi bir sinyal var. İki hakemden de tam puan
+    alan 97 adayın 8'inde bir sinyal var. Orta puanlı 31 adayda 5 sinyal var. Bu geriye dönük
+    denetim E5 eğitim başarısını veya bağımsız bir genelleme ölçümünü göstermiyor.
+[x] python -X utf8 -B scripts/e5_paketle.py --denetle ve ayrı ortamda scripts/e5_paket_kuru.py
+    geçti. Kaynak kopyası elendi, sıra düzeltmesi sıfır. datasets geçici önbellek uyarısı verdi.
+[x] python -X utf8 -B -m pytest -q -p no:cacheprovider --tb=short ile 716 test geçti.
+    python -X utf8 -B -m pytest arsiv/e5/tests -q -p no:cacheprovider --tb=short ile 256 test geçti.
+    Toplam 972 test geçti. İki koşuda da anyio eklentisinin pytest 10 uyumluluk uyarısı var.
+
+Açık işler
+[ ] Son 51 metni özellikle iki eksiltme ve 23 devam eden uyarı açısından bağımsız hukukçuya
+    doğrulat. Önceki 41 ve 100 örneğin insan değerlendirmesi ayrı devam etmeli.
+[ ] CMK geçici hükümlerinin 333 etiketi altında toplanması ile yakın kopyaları ayrıca incele.
+[ ] E5 kısa pilotu ayrı klasörde çalıştır. İlk üretimi ve koruma sonrası çıktıyı ayrı ölç.
+    Sonuçlara göre tam eğitimi değerlendir. Yeni kör testi eğitim veya kural seçimine katma.
+    Bu aşamada Drive'a yükleme, model eğitimi ve E3 ağırlık değişikliği yapılmadı.
