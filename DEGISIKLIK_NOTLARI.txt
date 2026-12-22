@@ -2144,3 +2144,112 @@ Açık işler
 [ ] E5 kısa pilotu ayrı klasörde çalıştır. İlk üretimi ve koruma sonrası çıktıyı ayrı ölç.
     Sonuçlara göre tam eğitimi değerlendir. Yeni kör testi eğitim veya kural seçimine katma.
     Bu aşamada Drive'a yükleme, model eğitimi ve E3 ağırlık değişikliği yapılmadı.
+
+
+======================================================================
+42. AŞAMA | 22 Aralık 2026 | Yedek aday, son E5 eğitimi ve sonuç raporu
+
+Uygulama
+[x] src/model.py: her cümle için birden çok aday üretilebiliyor (aday_sayisi). İlk aday denetimden geçmezse,
+    kuralları ve sıkı NLI şartını (gerektirme en az 0,60, çelişki en çok 0,05) geçen sıradaki aday kullanılıyor.
+    NLI modeli yoksa yedek aday kullanılmıyor. Varsayılan değer 1, eski davranış aynı.
+[x] app.py: ışın 4 kaldı, dört aday birlikte denetleniyor. Etkin model değişmedi (hukuki_model_e3).
+[x] Şartsız sürüm gerçek E3 ile reddedilen 39 cümlede denendi: özgün kalan 37'den 30'a indi, ancak kurtarılan
+    7 cümlenin 3'ü kusurluydu. Sıkı NLI şartı bu yüzden eklendi. Aynı 300 cümlelik önbellekte yeni kural 4 cümle kurtarıyor.
+
+Denenip bırakılan yöntem: 8 adayı okunurluk, kopya oranı, NLI ve ışın sırasıyla puanlayıp seçmek
+[x] Otomatik ölçüler yükseldi (aşağıdaki tablolar). Farklı çıkan 138 E3 çiftinden rastgele 40'ı, hangisinin hangisi
+    olduğu gizlenerek okundu: seçim 7, ilk aday 21 kez daha iyi, 12 eşit (iki yönlü işaret testi p=0,013).
+    Yöntem uygulamaya alınmadı. Okuyan yapay zekâdır, bağımsız insan değerlendirmesi değildir.
+[x] Yalnız NLI riskli ilk adayı değiştirmek de okundu: 24 çiftte 9'a 9, 6 eşit. Fayda görülmediği için alınmadı.
+[x] Yalnız reddedilen adayı değiştirmek, aynı adaylarda SARI'yi E3'te 48,56'dan 50,21'e, E5'te 48,72'den 50,68'e
+    çıkardı. Bu hesap uygulamanın ikinci üretim denemesini içermez.
+
+Ölçüm: 300 modern doğrulama cümlesi, ışın 8. Kaynakta kalan, hiçbir adayı geçmediği için özgün cümlenin
+gösterildiği satırların payıdır.
+                       SARI    okunurluk artışı   kaynakta kalan   NLI riski
+    E3, tek aday      48,56        +7,21              %13,0          %17,7
+    E3, 8 aday        51,32        +9,76               %9,0           %3,0
+    E5, tek aday      48,72        +6,20              %12,0          %11,7
+    E5, 8 aday        51,78        +8,64               %7,3           %3,0
+    E3 ve E5, 8+8     53,16       +10,26               %5,0           %1,0
+[x] NLI ve okunurluk seçim puanında yer alıyor. Bu iki ölçüdeki iyileşme bağımsız kanıt değildir. SARI ve
+    kaynakta kalan pay puanda yok. Ağırlıklar aynı 300 cümlede karşılaştırılarak seçildi; komşu ağırlıklar yakın sonuç verdi.
+[x] Otomatik ölçülerde en iyi sonuç E3 ve E5'in birlikte çalışmasında. İki modeli bellekte tutmak gerektiği için uygulamaya
+    eklenmedi. E3 ve E5 ağırlıklarının ortalaması zaman kalmadığı için denenmedi.
+[x] İlk E5 (hukuki_model_e5_hizli) Drive'dan okunup 8 cümlede Colab çıktısıyla karşılaştırıldı, 8'i de aynı.
+    Eğitim sonundaki missing keys uyarısı zararsız.
+
+Son eğitim paketi
+[x] scripts/e5_son_paketle.py ve scripts/e5_son_egit.py, data/processed/e5_aday/e5_son paketini üretiyor.
+    Taban model VBART-Large (CC BY-NC-SA 4.0, ticari kullanım yasak). 3.240 eğitim çifti (3.081 V10, 159 yeni),
+    300 doğrulama, 9.000 hedefsiz cümle (defter 6.000'ini kullanır). İki öğrenme hızı denenir, kontrol noktaları ortalanır, model hedefsiz
+    cümleleri etiketler, denetimden geçenlerle ikinci kez eğitilir, en iyisi hukuki_model_e5_son'a yazılır.
+[x] Betik minik bir modelle uçtan uca çalıştı: normal akış, ikinci aşama, geçici diskin silinmesinden sonra
+    yedekten sürme. Altı cümlelik ezber sınavında altı çıktı da hedefle aynıydı. Gerçek eğitim aşağıda.
+[x] Paket Drive'daki e5_son klasörüne kopyalandı, 15 dosyanın özeti doğrulandı.
+[x] data/processed/test_modern_kaynak_v4.csv donduruldu. 160 cümle seçildi, E3'ün eski eğitim dosyalarında maddesi
+    geçen 23'ü çıkarıldı, 137 kaldı. scripts/korunan_testler.py listesine eklendi.
+[x] tests/test_aday_secimi.py ve tests/test_e5_son.py eklendi. 731 etkin ve 256 arşiv testi, toplam 987 test geçti.
+
+Ölçüm: insan testi v2, 124 cümle, ışın 8. Ayar seçiminde kullanılmadı, bu aşamada bir kez ölçüldü.
+                                SARI    okunurluk artışı   değişmeden kalan   NLI riski   kritik uyarı
+    E3, ham ilk aday           47,43        +7,51               %4,8             %9,7         %4,8
+    E3, tek aday ve koruma     46,67        +6,59               %9,7             %8,1         %0
+    E3, 8 aday ve seçim        47,01        +9,52               %5,6             %0,8         %0
+    E5, ham ilk aday           49,68        +6,90               %5,6             %8,1         %5,6
+    E5, tek aday ve koruma     47,81        +6,09              %11,3             %4,8         %0
+    E5, 8 aday ve seçim        47,14        +8,79               %5,6             %0           %0
+[x] Ham üretimde E5, E3'ten 2,3 SARI yüksek (cümle ortalaması farkı, %95 aralık 0,3 ile 4,3).
+[x] Doğrulamadaki SARI kazancı bu testte görülmedi. 8 aday ile tek aday farkı E3'te +0,3 (-2,0 ile 2,6), E5'te
+    -0,7 (-3,3 ile 1,9). Seçimden sonra E3 ve E5 arasında SARI farkı yok (0,1; -2,2 ile 2,4).
+[x] Değişmeden kalan cümle E3'te 4, E5'te 5,6 puan azaldı. E3'teki aralığın ucu sıfıra değiyor.
+[x] Önceki tablolardaki E3 sonucu (47,56) ışın 4 ile alındı, bu tablo ışın 8 ile. İkisi doğrudan karşılaştırılmaz.
+
+Son E5 eğitimi (Colab A100, 22 Aralık 20:40-21:21, kullanıcı başlattı)
+[x] 1. aşama: üç kontrol noktasının ortalaması seçildi. Doğrulama SARI 57,23, kritik %10,3, NLI riski %14,3.
+[x] 6.000 hedefsiz cümle etiketlendi. 3.912'si kurallardan, 3.155'i NLI'dan da geçti ve 2. aşamaya eklendi.
+[x] 2. aşama, 5. epoch seçildi: SARI 57,25, kritik %6,7, NLI riski %11,7, olumsuzluk %2,3, okunurluk +12,95.
+    Kritik ve NLI eşiği geçti. Olumsuzluk eşiği (en çok %1) geçilemedi.
+[x] Drive hukuki_model_e5_son, sha256 5eb31c5eca578fa2430505d520bf7840577e704c3ffb2a7f7c0381ed524cce12.
+
+Ölçüm: insan testi v2, 124 cümle, ışın 4, tek aday. E0-E4 tablosuyla aynı ayar.
+                              SARI    okunurluk artışı   NLI riski   kritik   olumsuz değişen
+    E3, ham                  47,56        +7,64            %11,3      %5,6          2
+    E3, koruma               46,94        +6,54             %8,9      %0            0
+    İlk E5, ham              49,78        +6,81             %8,1      %6,5          5
+    İlk E5, koruma           48,42          -                 -         -            0
+    Son E5, ham              50,22        +9,47             %9,7      %4,0          1
+    Son E5, koruma           49,62        +8,65             %8,1      %0            0
+[x] Son E5 ile E3'ün ham SARI farkı 2,66 (%95 aralık -0,46 ile 5,79), okunurluk farkı 1,82 (0,61 ile 3,05).
+    SARI farkı bu testte kesin değil, okunurluk farkının aralığı sıfırı içermiyor.
+
+Ölçüm: v4 kör testi, 137 cümle, ışın 4, referans yok.
+                              okunurluk artışı   NLI riski   kritik   sayı koruma   değişmeden kalan
+    E3, ham                        +9,68           %20,4     %11,7      %96,4             -
+    E3, koruma                     +7,51           %13,9       -           -        16 cümle
+    Son E5, ham                   +10,91            %7,3      %2,2      %100              -
+    Son E5, koruma                +10,18            %6,6       -           -         3 cümle
+[x] Rastgele 50 cümle hangi modele ait olduğu gizlenerek okundu: son E5 29, E3 7 kez daha iyi, 14 eşit (p=0,0003).
+    Ağır hata son E5'te 4, E3'te 8. Okuyan yapay zekâdır, bağımsız insan değerlendirmesi değildir.
+
+Sonuç raporu
+[x] 2209-A_Sonuc_Raporu.docx, kullanıcının verdiği 2209/A şablonu doldurularak yazıldı. BLEU ve Çetinkaya-Uzun değerleri
+    rapor için v2 çıktılarından hesaplandı. Çetinkaya-Uzun henüz src/metrics.py içinde değil.
+[x] Bu dosyanın başındaki GÜNCEL DURUM bölümü 41. aşamaya aittir. Güncel durum HANDOFF.md içindedir.
+
+Açık işler
+[ ] Son E5 için bağımsız insan değerlendirmesi yap. Etkin model bundan önce değiştirilmeyecek (hukuki_model_e3).
+[ ] Son E5'in tabanı ticari kullanıma kapalı (CC BY-NC-SA 4.0). Dağıtımdan önce lisans koşullarını uygula.
+
+======================================================================
+43. AŞAMA | 22 Aralık 2026 | Son E5'in etkinleştirilmesi
+
+[x] AKTIF_MODEL, kullanıcı kararıyla hukuki_model_e3'ten hukuki_model_e5_son'a geçti. 42. aşamadaki "önce insan
+    değerlendirmesi" koşulu bu kararla aşıldı. Son E5 için insan değerlendirmesi hâlâ yok.
+[x] Model klasörü proje köküne kopyalandı, özeti Drive'daki ile aynı. hukuki_model_e3 silinmedi.
+[x] Uygulama gerçek modelle açıldı, üç cümle hatasız işlendi. 731 etkin ve 256 arşiv testi geçti.
+[x] 2209-A_Sonuc_Raporu.docx içindeki etkin model bilgisi güncellendi.
+
+Açık işler
+[ ] Son E5 için bağımsız insan değerlendirmesi yap.

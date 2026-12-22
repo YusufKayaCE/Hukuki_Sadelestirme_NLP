@@ -140,7 +140,7 @@ def test_degerlendirme_kaydi(model, tmp_path):
         r, = csv.DictReader(f)
     assert r["kaynak"] == uzun and r["cikti"] == uzun.replace("öder", "verir")
     assert (r["anlasilirlik"], r["anlam_korunumu"], r["yorum"]) == ("2", "5", "'=1+1")
-    assert r["model"].startswith("hukuki_model_e3")
+    assert r["model"].startswith("hukuki_model_e5_son")
 
 
 def test_cekirdek_yuklenemezse_neden_gosterilir(monkeypatch):

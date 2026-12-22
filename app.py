@@ -368,8 +368,8 @@ if selected_model_preset == MODEL_OZEL:
         help="Diskte HuggingFace biçiminde kayıtlı bir seq2seq model klasörü.",
     )
 
-# Üretim ayarları sabit: modelin test edildiği ayarlar (ışın 4, modelin generation_config'i; spec S6).
-MAX_LENGTH, NUM_BEAMS = 256, 4
+# Üretim ayarları sabit. İlk aday denetimden geçmezse özgün cümleye dönmeden önce ışındaki diğer 3 aday denenir.
+MAX_LENGTH, NUM_BEAMS, ADAY_SAYISI = 256, 4, 4
 # Küçük parti, ilerleme çubuğunun ve Durdur düğmesinin birkaç saniyede bir yanıt vermesi için.
 PARTI = 4
 
@@ -498,7 +498,8 @@ if simplify_clicked:
                 if biten < toplam:
                     onizleme.html(f'<div class="output-container">{html.escape(ara["simplified_text"])} …</div>')
 
-            sadelestirici.simplify(raw_text, max_length=MAX_LENGTH, num_beams=NUM_BEAMS, batch_size=PARTI, ilerleme=ilerle)
+            sadelestirici.simplify(raw_text, max_length=MAX_LENGTH, num_beams=NUM_BEAMS, aday_sayisi=ADAY_SAYISI,
+                                  batch_size=PARTI, ilerleme=ilerle)
         except Exception as proc_err:
             st.error(f"Sadeleştirme tamamlanamadı: {proc_err}")
         durum.empty()

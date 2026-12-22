@@ -24,3 +24,6 @@ __pycache__/
 
 # Eğitim denemesi ortamı
 /.venv-egitim/
+
+# Kişisel bilgi içeren rapor (ad, öğrenci numarası)
+/2209-A_Sonuc_Raporu*.docx

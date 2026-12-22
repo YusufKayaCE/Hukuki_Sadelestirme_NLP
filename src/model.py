@@ -48,7 +48,9 @@ _BENT_BASI = re.compile(r"(?<=[.!?])\s+(?=\(?[a-zçğıöşü]\)\s+)")
 # Arayüzün yüklediği tek model ve değerlendirme betiğinin ölçtüğü model (spec S21; proje kökündeki klasör). Yalnız deney sonucuna göre değiştirilir.
 # 2026-12-13: E3, kullanıcı kararıyla kayıtlı sapma olarak (S20'nin eski_yeni temiz SARI >= 50 koşulunda 46,80 ile
 # kaldı; diğer üç koşulu geçti). Ayrıntı: .scratch/modern-sadelestirme-deneyi/spec.md S38.
-AKTIF_MODEL = "hukuki_model_e3"
+# 2026-12-22: son E5, kullanıcı kararıyla etkin. Otomatik ölçülerde E3'ten iyi; insan değerlendirmesi henüz yok.
+# Taban modeli VBART-Large, CC BY-NC-SA 4.0 (ticari kullanım yasak). Ayrıntı: DEGISIKLIK_NOTLARI.txt 43. aşama.
+AKTIF_MODEL = "hukuki_model_e5_son"
 
 
 def _hukum_araliklari(text: str) -> List[Tuple[int, int]]:
@@ -201,6 +203,18 @@ def _mt5_yukleme_ayari(yol):
     return {}
 
 
+def _yedek_uygun(kaynak: str, cikti: str) -> bool:
+    """Yedek adaydan ilk adaydan sıkı anlam şartı istenir. Karşılaştırma modeli yoksa yedek kullanılmaz."""
+    if _nli.durum():
+        return False
+    try:
+        n = _nli.yerel_nli()(kaynak, cikti)
+    except Exception as hata:
+        logger.warning("Yedek aday karşılaştırılamadı: %s", hata)
+        return False
+    return min(n[:2]) >= .6 and max(n[2:]) <= .05
+
+
 class LegalTextSimplifier:
     """
     HuggingFace dizi-diziye (seq2seq) modellerini kullanarak hukuki metinleri
@@ -330,11 +344,16 @@ class LegalTextSimplifier:
     ) -> Dict[str, Any]:
         """Tam belirteç bütçesi partideki diğer cümlelerin boyuna bağlı değildir."""
         gen = dict(max_length=max_length, num_beams=num_beams, early_stopping=num_beams > 1)
-        gen.update({k:v for k,v in extra.items() if k not in ("max_length","num_beams")})
+        gen.update({k:v for k,v in extra.items() if k not in ("max_length","num_beams","aday_sayisi")})
         if "max_new_tokens" in gen:
             gen.pop("max_length")
         if gen.get("num_return_sequences",1) != 1:
             raise ValueError("Kaynak başına tek çıktı gerekli")
+        aday = extra.get("aday_sayisi") or 1
+        if not 1 <= aday <= max(1, num_beams):
+            raise ValueError("Aday sayısı 1 ile ışın sayısı arasında olmalı")
+        if aday > 1:
+            gen["num_return_sequences"] = aday
         return gen
 
     def simplify(self, text: str, max_length: int = 256, num_beams: int = 4, **kwargs: Any) -> str:
@@ -350,10 +369,11 @@ class LegalTextSimplifier:
             ids = self.model.generate(input_ids=encoded["input_ids"],
                 attention_mask=encoded.get("attention_mask"), **dict(args, logits_processor=processors))
         ids = getattr(ids, "sequences", ids)
-        if len(ids) != len(kaynaklar):
+        n = args.get("num_return_sequences") or 1
+        if len(ids) != len(kaynaklar) * n:
             raise ValueError("Üretim sayısı kaynak sayısıyla uyuşmuyor")
         sonuc = []
-        for kaynak, row in zip(kaynaklar, ids.tolist()):
+        for kaynak, row in zip([k for k in kaynaklar for _ in range(n)], ids.tolist()):
             ham = self.tokenizer.decode(row, skip_special_tokens=True).strip()
             _, eos = _uretim.bitis(row, self.tokenizer.eos_token_id, self.tokenizer.pad_token_id)
             neden = " | ".join(_uretim.riskler(kaynak, ham, eos))
@@ -362,7 +382,22 @@ class LegalTextSimplifier:
             ilk = ham
             ham = yazimi_koru(kaynak, ham)
             sonuc.append(_Uretim(kaynak if neden else _koruma.etiketleri_koru(kaynak, ham), ham, neden, ilk_ham=ilk))
-        return sonuc
+        if n == 1:
+            return sonuc
+        return [self._adaydan_sec(k, sonuc[i*n:(i+1)*n]) for i, k in enumerate(kaynaklar)]
+
+    @staticmethod
+    def _adaydan_sec(kaynak, adaylar):
+        """İlk aday; reddedildiyse kuralları ve `_yedek_uygun`u geçen en olası aday. O da yoksa ret gerekçeli ilk aday.
+
+        Geçen adaylar okunabilirlik veya NLI puanına göre yeniden sıralanmaz: 2026-12-22'deki kör okumada bu puanlar
+        otomatik ölçüleri yükseltirken daha bozuk cümleler seçti (DEGISIKLIK_NOTLARI.txt, 42. aşama).
+        """
+        ilk = adaylar[0]
+        secilen = ilk if not ilk.neden else next(
+            (x for x in adaylar[1:] if not x.neden and _yedek_uygun(kaynak, x.metin)), ilk)
+        secilen.ilk_ham = ilk.ilk
+        return secilen
 
     def simplify_batch(self, texts: List[str], batch_size: int = 8, *, _detay=False, **kwargs: Any):
         """Girdiyi kesmeden üret. Şüpheli adayları bir kez ayrı üretip denetle."""
@@ -514,7 +549,8 @@ class HybridSimplifier:
             alternatif, son_koruma, nli (bool): İlgili katmanı açar/kapatır.
             ilerleme: Her partiden sonra (toplam birim sayısı, o ana kadarki sonuç) ile çağrılır. Sonuç, dönüş değeriyle
                 aynı biçimdedir; biten birim sayısı `sentence_details` uzunluğudur.
-            **uretim (Any): Model üretim parametreleri (max_length, num_beams ...).
+            **uretim (Any): Model üretim parametreleri (max_length, num_beams ...). aday_sayisi=N verilirse kaynak başına
+                N aday üretilir; ilki reddedilirse kuralları ve sıkı anlam şartını geçen sıradaki aday kullanılır.
 
         Returns:
             Dict[str, Any]:

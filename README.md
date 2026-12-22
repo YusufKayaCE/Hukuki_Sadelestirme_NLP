@@ -3,7 +3,8 @@
 Türkçe hukuki metni (özellikle günümüz kanun dilini) sade Türkçeye çeviren bir model, bu modelin çıktısını denetleyen
 kurallar ve yerel bir web arayüzü.
 
-**Sonuç hukuki danışmanlık yerine geçmez.** Bağımsız insan değerlendirmesinde (100 cümle, 2 değerlendirici) etkin model
+**Sonuç hukuki danışmanlık yerine geçmez.** Etkin model `hukuki_model_e5_son`; bu model için insan değerlendirmesi henüz
+yapılmadı. Bağımsız insan değerlendirmesinde (100 cümle, 2 değerlendirici) önceki model `hukuki_model_e3`
 üç hedeften yalnız birini tutturdu:
 
 | Ölçüt | Hedef | `hukuki_model_e3` | |
@@ -29,7 +30,8 @@ streamlit run app.py                     # ya da calistir_arayuz.bat
 python -m pytest                         # testler
 ```
 
-- Model klasörü `hukuki_model_e3/` proje kökünde durmalıdır. Büyük olduğu için git'e eklenmez.
+- Model klasörü `hukuki_model_e5_son/` proje kökünde durmalıdır. Büyük olduğu için (1,5 GB) git'e eklenmez; klasör yoksa
+  uygulama yalnız sözlükle çalışır.
 - Arayüz yalnız bu bilgisayardan açılır (`.streamlit/config.toml`).
 - İşlemcide bir cümle yaklaşık 2-6 saniye sürer. İlerleme ve durdurma düğmesi vardır.
 - Belge yükleme: PDF, DOCX, TXT, en çok 20 MB. Taranmış (yazısı resim olan) PDF okunmaz.
@@ -61,7 +63,7 @@ for ad in ("tokenizer.json", "onnx/model_quantized.onnx"):
 
 1. **Bölme** (`src/preprocessor.py`): Metin cümlelere ayrılır. Paragraflar, tırnaklar, `m²` gibi yazımlar ve "MADDE 49-"
    gibi başlıklar olduğu gibi kalır.
-2. **Üretim** (`src/model.py`): mT5-base tabanlı model her cümleyi yeniden yazar.
+2. **Üretim** (`src/model.py`): VBART-Large tabanlı model her cümleyi yeniden yazar.
 3. **Koruma** (`src/anlam_koruma.py`, `uretim_koruma.py`, `sade_filtreler.py`): Sayı, süre, olumsuzluk, madde atfı, bent,
    istisna, taraf ya da kip değişmişse öneri kullanılmaz, **özgün cümle kalır**. Tekrar eden ve yarım kalan üretimler de
    reddedilir.
@@ -83,6 +85,8 @@ Eğitim hedeflerinin çoğu **yapay zekâ üretimidir**, insan yazımı değildi
 |---|---|---|
 | `sentetik_modern_sade.csv` | 2.695 günümüz kanunu → sade çift | Hedefler: yapay zekâ. Kurallar ve yapay zekâ hakemleri süzdü |
 | `egitim_gercek.csv` | 758 eski kanun → yeni kanun çifti | İki metin de kanun koyucunun |
+| `e5_aday/e5_son/` | Son E5: 3.240 eğitim, 300 doğrulama, 9.000 hedefsiz cümle | Hedefler: yapay zekâ; hukukçu onayı yok |
+| `test_modern_kaynak_v4.csv` | Yeni kör test, 137 kaynak cümle | Eğitim, doğrulama ve havuzda maddesi yok |
 | `e5_aday/deney_v10/egitim.csv` | E5 için 3.081 çift | Hedefler: yapay zekâ. Kural, NLI ve metin incelemesi; hukukçu onayı yok |
 | `test_modern_insan.csv`, `test_modern_insan_v2.csv` | 128 ve 124 test çifti | Yapay zekâ taslağını proje sahibi düzeltip onayladı |
 | `test_eski_yeni_v2.csv`, `test_gercek.csv` | Eski → yeni kanun testleri | Kanun koyucu; `test_gercek` 17 "altın" çift de içerir |
@@ -121,7 +125,24 @@ python -X utf8 arsiv/e5/calistir.py <betik>        # arşivdeki bir betik
 
 Veri üreten betikler var olan farklı bir çıktının üzerine yazmaz, durur. `--yenile` verilirse önce tarihli kopya alır.
 
-### E5 eğitimi (henüz yapılmadı)
+### E5 eğitimi
+
+İki E5 var. Uygulamada son E5 etkin.
+
+- **İlk E5** (`hukuki_model_e5_hizli`, Drive'da): mT5-base, `deney_v10` verisiyle eğitildi ve kaydedildi. Kalite eşiklerini
+  geçmedi.
+- **Son E5** (`hukuki_model_e5_son`): taban model VBART-Large. Paket `data/processed/e5_aday/e5_son`, Drive klasörü `e5_son`.
+  `E5_son.ipynb` dosyasını Colab'da A100 ile açıp "Tümünü çalıştır" deyin. Paket `scripts/e5_son_paketle.py` ile üretilir,
+  `--denetle` ile sınanır. Bağlantı koparsa aynı komut birinci aşama bittiyse oradan sürer.
+
+Son E5 eğitildi. İnsan testi v2'de ham SARI 50,22 (E3 47,56), v4 kör testinde kritik uyarı %2,2 (E3 %11,7). SARI farkının
+%95 aralığı sıfırı içeriyor (-0,46 ile 5,79). Kullanıcı kararıyla etkinleştirildi; insan değerlendirmesi henüz yapılmadı.
+
+Uygulama ışındaki 4 adayı birlikte alır. İlk aday denetimden geçmezse, kuralları ve sıkı NLI şartını geçen
+sıradaki aday kullanılır; yoksa özgün cümle kalır (`src/model.py`, `_adaydan_sec`). Ölçümler ve denenip bırakılan puanla seçim `DEGISIKLIK_NOTLARI.txt`
+42. aşamada.
+
+#### İlk E5'in paketi (deney_v10)
 
 Güncel paket `data/processed/e5_aday/deney_v10` ve deney kimliği `b3e142ceb052`.
 V9'daki 51 kritik uyarıyı tek tek gözden geçirdik. İki hedefte anlam ayrıntısı kaybı ve on hedefte
@@ -130,8 +151,7 @@ belirsizlik giderildi. Diğer 39 hedef korundu. Doğrulama dosyası, kaynaklar v
 [41. aşama raporu](data/processed/e5_aday/inceleme_41/RAPOR.txt) her kaydın gerekçesine ve
 ikinci okuma formuna eşlik eder. `python -X utf8 scripts/e5_inceleme_41.py --nli` üç taramayı tekrarlar.
 Kritik uyarı sayısı V9 metinlerinde yeni kurallarla 51'den 34'e, V10 metinlerinde 23'e indi. Kalanlar
-metin incelemesinde eşdeğer bulundu. Bu kararlar bağımsız insan onayı bekliyor. E5 tam eğitimi
-başlamadı. Uyarı sayıları model performansını ölçmez.
+metin incelemesinde eşdeğer bulundu. Bu kararlar bağımsız insan onayı bekliyor. Uyarı sayıları model performansını ölçmez.
 
 [Önceki 141 kayıt](data/processed/e5_aday/inceleme_40/RAPOR.txt) V9'a aittir. V8 ve V9 için
 `scripts/e5_inceleme_39.py` ve `scripts/e5_inceleme_40.py` tarihsel kuralları V9 paketinden okur.
@@ -150,7 +170,7 @@ Yeniden ifade edilmiş yakın kopyalar ayrıca incelenmelidir.
 3. Öncelikli insan incelemeleri ve kısa pilot sonrasında tam eğitim kararı verin. `BASLA.txt` içindeki Drive
    hedefi `e5_deney_v13`. **7. kod hücresi varsayılan olarak 8 tur eğitim başlatır.** Kısa pilotta ayrı bir
    defter kopyası, farklı deney dizini ve daha az tur kullanın. Pilot kontrol noktalarını tam eğitime taşımayın.
-4. E5'i etkinleştirmeden önce E3 ile aynı yeni kaynaklarda kör insan değerlendirmesi yapın.
+4. Son E5 için E3 ile aynı yeni kaynaklarda kör insan değerlendirmesi yapın.
 
 ## Lisanslar
 
@@ -159,7 +179,8 @@ Bu projenin kendi lisansı henüz seçilmedi; seçilene kadar başkalarına kull
 
 | Kaynak | Kullanım | Lisans |
 |---|---|---|
-| `google/mt5-base` | Modelin tabanı | Apache-2.0 |
+| `google/mt5-base` | E0-E4 ve ilk E5'in tabanı | Apache-2.0 |
+| `vngrs/VBART-Large-Base` | Son E5'in tabanı | **CC BY-NC-SA 4.0**: ticari kullanım yasak, kaynak gösterilir, türev aynı lisansla paylaşılır |
 | `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` | Anlam karşılaştırma | MIT |
 | `dbmdz/bert-base-turkish-cased` | İsteğe bağlı BERTScore | MIT |
 | `Qwen/Qwen3-14B` | İnsan testi v1 taslağı | Apache-2.0 |

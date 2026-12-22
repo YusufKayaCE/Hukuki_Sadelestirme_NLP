@@ -11,7 +11,8 @@ P = Path(__file__).resolve().parents[1] / "data" / "processed"
 # Modeli ölçen, insan onaylı ya da kanundan gelen testler
 TESTLER = ("test_gercek.csv", "test_modern_insan.csv", "test_modern_insan_v2.csv", "test_eski_yeni_v2.csv")
 # Bu testler için ayrılmış kaynak cümleler (v3: insan değerlendirmesi)
-KAYNAKLAR = ("test_modern_kaynak.csv", "test_modern_kaynak_v2.csv", "test_modern_kaynak_v3.csv")
+KAYNAKLAR = ("test_modern_kaynak.csv", "test_modern_kaynak_v2.csv", "test_modern_kaynak_v3.csv",
+             "test_modern_kaynak_v4.csv")
 REFERANS = "e5_aday/inceleme_40/referans_adaylari.csv"
 _YENI_MADDE = re.compile(r"Kanun \d+-(\d+) \(md\. .+? -> (\d+)")
 

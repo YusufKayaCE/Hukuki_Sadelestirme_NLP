@@ -1,13 +1,15 @@
 # HANDOFF — Hukuki Dil Sadeleştirme (2026-12-22)
 
-Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 41. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
+Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 42. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
 
 ## 1. Proje amacı ve mevcut durum
 
 - Amaç: Türkçe hukuki metni (özellikle günümüz kanun dili) mT5-base ile sade Türkçeye çevirmek; Streamlit arayüzü `app.py`.
 - Eğitim verisi: sentetik modern→sade çiftleri (hakem zinciriyle süzülmüş, `data/processed/sentetik_modern_sade.csv`, 2.695 çift) + gerçek eski→yeni kanun çiftleri.
-- **Durum:** Etkin model `hukuki_model_e3` (proje kökünde; `src/model.py` içinde `AKTIF_MODEL`). İnsan değerlendirmesi v3'te üç hedeften yalnız dil geçti: anlamı bozulan çıktı %20 (hedef en çok %10), sadelik 2,50/5 (en az 3), dil 2,58/3 (en az 2,5). Bu ölçümden sonra koruma kuralları sıkılaştırıldı; yeni hâli insanlarla ölçülmedi.
-- **E5 paketi yerelde doğrulandı. Tam eğitim başlamadı.** 3.081 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v10` (kimlik `b3e142ceb052`, V9 sonrasında 12 eğitim hedefi düzeltildi, doğrulama aynı), Drive klasörü `e5_deney_v13`. Drive'a yüklenmedi.
+- **Durum:** Etkin model `hukuki_model_e5_son` (2026-12-22, kullanıcı kararı; proje kökünde, `src/model.py` içinde `AKTIF_MODEL`). Geri dönmek için `AKTIF_MODEL = "hukuki_model_e3"`. E3, insan değerlendirmesi v3'te üç hedeften yalnız dil geçti: anlamı bozulan çıktı %20 (hedef en çok %10), sadelik 2,50/5 (en az 3), dil 2,58/3 (en az 2,5). Bu ölçümden sonra koruma kuralları sıkılaştırıldı; yeni hâli insanlarla ölçülmedi.
+- **İlk E5 eğitildi** (mT5-base, `deney_v10`, kimlik `b3e142ceb052`; Drive `hukuki_model_e5_hizli`, sha256 `1153ba85…`). Kalite eşiklerini geçmedi, etkin değil. **Son E5 eğitildi** (VBART-Large, ticari olmayan lisans; paket `data/processed/e5_aday/e5_son`, Drive `hukuki_model_e5_son`, sha256 `5eb31c5e…`). İnsan testi v2 ham SARI 50,22 (E3 47,56; fark aralığı -0,46 ile 5,79). v4 kör testinde kritik %2,2 (E3 %11,7), NLI riski %7,3 (E3 %20,4). Yapay zekânın kör okumasında 50 cümlede 29'a 7 daha iyi. İnsan değerlendirmesi yok, kullanıcı kararıyla etkin.
+- **Uygulama 4 aday üretir** (`aday_sayisi=4`); ilk aday reddedilirse kuralları ve sıkı NLI şartını (gerektirme ≥ 0,60, çelişki ≤ 0,05) geçen sıradaki aday kullanılır, yoksa özgün cümle kalır. Geçen adayları okunabilirlik ve NLI puanıyla yeniden sıralama denendi ve bırakıldı: otomatik ölçüler yükseldi, kör okumada ise 28 tercihin 21'inde ilk aday daha iyiydi.
+- Yeni kör test `test_modern_kaynak_v4.csv` (137 cümle) donduruldu. Eğitim veya kural seçimine katma.
 - Gece çalışması Git kaydı `0d38c49`, ikinci incelemenin kod ve paket kaydı `85fb031`, 39. aşama eğitim verisi ve kurallar `8ca1f68`, 40. aşama veri ve paket kaydı `961bf22`, 41. aşama `1f4a72d`. 53 bulgunun uygulanan ve açık kısımları değişiklik defterinin 37–41. aşamalarında.
 - E1/E3 v3 adaylarının geriye dönük incelemesinde 41 ağır hatadan 7'sini ret veya NLI, 8'ini tüm sinyaller yakaladı. 97 tam puanlı adayın 8'inde de sinyal vardı. Bu veriyi tekrar bağımsız test olarak kullanma.
 - Eski iki eğitim dosyasının 36 ve 51 satırı bugün korunan metin veya maddelerle örtüşüyor. Bu dosyaları olduğu gibi yeni eğitime katma. Güncel E5 paketinin üç karşılaştırmasında da çakışma sıfır.
@@ -50,7 +52,7 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 
 ## 3. Alınan kararlar (yeniden tartışma)
 
-- **E3 aktif, kayıtlı sapma.** Düzeltilmiş S20'nin kalan üç koşulunu E1 ve E3 geçiyor; sadelik kuralıyla E1 seçilirdi. Kullanıcı E3'ü seçti (sayı %99,2, olumsuz değişen 1). v2'de de E3 ≥ E1.
+- **(2026-12-22'de son E5 ile değişti) E3 aktif, kayıtlı sapma.** Düzeltilmiş S20'nin kalan üç koşulunu E1 ve E3 geçiyor; sadelik kuralıyla E1 seçilirdi. Kullanıcı E3'ü seçti (sayı %99,2, olumsuz değişen 1). v2'de de E3 ≥ E1.
 - **"eski_yeni temiz SARI ≥ 50" kazanan koşulu kaldırıldı**; eski→yeni testleri yalnız bilgi amaçlı. Gerekçe: v2'de E0 dahil tüm modeller birbirine 2 puan yakın; E0'ın v1 avantajı ve E4'ün v1'de 50'yi geçmesi TTK (6762→6102) eğitim verisiyle test örtüşmesinden geliyor; kanun değişikliği referansı sadeleştirmeden fazlasını değiştiriyor.
 - **S20 olumsuzluk ölçüsü iki yönlü** (`olumsuzluk_degisen`: eklenen + silinen). Eski ölçü yalnız ekleneni sayıyor ve yanlış pozitif veriyordu.
 - **v2 test setleri** oluşturuldu çünkü insan v1 testi üç kez kullanılmıştı. v2 insan testi tüm paralel yeni-kanun maddelerini ve tüm sentetik sürümlerin maddelerini dışlar. eski_yeni v2 (1995 dili) v1 (1926 dili) ile doğrudan kıyaslanmaz.
@@ -93,7 +95,7 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 - Windows 11, Git Bash + PowerShell, Python 3.11. Proje kökü: `C:\Users\Casper\Desktop\Yazılım\Projeler\NLP-HUKUKİ DİL SADELEŞTİRME`.
 - Arayüz: `streamlit run app.py` (Streamlit 1.54).
 - Testler: `python -m pytest -q` (661 geçti, 2026-12-22) ve ayrı süreçte `python -X utf8 -m pytest arsiv/e5/tests -q` (256 geçti).
-- Model yükleme denemesi: `python -c "from src.model import LegalTextSimplifier; m=LegalTextSimplifier('hukuki_model_e3', device='cpu'); print(m.is_loaded)"`.
+- Model yükleme denemesi: `python -c "from src.model import LegalTextSimplifier; m=LegalTextSimplifier('hukuki_model_e5_son', device='cpu'); print(m.is_loaded)"`.
 - Arayüz otomatik testi: `streamlit.testing.v1.AppTest.from_file("app.py", default_timeout=600)`.
 - İnsan testi v2 dondurma (yapıldı, üzerine yazmaz): `python scripts/insan_test_v2.py --dondur`.
 - Google Drive yerelde `G:/Drive'ım/` olarak bağlı; Colab verisi `hukuki_sadelestirme/`, defterler `Colab Notebooks/`.
