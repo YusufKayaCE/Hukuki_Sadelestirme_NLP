@@ -52,16 +52,17 @@ def _bentler(metin: str) -> list:
     return sonuc
 
 
+_YURT_DISI = re.compile(r"\b(?:yurt ?dışında|yabancı (?:bir )?(?:ülke(?:ler)?de|memleket(?:te|lerde)))(?:ki\w*)?\b")
 _ISTISNALAR = {
-    "dışlama": re.compile(r"\b(?:hariç\w*|müstesna\w*|dışında\w*|istisna(?:dır|lar\w*|sı\w*)?"
+    "dışlama": re.compile(r"\b(?:hariç\w*|müstesna\w*|(?<!\byurt )dışında\w*|istisna(?:dır|lar\w*|sı\w*)?"
                           r"(?!\s+(?:dışında|hariç)))\b"),
     "saklı hüküm": re.compile(r"\b(?:saklı(?:dır|dırlar|\s+kal\w*|\s+olmak üzere)|(?:hükümler|kurallar)[ıi]? (?:geçerli kalır|geçerliliğini korur))\b"),
     "aksi": re.compile(r"\b(?:(?:aksi|tersi)(?:ne|ni|nin)?|başka yönde|başka türlü(?= karar))\b"),
     "olumsuz koşul": re.compile(
         r"\b(?:yoksa|yokluğu h[aâ]linde(?! uygulanacak)|değil(?:se| ise)|\w+(?:madıkça|medikçe|maz(?:lar)?(?:sa| ise)|mez(?:ler)?(?:se| ise)|m[ıiuü]yorsa|"
         r"(?:mamış|memiş)(?:sa|se|\s+ise|larsa|lerse|\s+olması\s+(?:şartıyla|koşuluyla|h[aâ]linde|durumunda)|\s+oldukları takdirde|\s+bulunuyorsa)|"
-        r"(?:madığı|mediği|maması|memesi|mamaları|memeleri)\s+"
-        r"(?:tak[dt]irde|h[âa]l(?:in)?de|h[âa]llerde|durum(?:un)?da|durumlarda|sürece|zaman|üzerine)))\b"
+        r"(?:madığında|mediğinde)|(?:madığı|mediği|maması|memesi|mamaları|memeleri|mayan|meyen)\s+"
+        r"(?:tak[dt]irde|h[âa]l(?:in)?de|h[âa]llerde|durum(?:un)?da|durumlarda|sürece|zaman|anda|üzerine)))\b"
     ),
 }
 
@@ -129,10 +130,19 @@ def sayilar_degisti(kaynak: str, cikti: str) -> bool:
             or duzelt(kaynak) != duzelt(cikti))
 
 
+_ORTAK_SURE = re.compile(
+    r"\b((?:itibaren|başlayarak) (?:bir|1))(?= ve her (?:h[aâ]lde|durumda) "
+    r"(?:\w+ ){1,6}(?:itibaren|başlayarak) (?:\d+|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on) "
+    r"(yıl|ay|hafta|gün) içinde\b)")
+
+
 def _sureler(metin: str) -> list:
     """Sayı ve birim eşleşmesini, tekrarları, sınırı ve zaman yönünü koru."""
     metin = sinir_yazimi(metin)
     metin = _TARIH.sub(" tarih ", metin)
+    # “... itibaren bir ve her hâlde ... itibaren on yıl içinde”:
+    # ilk sayının ortak birimini yalnız iki açık başlangıç varsa tamamla.
+    metin = _ORTAK_SURE.sub(r"\1 \2", metin)
     # “İki yılın ve ... on yılın geçmesiyle” iki ayrı süre içerir.
     metin = re.sub(r"\b(ay|yıl)ın(?=\s+(?:geçmesi\w*|ve her h[aâ]lde)\b)", r"\1", metin)
     sonuc = []
@@ -219,6 +229,40 @@ def taraf_kontrolu(kaynak: str, cikti: str) -> tuple:
     return "", sorted(eski.keys() ^ yeni.keys())
 
 
+# Sadece aynı nesneyle kurulan “ipotekten başka / ipotek dışında” gibi
+# dönüşümleri tanı. Farklı bir istisnanın düşmesini sayı farkı gizlememeli.
+_BASKA = re.compile(r"\b(senet|ipotek|bildirimi|akçe)(?:ten|nden|den) başka\b")
+_NESNE_DISINDA = re.compile(r"\b(senet|ipotek|bildirimi|akçe) (?:dışında|hariç)\b")
+
+
+def _istisna_metni(s):
+    return _BASKA.sub(r"\1 dışında", s)
+
+
+def _rucu_esdeger(k, h):
+    desen = _ISTISNALAR["saklı hüküm"]
+    return (len(desen.findall(k)) == 1 and not desen.search(h)
+            and "rücu hakkı saklıdır" in k and bool(re.search(r"\brücu hakkını korur(?:lar)?\b", h)))
+
+
+def _ortak_kosul(k, h, eski, yeni):
+    # “... edilmediği veya ... açmadığı takdirde” iki olumsuz koşul
+    # içerir. Açılımda her iki fiilin de olumsuz kaldığını doğrula.
+    if eski != 1 or yeni != 2:
+        return False
+    k, h = (re.sub(r"\bel (?=konul)", "el", s) for s in (k, h))
+    m = re.search(r"\b(\w+?)(?:madığı|mediği) (?:veya|ya da) (?:\w+ ){1,8}?"
+                  r"(\w+?)(?:madığı|mediği) (?:takdirde|h[aâ]llerde)\b", k)
+    if not m:
+        return False
+
+    def olumsuz_kok(kok):
+        return re.escape(kok) + r"(?:madığında|mediğinde|mazsa|mezse)"
+
+    return bool(re.search(r"\b" + olumsuz_kok(m[1]) + r" (?:veya|ya da) (?:\w+ ){1,8}?"
+                          + olumsuz_kok(m[2]) + r"\b", h))
+
+
 def yapisal_risk(kaynak: str, cikti: str) -> str:
     """Risk yüksekse özgün cümleye dönüş gerekçesini ver."""
     k, h = kucuk(kaynak), kucuk(cikti)
@@ -228,9 +272,23 @@ def yapisal_risk(kaynak: str, cikti: str) -> str:
         return "ondalık değer değişti"
     if _sureler(k) != _sureler(h):
         return "süre, birim veya zaman sınırı değişti"
+    # Coğrafi yer bildiren “yurt dışında”yı istisna gibi sayma. Ancak
+    # kaynakta yurt dışı şartı varsa hedefte de bu şartı ara.
+    if len(_YURT_DISI.findall(k)) != len(_YURT_DISI.findall(h)):
+        return "kapsam — yurt dışı koşulu değişti"
+    dis_k, dis_h = _istisna_metni(k), _istisna_metni(h)
+    if Counter(_NESNE_DISINDA.findall(dis_k)) != Counter(_NESNE_DISINDA.findall(dis_h)):
+        return "istisna — dışarıda tutulan unsur değişti"
     for ad, desen in _ISTISNALAR.items():
-        if len(desen.findall(k)) != len(desen.findall(h)) and not (ad == "olumsuz koşul" and _cift_olumsuz_acildi(k, h)):
-            return f"istisna veya koşul ifadesi değişti ({ad})"
+        a, b = (dis_k, dis_h) if ad == "dışlama" else (k, h)
+        eski, yeni = len(desen.findall(a)), len(desen.findall(b))
+        if eski == yeni:
+            continue
+        if ad == "olumsuz koşul" and (_cift_olumsuz_acildi(k, h) or _ortak_kosul(k, h, eski, yeni)):
+            continue
+        if ad == "saklı hüküm" and _rucu_esdeger(k, h):
+            continue
+        return f"istisna veya koşul ifadesi değişti ({ad})"
     return taraf_kontrolu(k, h)[0]
 
 
@@ -262,10 +320,10 @@ _ODUN = re.compile(r"\b(?:(?!yasa\b|piyasa\b|kimse\b)\w+(?:sa(?:lar)?|se(?:ler)?
                    r"rağmen|karşın|bakılmaksızın|bakmaksızın|bakılmadan)\b")
 _ISTEM = re.compile(r"\b(?:(?:istem|talep|talebi|istemi|istek|isteği) "
                     r"(?:h[aâ]linde|durumunda|üzerine|olursa|varsa|edilirse)|"
-                    r"istenirse|isterse|isterlerse|talep ederse|isteğiyle|talebiyle|istemiyle)\b")
+                    r"istenirse|isterse|isterlerse|dilerse|isteyince|talep ederse|isteğiyle|talebiyle|istemiyle)\b")
 _ISTEM_SAHIBI = re.compile(
-    r"\b(?:h[aâ]kim|mahkeme|savcı|işveren|işçi|kiracı|borçlu|alacaklı)(?:in|nin|nın|ın)? "
-    r"(?:(?:istemi|talebi|isteği)(?:yle| üzerine)|isterse|talep ederse)\b")
+    r"\b(h[aâ]kim|mahkeme|savcı|işveren|işçi|kiracı|borçlu|alacaklı)(?:n?[ıiuü]n)? "
+    r"(?:(?:istemi|talebi|isteği)(?:yle| üzerine)|isterse|dilerse|isteyince|talep ederse)\b")
 _YAPTIRIM = re.compile(r"\b(?:hapis|(?:adl[iî] |idar[iî] )?para ceza\w*)\b")
 _SIRA_NO = {ad:str(i) for i,ad in enumerate(
     "ilk birinci ikinci üçüncü dördüncü beşinci altıncı yedinci sekizinci dokuzuncu onuncu".split())}
@@ -352,6 +410,7 @@ _FIIL_LIMIT = re.compile(
     r"(geçemez|aşamaz|(?:geçmemek|aşmamak) (?:üzere|şartıyla|koşuluyla|koşulu ile|şartı ile))\b")
 _TUTAR = re.compile(rf"\b({_MIKTAR})\s*(tl|türk lira\w*|lira\w*|avro\w*|euro|dolar\w*)\b")
 _YUZDE = re.compile(rf"(?:%|\byüzde)\s*({_MIKTAR})\b")
+_OLUSUM = re.compile(r"\b(?:oluşumun gerçekleştiği|oluştuğu|oluşum) (?:tarih|gün)\w* (?:itibaren|başlayarak)\b")
 _BASLANGIC = re.compile(
     r"\b(tebliğ|bildir|tefhim|ilan|ilân|öğren|başvuru|kesinleş|yayım|yayın)"
     r"\w*(?:\s+(?:tarih|gün)\w*)?\s+"
@@ -434,12 +493,19 @@ def _atif_riskleri(k,h):
         yield "sıra — mahkeme veya kanun yolu değişti"
     if _merciler(k) and list(map(bool,_USUL.findall(k))) != list(map(bool,_USUL.findall(h))):
         yield "kapsam — hükümle birlikte başvuru şartı değişti"
+    # Sınırla sayı arasında “sözleşmenin sona ermesinden” gibi bir
+    # olay bulunabilir. “En geç” ifadesini “geçici” ile karıştırma.
+    zaman_siniri = r"\ben (?:erken|geç)\b"
+    if re.findall(zaman_siniri, k) != re.findall(zaman_siniri, h):
+        yield "süre — en erken veya en geç sınırı değişti"
     if _sinirlar(k) != _sinirlar(h):
         yield "sayı — alt veya üst sınır değişti"
     if _tutarlar(k) != _tutarlar(h):
         yield "sayı — tutar veya para birimi değişti"
     if [_miktar(x) for x in _YUZDE.findall(k)] != [_miktar(x) for x in _YUZDE.findall(h)]:
         yield "sayı — yüzde değeri değişti"
+    if _OLUSUM.search(k) and not _OLUSUM.search(h):
+        yield "süre — oluşum tarihi kayboldu"
     if (_sureler(k) or _sureler(h)) and _olaylar(k) != _olaylar(h):
         yield "süre — başlangıç olayı değişti"
 
@@ -484,17 +550,20 @@ def _cift_olumsuz_acildi(k, h):
 
 def olumsuzluk_degisti(kaynak, cikti):
     # Gecikmeden, derhâl ve hemen aynı zaman talimatı olabilir.
-    k, h = (_ACIL.sub("hemen", sinir_yazimi(kucuk(s))) for s in (kaynak, cikti))
+    def duzelt(s):
+        s = _ACIL.sub("hemen", sinir_yazimi(kucuk(s)))
+        return re.sub(r"\bters düşmedikçe\b", "aykırı düşmedikçe", s)
+    k, h = duzelt(kaynak), duzelt(cikti)
     return olumsuzluk_farkli(k, h) and not _cift_olumsuz_acildi(k, h)
 
 
 # Aynı yaptırım farklı fiillerle ifade edilebilir. Olumsuz takdir (vermeyebilir)
 # kesin cezasızlıktan ayrıdır. Sadece çekimli sonuçları sınıflandır.
 _CEZA_SONUC = {
-    "cezasızlık": r"ceza(?:ya|sına) hükmolunmaz|ceza(?:sı)? (?:verilmez|almaz|uygulanmaz)|cezalandırılmaz|ceza verilmesine yer yoktur|cezadan muaftır",
-    "ceza": r"ceza(?:ya|sına) hükmolunur|ceza(?:sı)? (?:verilir|alır|uygulanır|kesilir)|cezalandırılır|hapis verilir",
-    "takdir": r"ceza(?:ya|sına) hükmolunabilir|ceza(?:sı)? (?:verilebilir|alabilir|uygulanabilir)|cezalandırılabilir|hapis verilebilir",
-    "ceza vermeme yetkisi": r"ceza(?:ya|sına) hükmolunmayabilir|ceza(?:sı)? (?:da )?verilmeyebilir|cezalandırılmayabilir",
+    "cezasızlık": r"ceza(?:ya|sına) (?:hükmolunmaz|hükmedilmez)|cezayı almaz|ceza(?:sı)? (?:verilmez|almaz|uygulanmaz)|cezalandırılmaz|ceza verilmesine yer yoktur|cezadan muaftır",
+    "ceza": r"hapis cezası,\s+(?:\w+\s+){1,24}kişiye (?:verilir|uygulanır)|ceza(?:ya|sına) (?:hükmolunur|hükmedilir)|cezayı alır|ceza(?:sı)? (?:verilir|alır|uygulanır|kesilir)|cezalandırılır|hapis verilir",
+    "takdir": r"ceza(?:ya|sına) (?:hükmolunabilir|hükmedilebilir)|cezayı alabilir|ceza(?:sı)? (?:verilebilir|alabilir|uygulanabilir)|cezalandırılabilir|hapis verilebilir",
+    "ceza vermeme yetkisi": r"ceza(?:ya|sına) (?:hükmolunmayabilir|hükmedilmeyebilir)|cezayı almayabilir|ceza(?:sı)? (?:da )?verilmeyebilir|cezalandırılmayabilir",
 }
 _CEZA_KALIPLARI = {ad: re.compile(rf"\b(?:{p})(?:lar|ler)?\b") for ad,p in _CEZA_SONUC.items()}
 _TARAF_SONUC = re.compile(
@@ -657,7 +726,7 @@ _BENT_SINIR = {
     "karşıtlık": r"rağmen|karşın|olsalar da|olsa da",
     "öncelik": r"önce|evvel",
     "sonralık": r"sonra|ardından",
-    "talep koşulu": r"(?:tale[bp]\w*|iste[ğk]\w*) (?:üzerine|halinde|hâlinde)|isteğiyle|talebiyle|istenirse|isterse|isterlerse|talep ederse",
+    "talep koşulu": r"(?:tale[bp]\w*|iste[ğk]\w*) (?:üzerine|halinde|hâlinde)|isteğiyle|talebiyle|istenirse|isterse|isterlerse|dilerse|isteyince|talep ederse",
     "izin koşulu": r"(?:izni|izin) (?:olmadan|almadan)|izinsiz",
     "alternatif": r"veya|ya da|yahut",
 }
@@ -977,6 +1046,10 @@ def _ek_uyarisi(k, h):
         yield "dil bilgisi — yan cümlenin öznesinde -ın/-in eki eksik olabilir"
 
 
+_ACIZ_SONUCU = re.compile(
+    r"\bkesin aciz belgesi(?:yle| ile| alınmasıyla| alınması ile) (?:sonuçlan|bit|sona er)\w*")
+
+
 def ek_denetim(kaynak, cikti):
     """İki liste döndürür. İlkinde kaynağı koru, ikincisinde karşılaştırma iste."""
     k, h = (" ".join(kucuk(s).split()) for s in (kaynak, cikti))
@@ -997,6 +1070,8 @@ def ek_denetim(kaynak, cikti):
                     kritik.append("yaptırım — cezada " + ad + " kayboldu")
                 else:
                     incele.append("yaptırım — " + ad)
+    if _ACIZ_SONUCU.search(k) and not _ACIZ_SONUCU.search(h):
+        kritik.append("koşul — takibin kesin aciz belgesiyle sonuçlanması doğrulanamadı")
     if re.search(r"\biddia\w*", k) and not re.search(r"\b(?:iddia\w*|ileri sür\w*|öne sür\w*|savun\w*)", h):
         incele.append("iddia ile gerçekleşmiş olgu ayrımı")
     if re.search(r"\bsicile (?:yazıl|kaydedil|işlen)\w*", k) and not re.search(r"\bsicile (?:yaz|kay|işle)\w*", h):
@@ -1035,13 +1110,23 @@ def ek_denetim(kaynak, cikti):
             and not re.search(r"\byargıtay başkan\w* ve üyeleri (?:ile|ve|yanında)", h)):
         incele.append("kapsam — başkan ve üyelerin kendileri de sayılmalı")
     # “Bildiği hâlde” bir karşıtlığı karşılayabilir. Tek başına her “hâlde” karşıtlık değildir.
-    if _ODUN.search(k) and not (_ODUN.search(h) or re.search(r"\b\w+[dt][ıiuü]ğ[ıiuü] h[aâ]lde\b", h)):
+    # Hak yokluğu aynı eyleme bağlanmalı. Alakasız bir "hakkı olmadan"
+    # başka bir karşıtlığın düşmesini gizlememeli.
+    def hak_yoklugu(m):
+        return "hakkı olmadan" if m[1] + " hakkı olmadan" in h else m[0]
+    odun = re.sub(r"\b(\w+) hakkı olmamasına (?:rağmen|karşın)\b", hak_yoklugu, k)
+    if _ODUN.search(odun) and not (_ODUN.search(h) or re.search(r"\b\w+[dt][ıiuü]ğ[ıiuü] h[aâ]lde\b", h)):
         kritik.append("koşul — olsa bile veya buna rağmen anlamı kayıp")
     if _ISTEM.search(k):
-        if _ISTEM_SAHIBI.search(h) and not _ISTEM_SAHIBI.search(k):
+        def sahipler(s):
+            return {ad.replace("â", "a") for ad in _ISTEM_SAHIBI.findall(s)}
+        if sahipler(h) - sahipler(k):
             kritik.append("taraf — istemin sahibi değişmiş olabilir")
         elif not _ISTEM.search(h):
-            incele.append("istem veya talep koşulu")
+            if sahipler(k):
+                kritik.append("hüküm — tarafın istem koşulu kayboldu")
+            else:
+                incele.append("istem veya talep koşulu")
     if re.search(r"\bdevlet\b", k) and not re.search(r"\bdevlet\w*", h):
         if set(_taraflar(h)) - set(_taraflar(k)):
             kritik.append("taraf — Devlet yerine başka bir taraf geldi")

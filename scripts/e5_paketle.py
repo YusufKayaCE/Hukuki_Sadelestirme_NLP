@@ -1,6 +1,6 @@
-"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. 39 ve 40. aşamalardaki satır değişikliklerini uygular, eğitim başlatmaz, ağa bağlanmaz.
+"""Güncel koruma kurallarıyla Colab E5 eğitim paketini üretir. 39, 40 ve 41. aşamalardaki satır değişikliklerini uygular, eğitim başlatmaz, ağa bağlanmaz.
 
-  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v9 klasörünü oluşturur
+  python -X utf8 scripts/e5_paketle.py             data/processed/e5_aday/deney_v10 klasörünü oluşturur
   python -X utf8 scripts/e5_paketle.py --denetle   var olan paketteki kurallar güncel src/ ile aynı mı?
 
 deney_v5 temel alınır. Eğitim hedefleri kararlar.csv ile güncellenir. Kural dosyaları, dosya özetleri ve Drive
@@ -16,14 +16,14 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 if __package__:
-    from . import e5_inceleme_39 as inceleme, e5_inceleme_40 as son
+    from . import e5_inceleme_39 as inceleme, e5_inceleme_40 as ikinci, e5_inceleme_41 as son
 else:
-    import e5_inceleme_39 as inceleme, e5_inceleme_40 as son
+    import e5_inceleme_39 as inceleme, e5_inceleme_40 as ikinci, e5_inceleme_41 as son
 
 KOK = Path(__file__).resolve().parents[1]
 E5 = KOK / "data/processed/e5_aday"
-TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v9"
-ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v12"
+TABAN, HEDEF = E5 / "deney_v5", E5 / "deney_v10"
+ESKI_KLASOR, YENI_KLASOR = "e5_deney_v8", "e5_deney_v13"
 # Colab'daki adı -> güncel kaynak dosya
 KURALLAR = {"sade_filtreler.py": "sade_filtreler.py", "anlam_koruma.py": "anlam_koruma.py",
             "uretim_koruma.py": "uretim_koruma.py", "e5_secim.py": "nli.py",
@@ -76,7 +76,8 @@ def taban_verileri():
     d = oku(TABAN / "E5_deney.zip")
     ad = "e5_veri/egitim.csv"
     d[ad] = inceleme.uygula(d[ad], inceleme.oku(inceleme.KARARLAR.read_bytes()))
-    d.update(son.uygula(d, inceleme.oku(son.KARARLAR.read_bytes())))
+    d.update(ikinci.uygula(d, inceleme.oku(ikinci.KARARLAR.read_bytes())))
+    d[ad] = son.uygula(d[ad], inceleme.oku(son.KARARLAR.read_bytes()))
     return d
 
 

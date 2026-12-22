@@ -52,10 +52,12 @@ def uygula(ham, kararlar):
 
 
 def denetle(nli=False):
-    from src.nli import satir, yerel_nli, riskli
+    from scripts.e5_v9_kurallari import secim
+    from src.nli import yerel_nli
+    satir, riskli = secim().satir, secim().riskli
     from src.son_koruma import riskler
     from src.uretim_koruma import riskler as uretim_riskleri
-    from src.anlam_koruma import taraf_kontrolu
+    taraf_kontrolu = secim().ak.taraf_kontrolu
     from src.sade_filtreler import kopya_orani, atesman
     from scripts import e5_paketle as paket
 

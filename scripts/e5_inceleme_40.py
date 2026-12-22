@@ -114,11 +114,13 @@ def ikinci_okuma(kararlar):
 
 def denetle(nli=False):
     from scripts import e5_paketle as paket
-    from src.nli import satir, riskli, yerel_nli
+    from scripts.e5_v9_kurallari import secim
+    from src.nli import yerel_nli
+    satir, riskli = secim().satir, secim().riskli
     from src.sade_filtreler import atesman, kopya_orani
     from src.son_koruma import riskler
     from src.uretim_koruma import riskler as uretim
-    from src.anlam_koruma import taraf_kontrolu
+    taraf_kontrolu = secim().ak.taraf_kontrolu
 
     kararlar = oku(KARARLAR.read_bytes())
     eski = paket.oku(E5 / "deney_v8" / "E5_deney.zip")

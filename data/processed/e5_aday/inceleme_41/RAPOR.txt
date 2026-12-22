@@ -1,0 +1,89 @@
+E5 V10 | 41. aşama | 22 Aralık 2026
+51 kritik uyarının yeniden incelenmesi
+
+Özet
+V9'un 3.081 eğitim çiftini o pakette kullanılan kurallarla taradım. Uyarı alan
+kimlikler önceki 51 satırlık formla bire bir eşleşti. Her çiftte özne, hukuki
+sonuç, koşul, istisna, alternatifler, süre ve atıfları karşılaştırdım. İlk
+uyarının nedeni ile metin incelemesinde bulduğum sorun ayrı kaydedildi.
+
+Sınıf               Kayıt    Hedef değişti    Son kritik uyarı
+Anlam kaybı             2           2                  0
+Belirsizlik            10          10                  0
+Eşdeğer                39           0                 23
+Toplam                 51          12                 23
+
+Bunlar yapay zekâ incelemesiyle verilen kararlardır. Anlam kaybı, metinde
+somut bir koşul veya olayın özgüllüğünün kaybolmasını da içeriyor. İki
+örnekte de hükmün tersine döndüğü iddiasında bulunmuyorum. Belirsizlikte
+eski ifade doğru okunabiliyor ancak yanlış bir yoruma da açık. Eşdeğer
+sınıfında otomatik uyarının gösterdiği anlam değişikliğini saptamadım.
+Bu örnekler uyarı alan kayıtlardan seçildi. Buradan tüm eğitim verisi veya
+model çıktıları için hata oranı çıkarılamaz.
+
+İki anlam kaybı
+M0348 — Türk Medeni Kanunu 708. İkinci sürenin başlangıcı eski hedefte
+“olayın olduğu gün” biçiminde genelleştirilmiş. Maddenin başlığı ve ilk
+fıkrasına göre yeni arazinin oluştuğu gün belirtildi. Bir yıl öğrenmeden,
+on yıl oluşumdan başlıyor. Birimin ilk sayıda da yazılması tek başına hata
+değildi. https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf
+
+M0384 — Türk Borçlar Kanunu 585. “Borçluya karşı” ifadesi rol değişikliği
+değil. Metindeki ayrı sorun, takip sırasında belge alınmasıyla takibin o
+belgeyle sonuçlanması arasındaki ayrıntının silinmesiydi. Takibin kesin
+aciz belgesi alınmasıyla sonuçlanması, Türkiye'de takibin imkânsız hâle
+gelmesi ve konkordatonun kesinleşmesi alternatif olarak korundu.
+https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf
+
+Belirsizliği giderilen on hedef
+M0214    Artırılacak cezanın altıncı fıkraya göre belirlenmesi.
+M2180    Aynı suç işleme kararının uygulanması ve tek ceza.
+M2265    İnfaz tarihi ve iki ayrı mahkûmiyet grubunun süreleri.
+M1035    Kefilin yazılı açıklaması için en erken tarih ve uzatma üst sınırı.
+M1383    Altı yıllık dönem, önceden bildirim ve bedel ödeme koşulları.
+M1690    Kusur yokluğu ve en çok üç aylık çalışamama süresi.
+M2249    Altı aylık sürenin başlangıcı ve evlenmeye bağlı beş yıllık sınır.
+M2299    Kazandırmayı öğrenme ve sonraki muacceliyet başlangıçları.
+M2375    Kanunlar veya sözleşme ile daha uzun süre konabilmesi ve ifa tarihi.
+E5N_DC7AF66698E4    Yardım eden kişiye uygulanacak iki ceza aralığı.
+
+Ölçüm
+V9 metni ve V9 kurallarıyla 51 kritik uyarı.
+V9 metni ve V10 kurallarıyla 34 kritik uyarı.
+V10 metni ve V10 kurallarıyla 23 kritik uyarı.
+17 uyarı yalnız kural değişikliğiyle kalktı. Bunların 16'sı eşdeğer, biri
+belirsizdi. M2180'de uyarı kalkmış olsa da metin ayrıca açıklaştırıldı.
+Böylece 12 metin düzeltmesi 11 ek uyarıyı giderdi. Eşikler değişmedi.
+Kalan 23 uyarının hiçbiri satır kimliğiyle susturulmadı. 10 olumsuz koşul,
+4 taraf rolü, 3 süre (biri olumsuzlukla birlikte), 2 olumsuzluk, 2 bent,
+1 dışlama ve 1 saklı hüküm uyarısı sürüyor. Bu metinlerdeki kararlar başka
+metinlere kendiliğinden genellenmemeli. Öncelikle bunlar ikinci okumaya uygun.
+
+Eski ve yeni 51 çiftin hiçbirinde iki yönlü NLI eşiği aşılmadı. Bu sonuç
+iki eksiltmeyi de kaçırdığı için anlam doğruluğunun kanıtı sayılamaz.
+12 değişiklikte kaynak metne göre ortalama Ateşman artışı +27,77'den +20,11'e
+indi. Ortalama kopya oranı 0,650'den 0,713'e yükseldi. Açıklık için eklenen
+koşullar hedefleri yer yer uzattı. Bütün yeni hedeflerde Ateşman farkı
+pozitif ve kopya oranı 0,85'in altında. Bu ölçüler eğitim hedefine aittir.
+
+V9 ve V10'da aynı 436 doğrulama metninde aynı 39 kayıt kritik uyarı aldı.
+Önceden insan puanı almış E1/E3 çıktılarındaki geriye dönük denetimde,
+41 ağır anlam hatasının 7'sinde ret veya NLI, 8'inde herhangi bir sinyal
+vardı. 97 tam puanlı örneğin 8'inde de sinyal vardı. Bu sonuçlar önceki
+ağır hata ve tam puan sayılarıyla aynı. Yeni ve bağımsız model ölçümü için
+ayrı insan değerlendirmesi gerekiyor.
+
+Dosyalar
+kararlar.csv ilk uyarıyı, V9 hedefini, sınıfı, gerekçeyi, öneriyi, ara ve
+son uyarıları, NLI puanlarını ve kanun bağlantısını satır bazında saklıyor.
+ikinci_okuma.csv son metinleri karar ve gerekçeler olmadan içeriyor.
+Bağımsız okuyucu, ayrı bir kopyada karar alanına UYGUN, DÜZELT veya ÇIKAR
+yazabilir. Düzeltme halinde hedefin tamamını ve gerekçeyi eklemelidir.
+İlk insan formu ile bu ikinci okumanın kararları ayrı saklanmalı.
+
+Tekrar çalıştırma
+python -X utf8 -B scripts/e5_inceleme_41.py --nli
+python -X utf8 -B scripts/e5_paketle.py --denetle
+python -X utf8 -B scripts/e5_paket_kuru.py
+
+Son komut ayrı eğitim ortamı kullanır. Model eğitimi başlatmaz.
