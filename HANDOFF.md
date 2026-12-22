@@ -1,14 +1,14 @@
 # HANDOFF — Hukuki Dil Sadeleştirme (2026-12-22)
 
-Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 38. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
+Yanıtlar Türkçe ve kısa (kullanıcı tercihi). Ayrıntılı kayıt: `.scratch/modern-sadelestirme-deneyi/spec.md` (S38 = günlük; S20 = kazanan kuralı; bölüm 4 = uygulama sırası). E5 günlüğü ve son inceleme düzeltmeleri: `DEGISIKLIK_NOTLARI.txt` (başında güncel durum, sonunda 39. aşama). Bu dosya özettir; E0-E4 için spec, sonrası için değişiklik defteri geçerlidir. Kurulum ve kullanım: `README.md`.
 
 ## 1. Proje amacı ve mevcut durum
 
 - Amaç: Türkçe hukuki metni (özellikle günümüz kanun dili) mT5-base ile sade Türkçeye çevirmek; Streamlit arayüzü `app.py`.
 - Eğitim verisi: sentetik modern→sade çiftleri (hakem zinciriyle süzülmüş, `data/processed/sentetik_modern_sade.csv`, 2.695 çift) + gerçek eski→yeni kanun çiftleri.
 - **Durum:** Etkin model `hukuki_model_e3` (proje kökünde; `src/model.py` içinde `AKTIF_MODEL`). İnsan değerlendirmesi v3'te üç hedeften yalnız dil geçti: anlamı bozulan çıktı %20 (hedef en çok %10), sadelik 2,50/5 (en az 3), dil 2,58/3 (en az 2,5). Bu ölçümden sonra koruma kuralları sıkılaştırıldı; yeni hâli insanlarla ölçülmedi.
-- **E5 paketi yerelde doğrulandı. Tam eğitim başlamadı.** 3.090 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v7` (veri `deney_v5` ile aynı, kurallar yeni), Drive klasörü `e5_deney_v10`. Drive'a yüklenmedi.
-- Gece çalışması Git kaydı `0d38c49`, ikinci incelemenin kod ve paket kaydı `85fb031`. 53 bulgunun uygulanan ve açık kısımları değişiklik defterinin 37 ve 38. aşamalarında.
+- **E5 paketi yerelde doğrulandı. Tam eğitim başlamadı.** 3.090 eğitim, 436 doğrulama satırı (300 modern seçim, 136 eski-yeni izleme). Güncel paket `data/processed/e5_aday/deney_v8` (kimlik `2e8b8becaf6a`, 69 eğitim hedefi düzeltildi), Drive klasörü `e5_deney_v11`. Drive'a yüklenmedi.
+- Gece çalışması Git kaydı `0d38c49`, ikinci incelemenin kod ve paket kaydı `85fb031`, 39. aşama eğitim verisi ve kurallar `8ca1f68`. 53 bulgunun uygulanan ve açık kısımları değişiklik defterinin 37, 38 ve 39. aşamalarında.
 - E1/E3 v3 adaylarının geriye dönük incelemesinde 41 ağır hatadan 7'sini ret veya NLI, 8'ini tüm sinyaller yakaladı. 97 tam puanlı adayın 8'inde de sinyal vardı. Bu veriyi tekrar bağımsız test olarak kullanma.
 - Eski iki eğitim dosyasının 35 ve 50 satırı bugün korunan metin veya maddelerle örtüşüyor. Bu dosyaları olduğu gibi yeni eğitime katma. Güncel E5 paketinin üç karşılaştırmasında da çakışma sıfır.
 
@@ -79,8 +79,9 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 ## 5. Sıradaki adımlar
 
 1. **Önce insan denetimi.** `data/processed/inceleme_listeleri/hukukcu_listesi.csv` içinde 201 satır var. Öncelikli 41 satırın 17'si altın çift, 15'i eğitim çifti, 7'si sözlük, biri doğrulama 297, biri insan testi v2. İnsan kararlarını özgün veriden ayrı sakla.
-2. **Tek hakem örneği.** Aynı klasörde `tek_hakem_ornek.csv` içindeki 100 satırı elle değerlendir. Sonra `python scripts/inceleme_listeleri.py --rapor` ile örneğin bütünlüğünü, gözlenen hata oranını ve güven aralığını kontrol et. Gerekirse veriyi ayrı sürümle düzelt. Eğitimdeki 156 kural uyarısını inceleme önceliği olarak kullan, toplu silme yapma.
-3. **Pilot ve tam eğitim.** `python -X utf8 scripts/e5_paketle.py --denetle` ve ayrı eğitim ortamında `python -X utf8 scripts/e5_paket_kuru.py` çalıştır. `deney_v7/BASLA.txt` tam eğitim paketine aittir. 7. kod hücresinde varsayılan 8 tur var. Kısa pilot için ayrı deney dizini ve defter kopyası kullan. Önce 300 modern çiftte ilk üretim ve korumalı sonuçları ayrı karşılaştır. 136 eski-yeni çifti yalnız izle. Yeni insan testi yapılmadan etkin modeli değiştirme.
+2. **Tek hakem örneği.** Aynı klasörde `tek_hakem_ornek.csv` içindeki 100 satırı elle değerlendir. Sonra `python scripts/inceleme_listeleri.py --rapor` ile örneğin bütünlüğünü, gözlenen hata oranını ve güven aralığını kontrol et. Bu form özgün G5 çiftlerini ölçer. V8'de değişen M1793 ve M1900 için `data/processed/e5_aday/inceleme_39/ikinci_kontrol.csv` dosyasını ayrıca değerlendir. Bu iki puanı özgün 100 satırın oranına ekleme.
+   İlk 156 ve ek 7 çift incelendi. `inceleme_39/kararlar.csv` içinde 51 satırın `son_kritik` alanı dolu. Bunlar gerekçeyle korundu. Bağımsız okumada gerekçesiz ve boş karar sütunlu `inceleme_39/inceleme_51.csv` formunu kullan. `python -X utf8 scripts/e5_inceleme_39.py --nli` ölçümü tekrarlar.
+3. **Pilot ve tam eğitim.** `python -X utf8 scripts/e5_paketle.py --denetle` ve ayrı eğitim ortamında `python -X utf8 scripts/e5_paket_kuru.py` çalıştır. `deney_v8/BASLA.txt` tam eğitim paketine aittir. 7. kod hücresinde varsayılan 8 tur var. Kısa pilot için ayrı deney dizini ve defter kopyası kullan. Önce 300 modern çiftte ilk üretim ve korumalı sonuçları ayrı karşılaştır. 136 eski-yeni çifti yalnız izle. Yeni insan testi yapılmadan etkin modeli değiştirme.
 4. (İsteğe bağlı) Hakem zincirinin ayrılmış sette tek seferlik ölçümü. Önce hangi çerçeve hakeminin ölçüleceğine kullanıcıyla karar ver; sonucu spec S38'e yaz.
 5. Kullanıcı arayüzde hatalı çıktı bildirirse önce `tests/` içine örneği ekle, sonra `src/` kurallarını düzelt. Kural değişince `python scripts/e5_paketle.py --denetle` çalıştır.
 6. Proje lisansı seçimi ve ilgisiz büyük dosyaların taşınması (README "Lisanslar"; `INCELEME_BULGULARI.txt` 49. madde).
@@ -89,7 +90,7 @@ Bu liste o günün kaydıdır. Sonradan değişenler: kurallar `scripts/`'ten `s
 
 - Windows 11, Git Bash + PowerShell, Python 3.11. Proje kökü: `C:\Users\Casper\Desktop\Yazılım\Projeler\NLP-HUKUKİ DİL SADELEŞTİRME`.
 - Arayüz: `streamlit run app.py` (Streamlit 1.54).
-- Testler: `python -m pytest -q` (641 geçti, 2026-12-22) ve ayrı süreçte `python -X utf8 -m pytest arsiv/e5/tests -q` (256 geçti).
+- Testler: `python -m pytest -q` (661 geçti, 2026-12-22) ve ayrı süreçte `python -X utf8 -m pytest arsiv/e5/tests -q` (256 geçti).
 - Model yükleme denemesi: `python -c "from src.model import LegalTextSimplifier; m=LegalTextSimplifier('hukuki_model_e3', device='cpu'); print(m.is_loaded)"`.
 - Arayüz otomatik testi: `streamlit.testing.v1.AppTest.from_file("app.py", default_timeout=600)`.
 - İnsan testi v2 dondurma (yapıldı, üzerine yazmaz): `python scripts/insan_test_v2.py --dondur`.

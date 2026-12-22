@@ -1,7 +1,7 @@
 # Colab defterleri
 
 Güncel eğitim defteri burada değildir: E5 paketi `python -X utf8 scripts/e5_paketle.py` ile üretilir ve defter paketin
-içindedir (`data/processed/e5_aday/deney_v7/E5_deney.ipynb`).
+içindedir (`data/processed/e5_aday/deney_v8/E5_deney.ipynb`).
 
 | Defter | Ne için | Durum |
 |---|---|---|

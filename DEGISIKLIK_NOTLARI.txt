@@ -1,7 +1,7 @@
 ﻿GÜNCEL DURUM | 22 Aralık 2026
 - Etkin model hukuki_model_e3. İnsan değerlendirmesinde üç hedeften yalnız dil hedefini geçti.
-- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v7, Drive klasör adı e5_deney_v10. Drive'a yüklenmedi.
-- Son yapılanlar bu dosyanın sonunda, 38. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
+- E5 tam eğitimi başlamadı. Güncel paket data/processed/e5_aday/deney_v8, Drive klasör adı e5_deney_v11. Drive'a yüklenmedi.
+- Son yapılanlar bu dosyanın sonunda, 39. aşamada. Açık işler HANDOFF.md bölüm 5'te. Kullanım README.md'de.
 - 35. ve 36. aşamanın başındaki işaretsiz listeler iş planıdır. Yapılanlar aynı aşamaların ikinci bölümünde
   işaretlidir.
 - Aşağıdaki metin tarihsel kayıttır, değiştirilmedi. Betik yolları o günkü yerlerdir. E5 betiklerinin çoğu artık
@@ -1929,3 +1929,76 @@ Paket ve doğrulama
     varsayılanı 8 turdur. Tam eğitimden önce pilotun veri ve çıktı klasörleri ayrılmalı.
 [ ] E5'in etkinleştirilmesi öncesinde daha önce kullanılmamış kaynaklarla E3 karşılaştırmalı kör değerlendirme.
     Ayrılmış 199 çiftlik tek kullanımlık hakem ölçümü yapılmadı. Drive'a yükleme veya Git gönderimi yapılmadı.
+
+39. AŞAMA — 22.12.2026 — Uyarılı E5 çiftleri, kural düzeltmeleri ve deney_v8
+
+Git başlangıcı 0c25e65, veri ve kod kaydı 8ca1f68. Etkin model E3 kaldı. Eğitim yapılmadı.
+Bu çalışma kaynak ve hedef arasındaki dilsel ve anlamsal tutarlılığı inceler. İnsan veya hukukçu puanı değildir.
+
+Satır bazında kararlar
+[x] Önceki v7 paket kurallarıyla 156 ilk uyarının kimlikleri yeniden doğrulandı. Her çiftin kaynak ve hedefi
+    okundu. 88 hedef eşdeğer kabul edilerek korundu, 68 hedef değişti. Değişikliklerin başlıca gerekçesi
+    27 dil ve anlatım, 22 terim, 18 kapsam ve 1 hukuki sonuç sorunu. Dil düzeltmeleri ağır hata sayılmamalı.
+[x] Ara kural taramasında ilk liste dışındaki 7 kaydı ayrıca inceledim. 6 eşdeğer, 1 kapsam düzeltmesi.
+    E5N_818EF308DB0C kaydında yetkili organ ve kamu kurum veya kuruluşu ifadeleri geri getirildi.
+    Geçerliliğini korur kalıbının denemede yetki ve karineyle karıştığı iki örnek (M2506 ve M2565) için
+    eşleştirme hüküm ve kurallarla sınırlandı. İki hedef de değişmedi.
+[x] Sonuçta 69 hedef değişti. 3.090 kimlik, kaynak, öğretim ön eki, kanun, madde ve sıra korundu.
+    Düzeltme işareti güncellendi. Hiçbir çift çıkarılmadı veya eklenmedi. 436 doğrulama satırı aynı kaldı.
+    data/processed/e5_aday/inceleme_39/kararlar.csv dosyasında ilk 156 ve ek 7 kayıt için kararın gerekçesi,
+    özgün hedef ve yeni hedef, uyarı, kopya, Ateşman ve NLI puanları var. İlk uyarı ek 7 kayıt için ara kural
+    taramasına aittir. NLI sırası ileri ve geri gerektirme, ileri ve geri çelişkidir.
+[x] M0739'da yetkisizlik iddiası ile yetkisizlik kararı, M1744'te şikâyet sahibi ile ortak yaptırım,
+    E5N_DF1E52D8B030'da iki koşula bağlı gider paylaştırması düzeltildi. Kast, kovuşturma, ilam ve sulh
+    gibi terimler geri getirildi. Uyarıdan kaçınmak için eşdeğer 94 hedefi değiştirmedim.
+
+Kural ve veri etkisi
+[x] src/anlam_koruma.py içinde aciliyet, istem, olumsuz koşul, şikâyet, saklı hüküm, kast çekimi, süre
+    tamlamaları, müebbet ve ömür boyu bakım ayrımı güncellendi. Üstüne yazılan eski _KOSUL tanımı kaldırıldı.
+    Kayıt kimliğine göre muafiyet tanımlanmadı.
+[x] İki kural sürümü aynı veri sürümlerine ayrı ayrı uygulandı. Sayılar kritik sinyal verilen eğitim
+    çiftlerinin sayısıdır. Bu taramada NLI kritik bayrağını etkilemez.
+
+                                     V7 verisi      V8 verisi
+    V7 kuralları                         156             94
+    V8 kuralları                         102             51
+
+    51 kaydın tamamı satır incelemesinde eşdeğer kabul edildi. 4'ünde olumsuzluk sinyali de var.
+    Kuralların ihtiyatlı kaldığı örnekler arasında ortak yüklemin girişe taşınması, olumsuz koşulların
+    birden çok fiile dağıtılması ve tarafın edilgen cümlede özne olması var. İnsan incelemesi önerilir.
+    Değişmeyen 300 modern referansta 10 yerine 9 kritik sinyal var. Fark özel hükümler saklıdır ile özel
+    kurallar geçerli kalır eşleşmesinden geliyor. 136 eski-yeni referansta her iki sürümde de 30 sinyal var.
+[x] 163 incelenen çiftin eski ve yeni hedefleri yerel iki yönlü NLI ile yeniden doğrulandı. İki yönde
+    gerektirme en az 0,25 ve çelişki 0,15 altında kaldı. Düzeltilen 69 hedefte kritik, inceleme, son koruma,
+    üretim ve taraf uyarısı yok. Her biri kaynak metne göre pozitif Ateşman farkı ve 0,85 altında kopya verdi.
+    69 hedefte eski → yeni ortalama Ateşman kazanımı +20,19 → +14,78 ve medyan +14,53 → +8,35 oldu.
+    Ortalama kopya oranı 0,5936 → 0,6793. Daha fazla kaynak terimi ve kapsam ayrıntısı korundu. Okunabilirlik
+    kazanımının azalması pilotta izlenmeli. Veri üzerinde kural uyarısının düşmesi model başarısını ölçmez.
+[x] Eski E1/E3 v3 çıktılarıyla koruma_olc.py tekrarı yapıldı. En düşük anlam puanı 0 olan 41 adayın 7'si
+    ret veya NLI, 8'i tüm sinyallerle işaretlendi. Tam puanlı 97 adayın 8'i işaretlendi. Bu iki sonuç
+    değişmedi. Anlam puanı 1 olan 31 adayın 6 yerine 5'i işaretlendi. Yeni bir kör değerlendirme yapılmadı.
+
+Paket ve tekrarlanabilirlik
+[x] scripts/e5_inceleme_39.py kaynak eşleşmesi, hedef değişikliği, uyarı ve puan denetimlerini yapar.
+    scripts/e5_paketle.py v5 tabanından 39. aşama kararlarıyla v8'i üretir. ZIP ile dış egitim.csv aynı.
+    .gitattributes, CRLF kullanan CSV'lerde satır sonunu boşluk hatası saymayacak biçimde düzenlendi.
+    Testler tests/test_e5_inceleme_39.py ile tests/test_e5_paketle.py içinde. HANDOFF.md, README.md,
+    notebooks/README.md ve INCELEME_BULGULARI.txt güncellendi. Geçici tarama dosyaları kaldırıldı.
+[x] data/processed/e5_aday/deney_v8 kimliği 2e8b8becaf6a, Drive hedefi e5_deney_v11. Yükleme yapılmadı.
+    egitim.csv SHA-256 7c3663a83408014e0b5943f3d38c529a7c892dce67a42440117d4f4ce9ff7c08
+    E5_deney.zip SHA-256 483BAB933AD4EE0BB43A547D479E54BE3929F0C8F28CB4773D3EC3F5576F4FBD
+[x] python -X utf8 -B scripts/e5_inceleme_39.py --nli ve scripts/e5_paketle.py --denetle geçti.
+    Eğitim ve doğrulamanın birbirleriyle ve yedi korunan kümeyle tanımlı metin veya madde çakışması sıfır.
+    Ayrı ortamda scripts/e5_paket_kuru.py geçti. Kopya seçilmedi, sıra düzeltmesi sıfır. datasets geçici
+    önbellek anahtarı uyarısı verdi. E5 tam eğitimi başlatılmadı, 199 ayrılmış hakem çiftine dokunulmadı.
+[x] python -X utf8 -B -m pytest -q -p no:cacheprovider --tb=short → 661 geçti.
+    python -X utf8 -B -m pytest arsiv/e5/tests -q -p no:cacheprovider --tb=short → 256 geçti.
+    İki koşuda da anyio eklentisinin pytest 10 uyarısı sürüyor.
+
+Sıradaki işler
+[ ] Öncelikli 41 hukukçu kararı ve özgün 100 tek hakem örneğini bağımsız olarak puanlat.
+    M1793 ve M1900 özgün örnek içinde kalır. Yeni metinleri inceleme_39/ikinci_kontrol.csv ile ayrıca denetle.
+    Bu iki yeni kararı eski örneğin istatistiğine ekleme. Mevcut insan formları değiştirilmedi.
+[ ] Son kritik uyarısı olan 51 çift için inceleme_39/inceleme_51.csv hazırlandı. Gerekçeler gizli, kararlar boş.
+    İnsan incelemesinde UYGUN, DÜZELT veya ÇIKAR kararı verilebilir. Ardından ayrı kısa pilot,
+    ilk üretim ve korumalı çıktı karşılaştırması, tam eğitim kararı ve yeni kör test.
